@@ -1,9 +1,8 @@
-import 'package:carousel_slider/carousel_controller.dart';
+import 'package:carousel_slider/carousel_controller.dart' as carousel;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
@@ -94,7 +93,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
   late final AnimationController animationController;
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
-  late final CarouselController carouselController;
+  late final carousel.CarouselController carouselController;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
@@ -115,7 +114,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
           }
         },
       );
-    carouselController = CarouselController();
+    carouselController = carousel.CarouselController();
     animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(widget.midSize ? 1 : 0);
     dragStickTop = ValueNotifier(widget.midSize ? 20 : 0);

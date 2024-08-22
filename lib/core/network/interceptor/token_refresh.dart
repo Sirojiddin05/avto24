@@ -59,22 +59,41 @@ class TokenRefreshInterceptor implements Interceptor {
   }
 
   Future<void> _refreshToken(String baseUrl) async {
-    if (StorageRepository.getString(StorageKeys.refreshToken).isNotEmpty) {
-      final refreshToken = StorageRepository.getString(StorageKeys.refreshToken);
-      final response = await dio.post(
-        '${baseUrl}users/token/refresh/',
-        data: {"refresh": refreshToken},
-      );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
-        await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
-      } else {
-        await StorageRepository.deleteString(StorageKeys.accessToken);
-        if (response.statusCode == 401) {
-          await StorageRepository.deleteString(StorageKeys.refreshToken);
-        }
+    if (!needToRefresh()) {
+      return;
+    }
+    print('needToRefresh');
+    final refreshToken = StorageRepository.getString(StorageKeys.refreshToken);
+    final response = await dio.post(
+      '${baseUrl}users/token/refresh/',
+      data: {"refresh": refreshToken},
+    );
+    if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+      await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
+      await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
+      await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
+    } else {
+      await StorageRepository.deleteString(StorageKeys.accessToken);
+      if (response.statusCode == 401) {
+        await StorageRepository.deleteString(StorageKeys.refreshToken);
       }
     }
+  }
+
+  bool needToRefresh() {
+    final refresh = StorageRepository.getString(StorageKeys.refreshToken);
+    if (refresh.isEmpty) {
+      return false;
+    }
+    final now = DateTime.now().toLocal();
+    final lastTokenRefreshTime = DateTime.tryParse(StorageRepository.getString(StorageKeys.lastTokenRefreshTime));
+    print('lastTokenRefreshTime: $lastTokenRefreshTime');
+    if (lastTokenRefreshTime == null) {
+      return true;
+    }
+    final difference = now.difference(lastTokenRefreshTime);
+    print('difference: $difference');
+    return difference.inSeconds > 1;
   }
 
   Future<Response<dynamic>> _resolveResponse(RequestOptions options) async {
@@ -113,3 +132,5 @@ class TokenRefreshInterceptor implements Interceptor {
     );
   }
 }
+
+class Generic<T> {}

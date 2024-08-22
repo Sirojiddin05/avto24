@@ -22,4 +22,5 @@ class StorageKeys {
   static const caCert = 'ca_cert.pem';
   static const clientCert = 'client_cert';
   static const clientKey = 'client_key';
+  static const lastTokenRefreshTime = 'last_token_refresh_time';
 }

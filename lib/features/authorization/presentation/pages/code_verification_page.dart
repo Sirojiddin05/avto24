@@ -78,6 +78,9 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                     pinCodeError.value = false;
                   }
                   context.read<SignInBloc>().add(ChangeOTP(otp: pinCodeController.text));
+                  if (val.length == 6) {
+                    context.read<SignInBloc>().add(const VerifyCode());
+                  }
                 },
               );
             },
@@ -131,9 +134,8 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                 );
               }
             } else if (state.verifyCodeStatus.isSuccess) {
-              context
-                  .read<AuthenticationBloc>()
-                  .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+              context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
+                  authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
               Navigator.of(context)
                 ..pop()
                 ..pop();
@@ -152,9 +154,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
               isLoading: state.verifyCodeStatus.isInProgress,
               isDisabled: state.otp.length < 6,
               onTap: () => context.read<SignInBloc>().add(
-                    VerifyCode(
-                      code: pinCodeController.text,
-                    ),
+                    const VerifyCode(),
                   ),
             );
           },

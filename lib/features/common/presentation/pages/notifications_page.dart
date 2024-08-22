@@ -67,7 +67,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           })
         ],
       ),
-      body: RefreshIndicator(
+      body: RefreshIndicator.adaptive(
         backgroundColor: context.colorScheme.primaryContainer,
         onRefresh: () async {
           bloc.add(GetNotifications());

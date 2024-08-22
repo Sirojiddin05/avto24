@@ -18,8 +18,7 @@ class ChangeOTP extends SignInEvent {
 }
 
 class VerifyCode extends SignInEvent {
-  final String code;
-  const VerifyCode({required this.code});
+  const VerifyCode();
 }
 
 class CodeAvailableTimeDecreased extends SignInEvent {}

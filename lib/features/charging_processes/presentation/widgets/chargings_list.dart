@@ -24,7 +24,7 @@ class ChargingProcessList extends StatelessWidget {
           );
         } else if (state.getChargingProcesses.isSuccess) {
           if (state.processes.isEmpty) {
-            return RefreshIndicator(
+            return RefreshIndicator.adaptive(
               backgroundColor: context.colorScheme.primaryContainer,
               onRefresh: () async {
                 context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());

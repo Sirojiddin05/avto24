@@ -3,7 +3,7 @@ import Flutter
 import GoogleMaps
 
 
-@UIApplicationMain
+@main
 @objc class AppDelegate: FlutterAppDelegate {
   private var methodChannel: FlutterMethodChannel?
   private var eventChannel: FlutterEventChannel?

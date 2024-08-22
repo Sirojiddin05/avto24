@@ -32,14 +32,14 @@ class TransactionHistoryList extends StatelessWidget {
           if (state.transactionHistory.isEmpty) {
             return Center(
               child: EmptyStateWidget(
-                title: LocaleKeys.there_are_not_stations.tr(),
+                title: LocaleKeys.there_is_nothing_here_yet.tr(),
                 subtitle: LocaleKeys.there_is_nothing_here_yet.tr(),
-                icon: AppImages.emptyStation,
+                icon: AppImages.emptyTransaction,
               ),
             );
           }
           final itemNumber = state.transactionHistory.length;
-          return RefreshIndicator(
+          return RefreshIndicator.adaptive(
             backgroundColor: context.colorScheme.primaryContainer,
             onRefresh: () async {
               await Future.delayed(const Duration(milliseconds: 200));

@@ -90,7 +90,7 @@ class LocationsList extends StatelessWidget {
                   );
                 }
                 final itemNumber = state.chargeLocations.length;
-                return RefreshIndicator(
+                return RefreshIndicator.adaptive(
                   backgroundColor: context.colorScheme.primaryContainer,
                   onRefresh: () async {
                     context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());

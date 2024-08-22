@@ -64,7 +64,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                   return const ChargeLocationCardsLoader();
                 } else if (state.getChargeLocationsStatus.isSuccess) {
                   if (state.chargeLocations.isEmpty) {
-                    return RefreshIndicator(
+                    return RefreshIndicator.adaptive(
                       backgroundColor: context.colorScheme.primaryContainer,
                       onRefresh: () async {
                         context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
@@ -85,7 +85,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                     );
                   }
                   final itemNumber = state.chargeLocations.length;
-                  return RefreshIndicator(
+                  return RefreshIndicator.adaptive(
                     backgroundColor: context.colorScheme.primaryContainer,
                     onRefresh: () async {
                       context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());

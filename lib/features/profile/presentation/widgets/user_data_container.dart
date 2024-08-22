@@ -54,13 +54,26 @@ class UserDataContainer extends StatelessWidget {
                     if (state.user.photo.contains('https://')) {
                       showGeneralDialog(
                         context: context,
-                        pageBuilder:
-                            (BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation) {
+                        pageBuilder: (
+                          BuildContext context,
+                          Animation<double> animation,
+                          Animation<double> secondaryAnimation,
+                        ) {
                           return UserImageDialog(
                             imageUrl: state.user.photo,
                             animation: animation,
                           );
                         },
+                        transitionBuilder: (ctx, anim1, anim2, child) => BackdropFilter(
+                          filter: ImageFilter.blur(
+                            sigmaX: 3 * anim1.value,
+                            sigmaY: 3 * anim1.value,
+                          ),
+                          child: FadeTransition(
+                            opacity: anim1,
+                            child: child,
+                          ),
+                        ),
                       );
                     }
                   },
@@ -145,32 +158,13 @@ class UserImageDialog extends StatelessWidget {
       value: SystemUiOverlayStyle.dark.copyWith(
         systemNavigationBarColor: Colors.transparent,
       ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          GestureDetector(
-            onTap: () => Navigator.pop(context),
-            behavior: HitTestBehavior.opaque,
-            onTapDown: (details) => Navigator.pop(context),
-            onTapUp: (details) => Navigator.pop(context),
-            child: AnimatedBuilder(
-              animation: animation,
-              builder: (context, child) {
-                return BackdropFilter(
-                  filter: ImageFilter.blur(
-                    sigmaX: animation.value * 3,
-                    sigmaY: animation.value * 3,
-                  ),
-                  child: child,
-                );
-              },
-              child: SizedBox(
-                height: context.sizeOf.height,
-                width: context.sizeOf.height,
-              ),
-            ),
-          ),
-          Padding(
+      child: GestureDetector(
+        onTap: () => Navigator.pop(context),
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (details) => Navigator.pop(context),
+        onTapUp: (details) => Navigator.pop(context),
+        child: Center(
+          child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: WImage(
               width: context.sizeOf.width / 2,
@@ -181,7 +175,7 @@ class UserImageDialog extends StatelessWidget {
               errorWidget: const UserImagePlaceholder(),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
