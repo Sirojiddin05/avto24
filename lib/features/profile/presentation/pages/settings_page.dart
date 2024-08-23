@@ -94,6 +94,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                         showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
                           builder: (ctx) {
                             return BlocProvider.value(
                               value: context.read<ProfileBloc>(),

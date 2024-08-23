@@ -124,12 +124,7 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   void _onResendCode(ResendCode event, Emitter<SignInState> emit) async {
-    await verifyCodeUseCase(VerifyCodeParamsEntity(
-      code: state.otp,
-      phone: state.verifiedPhone,
-      session: state.session,
-      type: 'login_sms_verification',
-    ));
+    await loginUseCase(state.tempPhone);
     emit(state.copyWith(codeAvailableTime: 60));
     _setTimer();
   }

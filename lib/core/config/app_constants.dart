@@ -11,14 +11,44 @@ class AppConstants {
   static const Duration animationDuration = Duration(milliseconds: 150);
   static const languageList = [
     LanguageEntity(
+      icon: AppIcons.flagEng,
+      title: 'English',
+      locale: Locale('en', 'EN'),
+    ),
+    LanguageEntity(
       icon: AppIcons.flagUzb,
       title: "O‘zbekcha",
       locale: Locale('uz', 'UZ'),
     ),
     LanguageEntity(
+      icon: AppIcons.flagUzb,
+      title: "Узбекча",
+      locale: Locale('uz_kiril', 'UZKIRIL'),
+    ),
+    LanguageEntity(
+      icon: AppIcons.flagKaa,
+      title: 'Qaraqalpaqsha',
+      locale: Locale('kaa', 'KA'),
+    ),
+    LanguageEntity(
+      icon: AppIcons.flagKaa,
+      title: '中国人',
+      locale: Locale('zh', 'ZH'),
+    ),
+    LanguageEntity(
+      icon: AppIcons.flagKaa,
+      title: 'عربي',
+      locale: Locale('ar', 'AR'),
+    ),
+    LanguageEntity(
       icon: AppIcons.flagTg,
       title: 'Тоҷикӣ',
-      locale: Locale('ta', 'TA'),
+      locale: Locale('tg', 'TG'),
+    ),
+    LanguageEntity(
+      icon: AppIcons.flagKy,
+      title: 'Қазақ',
+      locale: Locale('kk', 'KK'),
     ),
     LanguageEntity(
       icon: AppIcons.flagKy,
@@ -26,19 +56,19 @@ class AppConstants {
       locale: Locale('ky', 'KY'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagKaa,
-      title: 'Qaraqalpaqsha',
-      locale: Locale('ka', 'KA'),
+      icon: AppIcons.flagRus,
+      title: 'Melayu',
+      locale: Locale('ms', 'MS'),
+    ),
+    LanguageEntity(
+      icon: AppIcons.flagRus,
+      title: 'Українська',
+      locale: Locale('uk', 'UK'),
     ),
     LanguageEntity(
       icon: AppIcons.flagRus,
       title: 'Русский',
       locale: Locale('ru', 'RU'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagEng,
-      title: 'English',
-      locale: Locale('en', 'EN'),
     ),
   ];
   static final List<NavBar> navBarSections = [

@@ -46,7 +46,7 @@ class MainActivity : FlutterActivity() {
     }
     fun createChangeReceiver(events: EventSink): BroadcastReceiver? {
         return object : BroadcastReceiver() {
-            override fun onReceive(context: Context, intent: Intent) { // NOTE: assuming intent.getAction() is Intent.ACTION_VIEW
+            override fun onReceive(context: Context, intent: Intent) {
                 val dataString = intent.dataString ?:
                 events.error("UNAVAILABLE", "Link unavailable", null)
                 events.success(dataString)

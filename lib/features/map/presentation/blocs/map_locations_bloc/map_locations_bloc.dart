@@ -193,7 +193,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   Future<bool> saveUpdatedLocations() async {
     final result = await getUpdatedLocationsUseCase.call(NoParams());
     if (result.isRight) {
-      print('updated locations: ${result.right.length}');
       final locationList = [...result.right];
       for (int i = 0; i < locationList.length; i++) {
         final locationAppearance = await _getLocationAppearance(
@@ -220,7 +219,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   Future<bool> _deleteLocations() async {
     final locationIds = await getDeletedLocationsUseCase.call(NoParams());
     if (locationIds.isRight) {
-      print('deleted locations: ${locationIds.right.length}');
       final result = await deleteLocationsUseCase.call(locationIds.right);
       return result.isRight;
     }

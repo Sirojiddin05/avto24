@@ -9,7 +9,6 @@ import 'package:i_watt_app/core/network/interceptor/token_refresh.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 
 class DioSettings {
-  // late final HttpClient _httpClient;
   BaseOptions _dioBaseOptions = BaseOptions(
     baseUrl: AppConstants.baseUrl,
     connectTimeout: const Duration(seconds: 35),
@@ -34,16 +33,10 @@ class DioSettings {
 
   BaseOptions get dioBaseOptions => _dioBaseOptions;
 
-  // Future<void> initSecurityContext() async {
-  //   final context = await MyFunctions.globalContext;
-  //   _httpClient = HttpClient(context: context);
-  // }
-
   Dio get dio {
     final dio = Dio(
       _dioBaseOptions,
     );
-    // dio.httpClientAdapter = IOHttpClientAdapter()..createHttpClient = () => _httpClient;
     dio.interceptors.addAll(
       [
         LogInterceptor(

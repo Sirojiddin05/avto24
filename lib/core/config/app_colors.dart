@@ -50,6 +50,8 @@ class AppColors {
   static const himalaya = Color(0xff716334);
   static const dividerSolitude = Color(0xffF3F5F6);
   static const sun = Color(0xffEBA132);
+  static const summerSky = Color(0xff26A4E3);
+  static const dodgerBlue1 = Color(0xff4489F7);
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [

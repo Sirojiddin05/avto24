@@ -69,9 +69,9 @@ class TokenRefreshInterceptor implements Interceptor {
       data: {"refresh": refreshToken},
     );
     if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+      await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
       await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
       await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
-      await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
       if (response.statusCode == 401) {
@@ -87,12 +87,10 @@ class TokenRefreshInterceptor implements Interceptor {
     }
     final now = DateTime.now().toLocal();
     final lastTokenRefreshTime = DateTime.tryParse(StorageRepository.getString(StorageKeys.lastTokenRefreshTime));
-    print('lastTokenRefreshTime: $lastTokenRefreshTime');
     if (lastTokenRefreshTime == null) {
       return true;
     }
     final difference = now.difference(lastTokenRefreshTime);
-    print('difference: $difference');
     return difference.inSeconds > 1;
   }
 
