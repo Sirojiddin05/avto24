@@ -45,9 +45,11 @@ class LoginToSystemContainer extends StatelessWidget {
           ),
           WButton(
             onTap: () {
-              Navigator.of(context, rootNavigator: true).push(MaterialWithModalsPageRoute(builder: (ctx) {
-                return const SignInPage();
-              }));
+              Navigator.of(context, rootNavigator: true).push(
+                MaterialWithModalsPageRoute(builder: (ctx) {
+                  return const SignInPage();
+                }),
+              );
             },
             height: 40,
             margin: const EdgeInsets.only(top: 16),

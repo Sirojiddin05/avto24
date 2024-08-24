@@ -80,6 +80,11 @@ class AppIcons {
   static const flagTg = 'assets/icons/ic_tg_flag.svg';
   static const flagKy = 'assets/icons/ic_ky_flag.svg';
   static const flagKaa = 'assets/icons/ic_kaa_flag.svg';
+  static const flagZH = 'assets/icons/ic_zh.svg';
+  static const flagAr = 'assets/icons/ic_ar.svg';
+  static const flagUk = 'assets/icons/ic_uk.svg';
+  static const flagKa = 'assets/icons/ic_ka_flag.svg';
+  static const flagMs = 'assets/icons/ic_ms.svg';
   static const whiteCar = 'assets/icons/ic_white_car.png';
   static const whiteSUV = 'assets/icons/ic_white_suv.png';
   static const redCar = 'assets/icons/ic_red_car.png';

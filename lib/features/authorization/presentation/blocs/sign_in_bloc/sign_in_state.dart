@@ -5,9 +5,11 @@ class SignInState extends Equatable {
     this.signInStatus = FormzSubmissionStatus.initial,
     this.signInWithQrStatus = FormzSubmissionStatus.initial,
     this.verifyCodeStatus = FormzSubmissionStatus.initial,
+    this.resendCodeStatus = FormzSubmissionStatus.initial,
     this.signInErrorMessage = '',
     this.signInWithQrErrorMessage = '',
     this.verifyCodeErrorMessage = '',
+    this.resendCodeErrorMessage = '',
     this.verifiedPhone = '',
     this.tempPhone = '',
     this.session = '',
@@ -20,9 +22,11 @@ class SignInState extends Equatable {
   final FormzSubmissionStatus signInStatus;
   final FormzSubmissionStatus signInWithQrStatus;
   final FormzSubmissionStatus verifyCodeStatus;
+  final FormzSubmissionStatus resendCodeStatus;
   final String signInErrorMessage;
   final String signInWithQrErrorMessage;
   final String verifyCodeErrorMessage;
+  final String resendCodeErrorMessage;
   final String verifiedPhone;
   final String tempPhone;
   final String session;
@@ -35,9 +39,11 @@ class SignInState extends Equatable {
     FormzSubmissionStatus? signInStatus,
     FormzSubmissionStatus? signInWithQrStatus,
     FormzSubmissionStatus? verifyCodeStatus,
+    FormzSubmissionStatus? resendCodeStatus,
     String? signInErrorMessage,
     String? verifyCodeErrorMessage,
     String? signInWithQrErrorMessage,
+    String? resendCodeErrorMessage,
     String? verifiedPhone,
     String? tempPhone,
     String? session,
@@ -60,6 +66,8 @@ class SignInState extends Equatable {
       codeAvailableTime: codeAvailableTime ?? this.codeAvailableTime,
       isUserBlocked: isUserBlocked ?? this.isUserBlocked,
       isNewUser: isNewUser ?? this.isNewUser,
+      resendCodeStatus: resendCodeStatus ?? this.resendCodeStatus,
+      resendCodeErrorMessage: resendCodeErrorMessage ?? this.resendCodeErrorMessage,
     );
   }
 
@@ -68,9 +76,11 @@ class SignInState extends Equatable {
         signInStatus,
         signInWithQrStatus,
         verifyCodeStatus,
+        resendCodeStatus,
         signInErrorMessage,
         verifyCodeErrorMessage,
         signInWithQrErrorMessage,
+        resendCodeErrorMessage,
         verifiedPhone,
         tempPhone,
         session,

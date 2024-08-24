@@ -64,16 +64,18 @@ class UserDataContainer extends StatelessWidget {
                             animation: animation,
                           );
                         },
-                        transitionBuilder: (ctx, anim1, anim2, child) => BackdropFilter(
-                          filter: ImageFilter.blur(
-                            sigmaX: 3 * anim1.value,
-                            sigmaY: 3 * anim1.value,
-                          ),
-                          child: FadeTransition(
-                            opacity: anim1,
-                            child: child,
-                          ),
-                        ),
+                        transitionBuilder: (ctx, anim1, anim2, child) {
+                          return BackdropFilter(
+                            filter: ImageFilter.blur(
+                              sigmaX: 3 * anim1.value,
+                              sigmaY: 3 * anim1.value,
+                            ),
+                            child: FadeTransition(
+                              opacity: anim1,
+                              child: child,
+                            ),
+                          );
+                        },
                       );
                     }
                   },

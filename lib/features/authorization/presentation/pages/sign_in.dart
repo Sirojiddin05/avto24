@@ -7,6 +7,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
+import 'package:i_watt_app/core/util/enums/social_auth_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/login_usecase.dart';
@@ -16,6 +17,7 @@ import 'package:i_watt_app/features/authorization/presentation/blocs/authenticat
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_bloc/sign_in_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/code_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/login_with_qr.dart';
+import 'package:i_watt_app/features/authorization/presentation/widgets/social_auth_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/phone_text_field.dart';
@@ -91,6 +93,22 @@ class _SignInPageState extends State<SignInPage> {
           ),
         ],
         bottomWidgets: [
+          Align(
+            alignment: Alignment.center,
+            child: SocialAuthWidget(
+              socialAuthType: SocialAuthType.values[0],
+              onTap: () {},
+            ),
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.center,
+            child: SocialAuthWidget(
+              socialAuthType: SocialAuthType.values[1],
+              onTap: () {},
+            ),
+          ),
+          const SizedBox(height: 12),
           BlocListener<SignInBloc, SignInState>(
             listenWhen: (o, n) {
               final statusChanged = o.signInWithQrStatus != n.signInWithQrStatus;
@@ -122,6 +140,7 @@ class _SignInPageState extends State<SignInPage> {
             child: WButton(
               color: context.themedColors.solitudeToSolitudeO4,
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+              rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -140,10 +159,11 @@ class _SignInPageState extends State<SignInPage> {
                     builder: (ctx) => const LoginWithQr(),
                   ),
                 ).then((value) {
-                  if (value != null && value is String && value.isNotEmpty && value.contains('refresh ')) {
-                    final token = value.replaceAll('refresh ', '');
-                    signInBloc.add(SignInWithQrEvent(token: token));
+                  if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
+                    return;
                   }
+                  final token = value.replaceAll('refresh ', '');
+                  signInBloc.add(SignInWithQrEvent(token: token));
                 });
               },
             ),

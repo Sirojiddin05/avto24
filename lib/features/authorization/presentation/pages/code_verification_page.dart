@@ -93,11 +93,30 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const ResendOtpText(),
-              BlocBuilder<SignInBloc, SignInState>(
-                buildWhen: (o, n) => o.codeAvailableTime != n.codeAvailableTime,
+              BlocConsumer<SignInBloc, SignInState>(
+                listenWhen: (o, n) {
+                  final isResendCodeStatusChanged = o.resendCodeStatus != n.resendCodeStatus;
+                  return isResendCodeStatusChanged;
+                },
+                listener: (ctx, state) {
+                  if (state.resendCodeStatus.isFailure) {
+                    context.showPopUp(
+                      context,
+                      PopUpStatus.failure,
+                      message: state.resendCodeErrorMessage,
+                    );
+                  }
+                },
+                buildWhen: (o, n) {
+                  final isCodeAvailableTimeChanged = o.codeAvailableTime != n.codeAvailableTime;
+                  final isResendCodeStatusChanged = o.resendCodeStatus != n.resendCodeStatus;
+                  return isCodeAvailableTimeChanged || isResendCodeStatusChanged;
+                },
                 builder: (ctx, state) {
+                  print('object isResendCodeStatusChanged ${state.resendCodeStatus.isInProgress}');
                   return ResendOtpWidget(
                     leftSeconds: state.codeAvailableTime,
+                    isResendStatusInProgress: state.resendCodeStatus.isInProgress,
                     onResend: () {
                       context.read<SignInBloc>().add(ResendCode());
                     },
@@ -153,9 +172,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
               text: LocaleKeys.resume.tr(),
               isLoading: state.verifyCodeStatus.isInProgress,
               isDisabled: state.otp.length < 6,
-              onTap: () => context.read<SignInBloc>().add(
-                    const VerifyCode(),
-                  ),
+              onTap: () => context.read<SignInBloc>().add(const VerifyCode()),
             );
           },
         ),

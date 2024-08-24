@@ -31,12 +31,12 @@ class AppConstants {
       locale: Locale('kaa', 'KA'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagKaa,
+      icon: AppIcons.flagZH,
       title: '中国人',
       locale: Locale('zh', 'ZH'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagKaa,
+      icon: AppIcons.flagAr,
       title: 'عربي',
       locale: Locale('ar', 'AR'),
     ),
@@ -46,7 +46,7 @@ class AppConstants {
       locale: Locale('tg', 'TG'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagKy,
+      icon: AppIcons.flagKa,
       title: 'Қазақ',
       locale: Locale('kk', 'KK'),
     ),
@@ -56,12 +56,12 @@ class AppConstants {
       locale: Locale('ky', 'KY'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagRus,
+      icon: AppIcons.flagMs,
       title: 'Melayu',
       locale: Locale('ms', 'MS'),
     ),
     LanguageEntity(
-      icon: AppIcons.flagRus,
+      icon: AppIcons.flagUk,
       title: 'Українська',
       locale: Locale('uk', 'UK'),
     ),

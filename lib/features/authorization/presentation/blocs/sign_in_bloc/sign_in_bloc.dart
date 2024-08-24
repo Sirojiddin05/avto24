@@ -124,8 +124,23 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   }
 
   void _onResendCode(ResendCode event, Emitter<SignInState> emit) async {
-    await loginUseCase(state.tempPhone);
-    emit(state.copyWith(codeAvailableTime: 60));
-    _setTimer();
+    emit(state.copyWith(resendCodeStatus: FormzSubmissionStatus.inProgress));
+    final result = await loginUseCase(state.tempPhone);
+    if (result.isRight) {
+      emit(
+        state.copyWith(
+          resendCodeStatus: FormzSubmissionStatus.success,
+          verifiedPhone: state.tempPhone,
+          session: result.right,
+          codeAvailableTime: 60,
+        ),
+      );
+      _setTimer();
+    } else {
+      emit(state.copyWith(
+        resendCodeStatus: FormzSubmissionStatus.failure,
+        resendCodeErrorMessage: result.left.errorMessage,
+      ));
+    }
   }
 }
