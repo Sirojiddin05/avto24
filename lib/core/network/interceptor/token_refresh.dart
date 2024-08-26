@@ -62,7 +62,6 @@ class TokenRefreshInterceptor implements Interceptor {
     if (!needToRefresh()) {
       return;
     }
-    print('needToRefresh');
     final refreshToken = StorageRepository.getString(StorageKeys.refreshToken);
     final response = await dio.post(
       '${baseUrl}users/token/refresh/',
@@ -70,8 +69,10 @@ class TokenRefreshInterceptor implements Interceptor {
     );
     if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
       await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
-      await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
-      await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
+      await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data["access"]}');
+      await StorageRepository.putString(StorageKeys.refreshToken, '${response.data["refresh"]}');
+      print('new token: ${StorageRepository.getString(StorageKeys.accessToken)}');
+      print('new refresh token: ${StorageRepository.getString(StorageKeys.refreshToken)}');
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
       if (response.statusCode == 401) {

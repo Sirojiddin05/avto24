@@ -9,7 +9,7 @@ import 'package:i_watt_app/features/navigation/presentation/widgets/dots_indicat
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class VersionFeaturesSheet extends StatefulWidget {
-  final List<VersionFeaturesEntity> list;
+  final List<SliderDataEntity> list;
 
   const VersionFeaturesSheet({super.key, required this.list});
 
@@ -18,16 +18,14 @@ class VersionFeaturesSheet extends StatefulWidget {
 }
 
 class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with SingleTickerProviderStateMixin {
-  late PageController pageController;
-  late ValueNotifier<int> currentPageIndex = ValueNotifier<int>(0);
+  late final PageController pageController;
+  late final ValueNotifier<int> currentPageIndex;
 
   @override
   void initState() {
     super.initState();
-    pageController = PageController()
-      ..addListener(() {
-        setState(() {});
-      });
+    pageController = PageController();
+    currentPageIndex = ValueNotifier<int>(0);
   }
 
   @override
@@ -89,7 +87,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
             dotColor: AppColors.zircon,
             activeDotColor: AppColors.dodgerBlue,
             length: widget.list.length,
-            offset: !pageController.hasClients ? 0 : pageController.page ?? 0,
+            offset: pageController.hasClients ? pageController.page ?? 0 : 0,
           ),
           WButton(
             onTap: () {

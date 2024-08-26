@@ -1,7 +1,4 @@
 import 'dart:async';
-import 'dart:isolate';
-
-import 'package:flutter_isolate/flutter_isolate.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/util/db_helpers/locations_db_helper.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';

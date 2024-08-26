@@ -6,9 +6,7 @@ part of 'version_features_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-VersionFeaturesModel _$VersionFeaturesModelFromJson(
-        Map<String, dynamic> json) =>
-    VersionFeaturesModel(
+SliderDataModel _$SliderDataModelFromJson(Map<String, dynamic> json) => SliderDataModel(
       id: (json['id'] as num?)?.toInt() ?? -1,
       version: json['version'] as String? ?? '',
       title: json['title'] as String? ?? '',
@@ -16,9 +14,7 @@ VersionFeaturesModel _$VersionFeaturesModelFromJson(
       file: json['file'] as String? ?? '',
     );
 
-Map<String, dynamic> _$VersionFeaturesModelToJson(
-        VersionFeaturesModel instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$VersionFeaturesModelToJson(SliderDataModel instance) => <String, dynamic>{
       'id': instance.id,
       'version': instance.version,
       'title': instance.title,

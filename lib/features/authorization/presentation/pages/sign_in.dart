@@ -15,6 +15,7 @@ import 'package:i_watt_app/features/authorization/domain/usecases/login_with_qr_
 import 'package:i_watt_app/features/authorization/domain/usecases/verify_code_usecase.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_bloc/sign_in_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_qr_bloc/sign_in_with_qr_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/code_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/login_with_qr.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/social_auth_widget.dart';
@@ -37,6 +38,7 @@ class _SignInPageState extends State<SignInPage> {
   late final TextEditingController phoneController;
   late final ValueNotifier<bool> phoneFieldHasError;
   late final SignInBloc signInBloc;
+  late final SignInWithQrBloc signInWithQrBloc;
 
   @override
   void initState() {
@@ -48,18 +50,23 @@ class _SignInPageState extends State<SignInPage> {
       verifyCodeUseCase: VerifyCodeUseCase(
         serviceLocator<SignInRepositoryImpl>(),
       ),
-      loginWithQrUseCase: LoginWithQrUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
-      ),
     );
+    signInWithQrBloc = SignInWithQrBloc(LoginWithQrUseCase(serviceLocator<SignInRepositoryImpl>()));
     phoneController = TextEditingController();
     phoneFieldHasError = ValueNotifier<bool>(false);
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<SignInBloc>.value(
-      value: signInBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<SignInBloc>.value(
+          value: signInBloc,
+        ),
+        BlocProvider<SignInWithQrBloc>.value(
+          value: signInWithQrBloc,
+        ),
+      ],
       child: BaseAuthWrapper(
         title: LocaleKeys.authorization.tr(),
         subtitle: LocaleKeys.you_need_input_phone_number_for_login.tr(),
@@ -109,16 +116,16 @@ class _SignInPageState extends State<SignInPage> {
             ),
           ),
           const SizedBox(height: 12),
-          BlocListener<SignInBloc, SignInState>(
+          BlocListener<SignInWithQrBloc, SignInWithQrState>(
             listenWhen: (o, n) {
-              final statusChanged = o.signInWithQrStatus != n.signInWithQrStatus;
-              final messageChanged = o.signInWithQrErrorMessage != n.signInWithQrErrorMessage;
+              final statusChanged = o.signInStatus != n.signInStatus;
+              final messageChanged = o.signInErrorMessage != n.signInErrorMessage;
               return statusChanged || messageChanged;
             },
             listener: (context, state) {
-              if (state.signInWithQrStatus.isInProgress) {
+              if (state.signInStatus.isInProgress) {
                 showCommonLoaderDialog(context);
-              } else if (state.signInWithQrStatus.isSuccess) {
+              } else if (state.signInStatus.isSuccess) {
                 context.read<AuthenticationBloc>().add(
                       AuthenticationStatusChanged(
                         authenticationStatus: AuthenticationStatus.authenticated,
@@ -128,12 +135,12 @@ class _SignInPageState extends State<SignInPage> {
                 Navigator.of(context)
                   ..pop()
                   ..pop();
-              } else if (state.signInWithQrStatus.isFailure) {
+              } else if (state.signInStatus.isFailure) {
                 Navigator.pop(context);
                 context.showPopUp(
                   context,
                   PopUpStatus.failure,
-                  message: state.signInWithQrErrorMessage,
+                  message: state.signInErrorMessage,
                 );
               }
             },
@@ -163,7 +170,7 @@ class _SignInPageState extends State<SignInPage> {
                     return;
                   }
                   final token = value.replaceAll('refresh ', '');
-                  signInBloc.add(SignInWithQrEvent(token: token));
+                  signInWithQrBloc.add(SignInWithQr(token: token));
                 });
               },
             ),

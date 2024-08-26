@@ -29,7 +29,7 @@ class VersionCheckRepositoryImpl implements VersionCheckRepository {
   }
 
   @override
-  Future<Either<Failure, GenericPagination<VersionFeaturesEntity>>> getVersionFeatures(int versionId) async {
+  Future<Either<Failure, GenericPagination<SliderDataEntity>>> getVersionFeatures(int versionId) async {
     try {
       final result = await dataSource.getVersionFeatures(versionId);
       return Right(result);

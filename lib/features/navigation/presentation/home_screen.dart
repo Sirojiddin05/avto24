@@ -39,6 +39,7 @@ import 'package:i_watt_app/features/navigation/presentation/widgets/navigator.da
 import 'package:i_watt_app/features/navigation/presentation/widgets/update_dialog.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -107,16 +108,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
         context.read<ProfileBloc>().add(GetUserData());
       }
     });
+    final isUserAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+    if (isUserAuthenticated) {
+      getAuthorizedUserData();
+    }
+  }
 
-    //TODO
-    // context.read<LoginBloc>().add(GetUserDataEvent());
-    // context.read<ChargingProcessBloc>()
-    //   ..add(DeleteAllProcesses())
-    //   ..add(GetChargingBackgroundProcesses());
-    // context.read<AppealBloc>().add(GetAppeals());
-    // context.read<AddCarBloc>()
-    //   ..add(GetCars())
-    //   ..add(GetChargingTypes());
+  void getAuthorizedUserData() async {
+    context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
+    await Future.delayed(const Duration(milliseconds: 200));
+    context.read<CreditCardsBloc>().add(const GetCreditCards());
   }
 
   @override
@@ -142,6 +143,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 if (state.authenticationStatus.isAuthenticated) {
                   await Future.delayed(const Duration(milliseconds: 200));
                   context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
+                  await Future.delayed(const Duration(milliseconds: 200));
+                  context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
                   await Future.delayed(const Duration(milliseconds: 200));
                   context.read<CreditCardsBloc>().add(const GetCreditCards());
                 } else {
@@ -207,8 +210,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               listenWhen: (o, n) => o.getVersionFeaturesStatus != n.getVersionFeaturesStatus,
               listener: (context, state) async {
                 if (state.getVersionFeaturesStatus.isSuccess) {
-                  StorageRepository.putList(StorageKeys.versionFeatures,
-                      [...(StorageRepository.getList(StorageKeys.versionFeatures)), state.version]);
+                  StorageRepository.putList(
+                    StorageKeys.versionFeatures,
+                    [...(StorageRepository.getList(StorageKeys.versionFeatures)), state.version],
+                  );
                   showModalBottomSheet(
                     context: context,
                     useSafeArea: true,
@@ -240,6 +245,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 }
               },
             ),
+            BlocListener<CreditCardsBloc, CreditCardsState>(
+              listenWhen: (o, n) => o.creditCards != n.creditCards,
+              listener: (context, state) {
+                if (state.creditCards.isNotEmpty) {
+                  context.read<PaymentBloc>().add(InitializeSelectedUserCardEvent(state.creditCards.first.id));
+                }
+              },
+            )
           ],
           child: AnimatedBuilder(
             animation: animationController,

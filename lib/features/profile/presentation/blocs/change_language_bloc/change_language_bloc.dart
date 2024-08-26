@@ -16,14 +16,18 @@ class ChangeLanguageBloc extends Bloc<ChangeLanguageEvent, ChangeLanguageState> 
   final ChangeLanguageUseCase changeLanguageUseCase;
   ChangeLanguageBloc(this.changeLanguageUseCase) : super(const ChangeLanguageState()) {
     on<ChangeLanguage>((event, emit) async {
-      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.inProgress));
-      await StorageRepository.putString(StorageKeys.previousLanguage, event.context.locale.languageCode);
-      await StorageRepository.putString(StorageKeys.currentLanguage, event.languageCode);
-      await event.context.setLocale(Locale(event.languageCode));
-      serviceLocator<DioSettings>().setBaseOptions();
-      await resetLocator();
-      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success));
-      await changeLanguageUseCase(event.languageCode);
+      try {
+        emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.inProgress));
+        await StorageRepository.putString(StorageKeys.previousLanguage, event.context.locale.languageCode);
+        await StorageRepository.putString(StorageKeys.currentLanguage, event.languageCode);
+        await event.context.setLocale(Locale(event.languageCode));
+        serviceLocator<DioSettings>().setBaseOptions();
+        await resetLocator();
+        emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success));
+        await changeLanguageUseCase(event.languageCode);
+      } catch (e) {
+        print('ChangeLanguageBloc error: $e');
+      }
       // if (result.isRight) {
       //   emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success));
       // } else {

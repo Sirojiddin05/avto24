@@ -5,7 +5,7 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/navigation/data/models/version_features_model.dart';
 
 abstract class InstructionsDataSource {
-  Future<GenericPagination<VersionFeaturesModel>> getInstructions(String type);
+  Future<GenericPagination<SliderDataModel>> getInstructions(String type);
 }
 
 class InstructionsDataSourceImpl extends InstructionsDataSource {
@@ -14,13 +14,13 @@ class InstructionsDataSourceImpl extends InstructionsDataSource {
   InstructionsDataSourceImpl(this.dio);
 
   @override
-  Future<GenericPagination<VersionFeaturesModel>> getInstructions(String type) async {
+  Future<GenericPagination<SliderDataModel>> getInstructions(String type) async {
     try {
       final response = await dio.get('common/InstructionList/', queryParameters: {"type": type});
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return GenericPagination.fromJson(
           response.data,
-          (p0) => VersionFeaturesModel.fromJson(p0 as Map<String, dynamic>),
+          (p0) => SliderDataModel.fromJson(p0 as Map<String, dynamic>),
         );
       } else {
         final error = GenericErrorModel.fromJson(response.data);

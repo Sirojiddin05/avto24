@@ -20,7 +20,25 @@ class FilterHeader extends StatefulWidget {
   State<FilterHeader> createState() => _FilterHeaderState();
 }
 
-class _FilterHeaderState extends State<FilterHeader> {
+class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<Offset> _offsetAnimation;
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: AppConstants.animationDuration,
+      vsync: this,
+    );
+    _offsetAnimation = Tween<Offset>(
+      begin: const Offset(0, 0), // Start in the center
+      end: const Offset(-0.44, 0), // Slide to the left when page != 0
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.linear,
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
@@ -101,37 +119,42 @@ class _FilterHeaderState extends State<FilterHeader> {
                   )
                 ],
               ),
-              BlocBuilder<FilterBloc, FilterState>(
-                buildWhen: (previous, current) => previous.page != current.page,
-                builder: (context, state) {
-                  final page = state.page;
-                  return AnimatedAlign(
-                    alignment: page == 1 ? Alignment.centerLeft : Alignment.center,
-                    // transitionBuilder: (ctx, anim) {
-                    //   return SlideTransition(
-                    //     position: Tween<Offset>(
-                    //       begin: Offset(context.sizeOf.width / 2, 10),
-                    //       end: Offset.zero,
-                    //     ).animate(anim),
-                    //   );
-                    // },
-                    duration: AppConstants.animationDuration,
-                    child: GestureDetector(
-                      onTap: () {
-                        context.read<FilterBloc>().add(const SetPageEvent(page: 0));
-                        WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
-                      },
-                      behavior: HitTestBehavior.opaque,
-                      child: Padding(
-                        padding: EdgeInsets.only(bottom: 6, left: page == 1 ? 48 : 0),
-                        child: Text(
-                          page == 0 ? LocaleKeys.filter.tr() : LocaleKeys.select_company.tr(),
-                          style: context.textTheme.displayMedium,
+              Positioned(
+                child: BlocConsumer<FilterBloc, FilterState>(
+                  buildWhen: (previous, current) => previous.page != current.page,
+                  listenWhen: (previous, current) => previous.page != current.page,
+                  listener: (context, state) {
+                    if (state.page == 1) {
+                      _controller.forward();
+                    } else {
+                      _controller.reverse();
+                    }
+                  },
+                  builder: (context, state) {
+                    final page = state.page;
+                    return SlideTransition(
+                      position: _offsetAnimation,
+                      child: GestureDetector(
+                        onTap: () {
+                          context.read<FilterBloc>().add(const SetPageEvent(page: 0));
+                          WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
+                        },
+                        behavior: HitTestBehavior.opaque,
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: 6, left: page == 1 ? 48 : 0),
+                          child: AnimatedSwitcher(
+                            duration: AppConstants.animationDuration,
+                            child: Text(
+                              page == 0 ? LocaleKeys.filter.tr() : LocaleKeys.select_company.tr(),
+                              key: ValueKey(page),
+                              style: context.textTheme.displayMedium,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ],
           ),

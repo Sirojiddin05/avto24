@@ -25,11 +25,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   void initState() {
     super.initState();
-    controller = ScrollController()..addListener(controllerListener);
+    controller = ScrollController();
     context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
   }
-
-  void controllerListener() {}
 
   @override
   Widget build(BuildContext context) {

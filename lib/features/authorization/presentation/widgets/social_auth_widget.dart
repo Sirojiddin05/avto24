@@ -5,6 +5,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/social_auth_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
 
 class SocialAuthWidget extends StatelessWidget {
   final VoidCallback onTap;

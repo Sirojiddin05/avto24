@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,8 +7,8 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/services/push_notifications.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
+import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -18,7 +17,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
@@ -73,7 +71,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                         Row(
                           children: [
                             SvgPicture.asset(
-                              AppConstants.languageList
+                              LanguageEnum.values
                                   .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
                                   .icon,
                               width: 16,
@@ -81,7 +79,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              AppConstants.languageList
+                              LanguageEnum.values
                                   .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
                                   .title,
                               style: context.theme.textTheme.titleMedium

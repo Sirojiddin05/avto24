@@ -4,8 +4,8 @@ import 'package:json_annotation/json_annotation.dart';
 part 'version_features_model.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)
-class VersionFeaturesModel extends VersionFeaturesEntity {
-  const VersionFeaturesModel({
+class SliderDataModel extends SliderDataEntity {
+  const SliderDataModel({
     super.id,
     super.version,
     super.title,
@@ -13,5 +13,5 @@ class VersionFeaturesModel extends VersionFeaturesEntity {
     super.file,
   });
 
-  factory VersionFeaturesModel.fromJson(Map<String, dynamic> json) => _$VersionFeaturesModelFromJson(json);
+  factory SliderDataModel.fromJson(Map<String, dynamic> json) => _$SliderDataModelFromJson(json);
 }

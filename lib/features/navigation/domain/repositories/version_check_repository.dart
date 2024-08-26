@@ -7,5 +7,5 @@ import 'package:i_watt_app/features/navigation/domain/entity/version_features_en
 abstract class VersionCheckRepository {
   Future<Either<Failure, VersionEntity>> getAppLatestVersion();
 
-  Future<Either<Failure, GenericPagination<VersionFeaturesEntity>>> getVersionFeatures(int versionId);
+  Future<Either<Failure, GenericPagination<SliderDataEntity>>> getVersionFeatures(int versionId);
 }

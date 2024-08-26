@@ -16,13 +16,11 @@ part 'sign_in_state.dart';
 class SignInBloc extends Bloc<SignInEvent, SignInState> {
   final LoginUseCase loginUseCase;
   final VerifyCodeUseCase verifyCodeUseCase;
-  final LoginWithQrUseCase loginWithQrUseCase;
   Timer _otpTimer = Timer(Duration.zero, () {});
 
   SignInBloc({
     required this.loginUseCase,
     required this.verifyCodeUseCase,
-    required this.loginWithQrUseCase,
   }) : super(const SignInState()) {
     on<ChangePhone>(_changePhone);
     on<SignIn>(_signIn);
@@ -30,7 +28,6 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     on<VerifyCode>(_verifyCode);
     on<CodeAvailableTimeDecreased>(_onCodeAvailableTimeDecreased);
     on<ResendCode>(_onResendCode);
-    on<SignInWithQrEvent>(_signInWithQrEvent);
   }
 
   void _changePhone(ChangePhone event, Emitter<SignInState> emit) {
@@ -107,19 +104,6 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
   void _onCodeAvailableTimeDecreased(CodeAvailableTimeDecreased event, Emitter<SignInState> emit) {
     if (state.codeAvailableTime > 0) {
       emit(state.copyWith(codeAvailableTime: state.codeAvailableTime - 1));
-    }
-  }
-
-  void _signInWithQrEvent(SignInWithQrEvent event, Emitter<SignInState> emit) async {
-    emit(state.copyWith(signInWithQrStatus: FormzSubmissionStatus.inProgress));
-    final result = await loginWithQrUseCase(event.token);
-    if (result.isRight) {
-      emit(state.copyWith(signInWithQrStatus: FormzSubmissionStatus.success));
-    } else {
-      emit(state.copyWith(
-        signInWithQrStatus: FormzSubmissionStatus.failure,
-        signInWithQrErrorMessage: result.left.errorMessage,
-      ));
     }
   }
 

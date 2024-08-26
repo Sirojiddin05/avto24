@@ -2,75 +2,12 @@ import 'dart:ui';
 
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/features/navigation/domain/entity/nav_bar.dart';
-import 'package:i_watt_app/features/profile/domain/entities/language_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class AppConstants {
   static const String baseUrl = 'https://xn--ls8h.i-watt.uz/api/v1/';
   static const String shareUrl = 'https://xn--ls8h.i-watt.uz/AppRedirect/';
   static const Duration animationDuration = Duration(milliseconds: 150);
-  static const languageList = [
-    LanguageEntity(
-      icon: AppIcons.flagEng,
-      title: 'English',
-      locale: Locale('en', 'EN'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagUzb,
-      title: "O‘zbekcha",
-      locale: Locale('uz', 'UZ'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagUzb,
-      title: "Узбекча",
-      locale: Locale('uz_kiril', 'UZKIRIL'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagKaa,
-      title: 'Qaraqalpaqsha',
-      locale: Locale('kaa', 'KA'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagZH,
-      title: '中国人',
-      locale: Locale('zh', 'ZH'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagAr,
-      title: 'عربي',
-      locale: Locale('ar', 'AR'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagTg,
-      title: 'Тоҷикӣ',
-      locale: Locale('tg', 'TG'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagKa,
-      title: 'Қазақ',
-      locale: Locale('kk', 'KK'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagKy,
-      title: 'Кыргызча',
-      locale: Locale('ky', 'KY'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagMs,
-      title: 'Melayu',
-      locale: Locale('ms', 'MS'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagUk,
-      title: 'Українська',
-      locale: Locale('uk', 'UK'),
-    ),
-    LanguageEntity(
-      icon: AppIcons.flagRus,
-      title: 'Русский',
-      locale: Locale('ru', 'RU'),
-    ),
-  ];
   static final List<NavBar> navBarSections = [
     const NavBar(title: LocaleKeys.map, id: 0, icon: AppIcons.lightning),
     const NavBar(title: LocaleKeys.stations, id: 1, icon: AppIcons.plug),
@@ -95,7 +32,6 @@ class AppConstants {
     RegExp("^[0-9]{2}M[0-9]{5,6}\$"), //01M123456 //green
     RegExp("^[0-9]{2}H[0-9]{5,6}\$"), //01H123456 //orange
   ];
-
   static const locationDb = 'charge_locations.db';
   static const locationsTable = 'locations';
 }

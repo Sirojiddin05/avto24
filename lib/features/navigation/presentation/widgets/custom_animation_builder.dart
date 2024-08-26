@@ -6,7 +6,7 @@ import 'package:i_watt_app/features/navigation/domain/entity/version_features_en
 
 class CustomBuilderAnimation extends StatefulWidget {
   final int index;
-  final VersionFeaturesEntity feature;
+  final SliderDataEntity feature;
   final PageController pageController;
 
   const CustomBuilderAnimation({

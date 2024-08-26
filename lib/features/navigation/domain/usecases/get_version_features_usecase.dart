@@ -5,13 +5,13 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/navigation/domain/entity/version_features_entity.dart';
 import 'package:i_watt_app/features/navigation/domain/repositories/version_check_repository.dart';
 
-class GetVersionFeaturesUseCase implements UseCase<GenericPagination<VersionFeaturesEntity>, int> {
+class GetVersionFeaturesUseCase implements UseCase<GenericPagination<SliderDataEntity>, int> {
   final VersionCheckRepository repo;
 
   const GetVersionFeaturesUseCase(this.repo);
 
   @override
-  Future<Either<Failure, GenericPagination<VersionFeaturesEntity>>> call(int params) async {
+  Future<Either<Failure, GenericPagination<SliderDataEntity>>> call(int params) async {
     return await repo.getVersionFeatures(params);
   }
 }

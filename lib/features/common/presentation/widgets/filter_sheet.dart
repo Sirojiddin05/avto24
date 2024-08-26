@@ -80,66 +80,76 @@ class _FilterSheetState extends State<FilterSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<FilterBloc>.value(
-      value: filterBloc,
-      child: BlocListener<FilterBloc, FilterState>(
-        listenWhen: (previous, current) => previous.page != current.page,
-        listener: (context, state) {
-          pageController.animateToPage(
-            state.page,
-            duration: AppConstants.animationDuration,
-            curve: Curves.decelerate,
-          );
-          haShadow.value = false;
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
+    return PopScope(
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) {
+          return;
+        }
+        if (pageController.page == 1) {
+          pageController.previousPage(duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        }
+      },
+      child: BlocProvider<FilterBloc>.value(
+        value: filterBloc,
+        child: BlocListener<FilterBloc, FilterState>(
+          listenWhen: (previous, current) => previous.page != current.page,
+          listener: (context, state) {
+            pageController.animateToPage(
+              state.page,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.decelerate,
+            );
+            haShadow.value = false;
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(10),
+                topRight: Radius.circular(10),
+              ),
+              color: context.themedColors.whiteToTangaroa2,
             ),
-            color: context.themedColors.whiteToTangaroa2,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ValueListenableBuilder(
-                valueListenable: haShadow,
-                builder: (context, value, child) {
-                  return FilterHeader(hasShadow: value);
-                },
-              ),
-              Expanded(
-                child: PageView(
-                  controller: pageController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    FilterFirstPage(controller: firstPageController),
-                    FilterSecondPage(controller: secondPageController),
-                  ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ValueListenableBuilder(
+                  valueListenable: haShadow,
+                  builder: (context, value, child) {
+                    return FilterHeader(hasShadow: value);
+                  },
                 ),
-              ),
-              BlocBuilder<FilterBloc, FilterState>(
-                builder: (context, state) {
-                  return ApplyFilterButton(
-                    text: state.page == 0 ? LocaleKeys.apply.tr() : LocaleKeys.confirm.tr(),
-                    onTap: () {
-                      if (state.page == 0) {
-                        widget.onChanged(
-                          state.powerTypes,
-                          state.connectorTypes,
-                          state.vendors,
-                          state.statuses,
-                          state.integrated,
-                        );
-                      } else {
-                        context.read<FilterBloc>().add(const SetVendorsEvent());
-                      }
-                    },
-                  );
-                },
-              ),
-            ],
+                Expanded(
+                  child: PageView(
+                    controller: pageController,
+                    physics: const NeverScrollableScrollPhysics(),
+                    children: [
+                      FilterFirstPage(controller: firstPageController),
+                      FilterSecondPage(controller: secondPageController),
+                    ],
+                  ),
+                ),
+                BlocBuilder<FilterBloc, FilterState>(
+                  builder: (context, state) {
+                    return ApplyFilterButton(
+                      text: state.page == 0 ? LocaleKeys.apply.tr() : LocaleKeys.confirm.tr(),
+                      onTap: () {
+                        if (state.page == 0) {
+                          widget.onChanged(
+                            state.powerTypes,
+                            state.connectorTypes,
+                            state.vendors,
+                            state.statuses,
+                            state.integrated,
+                          );
+                        } else {
+                          context.read<FilterBloc>().add(const SetVendorsEvent());
+                        }
+                      },
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

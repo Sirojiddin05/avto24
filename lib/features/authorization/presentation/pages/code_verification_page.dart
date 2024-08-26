@@ -113,7 +113,6 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                   return isCodeAvailableTimeChanged || isResendCodeStatusChanged;
                 },
                 builder: (ctx, state) {
-                  print('object isResendCodeStatusChanged ${state.resendCodeStatus.isInProgress}');
                   return ResendOtpWidget(
                     leftSeconds: state.codeAvailableTime,
                     isResendStatusInProgress: state.resendCodeStatus.isInProgress,

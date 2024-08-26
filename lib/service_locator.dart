@@ -77,11 +77,6 @@ Future<void> setupLocator() async {
   );
 
   serviceLocator.registerLazySingleton(() => DioSettings());
-  // try {
-  //   await serviceLocator<DioSettings>().initSecurityContext();
-  // } catch (e) {
-  //   print('object $e');
-  // }
   serviceLocator.registerLazySingleton(() => LocationsDbHelper());
   serviceLocator.registerFactory(() => AuthenticationDatasourceImpl(dio: serviceLocator<DioSettings>().dio));
   serviceLocator.registerFactory(() => AuthenticationRepositoryImpl(serviceLocator<AuthenticationDatasourceImpl>()));

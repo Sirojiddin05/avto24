@@ -10,7 +10,7 @@ import 'package:i_watt_app/features/navigation/data/models/version_model.dart';
 abstract class VersionCheckDataSource {
   Future<VersionModel> getAppLatestVersion();
 
-  Future<GenericPagination<VersionFeaturesModel>> getVersionFeatures(int versionId);
+  Future<GenericPagination<SliderDataModel>> getVersionFeatures(int versionId);
 
 // Future<>
 }
@@ -48,12 +48,11 @@ class VersionCheckDataSourceImpl implements VersionCheckDataSource {
   }
 
   @override
-  Future<GenericPagination<VersionFeaturesModel>> getVersionFeatures(int versionId) async {
+  Future<GenericPagination<SliderDataModel>> getVersionFeatures(int versionId) async {
     try {
       final response = await dio.get('common/VersionFeatures/', queryParameters: {'version_id': versionId});
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(
-            response.data, (p0) => VersionFeaturesModel.fromJson(p0 as Map<String, dynamic>));
+        return GenericPagination.fromJson(response.data, (p0) => SliderDataModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

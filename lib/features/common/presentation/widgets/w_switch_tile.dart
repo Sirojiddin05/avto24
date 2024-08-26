@@ -71,7 +71,8 @@ class WSwitchTile extends StatelessWidget {
             ),
           ),
         ),
-        if (hasDivider) Divider(color: context.theme.dividerColor, thickness: 1, height: 0, indent: includeIcon ? 68 : 16)
+        if (hasDivider)
+          Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: includeIcon ? 68 : 16)
       ],
     );
   }

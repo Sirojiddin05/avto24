@@ -13,7 +13,7 @@ class InstructionsRepositoryImpl implements InstructionsRepository {
   InstructionsRepositoryImpl(this.dataSource);
 
   @override
-  Future<Either<Failure, GenericPagination<VersionFeaturesEntity>>> getInstructions(String type) async {
+  Future<Either<Failure, GenericPagination<SliderDataEntity>>> getInstructions(String type) async {
     try {
       final result = await dataSource.getInstructions(type);
       return Right(result);

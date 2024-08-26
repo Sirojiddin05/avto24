@@ -6,7 +6,7 @@ class VersionCheckState extends Equatable {
   final bool isRequired;
   final bool needToUpdate;
   final String version;
-  final List<VersionFeaturesEntity> versionFeatures;
+  final List<SliderDataEntity> versionFeatures;
 
   const VersionCheckState({
     this.getVersionFeaturesStatus = FormzSubmissionStatus.initial,
@@ -23,7 +23,7 @@ class VersionCheckState extends Equatable {
     bool? isRequired,
     bool? needToUpdate,
     String? version,
-    List<VersionFeaturesEntity>? versionFeatures,
+    List<SliderDataEntity>? versionFeatures,
   }) {
     return VersionCheckState(
       getVersionFeaturesStatus: getVersionFeaturesStatus ?? this.getVersionFeaturesStatus,

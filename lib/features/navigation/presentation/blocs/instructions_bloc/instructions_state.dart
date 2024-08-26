@@ -3,8 +3,8 @@ part of 'instructions_bloc.dart';
 class InstructionsState extends Equatable {
   final FormzSubmissionStatus getInstructionsStatus;
   final FormzSubmissionStatus getOnBoardingStatus;
-  final List<VersionFeaturesEntity> instructions;
-  final List<VersionFeaturesEntity> onBoarding;
+  final List<SliderDataEntity> instructions;
+  final List<SliderDataEntity> onBoarding;
 
   const InstructionsState({
     this.instructions = const [],
@@ -14,8 +14,8 @@ class InstructionsState extends Equatable {
   });
 
   InstructionsState copyWith({
-    List<VersionFeaturesEntity>? onBoarding,
-    List<VersionFeaturesEntity>? instructions,
+    List<SliderDataEntity>? onBoarding,
+    List<SliderDataEntity>? instructions,
     FormzSubmissionStatus? getOnBoardingStatus,
     FormzSubmissionStatus? getInstructionsStatus,
   }) {

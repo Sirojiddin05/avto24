@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,6 +15,7 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/db_helpers/locations_db_helper.dart';
 import 'package:i_watt_app/core/util/enums/instructions_type.dart';
+import 'package:i_watt_app/core/util/localization_delegates/kaa_delegate.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/get_authentication_status.dart';
@@ -143,7 +145,7 @@ class App extends StatelessWidget {
             ),
           ),
         ),
-        BlocProvider(create: (context) => CreditCardsBloc()..add(const GetCreditCards())),
+        BlocProvider(create: (context) => CreditCardsBloc()),
         BlocProvider(
           create: (context) => AuthenticationBloc(
             GetAuthenticationStatusUseCase(serviceLocator<AuthenticationRepositoryImpl>()),
@@ -182,7 +184,7 @@ class App extends StatelessWidget {
             parkingDataStreamUseCase: ParkingDataStreamUseCase(
               serviceLocator<SocketRepositoryImpl>(),
             ),
-          )..add(GetChargingProcessesEvent()),
+          ),
         ),
         BlocProvider(
           create: (context) => ConnectorTypesBloc(
@@ -271,7 +273,7 @@ class App extends StatelessWidget {
           Locale('en'),
           Locale('uz'),
           Locale('uz_kiril'),
-          Locale('kaa'),
+          Locale('ka'),
           Locale('zh'),
           Locale('ar'),
           Locale('tg'),
@@ -279,6 +281,7 @@ class App extends StatelessWidget {
           Locale('ky'),
           Locale('uk'),
           Locale('ru'),
+          Locale('ms'),
         ],
         fallbackLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
         startLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
@@ -307,6 +310,7 @@ class _MyAppState extends State<MyApp> {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     bool onBoarding = StorageRepository.getBool(StorageKeys.onBoarding, defValue: false);
     if (!onBoarding) {
+      print('onBoarding is false');
       context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.onboarding.name));
     }
   }
@@ -315,49 +319,43 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
-      child: BlocListener<CreditCardsBloc, CreditCardsState>(
-        listenWhen: (o, n) => o.creditCards != n.creditCards,
-        listener: (context, state) {
-          if (state.creditCards.isNotEmpty) {
-            context.read<PaymentBloc>().add(InitializeSelectedUserCardEvent(state.creditCards.first.id));
-          }
+      child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
+        builder: (context, themeState) {
+          return MaterialApp(
+            title: 'iWatt',
+            debugShowCheckedModeBanner: false,
+            localizationsDelegates: [
+              ...context.localizationDelegates,
+            ],
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            navigatorKey: _navigatorKey,
+            theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
+            themeAnimationDuration: AppConstants.animationDuration,
+            onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
+            builder: (context, child) {
+              return BlocListener<AuthenticationBloc, AuthenticationState>(
+                child: child,
+                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+                listener: (context, state) async {
+                  if (state.authenticationStatus.isAuthenticated) {
+                    context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
+                  } else {
+                    context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
+                  }
+                  if (!state.authenticationStatus.isUnKnown) {
+                    _navigator.pushAndRemoveUntil(
+                      MaterialWithModalsPageRoute(
+                        builder: (context) => const HomeScreen(),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                },
+              );
+            },
+          );
         },
-        child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-          builder: (context, themeState) {
-            return MaterialApp(
-              title: 'iWatt',
-              debugShowCheckedModeBanner: false,
-              localizationsDelegates: context.localizationDelegates,
-              supportedLocales: context.supportedLocales,
-              locale: context.locale,
-              navigatorKey: _navigatorKey,
-              theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
-              themeAnimationDuration: AppConstants.animationDuration,
-              onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
-              builder: (context, child) {
-                return BlocListener<AuthenticationBloc, AuthenticationState>(
-                  child: child,
-                  listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-                  listener: (context, state) async {
-                    if (state.authenticationStatus.isAuthenticated) {
-                      context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
-                    } else {
-                      context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
-                    }
-                    if (!state.authenticationStatus.isUnKnown) {
-                      _navigator.pushAndRemoveUntil(
-                        MaterialWithModalsPageRoute(
-                          builder: (context) => const HomeScreen(),
-                        ),
-                        (route) => false,
-                      );
-                    }
-                  },
-                );
-              },
-            );
-          },
-        ),
       ),
     );
   }
