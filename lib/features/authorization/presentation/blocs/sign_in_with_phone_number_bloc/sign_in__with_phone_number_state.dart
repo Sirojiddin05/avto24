@@ -1,7 +1,7 @@
-part of 'sign_in_bloc.dart';
+part of 'sign_in_with_phone_number_bloc.dart';
 
-class SignInState extends Equatable {
-  const SignInState({
+class SignInWithPhoneNumberState extends Equatable {
+  const SignInWithPhoneNumberState({
     this.signInStatus = FormzSubmissionStatus.initial,
     this.verifyCodeStatus = FormzSubmissionStatus.initial,
     this.resendCodeStatus = FormzSubmissionStatus.initial,
@@ -31,7 +31,7 @@ class SignInState extends Equatable {
   final bool isUserBlocked;
   final bool isNewUser;
 
-  SignInState copyWith({
+  SignInWithPhoneNumberState copyWith({
     FormzSubmissionStatus? signInStatus,
     FormzSubmissionStatus? signInWithQrStatus,
     FormzSubmissionStatus? verifyCodeStatus,
@@ -48,7 +48,7 @@ class SignInState extends Equatable {
     bool? isUserBlocked,
     bool? isNewUser,
   }) {
-    return SignInState(
+    return SignInWithPhoneNumberState(
       signInStatus: signInStatus ?? this.signInStatus,
       verifyCodeStatus: verifyCodeStatus ?? this.verifyCodeStatus,
       signInErrorMessage: signInErrorMessage ?? this.signInErrorMessage,

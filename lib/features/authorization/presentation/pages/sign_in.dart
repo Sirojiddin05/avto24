@@ -10,11 +10,11 @@ import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/enums/social_auth_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/login_usecase.dart';
+import 'package:i_watt_app/features/authorization/domain/usecases/login_with_phone_number_usecase.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/login_with_qr_usecase.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/verify_code_usecase.dart';
+import 'package:i_watt_app/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_bloc/sign_in_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_qr_bloc/sign_in_with_qr_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/code_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/login_with_qr.dart';
@@ -37,21 +37,23 @@ class SignInPage extends StatefulWidget {
 class _SignInPageState extends State<SignInPage> {
   late final TextEditingController phoneController;
   late final ValueNotifier<bool> phoneFieldHasError;
-  late final SignInBloc signInBloc;
+  late final SignInWithPhoneNumberBloc signInBloc;
   late final SignInWithQrBloc signInWithQrBloc;
 
   @override
   void initState() {
     super.initState();
-    signInBloc = SignInBloc(
-      loginUseCase: LoginUseCase(
+    signInBloc = SignInWithPhoneNumberBloc(
+      signInUseCase: LoginWithPhoneNumberUseCase(
         serviceLocator<SignInRepositoryImpl>(),
       ),
-      verifyCodeUseCase: VerifyCodeUseCase(
+      verifyCodeUseCase: VerifyPhoneNumberUseCase(
         serviceLocator<SignInRepositoryImpl>(),
       ),
     );
-    signInWithQrBloc = SignInWithQrBloc(LoginWithQrUseCase(serviceLocator<SignInRepositoryImpl>()));
+    signInWithQrBloc = SignInWithQrBloc(
+      LoginWithQrUseCase(serviceLocator<SignInRepositoryImpl>()),
+    );
     phoneController = TextEditingController();
     phoneFieldHasError = ValueNotifier<bool>(false);
   }
@@ -60,7 +62,7 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<SignInBloc>.value(
+        BlocProvider<SignInWithPhoneNumberBloc>.value(
           value: signInBloc,
         ),
         BlocProvider<SignInWithQrBloc>.value(
@@ -72,7 +74,7 @@ class _SignInPageState extends State<SignInPage> {
         subtitle: LocaleKeys.you_need_input_phone_number_for_login.tr(),
         bodyWidgets: [
           const SizedBox(height: 32),
-          BlocListener<SignInBloc, SignInState>(
+          BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) => o.signInStatus != n.signInStatus,
             listener: (context, state) {
               if (state.signInStatus.isFailure) {
@@ -175,7 +177,7 @@ class _SignInPageState extends State<SignInPage> {
               },
             ),
           ),
-          BlocConsumer<SignInBloc, SignInState>(
+          BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) {
               final isStatusChanged = o.signInStatus != n.signInStatus;
               final isErrorMessageChanged = o.signInErrorMessage != n.signInErrorMessage;
@@ -192,7 +194,7 @@ class _SignInPageState extends State<SignInPage> {
                 Navigator.push(
                   context,
                   MaterialWithModalsPageRoute(
-                    builder: (ctx) => BlocProvider<SignInBloc>.value(
+                    builder: (ctx) => BlocProvider<SignInWithPhoneNumberBloc>.value(
                       value: signInBloc,
                       child: const CodeVerificationPage(),
                     ),

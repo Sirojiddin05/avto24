@@ -40,7 +40,7 @@ class SocketDataSourceImpl implements SocketDataSource {
   Future<void> connectToSocket() async {
     final token = StorageRepository.getString(StorageKeys.accessToken).replaceAll('Bearer ', '');
     log('token $token');
-    final url = "wss://app.i-watt.uz/ws/v1/mobile/?token=$token";
+    final url = "wss://iwatt.jprq.app/ws/v1/mobile/?token=$token";
     final wsUrl = Uri.parse(url);
     _channel = WebSocketChannel.connect(wsUrl);
     try {

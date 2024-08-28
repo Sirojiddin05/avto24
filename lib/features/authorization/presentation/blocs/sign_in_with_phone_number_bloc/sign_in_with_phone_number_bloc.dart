@@ -6,38 +6,38 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/error/failure_handler.dart';
 import 'package:i_watt_app/features/authorization/domain/entities/verify_code_params_entity.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/login_usecase.dart';
+import 'package:i_watt_app/features/authorization/domain/usecases/login_with_phone_number_usecase.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/login_with_qr_usecase.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/verify_code_usecase.dart';
+import 'package:i_watt_app/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
 
-part 'sign_in_event.dart';
-part 'sign_in_state.dart';
+part 'sign_in_with_phone_number_event.dart';
+part 'sign_in__with_phone_number_state.dart';
 
-class SignInBloc extends Bloc<SignInEvent, SignInState> {
-  final LoginUseCase loginUseCase;
-  final VerifyCodeUseCase verifyCodeUseCase;
+class SignInWithPhoneNumberBloc extends Bloc<SignInWithPhoneNumberEvent, SignInWithPhoneNumberState> {
+  final LoginWithPhoneNumberUseCase signInUseCase;
+  final VerifyPhoneNumberUseCase verifyCodeUseCase;
   Timer _otpTimer = Timer(Duration.zero, () {});
 
-  SignInBloc({
-    required this.loginUseCase,
+  SignInWithPhoneNumberBloc({
+    required this.signInUseCase,
     required this.verifyCodeUseCase,
-  }) : super(const SignInState()) {
+  }) : super(const SignInWithPhoneNumberState()) {
     on<ChangePhone>(_changePhone);
     on<SignIn>(_signIn);
     on<ChangeOTP>(_changeOTP);
-    on<VerifyCode>(_verifyCode);
+    on<VerifyPhoneNumber>(_verifyPhoneNumber);
     on<CodeAvailableTimeDecreased>(_onCodeAvailableTimeDecreased);
     on<ResendCode>(_onResendCode);
   }
 
-  void _changePhone(ChangePhone event, Emitter<SignInState> emit) {
+  void _changePhone(ChangePhone event, Emitter<SignInWithPhoneNumberState> emit) {
     emit(state.copyWith(tempPhone: event.phone));
   }
 
-  void _signIn(SignIn event, Emitter<SignInState> emit) async {
+  void _signIn(SignIn event, Emitter<SignInWithPhoneNumberState> emit) async {
     emit(state.copyWith(signInStatus: FormzSubmissionStatus.inProgress));
     if (state.tempPhone != state.verifiedPhone || state.codeAvailableTime == 0) {
-      final result = await loginUseCase(state.tempPhone);
+      final result = await signInUseCase(state.tempPhone);
       if (result.isRight) {
         emit(
           state.copyWith(
@@ -61,13 +61,13 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     }
   }
 
-  void _changeOTP(ChangeOTP event, Emitter<SignInState> emit) {
+  void _changeOTP(ChangeOTP event, Emitter<SignInWithPhoneNumberState> emit) {
     emit(state.copyWith(otp: event.otp));
   }
 
-  void _verifyCode(VerifyCode event, Emitter<SignInState> emit) async {
+  void _verifyPhoneNumber(VerifyPhoneNumber event, Emitter<SignInWithPhoneNumberState> emit) async {
     emit(state.copyWith(verifyCodeStatus: FormzSubmissionStatus.inProgress));
-    final result = await verifyCodeUseCase(VerifyCodeParamsEntity(
+    final result = await verifyCodeUseCase(VerifyPhoneNumberParams(
       code: state.otp,
       phone: state.verifiedPhone,
       session: state.session,
@@ -101,15 +101,15 @@ class SignInBloc extends Bloc<SignInEvent, SignInState> {
     });
   }
 
-  void _onCodeAvailableTimeDecreased(CodeAvailableTimeDecreased event, Emitter<SignInState> emit) {
+  void _onCodeAvailableTimeDecreased(CodeAvailableTimeDecreased event, Emitter<SignInWithPhoneNumberState> emit) {
     if (state.codeAvailableTime > 0) {
       emit(state.copyWith(codeAvailableTime: state.codeAvailableTime - 1));
     }
   }
 
-  void _onResendCode(ResendCode event, Emitter<SignInState> emit) async {
+  void _onResendCode(ResendCode event, Emitter<SignInWithPhoneNumberState> emit) async {
     emit(state.copyWith(resendCodeStatus: FormzSubmissionStatus.inProgress));
-    final result = await loginUseCase(state.tempPhone);
+    final result = await signInUseCase(state.tempPhone);
     if (result.isRight) {
       emit(
         state.copyWith(

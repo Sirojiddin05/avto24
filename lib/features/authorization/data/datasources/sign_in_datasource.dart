@@ -5,18 +5,22 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 
 abstract class SignInDataSource {
-  Future<String> login({required String phone});
-  Future<bool> verifyCode({required String code, required String phone, required String session, required String type});
+  Future<String> loginWithPhoneNumber({required String phone});
+  Future<bool> verifyPhoneNumber(
+      {required String code, required String phone, required String session, required String type});
   Future<void> loginWithQr({required String token});
+  Future<String> getTelegramBotLink();
+  Future<void> loginWithTelegram({required String code});
 }
 
 class SignInDataSourceImpl extends SignInDataSource {
   final Dio _dio;
+  Map<String, dynamic> cachedData = {};
 
   SignInDataSourceImpl(this._dio);
 
   @override
-  Future<String> login({required String phone}) async {
+  Future<String> loginWithPhoneNumber({required String phone}) async {
     try {
       final response = await _dio.post(
         'users/login/',
@@ -44,7 +48,7 @@ class SignInDataSourceImpl extends SignInDataSource {
   }
 
   @override
-  Future<bool> verifyCode({
+  Future<bool> verifyPhoneNumber({
     required String code,
     required String phone,
     required String session,
@@ -101,6 +105,64 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<String> getTelegramBotLink() async {
+    try {
+      if (cachedData.containsKey('telegram_url')) {
+        return cachedData['telegram_url'];
+      }
+      final response = await _dio.get('telegram-auth/telegram-bot/');
+      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+      final value = cachedData.putIfAbsent('telegram_url', () => response.data['telegram_url']);
+      if (value != response.data['telegram_url']) {
+        cachedData['telegram_url'] = response.data['telegram_url'];
+      }
+      return response.data['telegram_url'];
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> loginWithTelegram({required String code}) async {
+    try {
+      final response = await _dio.post(
+        'telegram-auth/telegram-bot/',
+        data: {'code': code},
+      );
+      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+      return;
     } on ServerException {
       rethrow;
     } on DioException catch (e) {

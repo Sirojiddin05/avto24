@@ -1,10 +1,10 @@
-class VerifyCodeParamsEntity {
+class VerifyPhoneNumberParams {
   final String code;
   final String phone;
   final String session;
   final String type;
 
-  VerifyCodeParamsEntity({
+  const VerifyPhoneNumberParams({
     required this.code,
     required this.phone,
     required this.session,

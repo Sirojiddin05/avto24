@@ -6,7 +6,7 @@ import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_bloc/sign_in_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/blocked_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/phone_edit_container.dart';
@@ -43,7 +43,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
       subtitle: LocaleKeys.we_send_otp_to_your_phone.tr(),
       bodyWidgets: [
         const SizedBox(height: 8),
-        BlocBuilder<SignInBloc, SignInState>(
+        BlocBuilder<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
           buildWhen: (o, n) => o.verifiedPhone != n.verifiedPhone,
           builder: (context, state) {
             return PhoneEditContainer(
@@ -59,7 +59,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
           style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
         ),
         const SizedBox(height: 8),
-        BlocListener<SignInBloc, SignInState>(
+        BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
           listenWhen: (o, n) => o.verifyCodeStatus != n.verifyCodeStatus,
           listener: (context, state) {
             if (state.verifyCodeStatus.isFailure) {
@@ -77,9 +77,9 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                   if (pinCodeError.value) {
                     pinCodeError.value = false;
                   }
-                  context.read<SignInBloc>().add(ChangeOTP(otp: pinCodeController.text));
+                  context.read<SignInWithPhoneNumberBloc>().add(ChangeOTP(otp: pinCodeController.text));
                   if (val.length == 6) {
-                    context.read<SignInBloc>().add(const VerifyCode());
+                    context.read<SignInWithPhoneNumberBloc>().add(const VerifyPhoneNumber());
                   }
                 },
               );
@@ -93,7 +93,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const ResendOtpText(),
-              BlocConsumer<SignInBloc, SignInState>(
+              BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
                 listenWhen: (o, n) {
                   final isResendCodeStatusChanged = o.resendCodeStatus != n.resendCodeStatus;
                   return isResendCodeStatusChanged;
@@ -117,7 +117,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                     leftSeconds: state.codeAvailableTime,
                     isResendStatusInProgress: state.resendCodeStatus.isInProgress,
                     onResend: () {
-                      context.read<SignInBloc>().add(ResendCode());
+                      context.read<SignInWithPhoneNumberBloc>().add(ResendCode());
                     },
                   );
                 },
@@ -127,7 +127,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
         ),
       ],
       bottomWidgets: [
-        BlocConsumer<SignInBloc, SignInState>(
+        BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
           listenWhen: (o, n) {
             final isStatusChanged = o.verifyCodeStatus != n.verifyCodeStatus;
             final isErrorMessageChanged = o.verifyCodeErrorMessage != n.verifyCodeErrorMessage;
@@ -171,7 +171,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
               text: LocaleKeys.resume.tr(),
               isLoading: state.verifyCodeStatus.isInProgress,
               isDisabled: state.otp.length < 6,
-              onTap: () => context.read<SignInBloc>().add(const VerifyCode()),
+              onTap: () => context.read<SignInWithPhoneNumberBloc>().add(const VerifyPhoneNumber()),
             );
           },
         ),

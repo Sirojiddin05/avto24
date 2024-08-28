@@ -11,9 +11,9 @@ class SignInRepositoryImpl implements SignInRepository {
   SignInRepositoryImpl(this._dataSource);
 
   @override
-  Future<Either<Failure, String>> login({required String phone}) async {
+  Future<Either<Failure, String>> loginWithPhoneNumber({required String phone}) async {
     try {
-      final result = await _dataSource.login(phone: phone);
+      final result = await _dataSource.loginWithPhoneNumber(phone: phone);
       return Right(result);
     } on ServerException catch (e) {
       final message = e.errorMessage;
@@ -27,9 +27,10 @@ class SignInRepositoryImpl implements SignInRepository {
   }
 
   @override
-  Future<Either<Failure, bool>> verifyCode({required String code, required String phone, required String session, required String type}) async {
+  Future<Either<Failure, bool>> verifyPhoneNumber(
+      {required String code, required String phone, required String session, required String type}) async {
     try {
-      final result = await _dataSource.verifyCode(
+      final result = await _dataSource.verifyPhoneNumber(
         code: code,
         phone: phone,
         session: session,
@@ -50,6 +51,38 @@ class SignInRepositoryImpl implements SignInRepository {
   Future<Either<Failure, void>> loginWithQr({required String token}) async {
     try {
       final result = await _dataSource.loginWithQr(token: token);
+      return Right(result);
+    } on ServerException catch (e) {
+      final message = e.errorMessage;
+      return Left(ServerFailure(errorMessage: message, error: e.error));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, String>> getTelegramBotLink() async {
+    try {
+      final result = await _dataSource.getTelegramBotLink();
+      return Right(result);
+    } on ServerException catch (e) {
+      final message = e.errorMessage;
+      return Left(ServerFailure(errorMessage: message, error: e.error));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> loginWithTelegram({required String code}) async {
+    try {
+      final result = await _dataSource.loginWithTelegram(code: code);
       return Right(result);
     } on ServerException catch (e) {
       final message = e.errorMessage;
