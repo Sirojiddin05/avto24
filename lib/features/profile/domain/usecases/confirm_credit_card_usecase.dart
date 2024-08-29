@@ -6,12 +6,10 @@ import 'package:i_watt_app/features/profile/domain/repositories/payments_reposit
 class ConfirmCreditCardUseCase extends UseCase<void, ({String otp, String cardToken})> {
   final PaymentsRepository paymentsRepository;
 
-  ConfirmCreditCardUseCase({required this.paymentsRepository});
+  ConfirmCreditCardUseCase(this.paymentsRepository);
 
   @override
   Future<Either<Failure, void>> call(({String otp, String cardToken}) params) {
     return paymentsRepository.confirmCreditCard(otp: params.otp, cardToken: params.cardToken);
   }
 }
-
-//otp_is_not_correct

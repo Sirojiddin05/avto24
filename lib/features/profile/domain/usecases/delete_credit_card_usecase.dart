@@ -6,7 +6,7 @@ import 'package:i_watt_app/features/profile/domain/repositories/payments_reposit
 class DeleteCreditCardUseCase extends UseCase<void, int> {
   final PaymentsRepository paymentsRepository;
 
-  DeleteCreditCardUseCase({required this.paymentsRepository});
+  DeleteCreditCardUseCase(this.paymentsRepository);
 
   @override
   Future<Either<Failure, void>> call(int params) {

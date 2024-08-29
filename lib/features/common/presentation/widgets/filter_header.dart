@@ -22,7 +22,7 @@ class FilterHeader extends StatefulWidget {
 
 class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
-  late final Animation<Offset> _offsetAnimation;
+  late final Animation<RelativeRect> _offsetAnimation;
   @override
   void initState() {
     super.initState();
@@ -30,9 +30,9 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
       duration: AppConstants.animationDuration,
       vsync: this,
     );
-    _offsetAnimation = Tween<Offset>(
-      begin: const Offset(0, 0), // Start in the center
-      end: const Offset(-0.44, 0), // Slide to the left when page != 0
+    _offsetAnimation = RelativeRectTween(
+      begin: const RelativeRect.fromLTRB(0, 0, 0, 0), // Start in the center
+      end: const RelativeRect.fromLTRB(-48, 0, 48, 0), // Slide to the left
     ).animate(CurvedAnimation(
       parent: _controller,
       curve: Curves.linear,
@@ -119,42 +119,46 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                   )
                 ],
               ),
-              Positioned(
-                child: BlocConsumer<FilterBloc, FilterState>(
-                  buildWhen: (previous, current) => previous.page != current.page,
-                  listenWhen: (previous, current) => previous.page != current.page,
-                  listener: (context, state) {
-                    if (state.page == 1) {
-                      _controller.forward();
-                    } else {
-                      _controller.reverse();
-                    }
-                  },
-                  builder: (context, state) {
-                    final page = state.page;
-                    return SlideTransition(
-                      position: _offsetAnimation,
-                      child: GestureDetector(
-                        onTap: () {
-                          context.read<FilterBloc>().add(const SetPageEvent(page: 0));
-                          WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
-                        },
-                        behavior: HitTestBehavior.opaque,
-                        child: Padding(
-                          padding: EdgeInsets.only(bottom: 6, left: page == 1 ? 48 : 0),
-                          child: AnimatedSwitcher(
-                            duration: AppConstants.animationDuration,
-                            child: Text(
-                              page == 0 ? LocaleKeys.filter.tr() : LocaleKeys.select_company.tr(),
-                              key: ValueKey(page),
-                              style: context.textTheme.displayMedium,
-                            ),
+              BlocConsumer<FilterBloc, FilterState>(
+                buildWhen: (previous, current) => previous.page != current.page,
+                listenWhen: (previous, current) => previous.page != current.page,
+                listener: (context, state) {
+                  if (state.page == 1) {
+                    _controller.forward();
+                  } else {
+                    _controller.reverse();
+                  }
+                },
+                builder: (context, state) {
+                  final page = state.page;
+                  return AnimatedBuilder(
+                    animation: _controller,
+                    builder: (BuildContext context, Widget? child) {
+                      return Positioned(
+                        left: (1 - _controller.value) * 100,
+                        right: state.page == 0 ? 100 : null,
+                        child: child ?? const SizedBox.shrink(),
+                      );
+                    },
+                    child: GestureDetector(
+                      onTap: () {
+                        context.read<FilterBloc>().add(const SetPageEvent(page: 0));
+                        WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
+                      },
+                      behavior: HitTestBehavior.opaque,
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: 6, left: page == 1 ? 48 : 0),
+                        child: Align(
+                          child: Text(
+                            page == 0 ? LocaleKeys.filter.tr() : LocaleKeys.select_company.tr(),
+                            key: ValueKey(page),
+                            style: context.textTheme.displayMedium,
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
             ],
           ),

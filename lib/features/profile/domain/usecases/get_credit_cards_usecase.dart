@@ -8,7 +8,7 @@ import 'package:i_watt_app/features/profile/domain/repositories/payments_reposit
 class GetCreditCardsUseCase extends UseCase<GenericPagination<CreditCardEntity>, String?> {
   final PaymentsRepository paymentsRepository;
 
-  GetCreditCardsUseCase({required this.paymentsRepository});
+  GetCreditCardsUseCase(this.paymentsRepository);
 
   @override
   Future<Either<Failure, GenericPagination<CreditCardEntity>>> call(String? params) {

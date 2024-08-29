@@ -38,7 +38,8 @@ class PaymentsRepositoryImpl extends PaymentsRepository {
   }
 
   @override
-  Future<Either<Failure, CreateCreditCardEntity>> createCreditCard({required String cardNumber, required String expireDate}) async {
+  Future<Either<Failure, CreateCreditCardEntity>> createCreditCard(
+      {required String cardNumber, required String expireDate}) async {
     try {
       final result = await dataSource.createCreditCard(cardNumber: cardNumber, expireDate: expireDate);
       return Right(result);
@@ -72,41 +73,4 @@ class PaymentsRepositoryImpl extends PaymentsRepository {
       return Left(const DioFailure(errorMessage: ''));
     }
   }
-
-// @override
-// Future<Either<Failure, GenericPagination<PaymentTypeStatusEntity>>> getPaymentSystems() async {
-//   try {
-//     final result = await dataSource.getPaymentSystems();
-//     return Right(result);
-//   } on ServerException catch (e) {
-//     return Left(ServerFailure(errorMessage: e.errorMessage));
-//   } on DioException {
-//     return Left(const DioFailure());
-//   }
-// }
-//
-// @override
-// Future<Either<Failure, TransactionLinkEntity>> getTransactionLink({required int amount, required String type}) async {
-//   try {
-//     final result = await dataSource.getTransactionLink(amount: amount, type: type);
-//     return Right(result);
-//   } on ServerException catch (e) {
-//     return Left(ServerFailure(errorMessage: e.errorMessage));
-//   } on DioException {
-//     return Left(const DioFailure(errorMessage: ''));
-//   }
-// }
-//
-// @override
-// Future<Either<Failure, PaymentStatusEntity>> getTransactionState(
-//     {required String amount, required int transactionId}) async {
-//   try {
-//     final result = await dataSource.getPaymentStatus(amount: amount, transactionId: transactionId);
-//     return Right(result);
-//   } on ServerException catch (e) {
-//     return Left(ServerFailure(errorMessage: e.errorMessage));
-//   } on DioException {
-//     return Left(const DioFailure());
-//   }
-// }
 }

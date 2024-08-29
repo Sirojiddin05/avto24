@@ -35,7 +35,9 @@ class LocationsList extends StatelessWidget {
             final isPowersChanged = oldPowerTypes != newPowerTypes;
             final isTypesChanged = oldConnectorTypes != newConnectorTypes;
             final isVendorsChanged = oldVendors != newVendors;
-            return isPowersChanged || isTypesChanged || isVendorsChanged;
+            final isIntegratedChanged = o.integrated != n.integrated;
+            final isStatusesChanged = o.selectedStatuses != n.selectedStatuses;
+            return isPowersChanged || isTypesChanged || isVendorsChanged || isStatusesChanged || isIntegratedChanged;
           },
           builder: (context, state) {
             return AnimatedCrossFade(
@@ -63,9 +65,11 @@ class LocationsList extends StatelessWidget {
                 ),
               ),
               secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-              crossFadeState: state.selectedConnectorTypes.isNotEmpty ||
-                      state.selectedPowerTypes.isNotEmpty ||
-                      state.selectedVendors.isNotEmpty
+              crossFadeState: state.selectedPowerTypes.isNotEmpty ||
+                      state.selectedConnectorTypes.isNotEmpty ||
+                      state.selectedVendors.isNotEmpty ||
+                      state.selectedStatuses.isNotEmpty ||
+                      state.integrated
                   ? CrossFadeState.showFirst
                   : CrossFadeState.showSecond,
               duration: AppConstants.animationDuration,

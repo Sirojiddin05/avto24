@@ -82,7 +82,11 @@ import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_b
 import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/delete_credit_card_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
@@ -145,7 +149,14 @@ class App extends StatelessWidget {
             ),
           ),
         ),
-        BlocProvider(create: (context) => CreditCardsBloc()),
+        BlocProvider(
+          create: (context) => CreditCardsBloc(
+            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+          ),
+        ),
         BlocProvider(
           create: (context) => AuthenticationBloc(
             GetAuthenticationStatusUseCase(serviceLocator<AuthenticationRepositoryImpl>()),
@@ -272,11 +283,11 @@ class App extends StatelessWidget {
         supportedLocales: const [
           Locale('en'),
           Locale('uz'),
-          Locale('uz_kiril'),
+          Locale('ro'),
           Locale('ka'),
           Locale('zh'),
-          Locale('ar'),
-          Locale('tg'),
+          Locale('am'),
+          Locale('ta'),
           Locale('kk'),
           Locale('ky'),
           Locale('uk'),

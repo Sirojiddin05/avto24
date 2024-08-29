@@ -33,7 +33,9 @@ class TokenRefreshInterceptor implements Interceptor {
     }
     options.headers['Accept-Language'] = StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz');
     if (options.headers['Accept-Language'] == 'ta') options.headers['Accept-Language'] = 'tg';
-    // if (options.headers['Accept-Language'] == 'ka') options.headers['Accept-Language'] = 'uz';
+    if (options.headers['Accept-Language'] == 'ro') options.headers['Accept-Language'] = 'uz';
+    if (options.headers['Accept-Language'] == 'ka') options.headers['Accept-Language'] = 'kaa';
+    if (options.headers['Accept-Language'] == 'am') options.headers['Accept-Language'] = 'ar';
     handler.next(options);
   }
 

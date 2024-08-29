@@ -8,7 +8,7 @@ import 'package:i_watt_app/features/profile/domain/repositories/payments_reposit
 class CreateCreditCardUseCase extends UseCase<CreateCreditCardEntity, CreateCardParams> {
   final PaymentsRepository paymentsRepository;
 
-  CreateCreditCardUseCase({required this.paymentsRepository});
+  CreateCreditCardUseCase(this.paymentsRepository);
 
   @override
   Future<Either<Failure, CreateCreditCardEntity>> call(CreateCardParams params) {

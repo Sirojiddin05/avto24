@@ -17,20 +17,26 @@ part 'credit_cards_event.dart';
 part 'credit_cards_state.dart';
 
 class CreditCardsBloc extends Bloc<CreditCardsEvent, CreditCardsState> {
-  final CreateCreditCardUseCase createCreditCardUseCase = CreateCreditCardUseCase(paymentsRepository: serviceLocator<PaymentsRepositoryImpl>());
-  final ConfirmCreditCardUseCase confirmCreditCardUseCase = ConfirmCreditCardUseCase(paymentsRepository: serviceLocator<PaymentsRepositoryImpl>());
-  final DeleteCreditCardUseCase deleteCardUseCase = DeleteCreditCardUseCase(paymentsRepository: serviceLocator<PaymentsRepositoryImpl>());
-  final GetCreditCardsUseCase getCreditCardsUseCase = GetCreditCardsUseCase(paymentsRepository: serviceLocator<PaymentsRepositoryImpl>());
+  final CreateCreditCardUseCase createCreditCardUseCase;
+  final ConfirmCreditCardUseCase confirmCreditCardUseCase;
+  final DeleteCreditCardUseCase deleteCardUseCase;
+  final GetCreditCardsUseCase getCreditCardsUseCase;
 
   Timer _otpTimer = Timer(Duration.zero, () {});
 
-  CreditCardsBloc() : super(const CreditCardsState()) {
+  CreditCardsBloc({
+    required this.createCreditCardUseCase,
+    required this.confirmCreditCardUseCase,
+    required this.deleteCardUseCase,
+    required this.getCreditCardsUseCase,
+  }) : super(const CreditCardsState()) {
     on<ResendCode>(_onResendCode);
     on<DeleteCreditCardEvent>((event, emit) async {
       emit(state.copyWith(deleteCardStatus: FormzSubmissionStatus.inProgress));
       final result = await deleteCardUseCase.call(event.id);
       if (result.isRight) {
-        final creditCards = state.creditCards.where((element) => element.id != event.id).toList();
+        state.creditCards.removeWhere((element) => element.id == event.id);
+        final creditCards = [...state.creditCards];
         emit(
           state.copyWith(
             deleteCardStatus: FormzSubmissionStatus.success,
@@ -44,8 +50,13 @@ class CreditCardsBloc extends Bloc<CreditCardsEvent, CreditCardsState> {
       }
     });
     on<CreateCreditCard>((event, emit) async {
-      emit(state.copyWith(createCardStatus: FormzSubmissionStatus.inProgress, cardNumber: event.cardNumber, cardExpiryDate: event.expireDate));
-      final result = await createCreditCardUseCase.call(CreateCardParams(cardNumber: event.cardNumber, expireDate: event.expireDate));
+      emit(state.copyWith(
+        createCardStatus: FormzSubmissionStatus.inProgress,
+        cardNumber: event.cardNumber,
+        cardExpiryDate: event.expireDate,
+      ));
+      final result = await createCreditCardUseCase
+          .call(CreateCardParams(cardNumber: event.cardNumber, expireDate: event.expireDate));
       if (result.isRight) {
         emit(
           state.copyWith(
