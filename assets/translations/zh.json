@@ -381,5 +381,8 @@
   "location_status": "位置状态",
   "route": "路线",
   "download": "下载",
-  "not_integrated_hint_text": "你可以在 {} 应用中为这辆电动车充电。"
+  "not_integrated_hint_text": "你可以在 {} 应用中为这辆电动车充电。",
+  "input_code_from_telegram": "Введите код полученный из Telegram",
+  "receive_code_again" : "Получить код снова",
+  "receive_code_again_after": "Получить код снова через:"
 }

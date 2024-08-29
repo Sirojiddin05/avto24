@@ -122,7 +122,7 @@ class SignInDataSourceImpl extends SignInDataSource {
       if (cachedData.containsKey('telegram_url')) {
         return cachedData['telegram_url'];
       }
-      final response = await _dio.get('telegram-auth/telegram-bot/');
+      final response = await _dio.getUri(Uri.parse("https://xn--ls8h.i-watt.uz/telegram-auth/telegram-bot/"));
       if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -150,10 +150,8 @@ class SignInDataSourceImpl extends SignInDataSource {
   @override
   Future<void> loginWithTelegram({required String code}) async {
     try {
-      final response = await _dio.post(
-        'telegram-auth/telegram-bot/',
-        data: {'code': code},
-      );
+      final response =
+          await _dio.postUri(Uri.parse("https://xn--ls8h.i-watt.uz/telegram-auth/telegram-bot/"), data: {"code": code});
       if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -162,6 +160,8 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
+      await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
+      await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
       return;
     } on ServerException {
       rethrow;

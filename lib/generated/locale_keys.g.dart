@@ -362,5 +362,8 @@ abstract class  LocaleKeys {
   static const route = 'route';
   static const download = 'download';
   static const not_integrated_hint_text = 'not_integrated_hint_text';
+  static const input_code_from_telegram = 'input_code_from_telegram';
+  static const receive_code_again = 'receive_code_again';
+  static const receive_code_again_after = 'receive_code_again_after';
 
 }

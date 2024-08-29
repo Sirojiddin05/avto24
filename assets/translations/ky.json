@@ -381,5 +381,8 @@
   "location_status": "Жайгашкан жердин абалы",
   "route": "Маршрут",
    "download":"Жүктөп алуу",
-   "not_integrated_hint_text":"Унааңызды бул станцияда {} колдонмосунан кубаттасаңыз болот"
+   "not_integrated_hint_text":"Унааңызды бул станцияда {} колдонмосунан кубаттасаңыз болот",
+  "input_code_from_telegram": "Введите код полученный из Telegram",
+  "receive_code_again" : "Получить код снова",
+  "receive_code_again_after": "Получить код снова через:"
 }

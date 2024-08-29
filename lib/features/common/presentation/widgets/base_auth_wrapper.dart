@@ -12,13 +12,15 @@ class BaseAuthWrapper extends StatelessWidget {
   final List<Widget> bodyWidgets;
   final List<Widget> bottomWidgets;
   final String subtitle;
+  final Widget? subtitleWidget;
   final String title;
 
   const BaseAuthWrapper({
     required this.title,
-    required this.subtitle,
+    this.subtitle = '',
     required this.bodyWidgets,
     required this.bottomWidgets,
+    this.subtitleWidget,
     super.key,
   });
 
@@ -46,7 +48,7 @@ class BaseAuthWrapper extends StatelessWidget {
                   ),
                   AuthPageTitle(title: title),
                   const SizedBox(height: 8),
-                  AuthPageSubTitle(subtitle: subtitle),
+                  subtitleWidget ?? AuthPageSubTitle(subtitle: subtitle),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),

@@ -381,5 +381,8 @@
   "location_status": "Орналасу күйі",
   "route": "Маршрут",
   "download": "Жүктеп алу",
-  "not_integrated_hint_text": "Көлікті осы станцияда {} қолданбасында зарядтауға болады"
+  "not_integrated_hint_text": "Көлікті осы станцияда {} қолданбасында зарядтауға болады",
+  "input_code_from_telegram": "Введите код полученный из Telegram",
+  "receive_code_again" : "Получить код снова",
+  "receive_code_again_after": "Получить код снова через:"
 }
