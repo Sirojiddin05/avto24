@@ -64,7 +64,7 @@ class ActionSheet extends StatelessWidget {
                   onTap: () async {
                     Navigator.pop(context);
                     await Share.share(
-                        '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}${location.id}');
+                        '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}location/${location.id}');
                   },
                   color: AppColors.sun.withOpacity(0.18),
                   rippleColor: AppColors.sun.withAlpha(30),
