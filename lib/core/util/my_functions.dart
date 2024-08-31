@@ -300,6 +300,7 @@ class MyFunctions {
 
   static String getFormattedTimerTime(int ticks, {bool includeHours = false}) {
     final buffer = StringBuffer();
+
     if (includeHours) {
       final hours = (ticks / 3600).floor();
       if (hours < 10) {
@@ -308,17 +309,20 @@ class MyFunctions {
       buffer.write(hours);
       buffer.write(':');
     }
-    final minutes = (ticks / 60).floor();
+
+    final minutes = ((ticks % 3600) / 60).floor();
     if (minutes < 10) {
       buffer.write('0');
     }
     buffer.write(minutes);
     buffer.write(':');
+
     final seconds = (ticks % 60).floor();
     if (seconds < 10) {
       buffer.write('0');
     }
     buffer.write(seconds);
+
     return buffer.toString();
   }
 

@@ -73,8 +73,6 @@ class TokenRefreshInterceptor implements Interceptor {
       await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
       await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data["access"]}');
       await StorageRepository.putString(StorageKeys.refreshToken, '${response.data["refresh"]}');
-      print('new token: ${StorageRepository.getString(StorageKeys.accessToken)}');
-      print('new refresh token: ${StorageRepository.getString(StorageKeys.refreshToken)}');
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
       if (response.statusCode == 401) {
