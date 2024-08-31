@@ -40,7 +40,7 @@ class SocketDataSourceImpl implements SocketDataSource {
   Future<void> connectToSocket() async {
     final token = StorageRepository.getString(StorageKeys.accessToken).replaceAll('Bearer ', '');
     log('token $token');
-    final url = "wss://iwatt.jprq.app/ws/v1/mobile/?token=$token";
+    final url = "wss://xn--ls8h.i-watt.uz/ws/v1/mobile/?token=$token";
     final wsUrl = Uri.parse(url);
     _channel = WebSocketChannel.connect(wsUrl);
     try {
@@ -50,6 +50,8 @@ class SocketDataSourceImpl implements SocketDataSource {
           final message = jsonDecode(jsonMessage);
           final messageType = message["type"];
           final messageData = message["data"];
+          print('message type $messageType');
+          print('message data $messageData');
           if (messageType == SocketType.connector.name) {
             _connectorStatusStream.add(ConnectorStatusMessageModel.fromJson(messageData));
           } else if (messageType == SocketType.command_result.name) {
