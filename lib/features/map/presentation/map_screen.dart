@@ -4,8 +4,6 @@ import 'package:formz/formz.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/map_style.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
@@ -16,9 +14,9 @@ import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_blo
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -32,7 +30,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
   late final MapLocationsBloc mapLocationsBloc;
-  late final GoogleMapController mapController;
+  late final MapboxMap mapController;
   CameraPosition? cameraPosition;
 
   @override
@@ -46,6 +44,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context);
     WidgetsBinding.instance.addObserver(this);
     headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
+    MapboxOptions.setAccessToken('sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
   }
 
   @override
@@ -92,21 +91,25 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 builder: (context, mapState) {
                   return BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
                     builder: (BuildContext context, ThemeSwitcherState themeState) {
-                      return GoogleMap(
-                        initialCameraPosition: CameraPosition(
-                          target: LatLng(
-                            StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
-                            StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
-                          ),
-                          zoom: 16,
-                        ),
+                      // return GoogleMap(
+                      //   initialCameraPosition: CameraPosition(
+                      //     target: LatLng(
+                      //       StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
+                      //       StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
+                      //     ),
+                      //     zoom: 16,
+                      //   ),
+                      //   onMapCreated: _onMapCreated,
+                      //   markers: _getMapObjects(mapState),
+                      //   onCameraMove: _onCameraMoved,
+                      //   onCameraIdle: _onCameraIdle,
+                      //   style: getMapStyle(themeState, mapState),
+                      //   compassEnabled: false,
+                      //   zoomControlsEnabled: false,
+                      // );
+                      return MapWidget(
+                        key: const ValueKey("mapWidget"),
                         onMapCreated: _onMapCreated,
-                        markers: _getMapObjects(mapState),
-                        onCameraMove: _onCameraMoved,
-                        onCameraIdle: _onCameraIdle,
-                        style: getMapStyle(themeState, mapState),
-                        compassEnabled: false,
-                        zoomControlsEnabled: false,
                       );
                     },
                   );
@@ -114,7 +117,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               ),
             ),
             const MapOpacityContainer(),
-            MapHeaderWidgets(sizeController: headerSizeController),
+            // MapHeaderWidgets(sizeController: headerSizeController),
             MapControllers(headerSizeController: headerSizeController),
             Positioned(
               bottom: context.padding.bottom,
@@ -122,8 +125,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               left: 0,
               child: BlocBuilder<MapLocationsBloc, MapLocationsState>(
                 builder: (context, state) {
-                  final drawingObjects =
-                      state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
+                  final drawingObjects = state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
                   if (drawingObjects) {
                     return const LinearProgressIndicator(
                       valueColor: AlwaysStoppedAnimation(AppColors.dodgerBlue),
@@ -150,11 +152,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     return null;
   }
 
-  void _onMapCreated(GoogleMapController controller) async {
+  void _onMapCreated(MapboxMap controller) async {
     mapController = controller;
-    mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
+    // mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();
+    // mapController.loadStyleURI(MapStyle..);
   }
 
   void _onCameraMoved(CameraPosition position) {
@@ -163,8 +166,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   }
 
   void _onCameraIdle() async {
-    final visibleRegion = await mapController.getVisibleRegion();
-    mapLocationsBloc.add(SetVisibleRegionBounds(bounds: visibleRegion));
+    // final visibleRegion = await mapController.getVisibleRegion();
+    // mapLocationsBloc.add(SetVisibleRegionBounds(bounds: visibleRegion));
   }
 
   Set<Marker> _getMapObjects(MapState state) {
