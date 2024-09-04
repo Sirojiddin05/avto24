@@ -33,7 +33,7 @@ class SetMyPositionEvent extends MapEvent {
 class InitializeMapControllerEvent extends MapEvent {
   const InitializeMapControllerEvent({required this.mapController, required this.context});
 
-  final GoogleMapController mapController;
+  final MapboxMap mapController;
   final BuildContext context;
 }
 

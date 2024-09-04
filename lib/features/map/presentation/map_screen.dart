@@ -14,6 +14,7 @@ import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_blo
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -41,10 +42,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
     );
     mapBloc = MapBloc();
-    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context);
+    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     WidgetsBinding.instance.addObserver(this);
     headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
-    MapboxOptions.setAccessToken('sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
+    MapboxOptions.setAccessToken(
+        'sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
   }
 
   @override
@@ -110,6 +112,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       return MapWidget(
                         key: const ValueKey("mapWidget"),
                         onMapCreated: _onMapCreated,
+                        onScrollListener: (MapContentGestureContext ctx) {},
+                        onCameraChangeListener: (CameraChangedEventData data) {},
                       );
                     },
                   );
@@ -117,7 +121,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               ),
             ),
             const MapOpacityContainer(),
-            // MapHeaderWidgets(sizeController: headerSizeController),
+            MapHeaderWidgets(sizeController: headerSizeController),
             MapControllers(headerSizeController: headerSizeController),
             Positioned(
               bottom: context.padding.bottom,
@@ -125,7 +129,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               left: 0,
               child: BlocBuilder<MapLocationsBloc, MapLocationsState>(
                 builder: (context, state) {
-                  final drawingObjects = state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
+                  final drawingObjects =
+                      state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
                   if (drawingObjects) {
                     return const LinearProgressIndicator(
                       valueColor: AlwaysStoppedAnimation(AppColors.dodgerBlue),
@@ -154,10 +159,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
 
   void _onMapCreated(MapboxMap controller) async {
     mapController = controller;
-    // mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
+    mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();
-    // mapController.loadStyleURI(MapStyle..);
   }
 
   void _onCameraMoved(CameraPosition position) {
