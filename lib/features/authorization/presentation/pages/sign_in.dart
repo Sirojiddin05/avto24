@@ -142,14 +142,14 @@ class _SignInPageState extends State<SignInPage> {
               },
             ),
           ),
-          const SizedBox(height: 16),
-          Align(
-            alignment: Alignment.center,
-            child: SocialAuthWidget(
-              socialAuthType: SocialAuthType.values[1],
-              onTap: () {},
-            ),
-          ),
+          // const SizedBox(height: 16),
+          // Align(
+          //   alignment: Alignment.center,
+          //   child: SocialAuthWidget(
+          //     socialAuthType: SocialAuthType.values[1],
+          //     onTap: () {},
+          //   ),
+          // ),
           const SizedBox(height: 12),
           BlocListener<SignInWithQrBloc, SignInWithQrState>(
             listenWhen: (o, n) {
