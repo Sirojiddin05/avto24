@@ -12,9 +12,25 @@ class VendorsRepositoryImpl extends VendorsRepository {
 
   VendorsRepositoryImpl(this._datasource);
   @override
-  Future<Either<Failure, GenericPagination<IdNameEntity>>> getVendors({String next = '', String searchPattern = ''}) async {
+  Future<Either<Failure, GenericPagination<IdNameEntity>>> getVendors(
+      {String next = '', String searchPattern = ''}) async {
     try {
       final result = await _datasource.getVendors(next: next, searchPattern: searchPattern);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, IdNameEntity>> getVendorSingle({required int id}) async {
+    try {
+      final result = await _datasource.getVendorSingle(id: id);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));

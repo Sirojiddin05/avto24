@@ -23,10 +23,12 @@ VendorModel _$VendorModelFromJson(Map<String, dynamic> json) => VendorModel(
       playMarketUrl: json['play_market_url'] as String? ?? '',
       organizationName: json['organization_name'] as String? ?? '',
       appName: json['app_name'] as String? ?? '',
+      id: (json['id'] as num?)?.toInt() ?? -1,
     );
 
 Map<String, dynamic> _$VendorModelToJson(VendorModel instance) =>
     <String, dynamic>{
+      'id': instance.id,
       'name': instance.name,
       'minimum_balance': instance.minimumBalance,
       'email': instance.email,

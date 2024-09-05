@@ -51,3 +51,9 @@ class SetFavouriteEvent extends ChargeLocationsEvent {
 
   const SetFavouriteEvent({required this.isFavourite});
 }
+
+class SetSingleVendorEvent extends ChargeLocationsEvent {
+  final int vendor;
+
+  const SetSingleVendorEvent({required this.vendor});
+}

@@ -33,6 +33,14 @@ class SetFilterForMapLocationsEvent extends MapLocationsEvent {
   });
 }
 
+class SetVendorForMapLocationsEvent extends MapLocationsEvent {
+  final int vendor;
+
+  const SetVendorForMapLocationsEvent({
+    required this.vendor,
+  });
+}
+
 class GetFilteredLocations extends MapLocationsEvent {
   const GetFilteredLocations();
 }

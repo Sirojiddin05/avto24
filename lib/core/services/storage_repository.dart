@@ -45,6 +45,11 @@ class StorageRepository {
     return _preferences!.getDouble(key) ?? defValue;
   }
 
+  static int getInt(String key, {int defValue = 0}) {
+    if (_preferences == null) return defValue;
+    return _preferences!.getInt(key) ?? defValue;
+  }
+
   static List<String> getList(String key, {List<String> defValue = const []}) {
     if (_preferences == null) return List.empty(growable: true);
     return _preferences!.getStringList(key) ?? List.empty(growable: true);
@@ -55,7 +60,17 @@ class StorageRepository {
     return _preferences!.setDouble(key, value);
   }
 
+  static Future<bool>? putInt(String key, int value) {
+    if (_preferences == null) return null;
+    return _preferences!.setInt(key, value);
+  }
+
   static Future<bool>? deleteDouble(String key) {
+    if (_preferences == null) return null;
+    return _preferences!.remove(key);
+  }
+
+  static Future<bool>? deleteInt(String key) {
     if (_preferences == null) return null;
     return _preferences!.remove(key);
   }

@@ -6,6 +6,7 @@ import 'package:i_watt_app/features/common/data/models/id_name_model.dart';
 
 abstract class VendorsDatasource {
   Future<GenericPagination<IdNameModel>> getVendors({String next, String searchPattern});
+  Future<IdNameModel> getVendorSingle({required int id});
 }
 
 class VendorsDataSourceImpl extends VendorsDatasource {
@@ -23,6 +24,32 @@ class VendorsDataSourceImpl extends VendorsDatasource {
       final response = await _dio.get(baseUrl, queryParameters: params);
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(
+        errorMessage: message,
+        type: type,
+      );
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<IdNameModel> getVendorSingle({required int id}) async {
+    try {
+      final response = await _dio.get('chargers/VendorDetail/$id/');
+      if (response.statusCode! >= 200 && response.statusCode! < 300) {
+        return IdNameModel.fromJson(response.data);
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
@@ -20,12 +21,14 @@ part 'charge_locations_state.dart';
 class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsState> {
   final GetChargeLocationsUseCase getChargeLocationsUseCase;
   final SaveUnSaveStreamUseCase saveStreamUseCase;
+  final GetVendorSingleUseCase getVendorSingleUseCase;
 
   late final StreamSubscription<ChargeLocationEntity> chargeLocationSaveSubscription;
 
   ChargeLocationsBloc({
     required this.getChargeLocationsUseCase,
     required this.saveStreamUseCase,
+    required this.getVendorSingleUseCase,
   }) : super(const ChargeLocationsState()) {
     chargeLocationSaveSubscription = saveStreamUseCase.call(NoParams()).listen((location) {
       if (!isClosed) {
@@ -37,6 +40,7 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     on<SetSearchPatternEvent>(_setSearchPattern);
     on<SetFilterEvent>(_setFilter);
     on<SetFavouriteEvent>(_setFavouriteEvent);
+    on<SetSingleVendorEvent>(_setVendorEvent);
     on<ChangeSavedStateOfLocation>(_setSavedState, transformer: droppable());
   }
 
@@ -137,5 +141,15 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     }
   }
 
-  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) => (events, mapper) => events.debounceTime(duration).flatMap(mapper);
+  void _setVendorEvent(SetSingleVendorEvent event, Emitter<ChargeLocationsState> emit) async {
+    emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
+    final vendor = await getVendorSingleUseCase.call(event.vendor);
+    if (vendor.isRight) {
+      emit(state.copyWith(selectedVendors: [vendor.right]));
+    }
+    add(const GetChargeLocationsEvent());
+  }
+
+  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) =>
+      (events, mapper) => events.debounceTime(duration).flatMap(mapper);
 }

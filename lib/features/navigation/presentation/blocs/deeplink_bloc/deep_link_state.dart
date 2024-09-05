@@ -8,7 +8,8 @@ abstract class DeepLinkState {
 class DeepLinkInitial extends DeepLinkState {}
 
 class ChargeLocationScanned extends DeepLinkState {
-  const ChargeLocationScanned(this.locationId);
+  const ChargeLocationScanned(this.locationId, this.vendorId);
 
   final int locationId;
+  final int vendorId;
 }

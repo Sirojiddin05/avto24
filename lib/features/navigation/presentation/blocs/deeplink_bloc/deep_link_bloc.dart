@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 
 part 'deep_link_event.dart';
 part 'deep_link_state.dart';
@@ -16,16 +18,24 @@ class DeepLinkBloc extends Bloc<DeepLinkEvent, DeepLinkState> {
   Sink<String> get stateSink => _stateController.sink;
 
   DeepLinkBloc() : super(DeepLinkInitial()) {
+    StorageRepository.deleteInt(StorageKeys.vendorScanned);
+    StorageRepository.deleteInt(StorageKeys.locationScanned);
     startUri().then(_onRedirected);
     dlStream.receiveBroadcastStream().listen((d) => _onRedirected(d));
-    on<DeepLinkChanged>((event, emit) {
-      emit(DeepLinkInitial());
+    on<DeepLinkChanged>((event, emit) async {
       final uri = event.uri;
-      if (uri.contains(AppConstants.shareUrl)) {
-        final parsedSlug = uri.replaceAll('${AppConstants.shareUrl}location/', '');
-        final locationId = int.tryParse(parsedSlug) ?? 0;
-        emit(ChargeLocationScanned(locationId));
+      if (!uri.contains(AppConstants.shareUrl)) {
+        return;
       }
+      final parsedSlug = uri.replaceAll('${AppConstants.shareUrl}vendor/', '').replaceAll('/location', '');
+      final ids = parsedSlug.split('/');
+      final vendorId = int.tryParse(ids.first) ?? 0;
+      if (vendorId == 0) return;
+      final locationId = int.tryParse(ids[1]) ?? 0;
+      if (locationId == 0) return;
+      await StorageRepository.putInt(StorageKeys.vendorScanned, vendorId);
+      await StorageRepository.putInt(StorageKeys.locationScanned, locationId);
+      emit(ChargeLocationScanned(locationId, vendorId));
     });
   }
 

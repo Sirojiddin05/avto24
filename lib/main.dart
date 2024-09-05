@@ -45,6 +45,7 @@ import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart
 import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_power_groups_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_search_history.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendors_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/meter_value_stream_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/notification_on_off.dart';
@@ -136,6 +137,7 @@ class App extends StatelessWidget {
             GetUpdatedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetDeletedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             DeleteLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
             context,
           ),
         ),

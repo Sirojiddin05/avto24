@@ -64,7 +64,7 @@ class ActionSheet extends StatelessWidget {
                   onTap: () async {
                     Navigator.pop(context);
                     await Share.share(
-                        '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}location/${location.id}');
+                        '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}vendor/${location.vendor.id}/location/${location.id}');
                   },
                   color: AppColors.sun.withOpacity(0.18),
                   rippleColor: AppColors.sun.withAlpha(30),
@@ -76,7 +76,6 @@ class ActionSheet extends StatelessWidget {
                   child: WButton(
                     onTap: () async {
                       final maps = await MapLauncher.installedMaps;
-                      print('maps $maps');
                       final destinationLat = location.latitude;
                       final destinationLong = location.longitude;
                       Navigator.pop(context);

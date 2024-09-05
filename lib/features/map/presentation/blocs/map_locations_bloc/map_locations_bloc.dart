@@ -13,6 +13,7 @@ import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
@@ -36,6 +37,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   final GetUpdatedLocationsUseCase getUpdatedLocationsUseCase;
   final GetDeletedLocationsUseCase getDeletedLocationsUseCase;
   final DeleteLocationsUseCase deleteLocationsUseCase;
+  final GetVendorSingleUseCase getVendorSingleUseCase;
   final BuildContext context;
 
   MapLocationsBloc(
@@ -46,6 +48,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     this.getUpdatedLocationsUseCase,
     this.getDeletedLocationsUseCase,
     this.deleteLocationsUseCase,
+    this.getVendorSingleUseCase,
     this.context,
   ) : super(const MapLocationsState()) {
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
@@ -53,6 +56,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     on<SetVisibleRegionBounds>(_setVisibleRegionBounds);
     on<SetFilterForMapLocationsEvent>(_setFilterForMapLocations);
     on<GetFilteredLocations>(_getFilteredLocations);
+    on<SetVendorForMapLocationsEvent>(_setVendorForMapLocations);
     final areLocationsFetchedBefore = StorageRepository.getBool(StorageKeys.areLocationsFetched, defValue: false);
     if (!areLocationsFetchedBefore) {
       add(const GeAllLocationsFromRemoteEvent());
@@ -160,6 +164,18 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     }
   }
 
+  void _setVendorForMapLocations(SetVendorForMapLocationsEvent event, Emitter<MapLocationsState> emit) async {
+    emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
+    final result = await getVendorSingleUseCase.call(event.vendor);
+    if (result.isRight) {
+      print('_setVendorForMapLocations isRight ${result.right.id}');
+      emit(state.copyWith(
+        selectedVendors: [result.right],
+      ));
+    }
+    add(const GetFilteredLocations());
+  }
+
   void updateLocalSource() async {
     final createdLocationsResult = await saveCreatedLocations();
     if (createdLocationsResult) {
@@ -171,7 +187,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   Future<bool> saveCreatedLocations() async {
     final result = await getCreatedLocationsUseCase.call(NoParams());
     if (result.isRight) {
-      print('created locations: ${result.right.length}');
+      print('saveCreatedLocations');
       final locationList = [...result.right];
       for (int i = 0; i < locationList.length; i++) {
         final locationAppearance = await _getLocationAppearance(
@@ -213,6 +229,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
 
   Future<bool> _saveLocations(List<ChargeLocationEntity> locations) async {
     final result = await saveLocationListUseCase.call(locations);
+    print('_saveLocations');
     return result.isRight;
   }
 

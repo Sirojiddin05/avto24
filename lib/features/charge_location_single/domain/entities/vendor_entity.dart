@@ -3,6 +3,7 @@ import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class VendorEntity {
+  final int id;
   final String name;
   final String minimumBalance;
   final String email;
@@ -30,6 +31,7 @@ class VendorEntity {
     this.playMarketUrl = '',
     this.organizationName = '',
     this.appName = '',
+    this.id = -1,
   });
 }
 
