@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/push_notifications.dart';
@@ -240,12 +239,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               },
             ),
             BlocListener<DeepLinkBloc, DeepLinkState>(
-              listenWhen: (o, n) {
-                if (o is ChargeLocationScanned && n is ChargeLocationScanned) {
-                  return o.locationId != n.locationId;
-                }
-                return true;
-              },
+              // listenWhen: (o, n) {
+              //   if (o is ChargeLocationScanned && n is ChargeLocationScanned) {
+              //     return o.locationId != n.locationId;
+              //   }
+              //   return true;
+              // },
               listener: (context, state) {
                 if (state is ChargeLocationScanned) {
                   final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
