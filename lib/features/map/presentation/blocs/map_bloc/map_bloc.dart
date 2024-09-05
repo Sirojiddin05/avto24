@@ -228,24 +228,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         mapController.style.addStyleSource("earthquakes", jsonEncode(clusterSource));
       }
     });
-    mapController.style.styleLayerExists("image-layer").then((value) async {
-      if (!value) {
-        final imageLayer = {
-          "id": "image-layer",
-          "type": "symbol",
-          "source": "earthquakes",
-          "filter": [
-            "!",
-            ["has", "point_count"]
-          ],
-          "layout": {
-            "icon-image": ["get", "image_id"],
-            "icon-size": 1.0, // Adjust based on image size
-          }
-        };
-        mapController.style.addStyleLayer(jsonEncode(imageLayer), null);
-      }
-    });
     mapController.style.styleLayerExists("clusters").then((value) async {
       if (!value) {
         final clusterLayer = {
@@ -281,6 +263,24 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
         var unclusteredLayer = await rootBundle.loadString('assets/cluster/unclustered_point_layer.json');
         mapController.style.addStyleLayer(unclusteredLayer, null);
+      }
+    });
+    mapController.style.styleLayerExists("image-layer").then((value) async {
+      if (!value) {
+        final imageLayer = {
+          "id": "image-layer",
+          "type": "symbol",
+          "source": "earthquakes",
+          "filter": [
+            "!",
+            ["has", "point_count"]
+          ],
+          "layout": {
+            "icon-image": ["get", "image_id"],
+            "icon-size": 1.0, // Adjust based on image size
+          }
+        };
+        mapController.style.addStyleLayer(jsonEncode(imageLayer), null);
       }
     });
   }
