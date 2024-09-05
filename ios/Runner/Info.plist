@@ -74,7 +74,7 @@
 				<string>https</string>
 			</array>
 			<key>CFBundleURLName</key>
-			<string>xn--ls8h.i-watt.uz</string>
+			<string>app.i-watt.uz</string>
 		</dict>
 	</array>
 	<key>UIBackgroundModes</key>

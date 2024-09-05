@@ -40,6 +40,7 @@ class DeepLinkBloc extends Bloc<DeepLinkEvent, DeepLinkState> {
   }
 
   void _onRedirected(String uri) {
+    print('Redirected to: $uri');
     add(DeepLinkChanged(uri: uri));
     stateSink.add(uri);
   }

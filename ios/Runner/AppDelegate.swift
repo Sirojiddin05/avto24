@@ -15,8 +15,8 @@ import GoogleMaps
   ) -> Bool {
     GMSServices.provideAPIKey("AIzaSyDZzH71kY2Ap4o4_bvPa4JyBbYWp0pj8F0")
     let controller = window.rootViewController as! FlutterViewController
-    methodChannel = FlutterMethodChannel(name: "https://xn--ls8h.i-watt.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
-    eventChannel = FlutterEventChannel(name: "https://xn--ls8h.i-watt.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
+    methodChannel = FlutterMethodChannel(name: "https://app.i-watt.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
+    eventChannel = FlutterEventChannel(name: "https://app.i-watt.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
     methodChannel?.setMethodCallHandler({ (call: FlutterMethodCall, result: FlutterResult) in
       guard call.method == "deeplink" else {
         result(FlutterMethodNotImplemented)

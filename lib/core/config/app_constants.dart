@@ -6,7 +6,7 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class AppConstants {
   static const String baseUrl = 'https://xn--ls8h.i-watt.uz/api/v1/';
-  static const String shareUrl = 'https://xn--ls8h.i-watt.uz/AppRedirect/';
+  static const String shareUrl = 'https://app.i-watt.uz/AppRedirect/';
   static const Duration animationDuration = Duration(milliseconds: 150);
   static final List<NavBar> navBarSections = [
     const NavBar(title: LocaleKeys.map, id: 0, icon: AppIcons.lightning),
