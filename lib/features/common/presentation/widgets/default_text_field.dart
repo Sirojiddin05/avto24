@@ -161,6 +161,9 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
             ),
             onChanged: widget.onChanged,
             onSubmitted: widget.onSubmitted,
+            contextMenuBuilder: (ctx, state) {
+              return const SizedBox.shrink();
+            },
           ),
         ),
       ],

@@ -54,19 +54,28 @@ class SocketDataSourceImpl implements SocketDataSource {
           print('message data $messageData');
           if (messageType == SocketType.connector.name) {
             _connectorStatusStream.add(ConnectorStatusMessageModel.fromJson(messageData));
-          } else if (messageType == SocketType.command_result.name) {
+            return;
+          }
+          if (messageType == SocketType.command_result.name) {
             final commandResult = CommandResultMessageModel.fromJson(messageData);
             if (commandResult.commandType == 'REMOTE_START_TRANSACTION') {
               _startCommandResultStream.add(commandResult);
             } else if (commandResult.commandType == 'REMOTE_STOP_TRANSACTION') {
               _stopCommandResultStream.add(commandResult);
             }
-          } else if (messageType == SocketType.meter_values_data.name) {
+            return;
+          }
+          if (messageType == SocketType.meter_values_data.name) {
             _meterValueStream.add(MeterValueMessageModel.fromJson(messageData));
-          } else if (messageType == SocketType.parking_data.name) {
+            return;
+          }
+          if (messageType == SocketType.parking_data.name) {
             _parkingDataStream.add(ParkingDataMessageModel.fromJson(messageData));
-          } else if (messageType == SocketType.transaction_cheque.name) {
+            return;
+          }
+          if (messageType == SocketType.transaction_cheque.name) {
             _transactionChequeStream.add(TransactionMessageModel.fromJson(messageData));
+            return;
           }
         },
         onError: (error) {

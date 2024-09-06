@@ -5,7 +5,7 @@ import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
-class WPinCodeTextField extends StatelessWidget {
+class WPinCodeTextField extends StatefulWidget {
   final bool hasError;
   final TextEditingController pinCodeController;
   final FocusNode focusNode;
@@ -19,13 +19,35 @@ class WPinCodeTextField extends StatelessWidget {
   });
 
   @override
+  State<WPinCodeTextField> createState() => _WPinCodeTextFieldState();
+}
+
+class _WPinCodeTextFieldState extends State<WPinCodeTextField> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) async {
+    if (state == AppLifecycleState.resumed) {
+      final text = await Clipboard.getData(Clipboard.kTextPlain);
+      final cleanedText = text?.text?.replaceAll(RegExp(r'\D'), '');
+      widget.pinCodeController.text = '';
+      widget.pinCodeController.text = cleanedText ?? '';
+    }
+    super.didChangeAppLifecycleState(state);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PinCodeTextField(
       length: 6,
       appContext: context,
-      onChanged: onChanged,
-      controller: pinCodeController,
-      focusNode: focusNode,
+      onChanged: widget.onChanged,
+      controller: widget.pinCodeController,
+      focusNode: widget.focusNode,
       showCursor: true,
       cursorWidth: 1,
       cursorColor: context.colorScheme.primary,
@@ -45,9 +67,9 @@ class WPinCodeTextField extends StatelessWidget {
         disabledColor: AppColors.geyser.withOpacity(0.4),
         inactiveFillColor: context.colorScheme.surface,
         activeFillColor: context.colorScheme.surface,
-        activeColor: hasError ? context.colorScheme.error : AppColors.geyser.withOpacity(0.4),
+        activeColor: widget.hasError ? context.colorScheme.error : AppColors.geyser.withOpacity(0.4),
         inactiveColor: AppColors.geyser.withOpacity(0.4),
-        selectedColor: hasError ? context.colorScheme.error : context.colorScheme.primary,
+        selectedColor: widget.hasError ? context.colorScheme.error : context.colorScheme.primary,
         shape: PinCodeFieldShape.box,
         borderRadius: BorderRadius.circular(8),
         selectedFillColor: context.colorScheme.surface,
@@ -56,6 +78,14 @@ class WPinCodeTextField extends StatelessWidget {
         errorBorderColor: context.colorScheme.error,
       ),
       autoDismissKeyboard: false,
+      dialogConfig: DialogConfig(platform: PinCodePlatform.iOS),
+      beforeTextPaste: (text) => false,
     );
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 }
