@@ -106,11 +106,13 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
                         BlocBuilder<AddCarBloc, AddCarState>(
                           buildWhen: (o, n) => o.temporaryConnectorTypes != n.temporaryConnectorTypes,
                           builder: (context, state) {
-                            return ConnectorTypesList(
-                              defaultSelectedTypes: state.temporaryConnectorTypes,
-                              onChanged: (list) {
-                                addCarBloc.add(SetTemporaryConnectorTypes(list));
-                              },
+                            return SingleChildScrollView(
+                              child: ConnectorTypesList(
+                                defaultSelectedTypes: state.temporaryConnectorTypes,
+                                onChanged: (list) {
+                                  addCarBloc.add(SetTemporaryConnectorTypes(list));
+                                },
+                              ),
                             );
                           },
                         ),

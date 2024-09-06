@@ -58,9 +58,9 @@ class SocketDataSourceImpl implements SocketDataSource {
           }
           if (messageType == SocketType.command_result.name) {
             final commandResult = CommandResultMessageModel.fromJson(messageData);
-            if (commandResult.commandType == 'REMOTE_START_TRANSACTION') {
+            if (commandResult.commandType == CommandResultType.REMOTE_START_TRANSACTION.name) {
               _startCommandResultStream.add(commandResult);
-            } else if (commandResult.commandType == 'REMOTE_STOP_TRANSACTION') {
+            } else if (commandResult.commandType == CommandResultType.REMOTE_STOP_TRANSACTION.name) {
               _stopCommandResultStream.add(commandResult);
             }
             return;

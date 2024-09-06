@@ -127,6 +127,7 @@ abstract class LightTheme {
             deepFirToWhite: AppColors.deepFir,
             geyserToZirconO2: AppColors.geyser,
             whiteToCyprus: AppColors.white,
+            ghostToblackPearl: AppColors.ghost,
           ),
           ThemedIcons(
             splashLogo: AppIcons.splashLogoLight,

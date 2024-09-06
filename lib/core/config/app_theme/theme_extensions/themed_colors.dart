@@ -16,6 +16,7 @@ class ThemedColors extends ThemeExtension<ThemedColors> {
   final Color geyserToZirconO2;
   final Color cyprusToBlueBayoux;
   final Color whiteToCyprus;
+  final Color ghostToblackPearl;
 
   ThemedColors({
     required this.lillyWhiteToTaxBreak,
@@ -33,6 +34,7 @@ class ThemedColors extends ThemeExtension<ThemedColors> {
     required this.geyserToZirconO2,
     required this.cyprusToBlueBayoux,
     required this.whiteToCyprus,
+    required this.ghostToblackPearl,
   });
 
   @override
@@ -53,6 +55,7 @@ class ThemedColors extends ThemeExtension<ThemedColors> {
       geyserToZirconO2: geyserToZirconO2,
       cyprusToBlueBayoux: cyprusToBlueBayoux,
       whiteToCyprus: whiteToCyprus,
+      ghostToblackPearl: ghostToblackPearl,
     );
   }
 
@@ -77,6 +80,7 @@ class ThemedColors extends ThemeExtension<ThemedColors> {
       deepFirToWhite: Color.lerp(deepFirToWhite, other.deepFirToWhite, t) ?? deepFirToWhite,
       geyserToZirconO2: Color.lerp(geyserToZirconO2, other.geyserToZirconO2, t) ?? geyserToZirconO2,
       whiteToCyprus: Color.lerp(whiteToCyprus, other.whiteToCyprus, t) ?? whiteToCyprus,
+      ghostToblackPearl: Color.lerp(ghostToblackPearl, other.ghostToblackPearl, t) ?? ghostToblackPearl,
     );
   }
 }

@@ -123,6 +123,7 @@ abstract class DarkTheme {
             deepFirToWhite: AppColors.white,
             geyserToZirconO2: AppColors.zircon.withOpacity(.2),
             whiteToCyprus: AppColors.cyprus,
+            ghostToblackPearl: AppColors.blackPearl,
           ),
           ThemedIcons(
             splashLogo: AppIcons.splashLogoDark,
