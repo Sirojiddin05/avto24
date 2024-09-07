@@ -25,12 +25,9 @@ class NavBarItem extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           SvgPicture.asset(
-            navBar.icon,
+            currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
             height: 24,
             width: 24,
-            color: currentIndex == navBar.id
-                ? context.theme.bottomNavigationBarTheme.selectedItemColor
-                : context.theme.bottomNavigationBarTheme.unselectedItemColor,
           ),
           const SizedBox(height: 3),
           Text(

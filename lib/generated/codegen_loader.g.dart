@@ -400,7 +400,8 @@ class CodegenLoader extends AssetLoader{
   "not_integrated_hint_text": "你可以在 {} 应用中为这辆电动车充电。",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "最接近的"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -788,7 +789,8 @@ static const Map<String,dynamic> kk = {
   "not_integrated_hint_text": "Көлікті осы станцияда {} қолданбасында зарядтауға болады",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Ең жақын"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1176,7 +1178,8 @@ static const Map<String,dynamic> ms = {
   "not_integrated_hint_text": "Anda boleh mengecas kereta elektrik di stesen ini dalam aplikasi {}.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Terhampir"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1564,7 +1567,8 @@ static const Map<String,dynamic> ru = {
   "not_integrated_hint_text": "Зарядить электромобиль на этой станции можно в приложении {}.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Ближайшие"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -1952,7 +1956,8 @@ static const Map<String,dynamic> uk = {
   "not_integrated_hint_text": "На цій станції ви можете зарядити свій автомобіль через додаток {}",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Найближчий"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2340,7 +2345,8 @@ static const Map<String,dynamic> ky = {
   "not_integrated_hint_text": "Унааңызды бул станцияда {} колдонмосунан кубаттасаңыз болот",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Эң жакыны"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2728,7 +2734,8 @@ static const Map<String,dynamic> ta = {
   "not_integrated_hint_text": "Шумо метавонед мошини электрикиро дар ин истгоҳ дар барномаи TOKBOR пур кунед.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Наздиктарин"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3116,7 +3123,8 @@ static const Map<String,dynamic> en = {
   "not_integrated_hint_text": "You can charge an electric car at this station in the {} app.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Nearest"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3504,7 +3512,8 @@ static const Map<String,dynamic> ka = {
   "not_integrated_hint_text": "Bul shaqapshada avtomobilińizdi {} qosımshasında quwatlashingiz múmkin.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Jaqın"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -3892,7 +3901,8 @@ static const Map<String,dynamic> am = {
   "not_integrated_hint_text": "يمكنك شحن سيارة كهربائية في هذه المحطة في تطبيق {}.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "الأقرب"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4280,7 +4290,8 @@ static const Map<String,dynamic> ro = {
   "not_integrated_hint_text": "Ушбу шохобчада автомобилингизни {} иловасида қувватлашингиз мумкин",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Энг яқин"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4668,7 +4679,8 @@ static const Map<String,dynamic> uz = {
   "not_integrated_hint_text": "Ushbu shoxobchada avtomobilingizni {} ilovasida quvvatlashingiz mumkin",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Eng yaqin"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

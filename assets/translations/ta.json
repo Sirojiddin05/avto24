@@ -384,6 +384,7 @@
   "not_integrated_hint_text": "Шумо метавонед мошини электрикиро дар ин истгоҳ дар барномаи TOKBOR пур кунед.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again" : "Получить код снова",
-  "receive_code_again_after": "Получить код снова через:"
+  "receive_code_again_after": "Получить код снова через:",
+  "nearest": "Наздиктарин"
 
 }

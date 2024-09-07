@@ -3,9 +3,12 @@ class AppIcons {
   static const popFailure = 'assets/icons/ic_pop_failure.svg';
   static const close = 'assets/icons/ic_close.svg';
   static const lightning = 'assets/icons/ic_lightning.svg';
+  static const selectedLightning = 'assets/icons/ic_selected_lightning.svg';
   static const plug = 'assets/icons/ic_plug.svg';
   static const batteryBackground = 'assets/icons/ic_battery_back.svg';
+  static const selectedBatteryBack = 'assets/icons/ic_selected_battery_back.svg';
   static const user = 'assets/icons/ic_user.svg';
+  static const selectedUser = 'assets/icons/ic_selected_user.svg';
   static const noInternet = 'assets/icons/ic_no_internet.svg';
   static const splashLogoLight = 'assets/icons/ic_splash_logo.png';
   static const splashLogoDark = 'assets/icons/ic_splash_logo_dark.png';
@@ -154,4 +157,6 @@ class AppIcons {
   static const qrScreenXMark = 'assets/icons/ic_qr_screen_xmark.svg';
   static const telegramWhite = 'assets/icons/ic_telegram.svg';
   static const commetaID = 'assets/icons/ic_commeta_id.svg';
+  static const nearest = 'assets/icons/ic_nearest.svg';
+  static const selectedNearest = 'assets/icons/ic_selected_nearest.svg';
 }

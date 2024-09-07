@@ -365,5 +365,6 @@ abstract class  LocaleKeys {
   static const input_code_from_telegram = 'input_code_from_telegram';
   static const receive_code_again = 'receive_code_again';
   static const receive_code_again_after = 'receive_code_again_after';
+  static const nearest = 'nearest';
 
 }

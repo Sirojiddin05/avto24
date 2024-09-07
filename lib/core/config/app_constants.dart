@@ -9,10 +9,30 @@ class AppConstants {
   static const String shareUrl = 'https://app.i-watt.uz/AppRedirect/';
   static const Duration animationDuration = Duration(milliseconds: 150);
   static final List<NavBar> navBarSections = [
-    const NavBar(title: LocaleKeys.map, id: 0, icon: AppIcons.lightning),
-    const NavBar(title: LocaleKeys.stations, id: 1, icon: AppIcons.plug),
-    const NavBar(title: LocaleKeys.charging_processes_plural_nominative, id: 2, icon: AppIcons.batteryBackground),
-    const NavBar(title: LocaleKeys.profile, id: 3, icon: AppIcons.user),
+    const NavBar(
+      title: LocaleKeys.map,
+      id: 0,
+      selectedIcon: AppIcons.selectedLightning,
+      unSelectedIcon: AppIcons.lightning,
+    ),
+    const NavBar(
+      title: LocaleKeys.nearest,
+      id: 1,
+      selectedIcon: AppIcons.selectedNearest,
+      unSelectedIcon: AppIcons.nearest,
+    ),
+    const NavBar(
+      title: LocaleKeys.charging_processes_plural_nominative,
+      id: 2,
+      selectedIcon: AppIcons.selectedBatteryBack,
+      unSelectedIcon: AppIcons.batteryBackground,
+    ),
+    const NavBar(
+      title: LocaleKeys.profile,
+      id: 3,
+      selectedIcon: AppIcons.selectedUser,
+      unSelectedIcon: AppIcons.user,
+    ),
   ];
   static final regionRegexes = [
     RegExp("^[0-9]{2}"), //01M123MM //white  =>0
