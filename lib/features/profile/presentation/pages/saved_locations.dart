@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,6 +21,7 @@ import 'package:i_watt_app/features/list/presentation/widgets/charge_location_ca
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:vibration/vibration.dart';
 
 class SavedLocations extends StatefulWidget {
   const SavedLocations({super.key});
@@ -67,6 +70,11 @@ class _SavedLocationsState extends State<SavedLocations> {
                     return RefreshIndicator.adaptive(
                       backgroundColor: context.colorScheme.primaryContainer,
                       onRefresh: () async {
+                        if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                          Vibration.vibrate(amplitude: 32, duration: 40);
+                        } else if (Platform.isIOS) {
+                          HapticFeedback.lightImpact();
+                        }
                         context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
                       },
                       child: SingleChildScrollView(
@@ -88,6 +96,11 @@ class _SavedLocationsState extends State<SavedLocations> {
                   return RefreshIndicator.adaptive(
                     backgroundColor: context.colorScheme.primaryContainer,
                     onRefresh: () async {
+                      if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                        Vibration.vibrate(amplitude: 32, duration: 40);
+                      } else if (Platform.isIOS) {
+                        HapticFeedback.lightImpact();
+                      }
                       context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
                     },
                     child: Paginator(

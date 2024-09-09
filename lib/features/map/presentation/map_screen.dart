@@ -93,27 +93,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 builder: (context, mapState) {
                   return BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
                     builder: (BuildContext context, ThemeSwitcherState themeState) {
-                      // return GoogleMap(
-                      //   initialCameraPosition: CameraPosition(
-                      //     target: LatLng(
-                      //       StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
-                      //       StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
-                      //     ),
-                      //     zoom: 16,
-                      //   ),
-                      //   onMapCreated: _onMapCreated,
-                      //   markers: _getMapObjects(mapState),
-                      //   onCameraMove: _onCameraMoved,
-                      //   onCameraIdle: _onCameraIdle,
-                      //   style: getMapStyle(themeState, mapState),
-                      //   compassEnabled: false,
-                      //   zoomControlsEnabled: false,
-                      // );
                       return MapWidget(
                         key: const ValueKey("mapWidget"),
                         onMapCreated: _onMapCreated,
                         onScrollListener: (MapContentGestureContext ctx) {},
-                        onCameraChangeListener: (CameraChangedEventData data) {},
+                        onCameraChangeListener: (CameraChangedEventData data) {
+                          // mapLocationsBloc.add(SetVisibleRegionBounds(bounds: ));
+                        },
+                        textureView: false,
                       );
                     },
                   );
@@ -167,20 +154,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void _onCameraMoved(CameraPosition position) {
     cameraPosition = position;
     mapBloc.add(CameraMovedEvent(cameraPosition: position));
-  }
-
-  void _onCameraIdle() async {
-    // final visibleRegion = await mapController.getVisibleRegion();
-    // mapLocationsBloc.add(SetVisibleRegionBounds(bounds: visibleRegion));
-  }
-
-  Set<Marker> _getMapObjects(MapState state) {
-    final Set<Marker> mapObjects = {};
-    if (state.userLocationObject != null) {
-      mapObjects.add(state.userLocationObject!);
-    }
-    mapObjects.addAll(state.presentedMapObjects);
-    return mapObjects;
   }
 
   @override

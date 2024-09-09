@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
@@ -15,6 +18,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/notifications_lo
 import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:vibration/vibration.dart';
 
 class NotificationsPage extends StatefulWidget {
   const NotificationsPage({super.key});
@@ -70,8 +74,12 @@ class _NotificationsPageState extends State<NotificationsPage> {
       body: RefreshIndicator.adaptive(
         backgroundColor: context.colorScheme.primaryContainer,
         onRefresh: () async {
+          if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+            Vibration.vibrate(amplitude: 32, duration: 40);
+          } else if (Platform.isIOS) {
+            HapticFeedback.lightImpact();
+          }
           bloc.add(GetNotifications());
-          return Future.value();
         },
         child: BlocBuilder<NotificationBloc, NotificationState>(builder: (ctx, state) {
           if (state.getNotificationsStatus.isInProgress) {

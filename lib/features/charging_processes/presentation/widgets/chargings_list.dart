@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
@@ -10,6 +13,7 @@ import 'package:i_watt_app/features/charging_processes/presentation/widgets/sing
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:vibration/vibration.dart';
 
 class ChargingProcessList extends StatelessWidget {
   const ChargingProcessList({super.key});
@@ -27,6 +31,11 @@ class ChargingProcessList extends StatelessWidget {
             return RefreshIndicator.adaptive(
               backgroundColor: context.colorScheme.primaryContainer,
               onRefresh: () async {
+                if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                  Vibration.vibrate(amplitude: 32, duration: 40);
+                } else if (Platform.isIOS) {
+                  HapticFeedback.lightImpact();
+                }
                 context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
               },
               child: SingleChildScrollView(

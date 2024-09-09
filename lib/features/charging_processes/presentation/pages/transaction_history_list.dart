@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +20,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:vibration/vibration.dart';
 
 class TransactionHistoryList extends StatelessWidget {
   const TransactionHistoryList({super.key});
@@ -42,7 +45,11 @@ class TransactionHistoryList extends StatelessWidget {
           return RefreshIndicator.adaptive(
             backgroundColor: context.colorScheme.primaryContainer,
             onRefresh: () async {
-              await Future.delayed(const Duration(milliseconds: 200));
+              if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                Vibration.vibrate(amplitude: 32, duration: 40);
+              } else if (Platform.isIOS) {
+                HapticFeedback.lightImpact();
+              }
               context.read<TransactionHistoryBloc>().add(GetTransactionHistoryEvent());
             },
             child: Paginator(

@@ -32,51 +32,10 @@ part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
   late final MapboxMap mapController;
-  late final ClusterManager clusterManager;
   late final BuildContext context;
   List<MyClusterItem> clusterItems = [];
 
   MapBloc() : super(const MapState()) {
-    clusterManager = ClusterManager<MyClusterItem>(
-      clusterItems,
-      (Set<Marker> markers) => add(SetMarkersEvent(markers: markers)),
-      clusterAlgorithm: ClusterAlgorithm.MAX_DIST,
-      stopClusteringZoom: 18,
-      maxDistParams: MaxDistParams(6),
-      markerBuilder: (cluster) async {
-        late final Uint8List appearance;
-        if (cluster.isMultiple) {
-          appearance = await _getClusterAppearance(
-            placeCount: cluster.items.length,
-            withLuminosity: false,
-          );
-          return Marker(
-            markerId: MarkerId('cluster_${cluster.getId()}'),
-            position: cluster.location,
-            icon: BitmapDescriptor.fromBytes(appearance),
-            onTap: () async {
-              final point = _getAveragePointOfClusterPlacemarks(cluster.items.toList());
-              final distance = _getDistanceBetweenClusterPlacemarks(cluster.items.toList());
-              final zoom = _determineZoomLevel(distance).toDouble();
-              // mapController.animateCamera(CameraUpdate.newLatLngZoom(point, zoom));
-            },
-          );
-        } else {
-          return Marker(
-            markerId: MarkerId('location_${cluster.items.first.locationEntity.id}'),
-            position: cluster.location,
-            icon: BitmapDescriptor.fromBytes(base64Decode(cluster.items.first.locationEntity.locationAppearance)),
-            onTap: () async {
-              _moveMapCamera(cluster.location.latitude, cluster.location.longitude, 18);
-              add(const SetLocationSingleOpened(isOpened: true));
-              await showLocationSingle(context, cluster.items.first.locationEntity);
-              add(const SetLocationSingleOpened(isOpened: false));
-              // event.onLocationTap(location);
-            },
-          );
-        }
-      },
-    );
     on<RequestLocationAccess>(_requestLocationAccess);
     on<CheckIfSettingsTriggered>(_checkIfSettingsTriggered);
     on<SetLocationAccessStateEvent>(_setLocationAccessState);
@@ -95,6 +54,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
+    mapController.compass.updateSettings(CompassSettings(enabled: false));
+    mapController.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
+    mapController.logo.updateSettings(LogoSettings(enabled: false));
+    // mapController.addListener();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
     if (lastLat != -1 && lastLong != -1) _moveMapCamera(lastLat, lastLong, 16);
@@ -175,116 +138,34 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     emit(state.copyWith(locationSingleOpened: event.isOpened));
   }
 
+  PointAnnotationManager? pointAnnotationManager;
+
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
     print('event.locations.length: ${event.locations.length}');
-    Map<String, dynamic> clusterSource = {
-      "type": "geojson",
-      "cluster": true,
-      "clusterMaxZoom": 14,
-      "clusterRadius": 50,
-      "data": {
-        "type": "FeatureCollection",
-        "crs": {
-          "type": "name",
-          "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}
-        },
-      },
-    };
     final List<Map<String, dynamic>> features = [];
-    try {
-      for (var i = 0; i < event.locations.length; i++) {
-        final image = base64Decode(event.locations[i].locationAppearance);
-        final ByteData bytes = await rootBundle.load('assets/cluster/cluster.png');
-        final Uint8List list = bytes.buffer.asUint8List();
-        mapController.style.addStyleImage(
-          'image_${event.locations[i].id}',
-          1,
-          MbxImage(width: 40, height: 40, data: list),
-          true,
-          [],
-          [],
-          null,
+    mapController.annotations.createPointAnnotationManager().then((value) async {
+      pointAnnotationManager = value;
+      var options = <PointAnnotationOptions>[];
+      for (int i = 0; i < event.locations.length; i++) {
+        final location = event.locations[i];
+        final Uint8List list = base64Decode(location.locationAppearance);
+        final lat = double.tryParse(location.latitude) ?? 0;
+        final long = double.tryParse(location.longitude) ?? 0;
+        options.add(
+          PointAnnotationOptions(
+            geometry: Point(
+              coordinates: Position(
+                long,
+                lat,
+              ),
+            ),
+            image: list,
+            iconAnchor: IconAnchor.BOTTOM,
+          ),
         );
-        final lng = double.tryParse(event.locations[i].longitude) ?? 0;
-        final lat = double.tryParse(event.locations[i].latitude) ?? 0;
-        final feature = {
-          "type": "Feature",
-          "properties": {
-            "id": event.locations[i].id,
-            "mag": 2.3,
-            "time": 1507425650893,
-            "felt": null,
-            "tsunami": 0,
-            "image_id": 'image_${event.locations[i].id}',
-          },
-          "geometry": {
-            "type": "Point",
-            "coordinates": [lng, lat]
-          },
-        };
-        features.add(feature);
       }
-      clusterSource['data'].putIfAbsent('features', () => features);
-      mapController.style.styleSourceExists("earthquakes").then((value) async {
-        if (!value) {
-          mapController.style.addStyleSource("earthquakes", jsonEncode(clusterSource));
-        }
-      });
-      mapController.style.styleLayerExists("clusters").then((value) async {
-        if (!value) {
-          final clusterLayer = {
-            "id": "clusters",
-            "type": "circle",
-            "source": "earthquakes",
-            "filter": ["has", "point_count"],
-            "paint": {
-              "circle-color": [
-                "step",
-                ["get", "point_count"],
-                "#51bbd6",
-                100,
-                "#f1f075",
-                750,
-                "#f28cb1"
-              ],
-              "circle-radius": [
-                "step",
-                ["get", "point_count"],
-                20,
-                100,
-                30,
-                750,
-                40
-              ]
-            }
-          };
-          mapController.style.addStyleLayer(jsonEncode(clusterLayer), null);
-          var clusterCountLayer = await rootBundle.loadString('assets/cluster/cluster_count_layer.json');
-          mapController.style.addStyleLayer(clusterCountLayer, null);
-        }
-      });
-      mapController.style.styleLayerExists("image-layer").then((value) async {
-        if (!value) {
-          final imageLayer = {
-            "id": "image-layer",
-            "type": "symbol",
-            "source": "earthquakes",
-            "filter": [
-              "!",
-              ["has", "point_count"]
-            ],
-            "layout": {
-              "icon-image": ["get", "image_id"],
-              "icon-size": 1.0,
-              "icon-opacity": 1.0,
-            }
-          };
-          mapController.style.addStyleLayer(jsonEncode(imageLayer), null);
-        }
-      });
-    } catch (e) {
-      print('bytse: $e');
-    }
+      pointAnnotationManager?.createMulti(options);
+    });
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {
@@ -324,13 +205,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _cameraMoved(CameraMovedEvent event, Emitter<MapState> emit) async {
-    clusterManager.onCameraMove(event.cameraPosition);
     add(const ChangeLuminosityStateEvent(hasLuminosity: false));
   }
 
-  void _cameraIdled(CameraIdled event, Emitter<MapState> emit) async {
-    clusterManager.updateMap();
-  }
+  void _cameraIdled(CameraIdled event, Emitter<MapState> emit) async {}
 
   void _zoomIn(ZoomInEvent event, Emitter<MapState> emit) async {
     final cameraState = await mapController.getCameraState();
