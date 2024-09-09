@@ -3,7 +3,6 @@ import 'dart:math';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -192,97 +191,100 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       },
     };
     final List<Map<String, dynamic>> features = [];
-    for (var i = 0; i < event.locations.length; i++) {
-      final image = base64Decode(event.locations[i].locationAppearance);
-      mapController.style.addStyleImage(
-        'image_${event.locations[i].id}',
-        4,
-        MbxImage(width: 1, height: 1, data: image),
-        true,
-        [],
-        [],
-        ImageContent(left: 0, top: 0, right: 0, bottom: 0),
-      );
-      final lng = double.tryParse(event.locations[i].longitude) ?? 0;
-      final lat = double.tryParse(event.locations[i].latitude) ?? 0;
-      final feature = {
-        "type": "Feature",
-        "properties": {
-          "id": "ak16994521",
-          "mag": 2.3,
-          "time": 1507425650893,
-          "felt": null,
-          "tsunami": 0,
-          "image_id": 'image_${event.locations[i].id}',
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": [lng, lat]
-        },
-      };
-      features.add(feature);
-    }
-    clusterSource['data'].putIfAbsent('features', () => features);
-    mapController.style.styleSourceExists("earthquakes").then((value) async {
-      if (!value) {
-        mapController.style.addStyleSource("earthquakes", jsonEncode(clusterSource));
+    try {
+      for (var i = 0; i < event.locations.length; i++) {
+        final image = base64Decode(event.locations[i].locationAppearance);
+        final ByteData bytes = await rootBundle.load('assets/cluster/cluster.png');
+        final Uint8List list = bytes.buffer.asUint8List();
+        mapController.style.addStyleImage(
+          'image_${event.locations[i].id}',
+          1,
+          MbxImage(width: 40, height: 40, data: list),
+          true,
+          [],
+          [],
+          null,
+        );
+        final lng = double.tryParse(event.locations[i].longitude) ?? 0;
+        final lat = double.tryParse(event.locations[i].latitude) ?? 0;
+        final feature = {
+          "type": "Feature",
+          "properties": {
+            "id": event.locations[i].id,
+            "mag": 2.3,
+            "time": 1507425650893,
+            "felt": null,
+            "tsunami": 0,
+            "image_id": 'image_${event.locations[i].id}',
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [lng, lat]
+          },
+        };
+        features.add(feature);
       }
-    });
-    mapController.style.styleLayerExists("clusters").then((value) async {
-      if (!value) {
-        final clusterLayer = {
-          "id": "clusters",
-          "type": "circle",
-          "source": "earthquakes",
-          "filter": ["has", "point_count"],
-          "paint": {
-            "circle-color": [
-              "step",
-              ["get", "point_count"],
-              "#51bbd6",
-              100,
-              "#f1f075",
-              750,
-              "#f28cb1"
+      clusterSource['data'].putIfAbsent('features', () => features);
+      mapController.style.styleSourceExists("earthquakes").then((value) async {
+        if (!value) {
+          mapController.style.addStyleSource("earthquakes", jsonEncode(clusterSource));
+        }
+      });
+      mapController.style.styleLayerExists("clusters").then((value) async {
+        if (!value) {
+          final clusterLayer = {
+            "id": "clusters",
+            "type": "circle",
+            "source": "earthquakes",
+            "filter": ["has", "point_count"],
+            "paint": {
+              "circle-color": [
+                "step",
+                ["get", "point_count"],
+                "#51bbd6",
+                100,
+                "#f1f075",
+                750,
+                "#f28cb1"
+              ],
+              "circle-radius": [
+                "step",
+                ["get", "point_count"],
+                20,
+                100,
+                30,
+                750,
+                40
+              ]
+            }
+          };
+          mapController.style.addStyleLayer(jsonEncode(clusterLayer), null);
+          var clusterCountLayer = await rootBundle.loadString('assets/cluster/cluster_count_layer.json');
+          mapController.style.addStyleLayer(clusterCountLayer, null);
+        }
+      });
+      mapController.style.styleLayerExists("image-layer").then((value) async {
+        if (!value) {
+          final imageLayer = {
+            "id": "image-layer",
+            "type": "symbol",
+            "source": "earthquakes",
+            "filter": [
+              "!",
+              ["has", "point_count"]
             ],
-            "circle-radius": [
-              "step",
-              ["get", "point_count"],
-              20,
-              100,
-              30,
-              750,
-              40
-            ]
-          }
-        };
-        mapController.style.addStyleLayer(jsonEncode(clusterLayer), null);
-
-        var clusterCountLayer = await rootBundle.loadString('assets/cluster/cluster_count_layer.json');
-        mapController.style.addStyleLayer(clusterCountLayer, null);
-
-        var unclusteredLayer = await rootBundle.loadString('assets/cluster/unclustered_point_layer.json');
-        mapController.style.addStyleLayer(unclusteredLayer, null);
-      }
-    });
-    mapController.style.styleLayerExists("image-layer").then((value) async {
-      if (!value) {
-        final imageLayer = {
-          "id": "image-layer",
-          "type": "symbol",
-          "source": "earthquakes",
-          "filter": [
-            "!",
-            ["has", "point_count"]
-          ],
-          "layout": {
-            "icon-image": ["get", "image_id"],
-            "icon-size": 1.0, // Adjust based on image size
-          }
-        };
-        mapController.style.addStyleLayer(jsonEncode(imageLayer), null);
-      }
-    });
+            "layout": {
+              "icon-image": ["get", "image_id"],
+              "icon-size": 1.0,
+              "icon-opacity": 1.0,
+            }
+          };
+          mapController.style.addStyleLayer(jsonEncode(imageLayer), null);
+        }
+      });
+    } catch (e) {
+      print('bytse: $e');
+    }
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {

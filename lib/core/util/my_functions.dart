@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -433,8 +432,7 @@ class MyFunctions {
   }
 
   static double getDistanceBetweenTwoPoints(LatLng firstPoint, LatLng secondPoint) {
-    final distance = Geolocator.distanceBetween(
-        firstPoint.latitude, firstPoint.longitude, secondPoint.latitude, secondPoint.longitude);
+    final distance = Geolocator.distanceBetween(firstPoint.latitude, firstPoint.longitude, secondPoint.latitude, secondPoint.longitude);
     return distance;
   }
 
@@ -483,8 +481,7 @@ class MyFunctions {
       canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
     }
     final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(
-        await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
+    canvas.drawImage(await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
 
     if (shouldAddText) {
       TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
@@ -551,6 +548,7 @@ class MyFunctions {
       ..flushLayout()
       ..flushCompositingBits()
       ..flushPaint();
+    // await Future.delayed(const Duration(milliseconds: 200));
     final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     return byteData?.buffer.asUint8List();
