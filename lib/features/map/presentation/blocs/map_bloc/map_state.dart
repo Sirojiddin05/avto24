@@ -6,7 +6,6 @@ class MapState extends Equatable {
     this.userCurrentLat = 0,
     this.userCurrentLong = 0,
     this.locationSettingsTriggered = false,
-    this.presentedMapObjects = const [],
     this.userLocationObject,
     this.locationAccessStatus = LocationPermissionStatus.permissionGranted,
     this.hasLuminosity = false,
@@ -16,7 +15,6 @@ class MapState extends Equatable {
 
   final FormzSubmissionStatus userLocationAccessingStatus;
   final LocationPermissionStatus locationAccessStatus;
-  final List<Marker> presentedMapObjects;
   final Marker? userLocationObject;
   final double userCurrentLat;
   final double userCurrentLong;
@@ -49,7 +47,6 @@ class MapState extends Equatable {
       userCurrentLong: userCurrentLong ?? this.userCurrentLong,
       locationSettingsTriggered: locationSettingsTriggered ?? this.locationSettingsTriggered,
       locationAccessStatus: locationAccessStatus ?? this.locationAccessStatus,
-      presentedMapObjects: presentedMapObjects ?? this.presentedMapObjects,
       userLocationObject: userLocationObject ?? this.userLocationObject,
       userLocationAccessingStatus: userLocationAccessingStatus ?? this.userLocationAccessingStatus,
       hasLuminosity: hasLuminosity ?? this.hasLuminosity,
@@ -62,7 +59,6 @@ class MapState extends Equatable {
   List<Object?> get props => [
         userLocationAccessingStatus,
         locationAccessStatus,
-        presentedMapObjects,
         userLocationObject,
         userCurrentLat,
         userCurrentLong,

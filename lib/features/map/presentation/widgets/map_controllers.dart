@@ -17,9 +17,9 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class MapControllers extends StatelessWidget {
-  final AnimationController headerSizeController;
+  final AnimationController sizeController;
 
-  const MapControllers({super.key, required this.headerSizeController});
+  const MapControllers({super.key, required this.sizeController});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class MapControllers extends StatelessWidget {
       child: SizeTransition(
         axis: Axis.horizontal,
         axisAlignment: -1,
-        sizeFactor: headerSizeController,
+        sizeFactor: sizeController,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [

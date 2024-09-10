@@ -15,6 +15,7 @@ import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dar
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -32,18 +33,17 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final MapBloc mapBloc;
   late final MapLocationsBloc mapLocationsBloc;
   late final MapboxMap mapController;
-  CameraPosition? cameraPosition;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
     );
     mapBloc = MapBloc();
     mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
-    WidgetsBinding.instance.addObserver(this);
     headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
     MapboxOptions.setAccessToken(
         'sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
@@ -74,61 +74,26 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     mapBloc.add(SetCarOnMapEvent(carOnMap: state.carOnMap));
                   },
                 ),
+                BlocListener<MapBloc, MapState>(
+                  listenWhen: (o, n) => o.locationSingleOpened != n.locationSingleOpened,
+                  listener: (context, state) {
+                    if (state.locationSingleOpened) {
+                      headerSizeController.reverse();
+                    } else {
+                      headerSizeController.forward();
+                    }
+                  },
+                )
               ],
-              child: BlocConsumer<MapBloc, MapState>(
-                listenWhen: (o, n) => o.locationSingleOpened != n.locationSingleOpened,
-                listener: (context, state) {
-                  if (state.locationSingleOpened) {
-                    headerSizeController.reverse();
-                  } else {
-                    headerSizeController.forward();
-                  }
-                },
-                buildWhen: (o, n) {
-                  final areChargeLocationsUpdated = o.presentedMapObjects != n.presentedMapObjects;
-                  final luminosityUpdated = o.hasLuminosity != n.hasLuminosity;
-                  final userLocationUpdated = o.userLocationObject != n.userLocationObject;
-                  return areChargeLocationsUpdated || userLocationUpdated || luminosityUpdated;
-                },
-                builder: (context, mapState) {
-                  return BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-                    builder: (BuildContext context, ThemeSwitcherState themeState) {
-                      return MapWidget(
-                        key: const ValueKey("mapWidget"),
-                        onMapCreated: _onMapCreated,
-                        onScrollListener: (MapContentGestureContext ctx) {},
-                        onCameraChangeListener: (CameraChangedEventData data) {
-                          // mapLocationsBloc.add(SetVisibleRegionBounds(bounds: ));
-                        },
-                        textureView: false,
-                      );
-                    },
-                  );
-                },
+              child: MapWidget(
+                key: const ValueKey("mapWidget"),
+                onMapCreated: _onMapCreated,
               ),
             ),
             const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
-            MapControllers(headerSizeController: headerSizeController),
-            Positioned(
-              bottom: context.padding.bottom,
-              right: 0,
-              left: 0,
-              child: BlocBuilder<MapLocationsBloc, MapLocationsState>(
-                builder: (context, state) {
-                  final drawingObjects =
-                      state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
-                  if (drawingObjects) {
-                    return const LinearProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation(AppColors.dodgerBlue),
-                      color: AppColors.white,
-                      minHeight: 2,
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
-              ),
-            ),
+            MapControllers(sizeController: headerSizeController),
+            const MapLocationsLoadingIndicator(),
           ],
         ),
       ),
@@ -149,11 +114,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();
-  }
-
-  void _onCameraMoved(CameraPosition position) {
-    cameraPosition = position;
-    mapBloc.add(CameraMovedEvent(cameraPosition: position));
   }
 
   @override

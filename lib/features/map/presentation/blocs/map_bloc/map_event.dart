@@ -87,18 +87,10 @@ class CameraMovedEvent extends MapEvent {
   final CameraPosition cameraPosition;
 }
 
-class CameraIdled extends MapEvent {}
-
 class SetMapStyleEvent extends MapEvent {
   const SetMapStyleEvent({required this.mapStyle});
 
   final String mapStyle;
-}
-
-class SetMarkersEvent extends MapEvent {
-  const SetMarkersEvent({required this.markers});
-
-  final Set<Marker> markers;
 }
 
 class SetLocationSingleOpened extends MapEvent {
@@ -107,8 +99,6 @@ class SetLocationSingleOpened extends MapEvent {
   final bool isOpened;
 }
 
-class SaveLocationListEvent extends MapEvent {
-  const SaveLocationListEvent({required this.locations});
-
-  final List<ChargeLocationEntity> locations;
+class ClusterMarkersEvent extends MapEvent {
+  const ClusterMarkersEvent();
 }
