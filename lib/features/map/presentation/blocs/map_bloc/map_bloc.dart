@@ -136,88 +136,179 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
-    locations = event.locations;
-    mapController.annotations.createPointAnnotationManager().then((value) async {
-      pointAnnotationManager = value;
-      add(const ClusterMarkersEvent());
+    try {
+      locations = event.locations;
+      addImagesToMap();
+      mapController.style.styleSourceExists("earthquakes").then((value) async {
+        if (!value) {
+          final source = getClusterSource();
+          mapController.style.addStyleSource("earthquakes", source);
+        }
+      });
+      mapController.style.styleLayerExists("clusters").then((value) async {
+        if (!value) {
+          final layer = getClusterLayer();
+          mapController.style.addStyleLayer(layer, null);
+          final clusterCountLayer = getClusterCount();
+          mapController.style.addStyleLayer(clusterCountLayer, null);
+          final unClusteredLayer = getUnClusteredLayer();
+          mapController.style.addStyleLayer(unClusteredLayer, null);
+        }
+      });
+    } catch (e) {
+      print('error: $e');
+    }
+  }
+
+  String getClusterSource() {
+    final clusterSource = {
+      "type": "geojson",
+      "cluster": true,
+      "clusterMaxZoom": 14,
+      "clusterRadius": 50,
+    };
+    clusterSource.putIfAbsent('data', () {
+      return {
+        "type": "FeatureCollection",
+        "crs": {
+          "type": "name",
+          "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}
+        },
+      };
     });
+    final features = <Map<String, dynamic>>[];
+    for (final location in locations) {
+      final lat = double.tryParse(location.latitude) ?? 0;
+      final long = double.tryParse(location.longitude) ?? 0;
+      final newFeature = {
+        "type": "Feature",
+        "properties": {
+          "id": "ak16994521",
+          "mag": 2.3,
+          "time": 1507425650893,
+          "felt": null,
+          "tsunami": 0,
+          "icon": "unclustered-point-${location.id}",
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [long, lat, 0.0]
+        }
+      };
+      features.add(newFeature);
+    }
+    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
+    return jsonEncode(clusterSource);
+  }
+
+  String getClusterLayer() {
+    final clusterLayer = {
+      "id": "clusters",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": ["has", "point_count"],
+      "layout": {
+        "icon-image": "cluster-icon", // Use the custom cluster image
+        "icon-size": 0.3,
+        "icon-allow-overlap": true, // Allow overlapping icons if needed
+        "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
+      },
+      "paint": {
+        "icon-opacity": 1.0 // Ensure icons are fully visible
+      }
+    };
+    return jsonEncode(clusterLayer);
+  }
+
+  String getClusterCount() {
+    final count = {
+      "id": "cluster-count",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": ["has", "point_count"],
+      "layout": {
+        "text-field": "{point_count_abbreviated}",
+        "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
+        "text-size": 12,
+        "text-anchor": "center",
+      }
+    };
+    return jsonEncode(count);
+  }
+
+  String getUnClusteredLayer() {
+    final unClusteredLayer = {
+      "id": "unclustered-point",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": [
+        "!",
+        ["has", "point_count"]
+      ],
+      "layout": {
+        "icon-image": ["get", "icon"],
+        "icon-size": 0.3,
+      },
+      "paint": {
+        "icon-opacity": 1.0 // Ensure icons are fully visible
+      }
+    };
+    return jsonEncode(unClusteredLayer);
+  }
+
+  void addImagesToMap() async {
+    print('addImagesToMap: ${locations.length}');
+    for (var location in locations) {
+      final id = location.id.toString(); // Unique id for each image
+      print('id: $id');
+      final imageData = base64Decode(location.locationAppearance); // Image data
+      await mapController.style.addStyleImage(
+        'unclustered-point-$id',
+        1,
+        MbxImage(width: 63, height: 78, data: imageData),
+        false,
+        [],
+        [],
+        null,
+      );
+    }
+    try {
+      final clusterImage = await rootBundle.load(AppImages.clusterMark);
+      final imageData = clusterImage.buffer.asUint8List();
+      await mapController.style.addStyleImage(
+        'cluster-icon',
+        1,
+        MbxImage(width: 20, height: 20, data: imageData),
+        false,
+        [],
+        [],
+        null,
+      );
+    } catch (e) {
+      print('clusterImage: $e');
+    }
   }
 
   void _clusterMarkers(ClusterMarkersEvent event, Emitter<MapState> emit) async {
-    final cameraState = await mapController.getCameraState();
-    final zoomLevel = cameraState.zoom;
-    double clusterThreshold = getDynamicClusterThreshold(zoomLevel); // Distance threshold for clustering in km
-    List<Map<String, dynamic>> clusters = [];
-
+    var options = <PointAnnotationOptions>[];
     for (int i = 0; i < locations.length; i++) {
       final location = locations[i];
-      final double lat = double.tryParse(location.latitude) ?? 0;
-      final double lon = double.tryParse(location.longitude) ?? 0;
-      final Uint8List image = base64Decode(location.locationAppearance);
-
-      bool addedToCluster = false;
-
-      for (var cluster in clusters) {
-        final clusterLat = cluster['latitude'];
-        final clusterLon = cluster['longitude'];
-        final distance = getDistance(lat, lon, clusterLat, clusterLon);
-
-        if (distance < clusterThreshold) {
-          cluster['points'].add({'latitude': lat, 'longitude': lon, 'image': image});
-          addedToCluster = true;
-          break;
-        }
-      }
-
-      if (!addedToCluster) {
-        clusters.add({
-          'latitude': lat,
-          'longitude': lon,
-          'points': [
-            {
-              'latitude': lat,
-              'longitude': lon,
-              'image': image,
-            }
-          ],
-        });
-      }
-    }
-
-    await pointAnnotationManager?.deleteAll();
-
-    for (var cluster in clusters) {
-      final points = cluster['points'] as List<Map>;
-      if (points.length > 1) {
-        final Uint8List clusterImage = await _getClusterAppearance(placeCount: points.length, withLuminosity: false);
-        final PointAnnotationOptions clusterMarker = PointAnnotationOptions(
-          geometry: Point(
-            coordinates: Position(
-              cluster['longitude'],
-              cluster['latitude'],
-            ),
+      final Uint8List list = base64Decode(location.locationAppearance);
+      final lat = double.tryParse(location.latitude) ?? 0;
+      final long = double.tryParse(location.longitude) ?? 0;
+      final point = PointAnnotationOptions(
+        geometry: Point(
+          coordinates: Position(
+            long,
+            lat,
           ),
-          image: clusterImage, // Increase size for clusters
-          iconAnchor: IconAnchor.CENTER,
-        );
-        pointAnnotationManager?.create(clusterMarker);
-        return;
-      } else {
-        for (var point in cluster['points']) {
-          final PointAnnotationOptions pointMarker = PointAnnotationOptions(
-            geometry: Point(
-              coordinates: Position(
-                point['longitude'],
-                point['latitude'],
-              ),
-            ),
-            image: point['image'],
-            iconAnchor: IconAnchor.BOTTOM,
-          );
-          pointAnnotationManager?.create(pointMarker);
-        }
-      }
+        ),
+        image: list,
+        iconAnchor: IconAnchor.BOTTOM,
+      );
+      options.add(point);
     }
+    pointAnnotationManager?.createMulti(options);
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {
