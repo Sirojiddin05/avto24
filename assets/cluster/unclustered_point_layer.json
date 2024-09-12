@@ -1,18 +1,17 @@
 {
   "id": "unclustered-point",
-  "type": "circle",
+  "type": "symbol",
   "source": "earthquakes",
   "filter": [
     "!",
-    [
-      "has",
-      "point_count"
-    ]
+    ["has", "point_count"]
   ],
+  "layout": {
+    "icon-image": ["get", "icon"],
+    "icon-size": 0.3,
+    "icon-anchor": "bottom"
+  },
   "paint": {
-    "circle-color": "#11b4da",
-    "circle-radius": 4,
-    "circle-stroke-width": 1,
-    "circle-stroke-color": "#fff"
+    "icon-opacity": 1.0
   }
 }

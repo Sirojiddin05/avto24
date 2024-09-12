@@ -11,6 +11,7 @@ import 'package:geolocator/geolocator.dart' as locator;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/app_jsons.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
@@ -52,14 +53,13 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
-    mapController.compass.updateSettings(CompassSettings(enabled: false));
-    mapController.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
-    mapController.logo.updateSettings(LogoSettings(enabled: false));
+    _removeMapBoxUiElements();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
-    if (lastLat != -1 && lastLong != -1) _moveMapCamera(lastLat, lastLong, 16);
+    if (lastLat != -1 && lastLong != -1) _moveMapCamera(lastLat, lastLong, 14);
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
+    mapController.setOnMapTapListener(_mapTapListener);
   }
 
   void _setMyPosition(SetMyPositionEvent event, Emitter<MapState> emit) async {
@@ -75,7 +75,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
             context: context,
             value: LatLng(value.latitude, value.longitude),
             onObjectTap: () async {
-              final isSame = await isSamePosition(LatLng(value.latitude, value.longitude));
+              final isSame = await _isSamePosition(LatLng(value.latitude, value.longitude));
               if (isSame) {
                 showCarOnMapSheet(context);
               } else {
@@ -109,7 +109,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         context: context,
         value: position,
         onObjectTap: () async {
-          final isSame = await isSamePosition(position);
+          final isSame = await _isSamePosition(position);
           if (isSame) {
             showCarOnMapSheet(context);
           } else {
@@ -136,157 +136,28 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
-    try {
-      locations = event.locations;
-      addImagesToMap();
-      mapController.style.styleSourceExists("earthquakes").then((value) async {
-        if (!value) {
-          final source = getClusterSource();
-          mapController.style.addStyleSource("earthquakes", source);
-        }
-      });
-      mapController.style.styleLayerExists("clusters").then((value) async {
-        if (!value) {
-          final layer = getClusterLayer();
-          mapController.style.addStyleLayer(layer, null);
-          final clusterCountLayer = getClusterCount();
-          mapController.style.addStyleLayer(clusterCountLayer, null);
-          final unClusteredLayer = getUnClusteredLayer();
-          mapController.style.addStyleLayer(unClusteredLayer, null);
-        }
-      });
-    } catch (e) {
-      print('error: $e');
-    }
-  }
-
-  String getClusterSource() {
-    final clusterSource = {
-      "type": "geojson",
-      "cluster": true,
-      "clusterMaxZoom": 14,
-      "clusterRadius": 50,
-    };
-    clusterSource.putIfAbsent('data', () {
-      return {
-        "type": "FeatureCollection",
-        "crs": {
-          "type": "name",
-          "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}
-        },
-      };
+    locations = event.locations;
+    _addImagesToMap();
+    mapController.style.styleSourceExists("earthquakes").then((value) async {
+      if (!value) {
+        final source = await _getClusterSource();
+        mapController.style.addStyleSource("earthquakes", source);
+      }
     });
-    final features = <Map<String, dynamic>>[];
-    for (final location in locations) {
-      final lat = double.tryParse(location.latitude) ?? 0;
-      final long = double.tryParse(location.longitude) ?? 0;
-      final newFeature = {
-        "type": "Feature",
-        "properties": {
-          "id": "ak16994521",
-          "mag": 2.3,
-          "time": 1507425650893,
-          "felt": null,
-          "tsunami": 0,
-          "icon": "unclustered-point-${location.id}",
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": [long, lat, 0.0]
+    mapController.style.styleLayerExists("clusters").then((value) async {
+      if (!value) {
+        try {
+          final layer = await _getClusterLayer();
+          mapController.style.addStyleLayer(layer, null);
+          final clusterCountLayer = await _getClusterCount();
+          mapController.style.addStyleLayer(clusterCountLayer, null);
+          final unClusteredLayer = await _getUnClusteredLayer();
+          mapController.style.addStyleLayer(unClusteredLayer, null);
+        } catch (e) {
+          print('clusterLayer error: $e');
         }
-      };
-      features.add(newFeature);
-    }
-    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
-    return jsonEncode(clusterSource);
-  }
-
-  String getClusterLayer() {
-    final clusterLayer = {
-      "id": "clusters",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": ["has", "point_count"],
-      "layout": {
-        "icon-image": "cluster-icon", // Use the custom cluster image
-        "icon-size": 0.3,
-        "icon-allow-overlap": true, // Allow overlapping icons if needed
-        "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
-      },
-      "paint": {
-        "icon-opacity": 1.0 // Ensure icons are fully visible
       }
-    };
-    return jsonEncode(clusterLayer);
-  }
-
-  String getClusterCount() {
-    final count = {
-      "id": "cluster-count",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": ["has", "point_count"],
-      "layout": {
-        "text-field": "{point_count_abbreviated}",
-        "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
-        "text-size": 12,
-        "text-anchor": "center",
-      }
-    };
-    return jsonEncode(count);
-  }
-
-  String getUnClusteredLayer() {
-    final unClusteredLayer = {
-      "id": "unclustered-point",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": [
-        "!",
-        ["has", "point_count"]
-      ],
-      "layout": {
-        "icon-image": ["get", "icon"],
-        "icon-size": 0.3,
-      },
-      "paint": {
-        "icon-opacity": 1.0 // Ensure icons are fully visible
-      }
-    };
-    return jsonEncode(unClusteredLayer);
-  }
-
-  void addImagesToMap() async {
-    print('addImagesToMap: ${locations.length}');
-    for (var location in locations) {
-      final id = location.id.toString(); // Unique id for each image
-      print('id: $id');
-      final imageData = base64Decode(location.locationAppearance); // Image data
-      await mapController.style.addStyleImage(
-        'unclustered-point-$id',
-        1,
-        MbxImage(width: 63, height: 78, data: imageData),
-        false,
-        [],
-        [],
-        null,
-      );
-    }
-    try {
-      final clusterImage = await rootBundle.load(AppImages.clusterMark);
-      final imageData = clusterImage.buffer.asUint8List();
-      await mapController.style.addStyleImage(
-        'cluster-icon',
-        1,
-        MbxImage(width: 20, height: 20, data: imageData),
-        false,
-        [],
-        [],
-        null,
-      );
-    } catch (e) {
-      print('clusterImage: $e');
-    }
+    });
   }
 
   void _clusterMarkers(ClusterMarkersEvent event, Emitter<MapState> emit) async {
@@ -368,6 +239,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     );
   }
 
+  void _removeMapBoxUiElements() async {
+    await mapController.compass.updateSettings(CompassSettings(enabled: false));
+    await mapController.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
+    await mapController.logo.updateSettings(LogoSettings(enabled: false));
+  }
+
   void _moveMapCamera(double lat, double long, double zoom) async {
     final cameraState = await mapController.getCameraState();
     final options = cameraState.cameraOptionsFromState();
@@ -375,45 +252,149 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       center: options.center?.copyWith(latitude: lat, longitude: long),
       zoom: zoom,
     );
-    mapController.easeTo(
+    await mapController.easeTo(
       newOptions,
       MapAnimationOptions(duration: AppConstants.animationDuration.inMilliseconds),
     );
   }
 
-  double getDynamicClusterThreshold(double zoomLevel) {
-    const double baseThreshold = 10.0;
-    double dynamicThreshold = baseThreshold / pow(2, zoomLevel);
-    return dynamicThreshold;
+  void _mapTapListener(MapContentGestureContext ctx) async {
+    final renderedQueryGeometry = RenderedQueryGeometry.decode([ctx.touchPosition.encode().toString(), 1]);
+    final renderQueryOptions = RenderedQueryOptions.decode([
+      ['unclustered-point', 'clusters'],
+      null
+    ]);
+    final features = await mapController.queryRenderedFeatures(renderedQueryGeometry, renderQueryOptions);
+    if (features.isEmpty) return;
+    final feature = features.first;
+    if (feature == null) return;
+    final isCluster = feature.layers.contains('clusters') ?? false;
+    if (isCluster) {
+      _handleClusterTap(feature.queriedFeature.source, feature.queriedFeature.feature);
+      return;
+    }
+    final isUnClusteredPoint = feature.layers.contains('unclustered-point') ?? false;
+    if (isUnClusteredPoint) {
+      return;
+    }
   }
 
-  double getDistance(double lat1, double lon1, double lat2, double lon2) {
-    const double R = 6371;
-    final double dLat = _degToRad(lat2 - lat1);
-    final double dLon = _degToRad(lon2 - lon1);
-    final double a =
-        sin(dLat / 2) * sin(dLat / 2) + cos(_degToRad(lat1)) * cos(_degToRad(lat2)) * sin(dLon / 2) * sin(dLon / 2);
-    final double c = 2 * atan2(sqrt(a), sqrt(1 - a));
-    return R * c;
+  void _handleClusterTap(String source, Map<String?, Object?> feature) async {
+    final children = await mapController.getGeoJsonClusterChildren(source, feature);
   }
 
-  double _degToRad(double deg) {
-    return deg * (pi / 180);
+  void _addImagesToMap() async {
+    for (var location in locations) {
+      final id = 'unclustered-point-${location.id}'; // Unique id for each image
+      final imageData = base64Decode(location.locationAppearance);
+      _addSingleImageToMap(id, MbxImage(width: 63, height: 78, data: imageData));
+    }
+    final clusterImage = await rootBundle.load(AppImages.clusterMark);
+    final imageData = clusterImage.buffer.asUint8List();
+    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
   }
 
-  Future<Uint8List> _getClusterAppearance({required int placeCount, required bool withLuminosity}) async {
-    return await MyFunctions.getBytesFromCanvas(
-      width: 150,
-      height: 150,
-      placeCount: placeCount,
-      context: context,
-      image: withLuminosity ? AppImages.clusterMarkWithLuminosity : AppImages.clusterMark,
-      shouldAddText: true,
-      shouldAddShadow: false,
-    );
+  void _addSingleImageToMap(String id, MbxImage image) async {
+    await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
   }
 
-  Future<bool> isSamePosition(LatLng position) async {
+  Future<String> _getClusterSource() async {
+    final clusterSource = {
+      "type": "geojson",
+      "cluster": true,
+      "clusterMaxZoom": 14,
+      "clusterRadius": 50,
+    };
+    clusterSource.putIfAbsent('data', () {
+      return {
+        "type": "FeatureCollection",
+        "crs": {
+          "type": "name",
+          "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}
+        },
+      };
+    });
+    final features = <Map<String, dynamic>>[];
+    for (final location in locations) {
+      final lat = double.tryParse(location.latitude) ?? 0;
+      final long = double.tryParse(location.longitude) ?? 0;
+      final newFeature = {
+        "type": "Feature",
+        "properties": {
+          "id": location.id.toString(),
+          "mag": 2.3,
+          "time": 1507425650893,
+          "felt": null,
+          "tsunami": 0,
+          "icon": "unclustered-point-${location.id}",
+        },
+        "geometry": {
+          "type": "Point",
+          "coordinates": [long, lat, 0.0]
+        }
+      };
+      features.add(newFeature);
+    }
+    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
+    return jsonEncode(clusterSource);
+  }
+
+  String _getClusterLayer() {
+    final clusterLayer = {
+      "id": "clusters",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": ["has", "point_count"],
+      "layout": {
+        "icon-image": "cluster-icon", // Use the custom cluster image
+        "icon-size": 0.3,
+        "icon-allow-overlap": true, // Allow overlapping icons if needed
+        "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
+      },
+      "paint": {
+        "icon-opacity": 1.0 // Ensure icons are fully visible
+      }
+    };
+    return jsonEncode(clusterLayer);
+  }
+
+  String _getClusterCount() {
+    final count = {
+      "id": "cluster-count",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": ["has", "point_count"],
+      "layout": {
+        "text-field": "{point_count_abbreviated}",
+        "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
+        "text-size": 12,
+        "text-anchor": "center",
+      }
+    };
+    return jsonEncode(count);
+  }
+
+  String _getUnClusteredLayer() {
+    final unClusteredLayer = {
+      "id": "unclustered-point",
+      "type": "symbol",
+      "source": "earthquakes",
+      "filter": [
+        "!",
+        ["has", "point_count"]
+      ],
+      "layout": {
+        "icon-image": ["get", "icon"],
+        "icon-size": 0.3,
+      },
+      "paint": {
+        "icon-opacity": 1.0 // Ensure icons are fully visible
+      }
+    };
+    return jsonEncode(unClusteredLayer);
+  }
+
+  Future<bool> _isSamePosition(LatLng position) async {
     final cameraState = await mapController.getCameraState();
     final center = cameraState.center.coordinates;
     final zoomLevel = cameraState.zoom;
@@ -423,6 +404,59 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     return isSameLat && isSameLong && isSameZoom;
   }
 
-  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) =>
-      (events, mapper) => events.debounceTime(duration).flatMap(mapper);
+  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) {
+    return (events, mapper) {
+      return events.debounceTime(duration).flatMap(mapper);
+    };
+  }
 }
+
+// Future<String> _getClusterSource() async {
+//   final source = await rootBundle.loadString(AppJsons.clusterSource);
+//   final clusterSource = jsonDecode(source) as Map<String, dynamic>;
+//   print('_getClusterSource: $clusterSource');
+//   print('_getClusterSource: ${clusterSource.runtimeType}');
+//   print('_getClusterSource: ${clusterSource['data'].runtimeType}');
+//   final features = <Map<String, dynamic>>[];
+//   for (final location in locations) {
+//     final lat = double.tryParse(location.latitude) ?? 0;
+//     final long = double.tryParse(location.longitude) ?? 0;
+//     final newFeature = {
+//       "type": "Feature",
+//       "properties": {
+//         "id": "ak16994521",
+//         "mag": 2.3,
+//         "time": 1507425650893,
+//         "felt": null,
+//         "tsunami": 0,
+//         "icon": "unclustered-point-${location.id}",
+//       },
+//       "geometry": {
+//         "type": "Point",
+//         "coordinates": [long, lat, 0.0]
+//       }
+//     };
+//     features.add(newFeature);
+//   }
+//   (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
+//   print('clusterSource: ${clusterSource['data']['features'].runtimeType}');
+//   return jsonEncode(clusterSource);
+// }
+
+// Future<String> _getClusterLayer() async {
+//   final clusterLayer = await rootBundle.loadString(AppJsons.clusterLayer);
+//   print('clusterLayer: $clusterLayer');
+//   return clusterLayer;
+// }
+//
+// Future<String> _getClusterCount() async {
+//   final count = await rootBundle.loadString(AppJsons.clusterCountLayer);
+//   print('count: $count');
+//   return count;
+// }
+//
+// Future<String> _getUnClusteredLayer() async {
+//   final unClusteredPointLayer = await rootBundle.loadString(AppJsons.unClusteredPointLayer);
+//   print('unClusteredPointLayer: $unClusteredPointLayer');
+//   return jsonEncode(unClusteredPointLayer);
+// }
