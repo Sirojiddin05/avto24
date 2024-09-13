@@ -98,7 +98,3 @@ class SetLocationSingleOpened extends MapEvent {
 
   final bool isOpened;
 }
-
-class ClusterMarkersEvent extends MapEvent {
-  const ClusterMarkersEvent();
-}
