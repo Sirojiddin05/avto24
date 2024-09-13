@@ -431,11 +431,6 @@ class MyFunctions {
     return theme;
   }
 
-  static double getDistanceBetweenTwoPoints(LatLng firstPoint, LatLng secondPoint) {
-    final distance = Geolocator.distanceBetween(firstPoint.latitude, firstPoint.longitude, secondPoint.latitude, secondPoint.longitude);
-    return distance;
-  }
-
   static ConnectorStatus getConnectorStatus(String? status) {
     switch (status) {
       case 'Available':
