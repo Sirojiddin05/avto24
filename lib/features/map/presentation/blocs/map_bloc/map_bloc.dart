@@ -89,30 +89,13 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
-    if (state.locationAccessStatus.isPermissionGranted) {
-      // final position = LatLng(state.userCurrentLat, state.userCurrentLong);
-      // final newMarker = await MyFunctions.getMyIcon(
-      //   context: context,
-      //   value: position,
-      //   onObjectTap: () async {
-      //     final isSame = await _isSamePosition(position);
-      //     if (isSame) {
-      //       showCarOnMapSheet(context);
-      //     } else {
-      //       _moveMapCamera(position.latitude, position.longitude, 16);
-      //     }
-      //   },
-      //   userIcon: CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap,
-      // );
-    }
+    if (!state.locationAccessStatus.isPermissionGranted) return;
+    _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
   void _setLocationAccessState(SetLocationAccessStateEvent event, Emitter<MapState> emit) {
     emit(
-      state.copyWith(
-        userLocationAccessingStatus: FormzSubmissionStatus.failure,
-        locationAccessStatus: event.status,
-      ),
+      state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.failure, locationAccessStatus: event.status),
     );
   }
 
@@ -256,7 +239,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _mapTapListener(MapContentGestureContext ctx) async {
     final renderedQueryGeometry = RenderedQueryGeometry.decode([ctx.touchPosition.encode().toString(), 1]);
     final renderQueryOptions = RenderedQueryOptions.decode([
-      ['unclustered-point', 'clusters'],
+      ['unclustered-point', 'clusters', 'user-location-layer'],
       null
     ]);
     final features = await mapController.queryRenderedFeatures(renderedQueryGeometry, renderQueryOptions);
@@ -281,7 +264,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
     final isUserLocation = feature.layers.contains('user-location-layer');
     if (isUserLocation) {
-      showCarOnMapSheet(context);
+      _handleUserLocationTap();
     }
   }
 
@@ -306,14 +289,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(const SetLocationSingleOpened(isOpened: false));
   }
 
-  void _handleUserLocationTap() async {}
+  void _handleUserLocationTap() async {
+    final isSamePosition = await _isSamePosition(Position(state.userCurrentLong, state.userCurrentLat));
+    if (isSamePosition) {
+      showCarOnMapSheet(context);
+    } else {
+      _moveMapCamera(state.userCurrentLat, state.userCurrentLong, 16);
+    }
+  }
 
-  Future<bool> _isSamePosition(LatLng position) async {
+  Future<bool> _isSamePosition(Position position) async {
     final cameraState = await mapController.getCameraState();
     final center = cameraState.center.coordinates;
     final zoomLevel = cameraState.zoom;
-    final isSameLat = center.lat.toStringAsFixed(6) == position.latitude.toStringAsFixed(6);
-    final isSameLong = center.lng.toStringAsFixed(6) == position.longitude.toStringAsFixed(6);
+    final isSameLat = center.lat.toStringAsFixed(6) == position.lat.toStringAsFixed(6);
+    final isSameLong = center.lng.toStringAsFixed(6) == position.lng.toStringAsFixed(6);
     final isSameZoom = zoomLevel == 16;
     return isSameLat && isSameLong && isSameZoom;
   }
@@ -387,7 +377,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "type": "geojson",
       "cluster": true,
       "clusterMaxZoom": 23,
-      "clusterRadius": 50,
+      "clusterRadius": 20,
     };
     clusterSource.putIfAbsent('data', () {
       return {
@@ -470,11 +460,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "layout": {
         "icon-image": ["get", "icon"],
         "icon-size": 0.3,
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
       },
       "paint": {
         "icon-opacity": 1.0,
         "icon-anchor": "bottom",
       },
+      "minzoom": 0,
+      "maxzoom": 22,
     };
     return jsonEncode(unClusteredLayer);
   }
