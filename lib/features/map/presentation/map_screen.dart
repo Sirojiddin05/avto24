@@ -19,8 +19,10 @@ import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dar
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -34,20 +36,19 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
   late final MapLocationsBloc mapLocationsBloc;
-  late final GoogleMapController mapController;
-  CameraPosition? cameraPosition;
+  late final MapboxMap mapController;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    mapBloc = BlocProvider.of<MapBloc>(context);
+    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
-    mapBloc = MapBloc();
-    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context);
-    WidgetsBinding.instance.addObserver(this);
     headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
   }
 
@@ -56,7 +57,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     return MultiBlocProvider(
       providers: [
         BlocProvider<ChargeLocationsBloc>.value(value: chargeLocationsBloc),
-        BlocProvider<MapBloc>.value(value: mapBloc),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -64,6 +64,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
+                BlocListener<ThemeSwitcherBloc, ThemeSwitcherState>(
+                  listenWhen: (o, n) => o.appTheme != n.appTheme,
+                  listener: (ctx, state) {},
+                ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {
@@ -76,68 +80,26 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     mapBloc.add(SetCarOnMapEvent(carOnMap: state.carOnMap));
                   },
                 ),
+                BlocListener<MapBloc, MapState>(
+                  listenWhen: (o, n) => o.locationSingleOpened != n.locationSingleOpened,
+                  listener: (context, state) {
+                    if (state.locationSingleOpened) {
+                      headerSizeController.reverse();
+                    } else {
+                      headerSizeController.forward();
+                    }
+                  },
+                )
               ],
-              child: BlocConsumer<MapBloc, MapState>(
-                listenWhen: (o, n) => o.locationSingleOpened != n.locationSingleOpened,
-                listener: (context, state) {
-                  if (state.locationSingleOpened) {
-                    headerSizeController.reverse();
-                  } else {
-                    headerSizeController.forward();
-                  }
-                },
-                buildWhen: (o, n) {
-                  final areChargeLocationsUpdated = o.presentedMapObjects != n.presentedMapObjects;
-                  final luminosityUpdated = o.hasLuminosity != n.hasLuminosity;
-                  final userLocationUpdated = o.userLocationObject != n.userLocationObject;
-                  return areChargeLocationsUpdated || userLocationUpdated || luminosityUpdated;
-                },
-                builder: (context, mapState) {
-                  return BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-                    builder: (BuildContext context, ThemeSwitcherState themeState) {
-                      return GoogleMap(
-                        initialCameraPosition: CameraPosition(
-                          target: LatLng(
-                            StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
-                            StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
-                          ),
-                          zoom: 16,
-                        ),
-                        onMapCreated: _onMapCreated,
-                        markers: _getMapObjects(mapState),
-                        onCameraMove: _onCameraMoved,
-                        onCameraIdle: _onCameraIdle,
-                        style: getMapStyle(themeState, mapState),
-                        compassEnabled: false,
-                        zoomControlsEnabled: false,
-                      );
-                    },
-                  );
-                },
+              child: MapWidget(
+                key: const ValueKey("mapWidget"),
+                onMapCreated: _onMapCreated,
               ),
             ),
             const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
-            MapControllers(headerSizeController: headerSizeController),
-            Positioned(
-              bottom: context.padding.bottom,
-              right: 0,
-              left: 0,
-              child: BlocBuilder<MapLocationsBloc, MapLocationsState>(
-                builder: (context, state) {
-                  final drawingObjects =
-                      state.getLocationsFromRemoteStatus.isInProgress || state.getChargeLocationsStatus.isInProgress;
-                  if (drawingObjects) {
-                    return const LinearProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation(AppColors.dodgerBlue),
-                      color: AppColors.white,
-                      minHeight: 2,
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
-              ),
-            ),
+            MapControllers(sizeController: headerSizeController),
+            const MapLocationsLoadingIndicator(),
           ],
         ),
       ),
@@ -153,30 +115,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     return null;
   }
 
-  void _onMapCreated(GoogleMapController controller) async {
+  void _onMapCreated(MapboxMap controller) async {
     mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();
-  }
-
-  void _onCameraMoved(CameraPosition position) {
-    cameraPosition = position;
-    mapBloc.add(CameraMovedEvent(cameraPosition: position));
-  }
-
-  void _onCameraIdle() async {
-    final visibleRegion = await mapController.getVisibleRegion();
-    mapLocationsBloc.add(SetVisibleRegionBounds(bounds: visibleRegion));
-  }
-
-  Set<Marker> _getMapObjects(MapState state) {
-    final Set<Marker> mapObjects = {};
-    if (state.userLocationObject != null) {
-      mapObjects.add(state.userLocationObject!);
-    }
-    mapObjects.addAll(state.presentedMapObjects);
-    return mapObjects;
   }
 
   @override

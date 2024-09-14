@@ -1,0 +1,17 @@
+{
+  "id": "unclustered-point",
+  "type": "symbol",
+  "source": "earthquakes",
+  "filter": [
+    "!",
+    ["has", "point_count"]
+  ],
+  "layout": {
+    "icon-image": ["get", "icon"],
+    "icon-size": 0.3,
+    "icon-anchor": "bottom"
+  },
+  "paint": {
+    "icon-opacity": 1.0
+  }
+}

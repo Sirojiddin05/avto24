@@ -3,6 +3,7 @@ class StorageKeys {
 
   static const accessToken = 'access_token';
   static const refreshToken = 'refresh_token';
+  static const mapBoxApiKey = 'map_box_api_key';
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';
   static const previousLanguage = 'previous_language';
@@ -14,7 +15,6 @@ class StorageKeys {
   static const versionFeatures = 'version_features';
   static const onBoarding = 'on_boarding';
   static const encryptionKey = 'ENCRYPTION_KEY';
-  static const locationAppearance = 'location';
   static const areLocationsFetched = 'are_locations_fetched';
   static const createdLocationsLastFetch = 'created_locations_last_fetch';
   static const updatedLocationsLastFetch = 'updated_locations_last_fetch';

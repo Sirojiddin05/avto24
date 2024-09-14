@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -300,6 +299,7 @@ class MyFunctions {
 
   static String getFormattedTimerTime(int ticks, {bool includeHours = false}) {
     final buffer = StringBuffer();
+
     if (includeHours) {
       final hours = (ticks / 3600).floor();
       if (hours < 10) {
@@ -308,17 +308,20 @@ class MyFunctions {
       buffer.write(hours);
       buffer.write(':');
     }
-    final minutes = (ticks / 60).floor();
+
+    final minutes = ((ticks % 3600) / 60).floor();
     if (minutes < 10) {
       buffer.write('0');
     }
     buffer.write(minutes);
     buffer.write(':');
+
     final seconds = (ticks % 60).floor();
     if (seconds < 10) {
       buffer.write('0');
     }
     buffer.write(seconds);
+
     return buffer.toString();
   }
 
@@ -428,12 +431,6 @@ class MyFunctions {
     return theme;
   }
 
-  static double getDistanceBetweenTwoPoints(LatLng firstPoint, LatLng secondPoint) {
-    final distance = Geolocator.distanceBetween(
-        firstPoint.latitude, firstPoint.longitude, secondPoint.latitude, secondPoint.longitude);
-    return distance;
-  }
-
   static ConnectorStatus getConnectorStatus(String? status) {
     switch (status) {
       case 'Available':
@@ -479,8 +476,7 @@ class MyFunctions {
       canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
     }
     final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(
-        await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
+    canvas.drawImage(await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
 
     if (shouldAddText) {
       TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
@@ -547,6 +543,7 @@ class MyFunctions {
       ..flushLayout()
       ..flushCompositingBits()
       ..flushPaint();
+    // await Future.delayed(const Duration(milliseconds: 200));
     final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     return byteData?.buffer.asUint8List();

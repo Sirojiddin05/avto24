@@ -6,51 +6,22 @@ import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
-import 'package:i_watt_app/features/map/data/models/cluster_model.dart';
 
 abstract class MapRemoteDataSource {
-  Future<GenericPagination<ClusterModel>> getClusters({required GetChargeLocationParamEntity params});
-  Future<ChargeLocationModel> getLocation({required String key});
-  Future<List<ChargeLocationModel>> getMapLocations(GetChargeLocationParamEntity params);
+  Future<ChargeLocationModel> getLocationSingle({required String key});
+  Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params);
   Future<List<ChargeLocationModel>> getCreatedLocations();
   Future<List<ChargeLocationModel>> getUpdatedLocations();
   Future<List<int>> getDeletedLocations();
+  Future<String> getMapBoxApiKey();
 }
 
 class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   final Dio _dio;
   const MapRemoteDataSourceImpl(this._dio);
-  @override
-  Future<GenericPagination<ClusterModel>> getClusters({required GetChargeLocationParamEntity params}) async {
-    try {
-      final response = await _dio.get(
-        'chargers/MapClusterList/',
-        queryParameters: params.toJson(),
-      );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(
-            {'results': response.data}, (p0) => ClusterModel.fromJson(p0 as Map<String, dynamic>));
-      } else {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
-      }
-    } on ServerException {
-      rethrow;
-    } on DioException catch (e) {
-      final type = e.type;
-      final message = e.message ?? '';
-      throw CustomDioException(errorMessage: message, type: type);
-    } on Exception catch (e) {
-      throw ParsingException(errorMessage: e.toString());
-    }
-  }
 
   @override
-  Future<ChargeLocationModel> getLocation({required String key}) async {
+  Future<ChargeLocationModel> getLocationSingle({required String key}) async {
     try {
       final response = await _dio.get(
         'chargers/MapLocationList/',
@@ -78,7 +49,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<List<ChargeLocationModel>> getMapLocations(GetChargeLocationParamEntity params) async {
+  Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params) async {
     try {
       final response = await _dio.get(
         'chargers/MapLocationList/',
@@ -191,6 +162,33 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
             StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = List.generate((response.data as List).length, (index) => response.data[index] as int);
         return data;
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<String> getMapBoxApiKey() async {
+    try {
+      final response = await _dio.get(
+        'apitoken/mapbox/',
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return response.data['token'];
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

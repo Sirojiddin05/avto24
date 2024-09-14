@@ -271,7 +271,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
             builder: (ctx, child) {
               double scaleAnimation = 1 - (animationController.value * .1);
               double transformY2 = animationController.value;
-
               double borderRadius = 12 * animationController.value;
               return PresentSheetBackPageWrapper(
                 transformY2: transformY2,

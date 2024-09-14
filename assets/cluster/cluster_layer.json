@@ -1,0 +1,16 @@
+{
+  "id": "clusters",
+  "type": "symbol",
+  "source": "earthquakes",
+  "filter": ["has", "point_count"],
+  "layout": {
+    "icon-image": "cluster-icon",
+    "icon-size": 0.3,
+    "icon-anchor": "center",
+    "icon-allow-overlap": true,
+    "icon-ignore-placement": true
+  },
+  "paint": {
+    "icon-opacity": 1.0
+  }
+}

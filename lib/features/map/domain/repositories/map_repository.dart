@@ -7,7 +7,7 @@ import 'package:i_watt_app/features/map/domain/entities/cluste_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 
 abstract class MapRepository {
-  Future<Either<Failure, GenericPagination<ClusterEntity>>> getClusters({required GetChargeLocationParamEntity params});
+  Future<Either<Failure, String>> getMapBoxApiKey();
   Future<Either<Failure, ChargeLocationEntity>> getLocation({required String key});
   Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(GetChargeLocationParamEntity params);
   Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromLocal(GetLocationsFromLocalParams params);

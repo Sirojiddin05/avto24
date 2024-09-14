@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_lotties.dart';
+import 'package:i_watt_app/core/config/app_jsons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:lottie/lottie.dart';
@@ -71,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                     alignment: Alignment.bottomCenter,
                     child: Transform.scale(
                       scale: 2,
-                      child: Lottie.asset(AppLottie.splashLottie, height: 32, width: 20),
+                      child: Lottie.asset(AppJsons.splashLottie, height: 32, width: 20),
                     ),
                   ),
                 ),

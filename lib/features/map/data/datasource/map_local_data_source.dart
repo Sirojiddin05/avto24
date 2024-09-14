@@ -25,21 +25,6 @@ class MapLocalDataSourceImpl implements MapLocalDataSource {
         whereArgs: args,
       );
       return List<ChargeLocationModel>.generate(result.length, (index) => ChargeLocationModel.fromJson(result[index]));
-
-      // final completer = Completer<List<ChargeLocationModel>>();
-      // final receivePort = ReceivePort();
-      // await FlutterIsolate.spawn<Map<String, dynamic>>(databaseIsolate, {
-      //   'command': 'fetch',
-      //   'where': where,
-      //   'args': args,
-      //   'sendPort': receivePort.sendPort,
-      // });
-      // receivePort.listen((data) {
-      //   final List<ChargeLocationModel> result = data.map((e) => ChargeLocationModel.fromJson(e)).toList();
-      //   completer.complete(result);
-      //   receivePort.close();
-      // });
-      // return completer.future;
     } catch (e) {
       throw CacheException(errorMessage: e.toString());
     }
@@ -58,31 +43,8 @@ class MapLocalDataSourceImpl implements MapLocalDataSource {
   Future<void> deleteLocations({required List<int> locationIds}) async {
     try {
       dbHelper.deleteItems(locationIds);
-      // await FlutterIsolate.spawn<Map<String, dynamic>>(databaseIsolate, {
-      //   'command': 'delete',
-      //   'location_ids': locationIds,
-      // });
     } catch (e) {
       throw CacheException(errorMessage: e.toString());
     }
-  }
-}
-
-void databaseIsolate(Map<String, dynamic> data) async {
-  print('databaseIsolate');
-  final String command = data['command'];
-  final LocationsDbHelper dbHelper = LocationsDbHelper();
-  await dbHelper.init();
-  if (command == 'save') {
-    await dbHelper.saveLocationsList(data['locations']);
-  } else if (command == 'fetch') {
-    final result = await dbHelper.fetchLocations(
-      where: data['where'],
-      whereArgs: data['args'],
-    );
-    data['sendPort'].send(result);
-  } else if (command == 'delete') {
-    final result = await dbHelper.deleteItems(data['location_ids']);
-    data['sendPort'].send(result);
   }
 }

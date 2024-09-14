@@ -1,0 +1,12 @@
+{
+  "id": "cluster-count",
+  "type": "symbol",
+  "source": "earthquakes",
+  "filter": ["has", "point_count"],
+  "layout": {
+    "text-field": "{point_count_abbreviated}",
+    "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
+    "text-size": 12,
+    "text-anchor": "center"
+  }
+}

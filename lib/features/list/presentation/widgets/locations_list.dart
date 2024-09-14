@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
@@ -16,6 +19,7 @@ import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_blo
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_cards_loader.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:vibration/vibration.dart';
 
 class LocationsList extends StatelessWidget {
   const LocationsList({super.key});
@@ -45,7 +49,7 @@ class LocationsList extends StatelessWidget {
                 infoText: LocaleKeys.filter_is_active.tr(),
                 color: AppColors.geyser.withOpacity(0.32),
                 iconColor: AppColors.taxBreak,
-                margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 suffix: WButton(
                   height: 32,
                   rippleColor: AppColors.cyprus.withAlpha(10),
@@ -97,6 +101,11 @@ class LocationsList extends StatelessWidget {
                 return RefreshIndicator.adaptive(
                   backgroundColor: context.colorScheme.primaryContainer,
                   onRefresh: () async {
+                    if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                      Vibration.vibrate(amplitude: 32, duration: 40);
+                    } else if (Platform.isIOS) {
+                      HapticFeedback.lightImpact();
+                    }
                     context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
                   },
                   child: Paginator(

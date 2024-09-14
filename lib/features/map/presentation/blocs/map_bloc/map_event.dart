@@ -33,7 +33,7 @@ class SetMyPositionEvent extends MapEvent {
 class InitializeMapControllerEvent extends MapEvent {
   const InitializeMapControllerEvent({required this.mapController, required this.context});
 
-  final GoogleMapController mapController;
+  final MapboxMap mapController;
   final BuildContext context;
 }
 
@@ -53,12 +53,6 @@ class ChangeLuminosityStateEvent extends MapEvent {
   const ChangeLuminosityStateEvent({required this.hasLuminosity});
 
   final bool hasLuminosity;
-}
-
-class SetDraggableSheetOffsetEvent extends MapEvent {
-  const SetDraggableSheetOffsetEvent(this.offset);
-
-  final double offset;
 }
 
 class SetCarOnMapEvent extends MapEvent {
@@ -82,23 +76,13 @@ class ZoomOutEvent extends MapEvent {
 }
 
 class CameraMovedEvent extends MapEvent {
-  const CameraMovedEvent({required this.cameraPosition});
-
-  final CameraPosition cameraPosition;
+  const CameraMovedEvent();
 }
-
-class CameraIdled extends MapEvent {}
 
 class SetMapStyleEvent extends MapEvent {
   const SetMapStyleEvent({required this.mapStyle});
 
   final String mapStyle;
-}
-
-class SetMarkersEvent extends MapEvent {
-  const SetMarkersEvent({required this.markers});
-
-  final Set<Marker> markers;
 }
 
 class SetLocationSingleOpened extends MapEvent {
@@ -107,8 +91,6 @@ class SetLocationSingleOpened extends MapEvent {
   final bool isOpened;
 }
 
-class SaveLocationListEvent extends MapEvent {
-  const SaveLocationListEvent({required this.locations});
-
-  final List<ChargeLocationEntity> locations;
+class GetMapBoxApiKeyEvent extends MapEvent {
+  const GetMapBoxApiKeyEvent();
 }

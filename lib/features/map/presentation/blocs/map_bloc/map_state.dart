@@ -6,8 +6,6 @@ class MapState extends Equatable {
     this.userCurrentLat = 0,
     this.userCurrentLong = 0,
     this.locationSettingsTriggered = false,
-    this.presentedMapObjects = const [],
-    this.userLocationObject,
     this.locationAccessStatus = LocationPermissionStatus.permissionGranted,
     this.hasLuminosity = false,
     this.isMapInitialized = false,
@@ -16,8 +14,6 @@ class MapState extends Equatable {
 
   final FormzSubmissionStatus userLocationAccessingStatus;
   final LocationPermissionStatus locationAccessStatus;
-  final List<Marker> presentedMapObjects;
-  final Marker? userLocationObject;
   final double userCurrentLat;
   final double userCurrentLong;
   final bool locationSettingsTriggered;
@@ -29,19 +25,10 @@ class MapState extends Equatable {
     FormzSubmissionStatus? userLocationAccessingStatus,
     double? userCurrentLat,
     double? userCurrentLong,
-    String? next,
     bool? locationSettingsTriggered,
-    List<Marker>? presentedMapObjects,
-    List<Marker>? drawnMapObjects,
-    Marker? userLocationObject,
-    double? zoomLevel,
     LocationPermissionStatus? locationAccessStatus,
     bool? hasLuminosity,
     bool? isMapInitialized,
-    LatLng? cameraPosition,
-    List<ClusterEntity>? clusters,
-    List<ChargeLocationEntity>? locations,
-    List<ChargeLocationEntity>? filteredLocations,
     bool? locationSingleOpened,
   }) {
     return MapState(
@@ -49,8 +36,6 @@ class MapState extends Equatable {
       userCurrentLong: userCurrentLong ?? this.userCurrentLong,
       locationSettingsTriggered: locationSettingsTriggered ?? this.locationSettingsTriggered,
       locationAccessStatus: locationAccessStatus ?? this.locationAccessStatus,
-      presentedMapObjects: presentedMapObjects ?? this.presentedMapObjects,
-      userLocationObject: userLocationObject ?? this.userLocationObject,
       userLocationAccessingStatus: userLocationAccessingStatus ?? this.userLocationAccessingStatus,
       hasLuminosity: hasLuminosity ?? this.hasLuminosity,
       isMapInitialized: isMapInitialized ?? this.isMapInitialized,
@@ -62,8 +47,6 @@ class MapState extends Equatable {
   List<Object?> get props => [
         userLocationAccessingStatus,
         locationAccessStatus,
-        presentedMapObjects,
-        userLocationObject,
         userCurrentLat,
         userCurrentLong,
         locationSettingsTriggered,

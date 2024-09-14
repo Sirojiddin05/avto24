@@ -22,7 +22,6 @@ class SignInWithTelegramBloc extends Bloc<SignInWithTelegramEvent, SignInWithTel
   }
 
   void _getTelegramBotLink(GetTelegramBotLinkEvent event, Emitter<SignInWithTelegramState> emit) async {
-    print('GetTelegramBotLinkEvent');
     final result = await getTelegramBotLinkUseCase(NoParams());
     if (result.isRight) {
       emit(state.copyWith(telegramBotLink: result.right));

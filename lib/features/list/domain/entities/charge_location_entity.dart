@@ -20,7 +20,7 @@ class ChargeLocationEntity {
   final String locationAppearance;
   final List<String> status;
   @VendorConverter()
-  final VendorEntity? vendor;
+  final VendorEntity vendor;
 
   const ChargeLocationEntity({
     this.id = -1,
@@ -38,42 +38,45 @@ class ChargeLocationEntity {
     this.chargersCount = -1,
     this.locationAppearance = '',
     this.status = const [],
-    this.vendor,
+    this.vendor = const VendorEntity(),
   });
 
-  ChargeLocationEntity copyWith(
-      {int? id,
-      String? latitude,
-      String? longitude,
-      String? address,
-      int? connectorsCount,
-      List<String>? connectorsStatus,
-      double? distance,
-      String? vendorName,
-      String? locationName,
-      bool? isFavorite,
-      List<num>? maxElectricPowers,
-      String? logo,
-      int? chargersCount,
-      String? locationAppearance,
-      List<String>? status}) {
+  ChargeLocationEntity copyWith({
+    int? id,
+    String? latitude,
+    String? longitude,
+    String? address,
+    int? connectorsCount,
+    List<String>? connectorsStatus,
+    double? distance,
+    String? vendorName,
+    String? locationName,
+    bool? isFavorite,
+    List<num>? maxElectricPowers,
+    String? logo,
+    int? chargersCount,
+    String? locationAppearance,
+    List<String>? status,
+    VendorEntity? vendor,
+  }) {
     return ChargeLocationEntity(
-        id: id ?? this.id,
-        latitude: latitude ?? this.latitude,
-        longitude: longitude ?? this.longitude,
-        address: address ?? this.address,
-        connectorsCount: connectorsCount ?? this.connectorsCount,
-        connectorsStatus: connectorsStatus ?? this.connectorsStatus,
-        distance: distance ?? this.distance,
-        vendorName: vendorName ?? this.vendorName,
-        locationName: locationName ?? this.locationName,
-        isFavorite: isFavorite ?? this.isFavorite,
-        maxElectricPowers: maxElectricPowers ?? this.maxElectricPowers,
-        logo: logo ?? this.logo,
-        chargersCount: chargersCount ?? this.chargersCount,
-        locationAppearance: locationAppearance ?? this.locationAppearance,
-        status: status ?? this.status,
-        vendor: vendor);
+      id: id ?? this.id,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      address: address ?? this.address,
+      connectorsCount: connectorsCount ?? this.connectorsCount,
+      connectorsStatus: connectorsStatus ?? this.connectorsStatus,
+      distance: distance ?? this.distance,
+      vendorName: vendorName ?? this.vendorName,
+      locationName: locationName ?? this.locationName,
+      isFavorite: isFavorite ?? this.isFavorite,
+      maxElectricPowers: maxElectricPowers ?? this.maxElectricPowers,
+      logo: logo ?? this.logo,
+      chargersCount: chargersCount ?? this.chargersCount,
+      locationAppearance: locationAppearance ?? this.locationAppearance,
+      status: status ?? this.status,
+      vendor: vendor ?? this.vendor,
+    );
   }
 
   Map<String, dynamic> toJson() {

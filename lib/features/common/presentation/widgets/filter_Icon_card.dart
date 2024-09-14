@@ -18,7 +18,7 @@ class FilterIconCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(4),
       child: WCustomTappableButton(
-        rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
+        rippleColor: isActive ? AppColors.white.withAlpha(20) : context.themedColors.cyprusToWhite.withAlpha(20),
         onTap: onTap,
         borderRadius: BorderRadius.circular(7),
         child: AnimatedContainer(
@@ -26,14 +26,15 @@ class FilterIconCard extends StatelessWidget {
           // margin: const EdgeInsets.all(4),
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: isActive ? AppColors.dodgerBlue.withOpacity(.12) : null,
+            borderRadius: BorderRadius.circular(7),
+            color: isActive ? AppColors.dodgerBlue : null,
           ),
           child: Row(
             children: [
               if (isActive) ...{
                 SvgPicture.asset(
                   AppIcons.filterSelected,
+                  color: AppColors.white,
                 )
               } else ...{
                 SvgPicture.asset(AppIcons.filter)
@@ -41,8 +42,8 @@ class FilterIconCard extends StatelessWidget {
               const SizedBox(width: 4),
               Text(
                 LocaleKeys.filter.tr(),
-                style: context.textTheme.headlineSmall!
-                    .copyWith(color: isActive ? AppColors.dodgerBlue : AppColors.blueBayoux),
+                style:
+                    context.textTheme.headlineSmall!.copyWith(color: isActive ? AppColors.white : AppColors.blueBayoux),
               )
             ],
           ),

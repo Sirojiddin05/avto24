@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 
 class LocationPinWidget extends StatelessWidget {
@@ -12,10 +13,44 @@ class LocationPinWidget extends StatelessWidget {
   final List<ConnectorStatus> statuses;
   final bool adjustSaturation;
   final bool isSelected;
-  const LocationPinWidget({super.key, required this.logo, required this.statuses, this.adjustSaturation = false, this.isSelected = false});
+  final bool isIntegrated;
+
+  const LocationPinWidget({
+    super.key,
+    required this.logo,
+    required this.statuses,
+    this.adjustSaturation = false,
+    this.isSelected = false,
+    required this.isIntegrated,
+  });
 
   @override
   Widget build(BuildContext context) {
+    if (!isIntegrated) {
+      return Container(
+        height: 16,
+        width: 16,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: AppColors.white,
+          boxShadow: [
+            BoxShadow(
+              blurRadius: 12,
+              offset: const Offset(0, 0),
+              color: AppColors.limeGreen.withOpacity(.08),
+            ),
+          ],
+          border: Border.all(color: AppColors.dodgerBlue, width: 1),
+        ),
+        padding: const EdgeInsets.all(1),
+        child: Container(
+          decoration: const BoxDecoration(
+            color: AppColors.dodgerBlue,
+            shape: BoxShape.circle,
+          ),
+        ),
+      );
+    }
     return ColorFiltered(
       colorFilter: ColorFilter.matrix(createSaturationMatrix(adjustSaturation ? 0 : 1)),
       child: Stack(
