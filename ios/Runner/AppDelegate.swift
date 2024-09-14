@@ -1,6 +1,5 @@
 import UIKit
 import Flutter
-import GoogleMaps
 
 
 @main
@@ -13,7 +12,6 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("AIzaSyDZzH71kY2Ap4o4_bvPa4JyBbYWp0pj8F0")
     let controller = window.rootViewController as! FlutterViewController
     methodChannel = FlutterMethodChannel(name: "https://app.i-watt.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
     eventChannel = FlutterEventChannel(name: "https://app.i-watt.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)

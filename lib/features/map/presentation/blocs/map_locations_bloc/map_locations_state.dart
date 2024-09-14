@@ -14,7 +14,6 @@ class MapLocationsState extends Equatable {
     this.northEastLongitude = -1,
     this.southWestLatitude = -1,
     this.southWestLongitude = -1,
-    this.cameraPosition,
     this.filteredLocationIds = const [],
   });
 
@@ -30,7 +29,6 @@ class MapLocationsState extends Equatable {
   final double northEastLongitude;
   final double southWestLatitude;
   final double southWestLongitude;
-  final CameraPosition? cameraPosition;
   final List<int> filteredLocationIds;
 
   MapLocationsState copyWith({
@@ -46,7 +44,6 @@ class MapLocationsState extends Equatable {
     double? northEastLongitude,
     double? southWestLatitude,
     double? southWestLongitude,
-    CameraPosition? cameraPosition,
     List<int>? filteredLocationIds,
   }) {
     return MapLocationsState(
@@ -62,7 +59,6 @@ class MapLocationsState extends Equatable {
       southWestLongitude: southWestLongitude ?? this.southWestLongitude,
       selectedStatuses: selectedStatuses ?? this.selectedStatuses,
       selectedVendors: selectedVendors ?? this.selectedVendors,
-      cameraPosition: cameraPosition ?? this.cameraPosition,
       filteredLocationIds: filteredLocationIds ?? this.filteredLocationIds,
     );
   }

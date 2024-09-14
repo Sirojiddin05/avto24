@@ -1568,7 +1568,7 @@ static const Map<String,dynamic> ru = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Ближайшие"
+  "nearest": "Рядом"
 };
 static const Map<String,dynamic> uk = {
   "other": {

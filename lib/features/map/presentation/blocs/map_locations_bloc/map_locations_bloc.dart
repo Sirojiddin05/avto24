@@ -6,7 +6,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
@@ -53,7 +52,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   ) : super(const MapLocationsState()) {
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
     on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote);
-    on<SetVisibleRegionBounds>(_setVisibleRegionBounds);
     on<SetFilterForMapLocationsEvent>(_setFilterForMapLocations);
     on<GetFilteredLocations>(_getFilteredLocations);
     on<SetVendorForMapLocationsEvent>(_setVendorForMapLocations);
@@ -112,18 +110,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
       }
     }
-  }
-
-  void _setVisibleRegionBounds(SetVisibleRegionBounds event, Emitter<MapLocationsState> emit) {
-    emit(
-      state.copyWith(
-        northEastLatitude: event.bounds.northeast.latitude,
-        northEastLongitude: event.bounds.northeast.longitude,
-        southWestLatitude: event.bounds.southwest.latitude,
-        southWestLongitude: event.bounds.southwest.longitude,
-      ),
-    );
-    add(GetLocationsFromLocal());
   }
 
   void _setFilterForMapLocations(SetFilterForMapLocationsEvent event, Emitter<MapLocationsState> emit) {

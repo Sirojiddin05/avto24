@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
@@ -476,7 +475,8 @@ class MyFunctions {
       canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
     }
     final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
+    canvas.drawImage(
+        await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
 
     if (shouldAddText) {
       TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
@@ -581,42 +581,5 @@ class MyFunctions {
     } on Exception {
       return LocationPermissionStatus.permissionDenied;
     }
-  }
-
-  static Future<Marker> getMyIcon({
-    required BuildContext context,
-    required Function() onObjectTap,
-    required LatLng value,
-    required String userIcon,
-  }) async {
-    final iconData = await MyFunctions.getBytesFromCanvas(
-      width: 180,
-      height: 214,
-      image: userIcon,
-      context: context,
-      offset: const Offset(0, 0),
-      shouldAddShadow: false,
-    );
-    // final newMarker = PlacemarkMapObject(
-    //   opacity: 1,
-    //   onTap: onObjectTap,
-    //   icon: PlacemarkIcon.single(
-    //     PlacemarkIconStyle(
-    //       image: BitmapDescriptor.fromBytes(iconData),
-    //       scale: 1,
-    //     ),
-    //   ),
-    //
-    //   point: Point(latitude: value.latitude, longitude: value.longitude),
-    //   mapId: MapObjectId(userIcon),
-    // );
-    final newMarker = Marker(
-      markerId: const MarkerId('user'),
-      onTap: onObjectTap,
-      icon: BitmapDescriptor.fromBytes(iconData),
-      position: value,
-      anchor: const Offset(0.5, 0.5),
-    );
-    return newMarker;
   }
 }
