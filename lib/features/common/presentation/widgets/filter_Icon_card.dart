@@ -18,7 +18,7 @@ class FilterIconCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(4),
       child: WCustomTappableButton(
-        rippleColor: AppColors.white.withAlpha(20),
+        rippleColor: isActive ? AppColors.white.withAlpha(20) : context.themedColors.cyprusToWhite.withAlpha(20),
         onTap: onTap,
         borderRadius: BorderRadius.circular(7),
         child: AnimatedContainer(

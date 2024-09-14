@@ -36,7 +36,7 @@ import 'package:i_watt_app/features/common/data/repositories_impl/socket_reposit
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/list/data/datasources/charge_locations_data_source.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/map/data/datasource/map_data_source.dart';
+import 'package:i_watt_app/features/map/data/datasource/map_remote_data_source.dart';
 import 'package:i_watt_app/features/map/data/datasource/map_local_data_source.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/data/datasources/instructions_datasource.dart';

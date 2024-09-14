@@ -8,11 +8,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:geolocator/geolocator.dart' as locator;
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/extensions/map_camera_options_extension.dart';
@@ -21,7 +21,7 @@ import 'package:i_watt_app/core/util/extensions/map_point_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/cluste_entity.dart';
+import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:rxdart/rxdart.dart';
@@ -30,13 +30,15 @@ part 'map_event.dart';
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
+  final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
   late final MapboxMap mapController;
   late final BuildContext context;
-  PointAnnotationManager? pointAnnotationManager;
   List<ChargeLocationEntity> locations = [];
   Map<int, ChargeLocationEntity> locationMap = {};
 
-  MapBloc() : super(const MapState()) {
+  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
+    on<GetMapBoxApiKeyEvent>(_getMapBoxApiKey);
+    add(const GetMapBoxApiKeyEvent());
     on<RequestLocationAccess>(_requestLocationAccess);
     on<CheckIfSettingsTriggered>(_checkIfSettingsTriggered);
     on<SetLocationAccessStateEvent>(_setLocationAccessState);
@@ -49,6 +51,17 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetPresentPlaceMarks>(_setPresentPlaceMarks);
     on<CameraMovedEvent>(_cameraMoved);
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
+  }
+
+  void _getMapBoxApiKey(GetMapBoxApiKeyEvent event, Emitter<MapState> emit) async {
+    final result = await getMapBoxApiKeyUseCase(NoParams());
+    if (result.isRight) {
+      MapboxOptions.setAccessToken(result.right);
+      await StorageRepository.putString(StorageKeys.mapBoxApiKey, StorageKeys.mapBoxApiKey);
+    } else {
+      final apiKey = StorageRepository.getString(StorageKeys.mapBoxApiKey);
+      MapboxOptions.setAccessToken(apiKey);
+    }
   }
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
@@ -309,7 +322,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   int _determineZoomLevel(double distance, {double maxZoom = 14}) {
-    const double scale = 1000;
+    const double scale = 1200;
     const double base = 2;
     double zoomLevel = maxZoom - log(distance / scale) / log(base);
     return zoomLevel.toInt();
@@ -440,8 +453,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "filter": ["has", "point_count"],
       "layout": {
         "text-field": "{point_count_abbreviated}",
-        "text-font": ["Inter Medium", "Arial Unicode MS Bold"],
-        "text-size": 12,
+        "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
+        "text-size": 14,
         "text-anchor": "center",
       }
     };
@@ -519,53 +532,3 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     };
   }
 }
-
-// Future<String> _getClusterSource() async {
-//   final source = await rootBundle.loadString(AppJsons.clusterSource);
-//   final clusterSource = jsonDecode(source) as Map<String, dynamic>;
-//   print('_getClusterSource: $clusterSource');
-//   print('_getClusterSource: ${clusterSource.runtimeType}');
-//   print('_getClusterSource: ${clusterSource['data'].runtimeType}');
-//   final features = <Map<String, dynamic>>[];
-//   for (final location in locations) {
-//     final lat = double.tryParse(location.latitude) ?? 0;
-//     final long = double.tryParse(location.longitude) ?? 0;
-//     final newFeature = {
-//       "type": "Feature",
-//       "properties": {
-//         "id": "ak16994521",
-//         "mag": 2.3,
-//         "time": 1507425650893,
-//         "felt": null,
-//         "tsunami": 0,
-//         "icon": "unclustered-point-${location.id}",
-//       },
-//       "geometry": {
-//         "type": "Point",
-//         "coordinates": [long, lat, 0.0]
-//       }
-//     };
-//     features.add(newFeature);
-//   }
-//   (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
-//   print('clusterSource: ${clusterSource['data']['features'].runtimeType}');
-//   return jsonEncode(clusterSource);
-// }
-
-// Future<String> _getClusterLayer() async {
-//   final clusterLayer = await rootBundle.loadString(AppJsons.clusterLayer);
-//   print('clusterLayer: $clusterLayer');
-//   return clusterLayer;
-// }
-//
-// Future<String> _getClusterCount() async {
-//   final count = await rootBundle.loadString(AppJsons.clusterCountLayer);
-//   print('count: $count');
-//   return count;
-// }
-//
-// Future<String> _getUnClusteredLayer() async {
-//   final unClusteredPointLayer = await rootBundle.loadString(AppJsons.unClusteredPointLayer);
-//   print('unClusteredPointLayer: $unClusteredPointLayer');
-//   return jsonEncode(unClusteredPointLayer);
-// }

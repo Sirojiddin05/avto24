@@ -55,12 +55,6 @@ class ChangeLuminosityStateEvent extends MapEvent {
   final bool hasLuminosity;
 }
 
-class SetDraggableSheetOffsetEvent extends MapEvent {
-  const SetDraggableSheetOffsetEvent(this.offset);
-
-  final double offset;
-}
-
 class SetCarOnMapEvent extends MapEvent {
   const SetCarOnMapEvent({required this.carOnMap});
 
@@ -82,9 +76,7 @@ class ZoomOutEvent extends MapEvent {
 }
 
 class CameraMovedEvent extends MapEvent {
-  const CameraMovedEvent({required this.cameraPosition});
-
-  final CameraPosition cameraPosition;
+  const CameraMovedEvent();
 }
 
 class SetMapStyleEvent extends MapEvent {
@@ -97,4 +89,8 @@ class SetLocationSingleOpened extends MapEvent {
   const SetLocationSingleOpened({required this.isOpened});
 
   final bool isOpened;
+}
+
+class GetMapBoxApiKeyEvent extends MapEvent {
+  const GetMapBoxApiKeyEvent();
 }

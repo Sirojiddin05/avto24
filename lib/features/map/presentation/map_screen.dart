@@ -4,6 +4,8 @@ import 'package:formz/formz.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/map_style.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
@@ -38,15 +40,13 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    mapBloc = BlocProvider.of<MapBloc>(context);
+    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
     );
-    mapBloc = MapBloc();
-    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
-    MapboxOptions.setAccessToken(
-        'sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
   }
 
   @override
@@ -54,7 +54,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     return MultiBlocProvider(
       providers: [
         BlocProvider<ChargeLocationsBloc>.value(value: chargeLocationsBloc),
-        BlocProvider<MapBloc>.value(value: mapBloc),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -62,6 +61,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
+                BlocListener<ThemeSwitcherBloc, ThemeSwitcherState>(
+                  listenWhen: (o, n) => o.appTheme != n.appTheme,
+                  listener: (ctx, state) {},
+                ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {

@@ -49,7 +49,7 @@ class LocationsList extends StatelessWidget {
                 infoText: LocaleKeys.filter_is_active.tr(),
                 color: AppColors.geyser.withOpacity(0.32),
                 iconColor: AppColors.taxBreak,
-                margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 suffix: WButton(
                   height: 32,
                   rippleColor: AppColors.cyprus.withAlpha(10),

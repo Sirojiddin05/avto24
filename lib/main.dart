@@ -68,9 +68,11 @@ import 'package:i_watt_app/features/map/domain/usecases/delete_locations_usecase
 import 'package:i_watt_app/features/map/domain/usecases/get_created_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_deleted_locations.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
+import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_updated_locations.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
+import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/instructions_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
@@ -122,6 +124,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
+        BlocProvider(create: (context) => MapBloc(GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()))),
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
         BlocProvider(

@@ -230,6 +230,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     required String logo,
     bool isSelected = false,
     bool withLuminosity = false,
+    bool isIntegrated = true,
   }) async {
     if (logo.isNotEmpty) {
       await precacheImage(CachedNetworkImageProvider(logo), context);
@@ -240,6 +241,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
         statuses: stationStatuses,
         adjustSaturation: withLuminosity,
         isSelected: isSelected,
+        isIntegrated: isIntegrated,
       ),
     );
     return image!;

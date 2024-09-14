@@ -38,7 +38,6 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
-        verticalDirection: VerticalDirection.up,
         children: [
           const UserDataContainer(),
           const BalanceMessage(),
@@ -179,7 +178,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
               ],
             ),
           ),
-        ].reversed.toList(),
+        ],
       ),
     );
   }
