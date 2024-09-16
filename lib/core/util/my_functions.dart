@@ -36,6 +36,11 @@ class MyFunctions {
     return 40000 / pow(2, zoom) > 1 ? 40000 / pow(2, zoom) : 1;
   }
 
+  static String getDistanceValue(double dist) {
+    final distance = dist.toStringAsFixed(1);
+    return '$distance ${LocaleKeys.km.tr()}';
+  }
+
   static Future<String?> getEncryptionKey() async {
     final key = await secureStorage.read(key: StorageKeys.encryptionKey);
     return key;

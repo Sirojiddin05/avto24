@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
@@ -42,7 +43,7 @@ Future<void> showLocationSingle(BuildContext context, ChargeLocationEntity locat
       return LocationSingleSheet(
         title: '${location.vendorName} "${location.locationName}"',
         address: location.address,
-        distance: location.distance.toString(),
+        distance: location.distance,
         midSize: false,
         id: location.id,
         latitude: location.latitude,
@@ -58,7 +59,7 @@ class LocationSingleSheet extends StatefulWidget {
   final int commentCount;
   final String address;
   final bool midSize;
-  final String distance;
+  final double distance;
   final int id;
   final String latitude;
   final String longitude;
@@ -72,7 +73,7 @@ class LocationSingleSheet extends StatefulWidget {
     this.avgScore = -1,
     this.commentCount = -1,
     required this.address,
-    this.distance = '',
+    this.distance = -1,
     required this.id,
     required this.latitude,
     required this.longitude,
@@ -275,9 +276,9 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                             delegate: LocationSingleHeaderAddress(
                                               locationAddress:
                                                   widget.address.isEmpty ? location.address : widget.address,
-                                              distance: widget.distance == ''
-                                                  ? location.distance.toString()
-                                                  : widget.distance,
+                                              distance: widget.distance == -1
+                                                  ? MyFunctions.getDistanceValue(location.distance)
+                                                  : MyFunctions.getDistanceValue(widget.distance),
                                             ),
                                           ),
                                           //TODO next version

@@ -113,7 +113,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            allConnectors[index].name,
+                            allConnectors[index].standard.name,
                             style: context.textTheme.headlineMedium,
                           ),
                           const SizedBox(height: 2),

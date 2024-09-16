@@ -100,7 +100,7 @@ class _SearchPageState extends State<SearchPage> {
                                       return LocationSingleSheet(
                                         title: '${location.vendorName} "${location.locationName}"',
                                         address: location.address,
-                                        distance: location.distance.toString(),
+                                        distance: location.distance,
                                         midSize: true,
                                         id: location.id,
                                         latitude: location.latitude,

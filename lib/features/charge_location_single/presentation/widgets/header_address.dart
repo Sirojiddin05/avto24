@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
@@ -36,7 +37,7 @@ class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                 SvgPicture.asset(AppIcons.runner),
                 const SizedBox(width: 4),
                 Text(
-                  "$distance ${LocaleKeys.km.tr()}",
+                  distance,
                   style: context.textTheme.titleMedium!.copyWith(
                     fontSize: 12,
                   ),

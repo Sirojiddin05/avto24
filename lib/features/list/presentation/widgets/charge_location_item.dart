@@ -141,7 +141,8 @@ class ChargeLocationCard extends StatelessWidget {
                 if (location.chargersCount > 0) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.station,
-                    value: "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
+                    value:
+                        "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
                   ),
                 },
                 if ((location.chargersCount > 0 || powerTypes.isNotEmpty) && location.distance != -1) ...{
@@ -150,7 +151,7 @@ class ChargeLocationCard extends StatelessWidget {
                 if (location.distance != -1) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.runner,
-                    value: distanceValue,
+                    value: MyFunctions.getDistanceValue(location.distance),
                   ),
                 }
               ],
@@ -164,10 +165,5 @@ class ChargeLocationCard extends StatelessWidget {
   String get powerTypes {
     final powerTypes = location.maxElectricPowers.map((e) => '$e ${LocaleKeys.kW.tr()}').toList();
     return powerTypes.join(', ');
-  }
-
-  String get distanceValue {
-    final distance = location.distance.toStringAsFixed(1);
-    return '$distance ${LocaleKeys.km.tr()}';
   }
 }
