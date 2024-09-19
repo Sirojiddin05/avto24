@@ -6,6 +6,7 @@ class StorageKeys {
   static const mapBoxApiKey = 'map_box_api_key';
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';
+  static const currentCurrency = 'currency';
   static const previousLanguage = 'previous_language';
   static const latitude = 'lat';
   static const longitude = 'long';

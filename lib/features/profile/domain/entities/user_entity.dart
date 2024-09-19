@@ -1,3 +1,5 @@
+import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart';
+
 class UserEntity {
   const UserEntity({
     this.id = -1,
@@ -10,6 +12,7 @@ class UserEntity {
     this.notificationCount = 0,
     this.language = 'uz',
     this.balance = '',
+    this.currency = const CurrencyEntity(),
   });
 
   final int id;
@@ -22,6 +25,8 @@ class UserEntity {
   final int notificationCount;
   final String gender;
   final bool isNotificationEnabled;
+  @CurrencyConverter()
+  final CurrencyEntity currency;
 
   UserEntity copyWith({
     String? fullName,
@@ -33,6 +38,7 @@ class UserEntity {
     int? notificationCount,
     bool? isNotificationEnabled,
     String? gender,
+    CurrencyEntity? currency,
   }) {
     return UserEntity(
       id: id,
@@ -45,6 +51,7 @@ class UserEntity {
       notificationCount: notificationCount ?? this.notificationCount,
       isNotificationEnabled: isNotificationEnabled ?? this.isNotificationEnabled,
       gender: gender ?? this.gender,
+      currency: currency ?? this.currency,
     );
   }
 }

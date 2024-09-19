@@ -1,3 +1,4 @@
+import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart';
 import 'package:i_watt_app/features/profile/domain/entities/user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -16,6 +17,7 @@ class UserModel extends UserEntity {
     super.isNotificationEnabled,
     super.balance,
     super.gender,
+    super.currency,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);

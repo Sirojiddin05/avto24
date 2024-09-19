@@ -249,9 +249,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             readAllUseCase: ReadAllNotificationsUseCase(
               serviceLocator<NotificationsRepositoryImpl>(),
             ),
-            notificationOnOffUseCase: NotificationOnOffUseCase(
-              serviceLocator<NotificationsRepositoryImpl>(),
-            ),
             getNotificationUseCase: GetNotificationsUseCase(
               serviceLocator<NotificationsRepositoryImpl>(),
             ),

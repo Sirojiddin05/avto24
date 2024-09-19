@@ -17,6 +17,10 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) => UserModel(
       isNotificationEnabled: json['is_notification_enabled'] as bool? ?? false,
       balance: json['balance'] as String? ?? '',
       gender: json['gender'] as String? ?? '',
+      currency: json['currency'] == null
+          ? const CurrencyEntity()
+          : const CurrencyConverter()
+              .fromJson(json['currency'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
@@ -30,4 +34,5 @@ Map<String, dynamic> _$UserModelToJson(UserModel instance) => <String, dynamic>{
       'notification_count': instance.notificationCount,
       'gender': instance.gender,
       'is_notification_enabled': instance.isNotificationEnabled,
+      'currency': const CurrencyConverter().toJson(instance.currency),
     };

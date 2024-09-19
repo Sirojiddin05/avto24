@@ -7,6 +7,8 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
@@ -17,13 +19,18 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
+import 'package:i_watt_app/features/profile/data/repositories_impl/currency_repository_impl.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/get_currencies_usecase.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/currency_bottom_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/lang_bottomsheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/theme_swither_widget.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:i_watt_app/service_locator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -103,23 +110,35 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       },
                     ),
                     Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    IconTextButton(
+                      title: LocaleKeys.currency.tr(),
+                      icon: AppIcons.currency,
+                      rippleColor: context.theme.splashColor,
+                      actions: [
+                        Text(
+                          StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS'),
+                          style: context.theme.textTheme.titleMedium?.copyWith(
+                            color: AppColors.taxBreak,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (ctx) {
+                            return BlocProvider.value(
+                              value: context.read<ProfileBloc>(),
+                              child: const CurrencyBottomSheet(),
+                            );
+                          },
+                        );
+                      },
+                    ),
+                    Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                     //TODO next version
-                    // IconTextButton(
-                    //   title: LocaleKeys.currency.tr(),
-                    //   icon: AppIcons.currency,
-                    //   rippleColor: context.theme.splashColor,
-                    //   actions: [
-                    //     Text(
-                    //       'UZS',
-                    //       style: context.theme.textTheme.titleMedium?.copyWith(
-                    //         color: AppColors.taxBreak,
-                    //         fontSize: 12,
-                    //       ),
-                    //     ),
-                    //   ],
-                    //   onTap: () {},
-                    // ),
-                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                     // IconTextButton(
                     //   title: LocaleKeys.unit.tr(),
                     //   icon: AppIcons.unit,
@@ -188,7 +207,9 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                     );
                                   }
                                 },
-                                buildWhen: (o, n) => o.user.isNotificationEnabled != n.user.isNotificationEnabled,
+                                buildWhen: (o, n) {
+                                  return o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                },
                                 builder: (context, state) {
                                   final areNotificationsOn = state.user.isNotificationEnabled;
                                   return IconTextButton(

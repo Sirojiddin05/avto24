@@ -15,21 +15,6 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, ChargeLocationEntity>> getLocation({required String key}) async {
-    try {
-      final result = await _remoteDataSource.getLocationSingle(key: key);
-      return Right(result);
-    } on ServerException catch (e) {
-      return Left(ServerFailure(errorMessage: e.errorMessage));
-    } on CustomDioException catch (e) {
-      final message = e.type.message;
-      return Left(DioFailure(errorMessage: message));
-    } on ParsingException catch (e) {
-      return Left(ParsingFailure(errorMessage: e.errorMessage));
-    }
-  }
-
-  @override
   Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(
       GetChargeLocationParamEntity params) async {
     try {

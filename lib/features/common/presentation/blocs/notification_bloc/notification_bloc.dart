@@ -13,13 +13,11 @@ part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final ReadAllNotificationsUseCase readAllUseCase;
-  final NotificationOnOffUseCase notificationOnOffUseCase;
   final GetNotificationsUseCase getNotificationUseCase;
   final GetNotificationDetailUseCase getNotificationDetailUseCase;
 
   NotificationBloc({
     required this.readAllUseCase,
-    required this.notificationOnOffUseCase,
     required this.getNotificationUseCase,
     required this.getNotificationDetailUseCase,
   }) : super(const NotificationState()) {
@@ -27,7 +25,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     on<GetMoreNotifications>(_getMoreNotifications);
     on<GetNotificationDetail>(_getNotificationDetail);
     on<ReadAllNotifications>(_readAllNotifications);
-    on<NotificationOnOff>(_notificationOnOff);
   }
 
   void _getNotifications(GetNotifications event, Emitter<NotificationState> emit) async {
@@ -116,19 +113,6 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
           readAllNotificationsError: result.left.errorMessage,
         ),
       );
-    }
-  }
-
-  void _notificationOnOff(NotificationOnOff event, Emitter<NotificationState> emit) async {
-    emit(state.copyWith(notificationOnOffStatus: FormzSubmissionStatus.inProgress));
-    final result = await notificationOnOffUseCase.call(event.enabled);
-    if (result.isRight) {
-      emit(state.copyWith(notificationOnOffStatus: FormzSubmissionStatus.success));
-    } else {
-      emit(state.copyWith(
-        notificationOnOffStatus: FormzSubmissionStatus.failure,
-        notificationOnOffError: result.left.errorMessage,
-      ));
     }
   }
 

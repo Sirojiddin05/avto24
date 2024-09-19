@@ -2,7 +2,7 @@ import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/error/failure_handler.dart';
 import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/common/data/datasources/change_language_datasource.dart';
+import 'package:i_watt_app/features/profile/data/datasources/change_language_datasource.dart';
 import 'package:i_watt_app/features/profile/domain/repositories/change_language_repository.dart';
 
 class ChangeLanguageRepositoryImpl implements ChangeLanguageRepository {

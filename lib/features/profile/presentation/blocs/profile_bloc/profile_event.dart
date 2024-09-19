@@ -41,6 +41,7 @@ class UpdateProfileLocally extends ProfileEvent {
   final int? notificationCount;
   final String? gender;
   final bool? isNotificationEnabled;
+  final CurrencyEntity? currency;
 
   UpdateProfileLocally({
     this.fullName,
@@ -52,6 +53,7 @@ class UpdateProfileLocally extends ProfileEvent {
     this.notificationCount,
     this.gender,
     this.isNotificationEnabled,
+    this.currency,
   });
 }
 

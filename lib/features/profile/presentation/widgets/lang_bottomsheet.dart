@@ -10,7 +10,7 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/common/domain/usecases/change_language_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
@@ -80,7 +80,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                   builder: (context, state) {
                     return Flexible(
                       child: ListView.separated(
-                        padding: EdgeInsets.zero,
+                        padding: EdgeInsets.only(bottom: context.padding.bottom + 12),
                         physics: const BouncingScrollPhysics(),
                         shrinkWrap: true,
                         itemCount: LanguageEnum.values.length,
@@ -113,17 +113,6 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                     );
                   },
                 ),
-                SizedBox(height: context.padding.bottom + 12),
-                // BlocConsumer<ChangeLanguageBloc, ChangeLanguageState>(
-                //   builder: (context, state) {
-                //     return WButton(
-                //       text: getButtonText(),
-                //       margin: EdgeInsets.fromLTRB(16, 12, 16, context.padding.bottom + 16),
-                //       isLoading: state.changeLanguageStatus.isInProgress,
-                //       onTap: () async {},
-                //     );
-                //   },
-                // ),
               ],
             ),
           ),

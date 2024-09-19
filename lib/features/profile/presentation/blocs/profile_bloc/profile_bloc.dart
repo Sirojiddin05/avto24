@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/features/profile/data/models/user_model.dart';
+import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart';
 import 'package:i_watt_app/features/profile/domain/entities/user_entity.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
@@ -26,19 +27,15 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(state.copyWith(getUserDataStatus: FormzSubmissionStatus.inProgress));
       final result = await getUserDataUseCase.call(NoParams());
       if (result.isRight) {
-        emit(
-          state.copyWith(
-            getUserDataStatus: FormzSubmissionStatus.success,
-            user: result.right,
-          ),
-        );
+        emit(state.copyWith(
+          getUserDataStatus: FormzSubmissionStatus.success,
+          user: result.right,
+        ));
       } else {
-        emit(
-          state.copyWith(
-            getUserDataStatus: FormzSubmissionStatus.failure,
-            getUserDataErrorMessage: result.left.errorMessage,
-          ),
-        );
+        emit(state.copyWith(
+          getUserDataStatus: FormzSubmissionStatus.failure,
+          getUserDataErrorMessage: result.left.errorMessage,
+        ));
       }
     });
     on<DeleteAccount>((event, emit) async {
@@ -88,13 +85,11 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           ),
         );
       } else {
-        emit(
-          state.copyWith(
-            user: oldUser,
-            updateProfileStatus: FormzSubmissionStatus.failure,
-            updateErrorMessage: result.left.errorMessage,
-          ),
-        );
+        emit(state.copyWith(
+          user: oldUser,
+          updateProfileStatus: FormzSubmissionStatus.failure,
+          updateErrorMessage: result.left.errorMessage,
+        ));
       }
     });
     on<UpdateProfileLocally>((event, emit) async {

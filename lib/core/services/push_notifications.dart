@@ -8,25 +8,15 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/notifications_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
-import 'package:i_watt_app/features/common/domain/usecases/notification_on_off.dart';
 import 'package:i_watt_app/features/common/domain/usecases/read_all_notifications.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
 
 class PushNotificationService {
   static NotificationBloc bloc = NotificationBloc(
-    readAllUseCase: ReadAllNotificationsUseCase(
-      serviceLocator<NotificationsRepositoryImpl>(),
-    ),
-    notificationOnOffUseCase: NotificationOnOffUseCase(
-      serviceLocator<NotificationsRepositoryImpl>(),
-    ),
-    getNotificationUseCase: GetNotificationsUseCase(
-      serviceLocator<NotificationsRepositoryImpl>(),
-    ),
-    getNotificationDetailUseCase: GetNotificationDetailUseCase(
-      serviceLocator<NotificationsRepositoryImpl>(),
-    ),
+    readAllUseCase: ReadAllNotificationsUseCase(serviceLocator<NotificationsRepositoryImpl>()),
+    getNotificationUseCase: GetNotificationsUseCase(serviceLocator<NotificationsRepositoryImpl>()),
+    getNotificationDetailUseCase: GetNotificationDetailUseCase(serviceLocator<NotificationsRepositoryImpl>()),
   );
   static late FirebaseMessaging messaging;
 

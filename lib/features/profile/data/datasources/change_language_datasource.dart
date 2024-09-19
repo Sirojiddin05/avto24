@@ -13,7 +13,11 @@ class ChangeLanguageDataSourceImpl implements ChangeLanguageDataSource {
 
   @override
   Future<void> changeLanguage({required String languageCode}) async {
-    final code = languageCode == 'ta' ? 'tg' : languageCode;
+    String code = languageCode;
+    if (languageCode == 'ta') code = 'tg';
+    if (languageCode == 'ro') code = 'uz';
+    if (languageCode == 'ka') code = 'kaa';
+    if (languageCode == 'am') code = 'ar';
     try {
       final response = await _dio.patch(
         'users/profile-update/',
