@@ -67,7 +67,7 @@ class _CurrencyBottomSheetState extends State<CurrencyBottomSheet> {
                               balance: user.balance,
                             ),
                           );
-                      Navigator.of(context, rootNavigator: true).pop();
+                      Navigator.of(context, rootNavigator: true).pop(true);
                     } else if (state.changeCurrencyStatus.isFailure) {
                       Navigator.of(context, rootNavigator: true).pop();
                     }
@@ -99,7 +99,9 @@ class _CurrencyBottomSheetState extends State<CurrencyBottomSheet> {
                               ),
                             ),
                             onChanged: (code) {
-                              context.read<CurrencyBloc>().add(SetCurrencyEvent(code));
+                              if (code != state.currentCurrency.code) {
+                                context.read<CurrencyBloc>().add(SetCurrencyEvent(code));
+                              }
                             },
                           );
                         },

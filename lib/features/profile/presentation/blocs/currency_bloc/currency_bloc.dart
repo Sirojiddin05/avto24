@@ -69,12 +69,26 @@ class CurrencyBloc extends Bloc<CurrencyEvent, CurrencyState> {
     }
   }
 
-  void _setCurrencyEvent(SetCurrencyEvent event, Emitter<CurrencyState> emit) {
-    emit(state.copyWith(currentCurrency: state.currencies.firstWhere((element) => element.code == event.code)));
+  void _setCurrencyEvent(SetCurrencyEvent event, Emitter<CurrencyState> emit) async {
+    emit(state.copyWith(changeCurrencyStatus: FormzSubmissionStatus.inProgress));
+    await StorageRepository.putString(StorageKeys.currentCurrency, event.code);
+    final currency = state.currencies.firstWhereOrNull((element) => element.code == event.code);
+    final result = await setCurrencyUseCase(event.code);
+    UserEntity? newUser;
+    if (result.isRight) {
+      newUser = result.right;
+    }
+    emit(
+      state.copyWith(
+        currentCurrency: currency,
+        changeCurrencyStatus: FormzSubmissionStatus.success,
+        user: newUser,
+      ),
+    );
   }
 
   CurrencyEntity? getCurrentCurrency(List<CurrencyEntity> list) {
-    final currentCurrency = StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS');
+    final currentCurrency = StorageRepository.getString(StorageKeys.currentCurrency);
     return list.firstWhereOrNull((element) => element.code == currentCurrency);
   }
 }

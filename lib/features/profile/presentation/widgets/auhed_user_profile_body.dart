@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
@@ -22,6 +25,7 @@ import 'package:i_watt_app/features/profile/presentation/widgets/user_data_conta
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:vibration/vibration.dart';
 
 class AuthedUserProfileBody extends StatefulWidget {
   final ScrollController controller;
@@ -35,9 +39,18 @@ class AuthedUserProfileBody extends StatefulWidget {
 class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
+    return RefreshIndicator.adaptive(
+      onRefresh: () async {
+        if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+          Vibration.vibrate(amplitude: 32, duration: 40);
+        } else if (Platform.isIOS) {
+          HapticFeedback.lightImpact();
+        }
+        context.read<ProfileBloc>().add(GetUserData());
+      },
+      child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(16),
         children: [
           const UserDataContainer(),
           const BalanceMessage(),

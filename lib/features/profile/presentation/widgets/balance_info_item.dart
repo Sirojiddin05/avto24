@@ -7,6 +7,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -74,7 +76,7 @@ class BalanceInfoItem extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${MyFunctions.getBalanceMessage(balance)} UZS',
+                          '$balance ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                           style: context.textTheme.headlineMedium?.copyWith(
                             color: AppColors.white,
                           ),

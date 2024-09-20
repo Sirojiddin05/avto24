@@ -41,4 +41,20 @@ class CurrencyRepositoryImpl extends CurrencyRepository {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, CurrencyEntity>> determineCurrency(
+      {required double userLatitude, required double uerLongitude}) async {
+    try {
+      final result = await _dataSource.determineCurrency(userLatitude, uerLongitude);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
 }

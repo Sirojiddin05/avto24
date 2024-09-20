@@ -136,11 +136,6 @@ class MyFunctions {
     return "MMMM M, y";
   }
 
-  static String getPrice(String price) {
-    final p = price.split('.').toList().first.split(',').toList().first;
-    return formatNumber(p).isEmpty ? '' : '${formatNumber(p)} UZS';
-  }
-
   static String getParkingTitle(bool isPayedParkingStarted) {
     if (!isPayedParkingStarted) {
       return LocaleKeys.payed_parking_will_start;
@@ -236,13 +231,6 @@ class MyFunctions {
     final time = DateFormat("hh:mm").format(parsed).toString();
     final date = DateFormat("dd.MM.yyyy").format(parsed).toString();
     return '$time, $date';
-  }
-
-  static String getBalanceMessage(String myBalance) {
-    String balance = myBalance.replaceAll(' ', '');
-    balance = balance.replaceAll('-', '');
-    balance = balance.split('.').first;
-    return '${myBalance.contains('-') ? '-' : ''}${formatNumber(balance)}';
   }
 
   static String formatNumber(String number) {

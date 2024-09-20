@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
@@ -29,7 +31,7 @@ class MinBalanceCard extends StatelessWidget {
                 ),
               ),
               Text(
-                '${MyFunctions.formatNumber(minBalance.split('.').first)} UZS',
+                '$minBalance ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                 style: context.textTheme.displaySmall!.copyWith(
                   fontSize: 13,
                   color: context.colorScheme.primary,

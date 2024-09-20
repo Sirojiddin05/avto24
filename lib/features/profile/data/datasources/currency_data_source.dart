@@ -6,6 +6,7 @@ import 'package:i_watt_app/features/profile/data/models/currency_model.dart';
 import 'package:i_watt_app/features/profile/data/models/user_model.dart';
 
 abstract class CurrencyDataSource {
+  Future<CurrencyModel> determineCurrency(double userLatitude, double userLongitude);
   Future<GenericPagination<CurrencyModel>> getCurrencies({String next = ''});
   Future<UserModel> setCurrency({required String currencyCode});
 }
@@ -58,6 +59,33 @@ class CurrencyDataSourceImpl implements CurrencyDataSource {
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return UserModel.fromJson(response.data);
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<CurrencyModel> determineCurrency(double userLatitude, double userLongitude) async {
+    try {
+      final response = await _dio.get(
+        'common/CurrencyDetermination/?user_longitude=$userLongitude&user_latitude=$userLatitude',
+      );
+      if (response.statusCode! >= 200 && response.statusCode! < 300) {
+        return CurrencyModel.fromJson(response.data);
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

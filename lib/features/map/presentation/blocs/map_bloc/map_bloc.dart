@@ -22,6 +22,7 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:rxdart/rxdart.dart';
@@ -31,12 +32,13 @@ part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
   final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
+  final DetermineCurrencyUseCase determineCurrencyUseCase;
   late final MapboxMap mapController;
   late final BuildContext context;
   List<ChargeLocationEntity> locations = [];
   Map<int, ChargeLocationEntity> locationMap = {};
 
-  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
+  MapBloc(this.getMapBoxApiKeyUseCase, this.determineCurrencyUseCase) : super(const MapState()) {
     on<GetMapBoxApiKeyEvent>(_getMapBoxApiKey);
     add(const GetMapBoxApiKeyEvent());
     on<RequestLocationAccess>(_requestLocationAccess);
@@ -80,10 +82,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final locationStatus = await MyFunctions.getWhetherPermissionGranted();
     if (!locationStatus.isPermissionGranted) {
       add(SetLocationAccessStateEvent(status: locationStatus));
-      return;
     }
     final value = await MyFunctions.getCurrentLocation();
+    _determineCurrency(value?.latitude, value?.longitude);
     if (value == null) return;
+
     if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
       await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);
       await StorageRepository.putDouble(StorageKeys.longitude, value.longitude);
@@ -107,9 +110,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setLocationAccessState(SetLocationAccessStateEvent event, Emitter<MapState> emit) {
-    emit(
-      state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.failure, locationAccessStatus: event.status),
-    );
+    emit(state.copyWith(
+      userLocationAccessingStatus: FormzSubmissionStatus.failure,
+      locationAccessStatus: event.status,
+    ));
   }
 
   void _setLocationSingleOpened(SetLocationSingleOpened event, Emitter<MapState> emit) {
@@ -524,6 +528,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "maxzoom": 22,
     };
     return jsonEncode(userLocation);
+  }
+
+  // 38.7965121,70.9846848
+  void _determineCurrency(double? currentLat, double? currentLong) async {
+    if (StorageRepository.getString(StorageKeys.currentCurrency).isNotEmpty) {
+      return;
+    }
+    if (currentLat == null || currentLong == null) {
+      await StorageRepository.putString(StorageKeys.currentCurrency, 'UZS');
+      return;
+    }
+    final result = await determineCurrencyUseCase(Position(currentLong, currentLat));
+    if (result.isRight) {
+      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
+    }
   }
 
   EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) {

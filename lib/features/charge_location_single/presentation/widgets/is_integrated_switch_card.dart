@@ -11,57 +11,64 @@ import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class IsIntegratedSwitchCard extends StatelessWidget {
-  const IsIntegratedSwitchCard({super.key});
+class IntegratedSwitchCard extends StatelessWidget {
+  const IntegratedSwitchCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.all(16).copyWith(bottom: 0),
-      padding: EdgeInsets.zero,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: context.themedColors.solitudeToSolitudeO4,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 11, 19, 11),
-        child: Row(
-          children: [
-            SvgPicture.asset(AppImages.iWattSymbol),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  GradientAnimationText(
-                    duration: const Duration(seconds: 1),
-                    transform: const GradientRotation(pi / 4),
-                    colors: const [Color(0xff02191B), Color(0xff09C6D9)],
-                    text: Text(
-                      LocaleKeys.charging_via_iwatt.tr(),
-                      style: context.textTheme.bodyLarge,
+    return GestureDetector(
+      onTap: () {
+        context.read<FilterBloc>().add(SwitchIntegratedEvent());
+      },
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        margin: const EdgeInsets.all(16).copyWith(bottom: 0),
+        padding: EdgeInsets.zero,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          color: context.themedColors.solitudeToSolitudeO4,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 11, 19, 11),
+          child: Row(
+            children: [
+              SvgPicture.asset(AppImages.iWattSymbol),
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GradientAnimationText(
+                      duration: const Duration(seconds: 1),
+                      transform: const GradientRotation(pi / 4),
+                      colors: const [Color(0xff02191B), Color(0xff09C6D9)],
+                      text: Text(
+                        LocaleKeys.charging_via_iwatt.tr(),
+                        style: context.textTheme.bodyLarge,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    LocaleKeys.charging_via_iwatt_filter_description.tr(),
-                    style: context.textTheme.labelMedium?.copyWith(color: context.textTheme.titleLarge?.color),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    Text(
+                      LocaleKeys.charging_via_iwatt_filter_description.tr(),
+                      style: context.textTheme.labelMedium?.copyWith(color: context.textTheme.titleLarge?.color),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 14),
-            BlocBuilder<FilterBloc, FilterState>(
-              builder: (context, state) {
-                return WCupertinoSwitch(
-                  isSwitched: state.integrated,
-                  onChange: (value) {
-                    context.read<FilterBloc>().add(SwitchIntegratedEvent());
-                  },
-                );
-              },
-            ),
-          ],
+              const SizedBox(width: 14),
+              BlocBuilder<FilterBloc, FilterState>(
+                buildWhen: (o, n) => o.integrated != n.integrated,
+                builder: (context, state) {
+                  return WCupertinoSwitch(
+                    isSwitched: state.integrated,
+                    onChange: (value) {
+                      context.read<FilterBloc>().add(SwitchIntegratedEvent());
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

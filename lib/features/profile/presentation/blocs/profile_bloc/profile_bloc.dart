@@ -103,6 +103,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         notificationCount: event.notificationCount,
         phone: event.phone,
         photo: event.photo,
+        currency: event.currency,
+        gender: event.gender,
       );
       emit(state.copyWith(user: newUser));
     });

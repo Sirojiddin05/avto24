@@ -5,6 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/text_formatters/thousands_text_editing_formatters.dart';
@@ -90,7 +92,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                           suffix: Padding(
                             padding: const EdgeInsets.only(right: 12),
                             child: Text(
-                              "UZS",
+                              StorageRepository.getString(StorageKeys.currentCurrency),
                               style: context.textTheme.headlineLarge!.copyWith(color: AppColors.darkGray),
                             ),
                           ),

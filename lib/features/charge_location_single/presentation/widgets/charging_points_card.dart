@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
@@ -145,7 +147,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                     ),
                     const SizedBox(width: 2),
                     Text(
-                      "UZS",
+                      StorageRepository.getString(StorageKeys.currentCurrency),
                       style: context.textTheme.titleMedium!.copyWith(
                         color: AppColors.blueBayoux,
                         fontSize: 10,

@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/charging_info_card.dart';
@@ -67,7 +69,7 @@ class GridInfoCardsWidget extends StatelessWidget {
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: LocaleKeys.payed.tr(),
-                  value: MyFunctions.getPrice(paid),
+                  value: '$paid ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                   icon: AppIcons.billCheck,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),

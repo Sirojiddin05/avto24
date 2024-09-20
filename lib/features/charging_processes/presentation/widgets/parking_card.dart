@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -91,7 +93,7 @@ class _ParkingCardState extends State<ParkingCard> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${getPrice().replaceAll('UZS', '')} ${LocaleKeys.sum.tr()}',
+                      '${getPrice()} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                       style: context.textTheme.headlineSmall,
                     ),
                   ],
@@ -106,7 +108,7 @@ class _ParkingCardState extends State<ParkingCard> {
 
   String getPrice() {
     if (widget.parkingPrice.isNotEmpty) {
-      return MyFunctions.getPrice(widget.parkingPrice);
+      return widget.parkingPrice;
     }
     return '0';
   }

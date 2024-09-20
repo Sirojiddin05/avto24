@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
@@ -15,8 +17,12 @@ class TopUpBalanceMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocSelector<ProfileBloc, ProfileState, String>(
-      selector: (state) => state.user.balance,
+    return BlocBuilder<ProfileBloc, ProfileState>(
+      buildWhen: (o, n) {
+        final balanceChanged = o.user.balance != n.user.balance;
+        final currencyChanged = o.user.currency != n.user.currency;
+        return balanceChanged || currencyChanged;
+      },
       builder: (context, message) {
         return AnimatedScaleSizeWidget(
           buttonText: LocaleKeys.pay.tr(),
@@ -30,7 +36,7 @@ class TopUpBalanceMessage extends StatelessWidget {
               style: context.textTheme.titleLarge!.copyWith(color: AppColors.cyprus),
               children: [
                 TextSpan(
-                  text: '\n${MyFunctions.getBalanceMessage(message)} UZS',
+                  text: '\n${message.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                   style: context.textTheme.displaySmall!.copyWith(color: AppColors.amaranth, fontSize: 13),
                 ),
                 // if (context.locale.languageCode == 'uz') ...{
@@ -44,7 +50,7 @@ class TopUpBalanceMessage extends StatelessWidget {
             ),
             maxLines: 2,
           ),
-          isVisible: message.contains('-'),
+          isVisible: message.user.balance.contains('-'),
           width: context.sizeOf.width - 32,
         );
       },

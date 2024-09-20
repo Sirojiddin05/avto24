@@ -33,11 +33,27 @@ class TransactionHistoryList extends StatelessWidget {
           return const TransactionHistoryLoader();
         } else if (state.getTransactionHistoryStatus.isSuccess) {
           if (state.transactionHistory.isEmpty) {
-            return Center(
-              child: EmptyStateWidget(
-                title: LocaleKeys.there_is_nothing_here_yet.tr(),
-                subtitle: LocaleKeys.there_is_nothing_here_yet.tr(),
-                icon: AppImages.emptyTransaction,
+            return RefreshIndicator.adaptive(
+              onRefresh: () async {
+                if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                  Vibration.vibrate(amplitude: 32, duration: 40);
+                } else if (Platform.isIOS) {
+                  HapticFeedback.lightImpact();
+                }
+                context.read<TransactionHistoryBloc>().add(GetTransactionHistoryEvent());
+              },
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: SizedBox(
+                  height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
+                  child: Center(
+                    child: EmptyStateWidget(
+                      title: LocaleKeys.there_is_nothing_here_yet.tr(),
+                      subtitle: LocaleKeys.there_is_nothing_here_yet.tr(),
+                      icon: AppImages.emptyTransaction,
+                    ),
+                  ),
+                ),
               ),
             );
           }

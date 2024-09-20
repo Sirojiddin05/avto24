@@ -6,6 +6,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -112,7 +114,7 @@ class ConnectorCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${MyFunctions.formatNumber(price.split('.').first)} UZS',
+                      '$price ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                       textAlign: TextAlign.center,
                       style: context.textTheme.bodyLarge,
                     ),

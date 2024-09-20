@@ -31,11 +31,17 @@ class TokenRefreshInterceptor implements Interceptor {
     } else {
       options.headers.remove('Authorization');
     }
+    options.headers['Accept-Currency'] = StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS');
     options.headers['Accept-Language'] = StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz');
-    if (options.headers['Accept-Language'] == 'ta') options.headers['Accept-Language'] = 'tg';
-    if (options.headers['Accept-Language'] == 'ro') options.headers['Accept-Language'] = 'uz';
-    if (options.headers['Accept-Language'] == 'ka') options.headers['Accept-Language'] = 'kaa';
-    if (options.headers['Accept-Language'] == 'am') options.headers['Accept-Language'] = 'ar';
+    if (options.headers['Accept-Language'] == 'ta') {
+      options.headers['Accept-Language'] = 'tg';
+    } else if (options.headers['Accept-Language'] == 'ro') {
+      options.headers['Accept-Language'] = 'uz';
+    } else if (options.headers['Accept-Language'] == 'ka') {
+      options.headers['Accept-Language'] = 'kaa';
+    } else if (options.headers['Accept-Language'] == 'am') {
+      options.headers['Accept-Language'] = 'ar';
+    }
     handler.next(options);
   }
 

@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/domain/entities/transaction_entity.dart';
@@ -81,7 +83,7 @@ class TransactionHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '- ${MyFunctions.getPrice(transaction.totalPrice)}',
+                      '- ${transaction.totalPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                       style: context.textTheme.headlineMedium!.copyWith(
                         color: AppColors.amaranth,
                       ),

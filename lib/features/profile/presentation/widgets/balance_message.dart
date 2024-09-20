@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -25,7 +27,11 @@ class BalanceMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
-      buildWhen: (p, c) => p.user.balance != c.user.balance,
+      buildWhen: (p, c) {
+        final balanceChanged = p.user.balance != c.user.balance;
+        final currencyChanged = p.user.currency.code != c.user.currency.code;
+        return balanceChanged || currencyChanged;
+      },
       builder: (context, state) {
         if (!state.user.balance.contains('-')) {
           return Padding(
@@ -89,7 +95,7 @@ class BalanceMessage extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${MyFunctions.getBalanceMessage(state.user.balance)} UZS',
+                      '${state.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                       style: context.textTheme.headlineMedium?.copyWith(
                         color: AppColors.white,
                       ),

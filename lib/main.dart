@@ -80,12 +80,14 @@ import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
+import 'package:i_watt_app/features/profile/data/repositories_impl/currency_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_credit_card_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
@@ -136,7 +138,12 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => MapBloc(GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()))),
+        BlocProvider(
+          create: (context) => MapBloc(
+            GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()),
+            DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
+          ),
+        ),
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
         BlocProvider(
@@ -271,14 +278,14 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             postSearchHistoryUseCase: PostSearchHistoryUseCase(
               serviceLocator<SearchHistoryRepositoryImpl>(),
             ),
-          )..add(GetSearchHistoryEvent()),
+          ),
         ),
         BlocProvider(
           create: (context) => ProfileBloc(
             GetUserDataUseCase(serviceLocator<ProfileRepositoryImpl>()),
             UpdateProfileDataUseCase(serviceLocator<ProfileRepositoryImpl>()),
             DeleteAccountUseCase(serviceLocator<ProfileRepositoryImpl>()),
-          )..add(GetUserData()),
+          ),
         ),
         BlocProvider(
           create: (context) => PaymentBloc(
@@ -325,8 +332,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
 
   @override
   Future<bool> didPushRouteInformation(RouteInformation routeInformation) {
-    print("${routeInformation.state}");
-    print(routeInformation.uri.origin);
     return super.didPushRouteInformation(routeInformation);
   }
 
@@ -378,9 +383,7 @@ class _MyAppState extends State<MyApp> {
           return MaterialApp(
             title: 'iWatt',
             debugShowCheckedModeBanner: false,
-            localizationsDelegates: [
-              ...context.localizationDelegates,
-            ],
+            localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             navigatorKey: _navigatorKey,
@@ -392,11 +395,6 @@ class _MyAppState extends State<MyApp> {
                 child: child,
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
-                  if (state.authenticationStatus.isAuthenticated) {
-                    context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
-                  } else {
-                    context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
-                  }
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(
                       MaterialWithModalsPageRoute(

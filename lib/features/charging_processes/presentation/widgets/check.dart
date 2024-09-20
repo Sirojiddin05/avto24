@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/check_data_column.dart';
@@ -62,13 +64,13 @@ class ChequeWidget extends StatelessWidget {
             children: [
               CheckDataColumn(
                 title: "${LocaleKeys.parking_price.tr()}:",
-                data: MyFunctions.getPrice(cheque.parkingPrice),
+                data: '${cheque.parkingPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                 padding: const EdgeInsets.only(bottom: 10),
               ),
               Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
               CheckDataColumn(
                 title: "${LocaleKeys.total_charging_price.tr()}:",
-                data: MyFunctions.getPrice(cheque.chargingPrice),
+                data: '${cheque.chargingPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                 padding: const EdgeInsets.only(top: 10),
               ),
             ],
@@ -86,7 +88,7 @@ class ChequeWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                MyFunctions.getPrice(cheque.totalPrice),
+                '${cheque.totalPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                 style: context.textTheme.displayMedium,
               ),
             ],

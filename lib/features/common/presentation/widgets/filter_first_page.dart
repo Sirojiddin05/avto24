@@ -26,7 +26,7 @@ class FilterFirstPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SelectedVendorContainer(),
-          const IsIntegratedSwitchCard(),
+          const IntegratedSwitchCard(),
           BlocBuilder<FilterBloc, FilterState>(
             buildWhen: (previous, current) => previous.statuses != current.statuses,
             builder: (ctx, state) {

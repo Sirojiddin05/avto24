@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
@@ -19,9 +18,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
-import 'package:i_watt_app/features/profile/data/repositories_impl/currency_repository_impl.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_currencies_usecase.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
@@ -30,7 +26,6 @@ import 'package:i_watt_app/features/profile/presentation/widgets/lang_bottomshee
 import 'package:i_watt_app/features/profile/presentation/widgets/theme_swither_widget.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -95,8 +90,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                           ],
                         )
                       ],
-                      onTap: () {
-                        showModalBottomSheet(
+                      onTap: () async {
+                        await showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
@@ -116,15 +111,15 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       rippleColor: context.theme.splashColor,
                       actions: [
                         Text(
-                          StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS'),
+                          StorageRepository.getString(StorageKeys.currentCurrency),
                           style: context.theme.textTheme.titleMedium?.copyWith(
                             color: AppColors.taxBreak,
                             fontSize: 12,
                           ),
                         ),
                       ],
-                      onTap: () {
-                        showModalBottomSheet(
+                      onTap: () async {
+                        await showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
@@ -134,7 +129,11 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                               child: const CurrencyBottomSheet(),
                             );
                           },
-                        );
+                        ).then((val) {
+                          if (val) {
+                            setState(() {});
+                          }
+                        });
                       },
                     ),
                     Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),

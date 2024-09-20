@@ -5,6 +5,8 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
@@ -48,7 +50,8 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CreditCardsBloc, CreditCardsState>(
-      buildWhen: (previous, current) => previous.creditCards != current.creditCards || previous.getCreditCardsStatus != current.getCreditCardsStatus,
+      buildWhen: (previous, current) =>
+          previous.creditCards != current.creditCards || previous.getCreditCardsStatus != current.getCreditCardsStatus,
       builder: (context, creditCards) {
         return SheetWrapper(
           margin: EdgeInsets.only(top: MediaQueryData.fromView(View.of(context)).padding.top),
@@ -121,7 +124,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                     icon: AppIcons.debtIcon,
                     title: LocaleKeys.you_have_debt_of_amount.tr(),
                     titleTextStyle: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus),
-                    infoText: '${MyFunctions.getBalanceMessage(state.user.balance)} UZS',
+                    infoText: '${state.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
                     infoTextStyle: context.textTheme.headlineMedium?.copyWith(color: AppColors.amaranth),
                   );
                 },

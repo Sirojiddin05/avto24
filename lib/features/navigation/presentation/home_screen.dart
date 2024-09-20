@@ -20,6 +20,7 @@ import 'package:i_watt_app/features/charging_processes/presentation/widgets/chec
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/payment_ckeck_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/no_internet_bottomsheet.dart';
@@ -89,11 +90,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     PushNotificationService.initializeAndListenFirebaseMessaging();
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
       var notificationId = int.tryParse(message?.data['notification_id']);
-      if (notificationId != null) {
-        await Future.delayed(const Duration(seconds: 2));
+      if (notificationId == null) return;
+      runWithDelay(() {
         showSingleNotificationSheet(context, notificationId);
         context.read<ProfileBloc>().add(DecrementNotificationCount());
-      }
+      });
     });
     FirebaseMessaging.onMessageOpenedApp.listen((message) {
       var notificationId = int.tryParse(message.data['notification_id']);
@@ -115,9 +116,21 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   }
 
   void getAuthorizedUserData() async {
-    context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
-    await Future.delayed(const Duration(milliseconds: 200));
-    context.read<CreditCardsBloc>().add(const GetCreditCards());
+    context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
+    context.read<ProfileBloc>().add(GetUserData());
+    await runWithDelay(() {
+      context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
+    });
+    await runWithDelay(() {
+      context.read<CreditCardsBloc>().add(const GetCreditCards());
+    });
+    await runWithDelay(() {
+      context.read<SearchHistoryBloc>().add(GetSearchHistoryEvent());
+    });
+  }
+
+  Future<void> runWithDelay(Function func) async {
+    await Future.delayed(const Duration(milliseconds: 200), () => func());
   }
 
   @override
@@ -139,15 +152,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
             BlocListener<AuthenticationBloc, AuthenticationState>(
               listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus,
               listener: (context, state) async {
-                context.read<ProfileBloc>().add(GetUserData());
                 if (state.authenticationStatus.isAuthenticated) {
-                  await Future.delayed(const Duration(milliseconds: 200));
-                  context.read<ChargingProcessBloc>().add(ConnectToSocketEvent());
-                  await Future.delayed(const Duration(milliseconds: 200));
-                  context.read<ChargingProcessBloc>().add(GetChargingProcessesEvent());
-                  await Future.delayed(const Duration(milliseconds: 200));
-                  context.read<CreditCardsBloc>().add(const GetCreditCards());
+                  getAuthorizedUserData();
                 } else {
+                  context.read<ProfileBloc>().add(GetUserData());
                   context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
                 }
               },
