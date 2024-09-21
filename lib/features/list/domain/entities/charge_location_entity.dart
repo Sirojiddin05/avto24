@@ -10,7 +10,6 @@ class ChargeLocationEntity {
   final String address;
   final int connectorsCount;
   final List<String> connectorsStatus;
-  final String vendorName;
   final String locationName;
   final double distance;
   final bool isFavorite;
@@ -30,7 +29,6 @@ class ChargeLocationEntity {
     this.connectorsCount = 0,
     this.connectorsStatus = const [],
     this.distance = -1,
-    this.vendorName = '',
     this.locationName = '',
     this.isFavorite = false,
     this.maxElectricPowers = const [],
@@ -56,6 +54,7 @@ class ChargeLocationEntity {
     String? logo,
     int? chargersCount,
     String? locationAppearance,
+    String? darkLocationAppearance,
     List<String>? status,
     VendorEntity? vendor,
   }) {
@@ -67,7 +66,6 @@ class ChargeLocationEntity {
       connectorsCount: connectorsCount ?? this.connectorsCount,
       connectorsStatus: connectorsStatus ?? this.connectorsStatus,
       distance: distance ?? this.distance,
-      vendorName: vendorName ?? this.vendorName,
       locationName: locationName ?? this.locationName,
       isFavorite: isFavorite ?? this.isFavorite,
       maxElectricPowers: maxElectricPowers ?? this.maxElectricPowers,
@@ -85,16 +83,18 @@ class ChargeLocationEntity {
       'latitude': latitude,
       'longitude': longitude,
       'address': address,
+      'vendor_name': vendor.name,
+      'is_active': vendor.isActive ? 1 : 0,
+      'integrated': vendor.integrated ? 1 : 0,
       'connectors_count': connectorsCount,
-      'vendor_name': vendorName,
       'location_name': locationName,
       'logo': logo,
       'connectors_status': connectorsStatus.join(','),
       'distance': distance,
-      'is_favorite': isFavorite ? 1 : 0,
       'max_electric_powers': maxElectricPowers.join(','),
       'location_appearance': locationAppearance,
       'status': status.join(','),
+      'is_favorite': isFavorite ? 1 : 0,
     };
   }
 }
@@ -114,7 +114,6 @@ class ChargeLocationConverter<S> implements JsonConverter<ChargeLocationEntity, 
         connectorsCount: object.connectorsCount,
         connectorsStatus: object.connectorsStatus,
         distance: object.distance,
-        vendorName: object.vendorName,
         locationName: object.locationName,
         isFavorite: object.isFavorite,
       ).toJson();

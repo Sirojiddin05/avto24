@@ -24,6 +24,7 @@ VendorModel _$VendorModelFromJson(Map<String, dynamic> json) => VendorModel(
       organizationName: json['organization_name'] as String? ?? '',
       appName: json['app_name'] as String? ?? '',
       id: (json['id'] as num?)?.toInt() ?? -1,
+      isActive: json['is_active'] as bool? ?? true,
     );
 
 Map<String, dynamic> _$VendorModelToJson(VendorModel instance) =>
@@ -37,6 +38,7 @@ Map<String, dynamic> _$VendorModelToJson(VendorModel instance) =>
       'phone': instance.phone,
       'social_media':
           instance.socialMedia.map(const IdNameConverter().toJson).toList(),
+      'is_active': instance.isActive,
       'integrated': instance.integrated,
       'app_store_url': instance.appStoreUrl,
       'play_market_url': instance.playMarketUrl,

@@ -30,6 +30,10 @@ class GetLocationsFromLocalParams {
         northEastLongitude,
       ]);
     }
+
+    conditions.add('is_active = ?');
+    args.add(1);
+
     final whereClause = conditions.isNotEmpty ? 'WHERE ${conditions.join(' AND ')}' : '';
     return (conditions: whereClause, args: args);
   }

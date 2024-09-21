@@ -54,6 +54,7 @@ class AppColors {
   static const dodgerBlue1 = Color(0xff4489F7);
   static const ghost = Color(0xffC8C9CF);
   static const blackPearl = Color(0xff1E272E);
+  static const blackPearl1 = Color(0xff11171C);
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [

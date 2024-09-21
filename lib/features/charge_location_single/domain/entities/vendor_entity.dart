@@ -12,6 +12,7 @@ class VendorEntity {
   final String phone;
   @IdNameConverter()
   final List<IdNameEntity> socialMedia;
+  final bool isActive;
   final bool integrated;
   final String appStoreUrl;
   final String playMarketUrl;
@@ -32,6 +33,7 @@ class VendorEntity {
     this.organizationName = '',
     this.appName = '',
     this.id = -1,
+    this.isActive = true,
   });
 }
 

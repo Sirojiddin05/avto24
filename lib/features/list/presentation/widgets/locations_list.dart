@@ -11,7 +11,6 @@ import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/info_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
@@ -131,7 +130,7 @@ class LocationsList extends StatelessWidget {
                             barrierColor: AppColors.black.withOpacity(.52),
                             builder: (ctx) {
                               return LocationSingleSheet(
-                                title: '${location.vendorName} "${location.locationName}"',
+                                title: '${location.vendor.name} "${location.locationName}"',
                                 address: location.address,
                                 distance: location.distance,
                                 midSize: true,

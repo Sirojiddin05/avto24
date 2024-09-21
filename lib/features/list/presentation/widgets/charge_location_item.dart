@@ -107,7 +107,7 @@ class ChargeLocationCard extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
                     child: HighlightedText(
-                      allText: "${location.locationName} ${location.vendorName}",
+                      allText: "${location.locationName} ${location.vendor.name}",
                       highlightedText: highlightedTitle,
                       textAlign: TextAlign.left,
                       maxLines: 2,

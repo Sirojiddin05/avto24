@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/map_style.dart';
+import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
@@ -29,7 +30,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final AnimationController headerSizeController;
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
-  late final MapLocationsBloc mapLocationsBloc;
   late final MapboxMap mapController;
 
   @override
@@ -37,20 +37,24 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     mapBloc = BlocProvider.of<MapBloc>(context);
-    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
-    headerSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 400));
+    headerSizeController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ChargeLocationsBloc>.value(value: chargeLocationsBloc),
+        BlocProvider<ChargeLocationsBloc>.value(
+          value: chargeLocationsBloc,
+        ),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -58,16 +62,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
-                // BlocListener<ThemeSwitcherBloc, ThemeSwitcherState>(
-                //   listenWhen: (o, n) => o.appTheme != n.appTheme,
-                //   listener: (ctx, state) {
-                //     if (state.appTheme.isDark) {
-                //       mapController.loadStyleURI(MapboxStyles.DARK);
-                //     } else {
-                //       mapController.loadStyleURI(MapboxStyles.);
-                //     }
-                //   },
-                // ),
+                BlocListener<ThemeSwitcherBloc, ThemeSwitcherState>(
+                  listenWhen: (o, n) => o.appTheme != n.appTheme,
+                  listener: (ctx, state) {
+                    mapBloc.add(const SetMapStyleEvent(mapStyle: MapStylesEnum.dark));
+                  },
+                ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {
@@ -104,15 +104,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
         ),
       ),
     );
-  }
-
-  String? getMapStyle(ThemeSwitcherState themeState, MapState mapState) {
-    if (mapState.hasLuminosity) {
-      return MapStyle.withSaturation;
-    } else if (themeState.appTheme.isDark) {
-      return MapStyle.night;
-    }
-    return null;
   }
 
   void _onMapCreated(MapboxMap controller) async {

@@ -20,6 +20,7 @@ class VendorModel extends VendorEntity {
     super.organizationName,
     super.appName,
     super.id,
+    super.isActive,
   });
 
   factory VendorModel.fromJson(Map<String, dynamic> json) => _$VendorModelFromJson(json);

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
@@ -13,6 +14,7 @@ abstract class MapRemoteDataSource {
   Future<List<ChargeLocationModel>> getUpdatedLocations();
   Future<List<int>> getDeletedLocations();
   Future<String> getMapBoxApiKey();
+  Future<bool> checkIfLocationDbUpdated(String lastUpdate);
 }
 
 class MapRemoteDataSourceImpl implements MapRemoteDataSource {
@@ -22,17 +24,21 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   @override
   Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params) async {
     try {
+      final before = DateTime.now();
       final response = await _dio.get(
         'chargers/MapLocationList/',
         queryParameters: params.toJson(),
       );
+      final after = DateTime.now();
+      print('fetch time: ${after.difference(before).inMilliseconds}');
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         try {
+          final fetchTime = DateFormat('yyyy-MM-ddThh:mm:ss').format(DateTime.now().toLocal());
+          await StorageRepository.putString(StorageKeys.locationsLastFetch, fetchTime);
           final data = GenericPagination<ChargeLocationModel>.fromJson(
               {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
           return data;
         } catch (e) {
-          print('parsing error $e');
           throw ParsingException(errorMessage: e.toString());
         }
       } else {
@@ -160,6 +166,33 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return response.data['token'];
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<bool> checkIfLocationDbUpdated(String lastUpdate) async {
+    try {
+      final response = await _dio.get(
+        'chargers/MobileDBFullUpdate/?last_update=$lastUpdate',
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return response.data['refresh_db'];
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

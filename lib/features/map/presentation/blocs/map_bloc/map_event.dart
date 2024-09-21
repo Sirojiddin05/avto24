@@ -4,24 +4,12 @@ abstract class MapEvent {
   const MapEvent();
 }
 
-class SetFilteredLocations extends MapEvent {
-  const SetFilteredLocations(this.locations);
-  final List<ChargeLocationEntity> locations;
-}
-
 class RequestLocationAccess extends MapEvent {
   const RequestLocationAccess();
 }
 
-class GetCurrentLocation extends MapEvent {}
-
-class ClearFilter extends MapEvent {
-  const ClearFilter();
-}
-
 class SetLocationAccessStateEvent extends MapEvent {
   final LocationPermissionStatus status;
-
   const SetLocationAccessStateEvent({required this.status});
 }
 
@@ -35,16 +23,6 @@ class InitializeMapControllerEvent extends MapEvent {
 
   final MapboxMap mapController;
   final BuildContext context;
-}
-
-class DrawChargeLocationsEvent extends MapEvent {
-  const DrawChargeLocationsEvent();
-}
-
-class SelectChargeLocationEvent extends MapEvent {
-  const SelectChargeLocationEvent({required this.location});
-
-  final ChargeLocationEntity location;
 }
 
 class CheckIfSettingsTriggered extends MapEvent {}
@@ -81,13 +59,11 @@ class CameraMovedEvent extends MapEvent {
 
 class SetMapStyleEvent extends MapEvent {
   const SetMapStyleEvent({required this.mapStyle});
-
-  final String mapStyle;
+  final MapStylesEnum mapStyle;
 }
 
 class SetLocationSingleOpened extends MapEvent {
   const SetLocationSingleOpened({required this.isOpened});
-
   final bool isOpened;
 }
 

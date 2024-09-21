@@ -65,6 +65,7 @@ import 'package:i_watt_app/features/common/presentation/blocs/search_history_blo
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/vendors_bloc/vendors_bloc.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
+import 'package:i_watt_app/features/map/domain/usecases/check_if_locations_db_updated.dart';
 import 'package:i_watt_app/features/map/domain/usecases/delete_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_created_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_deleted_locations.dart';
@@ -156,6 +157,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetDeletedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             DeleteLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
+            CheckIfLocationsDbUpdatedUseCase(serviceLocator<MapRepositoryImpl>()),
             context,
           ),
         ),

@@ -125,4 +125,19 @@ class MapRepositoryImpl implements MapRepository {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> checkIdLocationsDbUpdated(String lastUpdate) async {
+    try {
+      final result = await _remoteDataSource.checkIfLocationDbUpdated(lastUpdate);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
 }

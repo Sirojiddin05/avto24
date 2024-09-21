@@ -14,7 +14,6 @@ class ChargeLocationModel extends ChargeLocationEntity {
     super.connectorsCount,
     super.connectorsStatus,
     super.distance,
-    super.vendorName,
     super.locationName,
     super.isFavorite,
     super.chargersCount,

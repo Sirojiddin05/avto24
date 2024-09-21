@@ -98,7 +98,7 @@ class _SearchPageState extends State<SearchPage> {
                                     barrierColor: AppColors.black.withOpacity(.52),
                                     builder: (ctx) {
                                       return LocationSingleSheet(
-                                        title: '${location.vendorName} "${location.locationName}"',
+                                        title: '${location.vendor.name} "${location.locationName}"',
                                         address: location.address,
                                         distance: location.distance,
                                         midSize: true,

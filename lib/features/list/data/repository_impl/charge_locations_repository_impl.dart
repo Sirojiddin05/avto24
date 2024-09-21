@@ -9,6 +9,7 @@ import 'package:i_watt_app/features/list/data/datasources/charge_locations_data_
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/list/domain/repositories/charge_locations_repository.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 class ChargeLocationsRepositoryImpl implements ChargeLocationsRepository {
   final ChargeLocationsDataSource _datasource;
@@ -16,7 +17,8 @@ class ChargeLocationsRepositoryImpl implements ChargeLocationsRepository {
 
   ChargeLocationsRepositoryImpl(this._datasource);
   @override
-  Future<Either<Failure, GenericPagination<ChargeLocationEntity>>> getChargeLocations({required GetChargeLocationParamEntity paramEntity}) async {
+  Future<Either<Failure, GenericPagination<ChargeLocationEntity>>> getChargeLocations(
+      {required GetChargeLocationParamEntity paramEntity}) async {
     try {
       final result = await _datasource.getChargeLocations(paramEntity: paramEntity);
       return Right(result);

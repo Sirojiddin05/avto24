@@ -41,7 +41,7 @@ Future<void> showLocationSingle(BuildContext context, ChargeLocationEntity locat
     barrierColor: Colors.transparent,
     builder: (ctx) {
       return LocationSingleSheet(
-        title: '${location.vendorName} "${location.locationName}"',
+        title: '${location.vendor.name} "${location.locationName}"',
         address: location.address,
         distance: location.distance,
         midSize: false,

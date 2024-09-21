@@ -17,6 +17,7 @@ class StorageKeys {
   static const onBoarding = 'on_boarding';
   static const encryptionKey = 'ENCRYPTION_KEY';
   static const areLocationsFetched = 'are_locations_fetched';
+  static const locationsLastFetch = 'locations_last_fetch';
   static const createdLocationsLastFetch = 'created_locations_last_fetch';
   static const updatedLocationsLastFetch = 'updated_locations_last_fetch';
   static const deletedLocationsLastFetch = 'deleted_locations_last_fetch';

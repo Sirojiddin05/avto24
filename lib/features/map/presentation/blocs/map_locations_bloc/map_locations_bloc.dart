@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -16,6 +17,7 @@ import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_use
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
+import 'package:i_watt_app/features/map/domain/usecases/check_if_locations_db_updated.dart';
 import 'package:i_watt_app/features/map/domain/usecases/delete_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_created_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_deleted_locations.dart';
@@ -37,7 +39,9 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   final GetDeletedLocationsUseCase getDeletedLocationsUseCase;
   final DeleteLocationsUseCase deleteLocationsUseCase;
   final GetVendorSingleUseCase getVendorSingleUseCase;
+  final CheckIfLocationsDbUpdatedUseCase checkIfLocationsDbUpdatedUseCase;
   final BuildContext context;
+  late final notIntegratedLocationAppearence;
 
   MapLocationsBloc(
     this.getLocationsFromLocalSourceUseCase,
@@ -48,6 +52,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     this.getDeletedLocationsUseCase,
     this.deleteLocationsUseCase,
     this.getVendorSingleUseCase,
+    this.checkIfLocationsDbUpdatedUseCase,
     this.context,
   ) : super(const MapLocationsState()) {
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
@@ -55,12 +60,34 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     on<SetFilterForMapLocationsEvent>(_setFilterForMapLocations);
     on<GetFilteredLocations>(_getFilteredLocations);
     on<SetVendorForMapLocationsEvent>(_setVendorForMapLocations);
+
+    setLocations();
+  }
+
+  void setLocations() async {
     final areLocationsFetchedBefore = StorageRepository.getBool(StorageKeys.areLocationsFetched, defValue: false);
-    if (!areLocationsFetchedBefore) {
+    final locationsDbUpdated = await checkIfLocationsDbUpdated();
+    notIntegratedLocationAppearence = await _getLocationAppearance(
+      isIntegrated: false,
+      logo: '',
+      stationStatuses: [],
+      dark: false,
+    );
+    if (!areLocationsFetchedBefore || true) {
       add(const GeAllLocationsFromRemoteEvent());
     } else {
       updateLocalSource();
     }
+  }
+
+  Future<bool> checkIfLocationsDbUpdated() async {
+    final lastFetch = StorageRepository.getString(StorageKeys.locationsLastFetch);
+    if (lastFetch.isEmpty) return true;
+    final result = await checkIfLocationsDbUpdatedUseCase.call(lastFetch);
+    if (result.isRight) {
+      return result.right;
+    }
+    return false;
   }
 
   void _getLocationsFromLocal(GetLocationsFromLocal event, Emitter<MapLocationsState> emit) async {
@@ -90,22 +117,20 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     final result = await getLocationsUseCase.call(const GetChargeLocationParamEntity());
     if (result.isRight) {
       final locationList = [...result.right];
+      final beforeFetch = DateTime.now();
       for (int i = 0; i < locationList.length; i++) {
-        final locationAppearance = await _getLocationAppearance(
-          logo: locationList[i].logo,
-          stationStatuses: List<ConnectorStatus>.generate(
-            locationList[i].connectorsStatus.length,
-            (index) => ConnectorStatus.fromString(locationList[i].connectorsStatus[index]),
-          ),
-        );
+        final locationAppearance = await setLocationAppearance(locationList[i]);
         locationList[i] = locationList[i].copyWith(
           locationAppearance: base64Encode(locationAppearance),
         );
       }
+      final afterFetch = DateTime.now();
+      print('Fetch time: ${afterFetch.difference(beforeFetch).inMilliseconds}');
       final saved = await _saveLocations(locationList);
       if (saved) {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
         emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
+        add(GetLocationsFromLocal());
       } else {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
       }
@@ -154,7 +179,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
     final result = await getVendorSingleUseCase.call(event.vendor);
     if (result.isRight) {
-      print('_setVendorForMapLocations isRight ${result.right.id}');
       emit(state.copyWith(
         selectedVendors: [result.right],
       ));
@@ -168,21 +192,15 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
       await saveUpdatedLocations();
     }
     await _deleteLocations();
+    add(GetLocationsFromLocal());
   }
 
   Future<bool> saveCreatedLocations() async {
     final result = await getCreatedLocationsUseCase.call(NoParams());
     if (result.isRight) {
-      print('saveCreatedLocations');
       final locationList = [...result.right];
       for (int i = 0; i < locationList.length; i++) {
-        final locationAppearance = await _getLocationAppearance(
-          logo: locationList[i].logo,
-          stationStatuses: List<ConnectorStatus>.generate(
-            locationList[i].connectorsStatus.length,
-            (index) => ConnectorStatus.fromString(locationList[i].connectorsStatus[index]),
-          ),
-        );
+        final locationAppearance = await setLocationAppearance(locationList[i]);
         locationList[i] = locationList[i].copyWith(
           locationAppearance: base64Encode(locationAppearance),
         );
@@ -197,13 +215,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     if (result.isRight) {
       final locationList = [...result.right];
       for (int i = 0; i < locationList.length; i++) {
-        final locationAppearance = await _getLocationAppearance(
-          logo: locationList[i].logo,
-          stationStatuses: List<ConnectorStatus>.generate(
-            locationList[i].connectorsStatus.length,
-            (index) => ConnectorStatus.fromString(locationList[i].connectorsStatus[index]),
-          ),
-        );
+        final locationAppearance = await setLocationAppearance(locationList[i]);
         locationList[i] = locationList[i].copyWith(
           locationAppearance: base64Encode(locationAppearance),
         );
@@ -215,7 +227,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
 
   Future<bool> _saveLocations(List<ChargeLocationEntity> locations) async {
     final result = await saveLocationListUseCase.call(locations);
-    print('_saveLocations');
     return result.isRight;
   }
 
@@ -228,12 +239,30 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     return locationIds.isRight;
   }
 
+  Future<Uint8List> setLocationAppearance(ChargeLocationEntity location) async {
+    if (location.vendor.integrated) {
+      final light = await _getLocationAppearance(
+        logo: location.logo,
+        isIntegrated: location.vendor.integrated,
+        dark: false,
+        stationStatuses: List<ConnectorStatus>.generate(
+          location.connectorsStatus.length,
+          (index) => ConnectorStatus.fromString(location.connectorsStatus[index]),
+        ),
+      );
+
+      return light;
+    }
+    return notIntegratedLocationAppearence;
+  }
+
   Future<Uint8List> _getLocationAppearance({
     required List<ConnectorStatus> stationStatuses,
     required String logo,
     bool isSelected = false,
     bool withLuminosity = false,
-    bool isIntegrated = true,
+    required bool isIntegrated,
+    required bool dark,
   }) async {
     if (logo.isNotEmpty) {
       await precacheImage(CachedNetworkImageProvider(logo), context);

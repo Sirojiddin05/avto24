@@ -6,6 +6,7 @@ import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local
 
 abstract class MapRepository {
   Future<Either<Failure, String>> getMapBoxApiKey();
+  Future<Either<Failure, bool>> checkIdLocationsDbUpdated(String lastUpdate);
   Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(GetChargeLocationParamEntity params);
   Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromLocal(GetLocationsFromLocalParams params);
   Future<Either<Failure, List<ChargeLocationEntity>>> getCreatedLocations();

@@ -15,6 +15,7 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
+import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/core/util/extensions/map_camera_options_extension.dart';
 import 'package:i_watt_app/core/util/extensions/map_camera_state_extension.dart';
 import 'package:i_watt_app/core/util/extensions/map_point_extension.dart';
@@ -374,15 +375,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _addImagesToMap() async {
+    final clusterImage = await rootBundle.load(AppImages.clusterMark);
+    final imageData = clusterImage.buffer.asUint8List();
+    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
     for (var location in locations) {
-      final id = 'unclustered-point-${location.id}'; // Unique id for each image
+      final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
       _addSingleImageToMap(id, MbxImage(width: 63, height: 78, data: imageData));
       locationMap.putIfAbsent(location.id, () => location);
     }
-    final clusterImage = await rootBundle.load(AppImages.clusterMark);
-    final imageData = clusterImage.buffer.asUint8List();
-    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
   }
 
   void _addSingleImageToMap(String id, MbxImage image) async {
@@ -418,6 +419,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           "felt": null,
           "tsunami": 0,
           "icon": "unclustered-point-${location.id}",
+          "anchor": location.vendor.integrated ? "bottom" : "center",
         },
         "geometry": {
           "type": "Point",
@@ -438,7 +440,17 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "filter": ["has", "point_count"],
       "layout": {
         "icon-image": "cluster-icon", // Use the custom cluster image
-        "icon-size": 0.3,
+        "icon-size": [
+          "step",
+          ["get", "point_count"],
+          0.22, // Default size for small clusters
+          9,
+          0.3, // Default size for small clusters
+          99, // If point_count is greater than 10
+          0.4, // Icon size for medium clusters
+          1000, // If point_count is greater than 50
+          0.4 // Icon size for large clusters
+        ],
         "icon-allow-overlap": true, // Allow overlapping icons if needed
         "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
       },
@@ -460,7 +472,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
         "text-size": 14,
         "text-anchor": "center",
-      }
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      "minzoom": 0,
+      "maxzoom": 22,
     };
     return jsonEncode(count);
   }
@@ -482,7 +498,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       },
       "paint": {
         "icon-opacity": 1.0,
-        "icon-anchor": "bottom",
+        "icon-anchor": ["get", "anchor"],
       },
       "minzoom": 0,
       "maxzoom": 22,
@@ -519,12 +535,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       "source": "user-location", // Reference the user location source
       "layout": {
         "icon-image": "user-location",
-        "icon-size": 0.4,
+        "icon-size": 0.3,
         "icon-anchor": "center",
         "icon-allow-overlap": true,
         "icon-ignore-placement": true, // Ignore placement to always display the user icon
       },
-      "minzoom": 0,
+      "minzoom": 8,
       "maxzoom": 22,
     };
     return jsonEncode(userLocation);
