@@ -366,5 +366,6 @@ abstract class  LocaleKeys {
   static const receive_code_again = 'receive_code_again';
   static const receive_code_again_after = 'receive_code_again_after';
   static const nearest = 'nearest';
+  static const map_style = 'map_style';
 
 }

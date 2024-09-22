@@ -44,6 +44,7 @@ import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/pay
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:vibration/vibration.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -112,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     final isUserAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
     if (isUserAuthenticated) {
       getAuthorizedUserData();
+      checkIfUserDataSynchronized();
     }
   }
 
@@ -127,6 +129,14 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     await runWithDelay(() {
       context.read<SearchHistoryBloc>().add(GetSearchHistoryEvent());
     });
+  }
+
+  void checkIfUserDataSynchronized() async {
+    final profileState = context.read<ProfileBloc>().state;
+    final notificationPermissionIsGranted = await Permission.notification.status;
+    if (profileState.user.isNotificationEnabled != notificationPermissionIsGranted.isGranted) {
+      context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: notificationPermissionIsGranted.isGranted));
+    }
   }
 
   Future<void> runWithDelay(Function func) async {
@@ -155,6 +165,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 if (state.authenticationStatus.isAuthenticated) {
                   getAuthorizedUserData();
                 } else {
+                  print('authenticationStatus is not authenticated');
                   context.read<ProfileBloc>().add(GetUserData());
                   context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
                 }
@@ -258,8 +269,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                   final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
                   final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);
                   if (vendorScanned != 0 && locationScanned != 0) {
-                    BlocProvider.of<MapLocationsBloc>(context)
-                        .add(SetVendorForMapLocationsEvent(vendor: vendorScanned));
+                    BlocProvider.of<MapLocationsBloc>(context).add(SetVendorForMapLocationsEvent(vendor: vendorScanned));
                   }
                   showLocationSingle(context, const ChargeLocationEntity().copyWith(id: state.locationId));
                 }
@@ -301,8 +311,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                     controller: _tabController,
                     child: PopScope(
                       onPopInvoked: (bool didPop) async {
-                        final isFirstRouteInCurrentTab =
-                            !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
+                        final isFirstRouteInCurrentTab = !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
                         if (isFirstRouteInCurrentTab) {
                           _changePage(0);
                         }
@@ -323,6 +332,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                         bottomNavigationBar: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
                           builder: (context, state) {
                             return Container(
+                              height: context.padding.bottom + 50,
                               decoration: BoxDecoration(
                                 color: context.bottomNavigationBarTheme.backgroundColor,
                                 border: Border(top: BorderSide(color: context.themedColors.lillyWhiteToTaxBreak)),
@@ -338,7 +348,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                       ],
                               ),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.end,
                                 children: List.generate(
                                   AppConstants.navBarSections.length,
                                   (index) => ValueListenableBuilder<int>(
@@ -386,8 +396,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     }
   }
 
-  Widget _buildPageNavigator(NavItemEnum tabItem) =>
-      TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
+  Widget _buildPageNavigator(NavItemEnum tabItem) => TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
 
   Future<void> _changePage(int index) async {
     _tabController.animateTo(index);

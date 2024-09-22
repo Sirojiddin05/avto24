@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/map_style.dart';
-import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -16,6 +15,8 @@ import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dar
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/map_styles_sheet.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
@@ -30,7 +31,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final AnimationController headerSizeController;
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
-  late final MapboxMap mapController;
 
   @override
   void initState() {
@@ -62,12 +62,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
-                BlocListener<ThemeSwitcherBloc, ThemeSwitcherState>(
-                  listenWhen: (o, n) => o.appTheme != n.appTheme,
-                  listener: (ctx, state) {
-                    mapBloc.add(const SetMapStyleEvent(mapStyle: MapStylesEnum.dark));
-                  },
-                ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {
@@ -89,11 +83,42 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       headerSizeController.forward();
                     }
                   },
-                )
+                ),
+                BlocListener<MapStyleBloc, MapStyleState>(
+                  listenWhen: (o, n) => o.mapStyle != n.mapStyle,
+                  listener: (context, state) {
+                    mapBloc.add(SetMapStyleEvent(mapStyle: state.mapStyle));
+                  },
+                ),
+                BlocListener<LocationTappedBloc, LocationTappedState>(
+                  listenWhen: (o, n) => o.location != n.location,
+                  listener: (context, state) async {
+                    Future.delayed(const Duration(milliseconds: 100), () async {
+                      final location = state.location;
+                      final lat = double.tryParse(location.latitude) ?? 0;
+                      final long = double.tryParse(location.longitude) ?? 0;
+                      mapBloc.add(MoveMapCamera(lat, long, 18));
+                      mapBloc.add(const SetLocationSingleOpened(isOpened: true));
+                      await showLocationSingle(context, state.location);
+                      mapBloc.add(const SetLocationSingleOpened(isOpened: false));
+                    });
+                  },
+                ),
               ],
               child: MapWidget(
                 key: const ValueKey("mapWidget"),
                 onMapCreated: _onMapCreated,
+                onLongTapListener: (MapContentGestureContext c) async {
+                  await showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: true,
+                    useRootNavigator: true,
+                    backgroundColor: Colors.transparent,
+                    builder: (ctx) {
+                      return const MapStylesBottomSheet();
+                    },
+                  );
+                },
               ),
             ),
             const MapOpacityContainer(),
@@ -107,7 +132,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   }
 
   void _onMapCreated(MapboxMap controller) async {
-    mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();

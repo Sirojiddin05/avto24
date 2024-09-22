@@ -10,6 +10,7 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/pages/notifications_page.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
+import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/pages/about_us.dart';
@@ -100,7 +101,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   icon: AppIcons.savedOutlined,
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
-                      builder: (ctx) => const SavedLocations(),
+                      builder: (ctx) => HomeTabControllerProvider(
+                        controller: HomeTabControllerProvider.of(context).controller,
+                        child: const SavedLocations(),
+                      ),
                     ),
                   ),
                 ),
@@ -169,8 +173,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   title: LocaleKeys.about_us.tr(),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius:
-                      const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),

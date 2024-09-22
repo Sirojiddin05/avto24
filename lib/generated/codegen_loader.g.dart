@@ -401,7 +401,8 @@ class CodegenLoader extends AssetLoader{
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "最接近的"
+  "nearest": "最接近的",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -790,7 +791,8 @@ static const Map<String,dynamic> kk = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Ең жақын"
+  "nearest": "Ең жақын",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1179,7 +1181,8 @@ static const Map<String,dynamic> ms = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Terhampir"
+  "nearest": "Terhampir",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1568,7 +1571,8 @@ static const Map<String,dynamic> ru = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Рядом"
+  "nearest": "Рядом",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -1957,7 +1961,8 @@ static const Map<String,dynamic> uk = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Найближчий"
+  "nearest": "Найближчий",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2346,7 +2351,8 @@ static const Map<String,dynamic> ky = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Эң жакыны"
+  "nearest": "Эң жакыны",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2735,7 +2741,8 @@ static const Map<String,dynamic> ta = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Наздиктарин"
+  "nearest": "Наздиктарин",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3124,7 +3131,8 @@ static const Map<String,dynamic> en = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Nearest"
+  "nearest": "Nearest",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3513,7 +3521,8 @@ static const Map<String,dynamic> ka = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Jaqın"
+  "nearest": "Jaqın",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -3902,7 +3911,8 @@ static const Map<String,dynamic> am = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "الأقرب"
+  "nearest": "الأقرب",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4291,7 +4301,8 @@ static const Map<String,dynamic> ro = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Энг яқин"
+  "nearest": "Энг яқин",
+  "map_style": "Стиль карты"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4680,7 +4691,8 @@ static const Map<String,dynamic> uz = {
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Eng yaqin"
+  "nearest": "Eng yaqin",
+  "map_style": "Стиль карты"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

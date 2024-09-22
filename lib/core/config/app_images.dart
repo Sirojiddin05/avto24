@@ -37,4 +37,9 @@ class AppImages {
   static const carIwatt = 'assets/images/car_iwatt.png';
   static const balanceWallet = 'assets/images/balance_wallet.png';
   static const iWattSymbol = 'assets/images/iwatt_symbol.svg';
+  static const streetsMap = 'assets/images/streets_map.png';
+  static const outdoorsMap = 'assets/images/outdoors_map.png';
+  static const satelliteMap = 'assets/images/satellite_maps.png';
+  static const lightMap = 'assets/images/light_map.png';
+  static const darkMap = 'assets/images/dark_map.png';
 }

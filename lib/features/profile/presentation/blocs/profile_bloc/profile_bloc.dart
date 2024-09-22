@@ -32,10 +32,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           user: result.right,
         ));
       } else {
-        emit(state.copyWith(
-          getUserDataStatus: FormzSubmissionStatus.failure,
-          getUserDataErrorMessage: result.left.errorMessage,
-        ));
+        emit(
+          state.copyWith(
+            getUserDataStatus: FormzSubmissionStatus.failure,
+            getUserDataErrorMessage: result.left.errorMessage,
+            user: const UserEntity(),
+          ),
+        );
       }
     });
     on<DeleteAccount>((event, emit) async {

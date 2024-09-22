@@ -1,18 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 import 'package:i_watt_app/features/navigation/domain/entity/nav_bar.dart';
 
 class NavBarItem extends StatelessWidget {
   final int currentIndex;
-  final String? avatar;
   final NavBar navBar;
+  final String? avatar;
+  final Widget? bottomText;
 
   const NavBarItem({
     this.avatar,
     required this.navBar,
     required this.currentIndex,
+    this.bottomText,
     super.key,
   });
 
@@ -24,21 +29,47 @@ class NavBarItem extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          SvgPicture.asset(
-            currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
-            height: 24,
-            width: 24,
-          ),
-          const SizedBox(height: 3),
-          Text(
-            navBar.title.tr(),
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            style: currentIndex == navBar.id
-                ? context.theme.bottomNavigationBarTheme.selectedLabelStyle
-                : context.theme.bottomNavigationBarTheme.unselectedLabelStyle,
-          ),
+          if (avatar != null)
+            AnimatedContainer(
+              duration: AppConstants.animationDuration,
+              foregroundDecoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: (avatar?.isNotEmpty ?? false) && currentIndex == navBar.id ? AppColors.limeGreen : AppColors.white.withOpacity(0.1),
+                ),
+              ),
+              child: WImage(
+                imageUrl: avatar!,
+                width: 24,
+                height: 24,
+                borderRadius: BorderRadius.circular(12),
+                errorWidget: SvgPicture.asset(
+                  currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
+                  height: 24,
+                  width: 24,
+                ),
+              ),
+            )
+          else
+            SvgPicture.asset(
+              currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
+              height: 24,
+              width: 24,
+            ),
+          const Spacer(),
+          if (bottomText != null)
+            bottomText!
+          else
+            AnimatedDefaultTextStyle(
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              style: currentIndex == navBar.id
+                  ? context.theme.bottomNavigationBarTheme.selectedLabelStyle!
+                  : context.theme.bottomNavigationBarTheme.unselectedLabelStyle!,
+              duration: AppConstants.animationDuration,
+              child: Text(navBar.title.tr()),
+            ),
         ],
       ),
     );

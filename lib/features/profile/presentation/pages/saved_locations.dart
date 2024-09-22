@@ -5,12 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
@@ -21,6 +20,7 @@ import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usec
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_cards_loader.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
+import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:vibration/vibration.dart';
@@ -59,8 +59,7 @@ class _SavedLocationsState extends State<SavedLocations> {
               title: LocaleKeys.saved_stations.tr(),
             ),
             body: BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
-              buildWhen: (o, n) =>
-                  o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
               builder: (context, state) {
                 if (state.getChargeLocationsStatus.isInProgress) {
                   return const ChargeLocationCardsLoader();
@@ -117,25 +116,31 @@ class _SavedLocationsState extends State<SavedLocations> {
                           location: location,
                           highlightedTitle: state.searchPattern,
                           hasSavedIcon: true,
-                          onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              useRootNavigator: true,
-                              isScrollControlled: true,
-                              backgroundColor: Colors.transparent,
-                              barrierColor: AppColors.black.withOpacity(.52),
-                              builder: (ctx) {
-                                return LocationSingleSheet(
-                                  title: '${location.vendor.name} "${location.locationName}"',
-                                  address: location.address,
-                                  distance: location.distance,
-                                  midSize: true,
-                                  id: location.id,
-                                  latitude: location.latitude,
-                                  longitude: location.longitude,
-                                );
-                              },
-                            );
+                          onTap: () async {
+                            Navigator.popUntil(context, (route) => route.isFirst);
+                            Future.delayed(const Duration(milliseconds: 200), () {
+                              HomeTabControllerProvider.of(context).controller.animateTo(0);
+                              context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                            });
+
+                            // showModalBottomSheet(
+                            //   context: context,
+                            //   useRootNavigator: true,
+                            //   isScrollControlled: true,
+                            //   backgroundColor: Colors.transparent,
+                            //   barrierColor: AppColors.black.withOpacity(.52),
+                            //   builder: (ctx) {
+                            //     return LocationSingleSheet(
+                            //       title: '${location.vendor.name} "${location.locationName}"',
+                            //       address: location.address,
+                            //       distance: location.distance,
+                            //       midSize: true,
+                            //       id: location.id,
+                            //       latitude: location.latitude,
+                            //       longitude: location.longitude,
+                            //     );
+                            //   },
+                            // );
                           },
                         );
                       },

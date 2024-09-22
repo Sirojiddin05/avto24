@@ -7,6 +7,7 @@ class StorageKeys {
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';
   static const currentCurrency = 'currency';
+  static const currentMapStyle = 'map_style';
   static const previousLanguage = 'previous_language';
   static const latitude = 'lat';
   static const longitude = 'long';

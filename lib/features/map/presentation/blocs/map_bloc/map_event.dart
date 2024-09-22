@@ -70,3 +70,10 @@ class SetLocationSingleOpened extends MapEvent {
 class GetMapBoxApiKeyEvent extends MapEvent {
   const GetMapBoxApiKeyEvent();
 }
+
+class MoveMapCamera extends MapEvent {
+  const MoveMapCamera(this.lat, this.long, this.zoom);
+  final double lat;
+  final double long;
+  final double zoom;
+}

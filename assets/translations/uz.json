@@ -385,5 +385,6 @@
   "input_code_from_telegram": "Введите код полученный из Telegram",
   "receive_code_again" : "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
-  "nearest": "Eng yaqin"
+  "nearest": "Eng yaqin",
+  "map_style": "Стиль карты"
 }

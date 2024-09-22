@@ -71,6 +71,7 @@ class AppIcons {
   static const logOutIcon = 'assets/icons/ic_log_out_icon.svg';
   static const language = 'assets/icons/ic_language.svg';
   static const currency = 'assets/icons/ic_currency.svg';
+  static const mapStyle = 'assets/icons/ic_map_style.svg';
   static const unit = 'assets/icons/ic_unit.svg';
   static const carOnMap = 'assets/icons/ic_car_on_map.svg';
   static const notificationsGrey = 'assets/icons/ic_notifications_grey.svg';

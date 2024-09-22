@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/map_search_app_bar.dart';
@@ -17,6 +16,7 @@ import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_us
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
+import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/service_locator.dart';
 
 class SearchPage extends StatefulWidget {
@@ -90,24 +90,29 @@ class _SearchPageState extends State<SearchPage> {
                                 highlightedTitle: state.searchPattern,
                                 onTap: () {
                                   context.read<SearchHistoryBloc>().add(PostSearchHistoryEvent(location.id));
-                                  showModalBottomSheet(
-                                    context: context,
-                                    useRootNavigator: true,
-                                    isScrollControlled: true,
-                                    backgroundColor: Colors.transparent,
-                                    barrierColor: AppColors.black.withOpacity(.52),
-                                    builder: (ctx) {
-                                      return LocationSingleSheet(
-                                        title: '${location.vendor.name} "${location.locationName}"',
-                                        address: location.address,
-                                        distance: location.distance,
-                                        midSize: true,
-                                        id: location.id,
-                                        latitude: location.latitude,
-                                        longitude: location.longitude,
-                                      );
-                                    },
-                                  );
+                                  Navigator.popUntil(context, (route) => route.isFirst);
+                                  Future.delayed(const Duration(milliseconds: 200), () {
+                                    HomeTabControllerProvider.of(context).controller.animateTo(0);
+                                    context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                                  });
+                                  // showModalBottomSheet(
+                                  //   context: context,
+                                  //   useRootNavigator: true,
+                                  //   isScrollControlled: true,
+                                  //   backgroundColor: Colors.transparent,
+                                  //   barrierColor: AppColors.black.withOpacity(.52),
+                                  //   builder: (ctx) {
+                                  //     return LocationSingleSheet(
+                                  //       title: '${location.vendor.name} "${location.locationName}"',
+                                  //       address: location.address,
+                                  //       distance: location.distance,
+                                  //       midSize: true,
+                                  //       id: location.id,
+                                  //       latitude: location.latitude,
+                                  //       longitude: location.longitude,
+                                  //     );
+                                  //   },
+                                  // );
                                 },
                               );
                             },

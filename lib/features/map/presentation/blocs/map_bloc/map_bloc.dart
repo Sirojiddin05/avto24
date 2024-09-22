@@ -54,6 +54,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetPresentPlaceMarks>(_setPresentPlaceMarks);
     on<CameraMovedEvent>(_cameraMoved);
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
+    on<SetMapStyleEvent>(_setMapStyle);
+    on<MoveMapCamera>(_moveMapCamera);
   }
 
   void _getMapBoxApiKey(GetMapBoxApiKeyEvent event, Emitter<MapState> emit) async {
@@ -69,10 +71,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
+    final currentStyle = StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name);
+    mapController.loadStyleURI(MapStylesEnum.values.firstWhere((element) => element.name == currentStyle).styleUrl);
     _removeMapBoxUiElements();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
-    if (lastLat != -1 && lastLong != -1) _moveMapCamera(lastLat, lastLong, 14);
+    if (lastLat != -1 && lastLong != -1) add(MoveMapCamera(lastLat, lastLong, 14));
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
     mapController.setOnMapTapListener(_mapTapListener);
@@ -101,7 +105,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     } else {
       emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.success));
     }
-    _moveMapCamera(value.latitude, value.longitude, 16);
+    add(MoveMapCamera(value.latitude, value.longitude, 16));
     add(const ChangeLuminosityStateEvent(hasLuminosity: false));
   }
 
@@ -123,34 +127,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
     locations = event.locations;
-    final clusterLayerExists = await mapController.style.styleLayerExists("clusters");
-    final clusterCountLayerExists = await mapController.style.styleLayerExists("cluster-count");
-    final unClusteredLayerExists = await mapController.style.styleLayerExists("unclustered-point");
-    final sourceExists = await mapController.style.styleSourceExists("earthquakes");
-    if (clusterLayerExists && clusterCountLayerExists && unClusteredLayerExists && sourceExists) {
-      await mapController.style.removeStyleLayer("clusters");
-      await mapController.style.removeStyleLayer("cluster-count");
-      await mapController.style.removeStyleLayer("unclustered-point");
-      await mapController.style.removeStyleSource("earthquakes");
-    } else {
-      _addImagesToMap();
-    }
-    await mapController.style.styleSourceExists("earthquakes").then((value) async {
-      if (!value) {
-        final source = await _getClusterSource();
-        mapController.style.addStyleSource("earthquakes", source);
-      }
-    });
-    await mapController.style.styleLayerExists("clusters").then((value) async {
-      if (!value) {
-        final layer = _getClusterLayer();
-        await mapController.style.addStyleLayer(layer, null);
-        final clusterCountLayer = _getClusterCount();
-        await mapController.style.addStyleLayer(clusterCountLayer, null);
-        final unClusteredLayer = _getUnClusteredLayer();
-        await mapController.style.addStyleLayer(unClusteredLayer, null);
-      }
-    });
+    setLocations();
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {
@@ -210,13 +187,55 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     );
   }
 
+  void _setMapStyle(SetMapStyleEvent event, Emitter<MapState> emit) async {
+    final style = event.mapStyle;
+    final styleUri = style.styleUrl;
+    await mapController.loadStyleURI(styleUri);
+    setLocations();
+  }
+
+  void setLocations() async {
+    final clusterLayerExists = await mapController.style.styleLayerExists("clusters");
+    final clusterCountLayerExists = await mapController.style.styleLayerExists("cluster-count");
+    final unClusteredLayerExists = await mapController.style.styleLayerExists("unclustered-point");
+    final sourceExists = await mapController.style.styleSourceExists("earthquakes");
+    if (clusterLayerExists || clusterCountLayerExists || unClusteredLayerExists && sourceExists) {
+      await mapController.style.removeStyleLayer("clusters");
+      await mapController.style.removeStyleLayer("cluster-count");
+      await mapController.style.removeStyleLayer("unclustered-point");
+      await mapController.style.removeStyleSource("earthquakes");
+    } else {
+      _addImagesToMap();
+    }
+    await mapController.style.styleSourceExists("earthquakes").then((value) async {
+      if (!value) {
+        final source = await _getClusterSource();
+        mapController.style.addStyleSource("earthquakes", source);
+      }
+    });
+    await mapController.style.styleLayerExists("clusters").then((value) async {
+      if (!value) {
+        final layer = _getClusterLayer();
+        await mapController.style.addStyleLayer(layer, null);
+        final clusterCountLayer = _getClusterCount();
+        await mapController.style.addStyleLayer(clusterCountLayer, null);
+        final unClusteredLayer = _getUnClusteredLayer();
+        await mapController.style.addStyleLayer(unClusteredLayer, null);
+      }
+    });
+  }
+
   void _removeMapBoxUiElements() async {
     await mapController.compass.updateSettings(CompassSettings(enabled: false));
     await mapController.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
     await mapController.logo.updateSettings(LogoSettings(enabled: false));
   }
 
-  void _moveMapCamera(double lat, double long, double zoom) async {
+  void _moveMapCamera(MoveMapCamera event, Emitter<MapState> emit) async {
+    print('_moveMapCamera');
+    final lat = event.lat;
+    final long = event.long;
+    final zoom = event.zoom;
     final cameraState = await mapController.getCameraState();
     final options = cameraState.cameraOptionsFromState();
     final newOptions = options.copyWith(
@@ -297,11 +316,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final point = _getAveragePointOfClusterPoints(points);
     final distance = _getDistanceBetweenClusterPlacemarks(points);
     final neededZoom = _determineZoomLevel(distance).toDouble();
-    _moveMapCamera(point.lat.toDouble(), point.lng.toDouble(), neededZoom);
+    add(MoveMapCamera(point.lat.toDouble(), point.lng.toDouble(), neededZoom));
   }
 
   void _handlePointTap(int id, double lat, double lng) async {
-    _moveMapCamera(lat, lng, 18);
+    add(MoveMapCamera(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     await showLocationSingle(context, locationMap[id]!);
     add(const SetLocationSingleOpened(isOpened: false));
@@ -312,7 +331,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     if (isSamePosition) {
       showCarOnMapSheet(context);
     } else {
-      _moveMapCamera(state.userCurrentLat, state.userCurrentLong, 16);
+      add(MoveMapCamera(state.userCurrentLat, state.userCurrentLong, 16));
     }
   }
 
@@ -357,8 +376,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     var dLat = _toRadians(endLatitude - startLatitude);
     var dLon = _toRadians(endLongitude - startLongitude);
 
-    var a =
-        pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
+    var a = pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
     var c = 2 * asin(sqrt(a));
 
     return earthRadius * c;

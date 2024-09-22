@@ -1,12 +1,20 @@
+import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+
 enum MapStylesEnum {
-  streets(styleUrl: 'mapbox://styles/mapbox/streets-v12'),
-  outdoors(styleUrl: 'mapbox://styles/mapbox/outdoors-v12'),
-  light(styleUrl: 'mapbox://styles/mapbox/light-v11'),
-  dark(styleUrl: 'mapbox://styles/mapbox/dark-v11'),
-  satellite(styleUrl: 'mapbox://styles/mapbox/satellite-v9'),
-  satelliteStreets(styleUrl: "mapbox://styles/mapbox/satellite-streets-v12");
+  streets(MapboxStyles.MAPBOX_STREETS, 'Streets', AppImages.streetsMap),
+  outdoors(MapboxStyles.OUTDOORS, 'Outdoors', AppImages.outdoorsMap),
+  light(MapboxStyles.LIGHT, 'Light', AppImages.lightMap),
+  satellite(MapboxStyles.SATELLITE_STREETS, 'Satellite', AppImages.satelliteMap),
+  dark(MapboxStyles.DARK, 'Dark', AppImages.darkMap);
+
+  const MapStylesEnum(
+    this.styleUrl,
+    this.name,
+    this.image,
+  );
 
   final String styleUrl;
-
-  const MapStylesEnum({required this.styleUrl});
+  final String name;
+  final String image;
 }

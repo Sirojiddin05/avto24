@@ -5,7 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 
 class LocationPinWidget extends StatelessWidget {
@@ -72,7 +71,7 @@ class LocationPinWidget extends StatelessWidget {
             children: [
               const SizedBox(height: 8),
               CustomPaint(
-                foregroundPainter: _StatusIconPainter(statuses: statuses),
+                foregroundPainter: _StatusIconPainter(statuses: statuses, isIntegrated: isIntegrated),
                 child: Container(
                   height: 48,
                   width: 48,
@@ -126,6 +125,16 @@ class LocationPinWidget extends StatelessWidget {
                       color: AppColors.limeGreen.withOpacity(.5),
                     ),
                   ],
+                  gradient: isIntegrated && statuses.contains(ConnectorStatus.free)
+                      ? const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            Color(0xFF0AE8FE),
+                            Color(0xFF2A83FF),
+                          ],
+                        )
+                      : null,
                 ),
               ),
             ],
@@ -167,23 +176,35 @@ class LocationPinWidget extends StatelessWidget {
 }
 
 class _StatusIconPainter extends CustomPainter {
+  final bool isIntegrated;
   final List<ConnectorStatus> statuses;
-  _StatusIconPainter({required this.statuses});
+  _StatusIconPainter({required this.statuses, this.isIntegrated = false});
 
   @override
   Future<void> paint(Canvas canvas, Size size) async {
     final x = size.width / 2;
     final y = size.height / 2;
     Rect rect = Rect.fromCircle(center: Offset(x, y), radius: 20);
-    final List<Paint> paints = List.generate(
-      statuses.length,
-      (index) => Paint()
-        ..color = statuses[index].color
+    final List<Paint> paints = List.generate(statuses.length, (index) {
+      final paint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..shader
-        ..strokeWidth = 3,
-    );
+        ..strokeWidth = 3;
+      if (isIntegrated && statuses[index] == ConnectorStatus.free) {
+        paint.shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color(0xFF0AE8FE),
+            Color(0xFF2A83FF),
+          ],
+        ).createShader(rect);
+      } else {
+        paint.color = statuses[index].color;
+      }
+      return paint;
+    });
 
     const availableSpace = 2 * pi;
     const indentSingleLength = pi / 12;
