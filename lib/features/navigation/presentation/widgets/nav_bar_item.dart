@@ -34,9 +34,11 @@ class NavBarItem extends StatelessWidget {
               duration: AppConstants.animationDuration,
               foregroundDecoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: (avatar?.isNotEmpty ?? false) && currentIndex == navBar.id ? AppColors.limeGreen : AppColors.white.withOpacity(0.1),
-                ),
+                border: (avatar?.isNotEmpty ?? false)
+                    ? Border.all(
+                        color: currentIndex == navBar.id ? AppColors.limeGreen : AppColors.white.withOpacity(0.1),
+                      )
+                    : null,
               ),
               child: WImage(
                 imageUrl: avatar!,

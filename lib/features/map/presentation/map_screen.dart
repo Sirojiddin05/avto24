@@ -91,7 +91,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                   },
                 ),
                 BlocListener<LocationTappedBloc, LocationTappedState>(
-                  listenWhen: (o, n) => o.location != n.location,
                   listener: (context, state) async {
                     Future.delayed(const Duration(milliseconds: 100), () async {
                       final location = state.location;

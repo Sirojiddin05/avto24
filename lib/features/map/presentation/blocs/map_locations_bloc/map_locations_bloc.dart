@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -117,15 +116,12 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     final result = await getLocationsUseCase.call(const GetChargeLocationParamEntity());
     if (result.isRight) {
       final locationList = [...result.right];
-      final beforeFetch = DateTime.now();
       for (int i = 0; i < locationList.length; i++) {
         final locationAppearance = await setLocationAppearance(locationList[i]);
         locationList[i] = locationList[i].copyWith(
           locationAppearance: base64Encode(locationAppearance),
         );
       }
-      final afterFetch = DateTime.now();
-      print('Fetch time: ${afterFetch.difference(beforeFetch).inMilliseconds}');
       final saved = await _saveLocations(locationList);
       if (saved) {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);

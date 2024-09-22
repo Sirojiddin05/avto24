@@ -40,6 +40,7 @@ import 'package:i_watt_app/features/navigation/presentation/widgets/navigator.da
 import 'package:i_watt_app/features/navigation/presentation/widgets/update_dialog.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
@@ -129,13 +130,26 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     await runWithDelay(() {
       context.read<SearchHistoryBloc>().add(GetSearchHistoryEvent());
     });
+    checkIfUserDataSynchronized();
   }
 
   void checkIfUserDataSynchronized() async {
     final profileState = context.read<ProfileBloc>().state;
+    final currentCurrency = StorageRepository.getString(StorageKeys.currentCurrency);
+    if (currentCurrency.isNotEmpty && profileState.user.currency.code != currentCurrency) {
+      await runWithDelay(() {
+        context.read<CurrencyBloc>().add(SetCurrencyEvent(currentCurrency));
+      });
+    }
     final notificationPermissionIsGranted = await Permission.notification.status;
     if (profileState.user.isNotificationEnabled != notificationPermissionIsGranted.isGranted) {
-      context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: notificationPermissionIsGranted.isGranted));
+      await runWithDelay(() {
+        context.read<ProfileBloc>().add(
+              UpdateProfile(
+                isNotificationEnabled: notificationPermissionIsGranted.isGranted,
+              ),
+            );
+      });
     }
   }
 

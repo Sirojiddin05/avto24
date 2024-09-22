@@ -5,7 +5,7 @@ enum MapStylesEnum {
   streets(MapboxStyles.MAPBOX_STREETS, 'Streets', AppImages.streetsMap),
   outdoors(MapboxStyles.OUTDOORS, 'Outdoors', AppImages.outdoorsMap),
   light(MapboxStyles.LIGHT, 'Light', AppImages.lightMap),
-  satellite(MapboxStyles.SATELLITE_STREETS, 'Satellite', AppImages.satelliteMap),
+  satellite(MapboxStyles.SATELLITE, 'Satellite', AppImages.satelliteMap),
   dark(MapboxStyles.DARK, 'Dark', AppImages.darkMap);
 
   const MapStylesEnum(

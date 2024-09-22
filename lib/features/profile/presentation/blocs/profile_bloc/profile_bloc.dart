@@ -1,5 +1,6 @@
-import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/features/profile/data/models/user_model.dart';
@@ -8,7 +9,6 @@ import 'package:i_watt_app/features/profile/domain/entities/user_entity.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
-import 'package:meta/meta.dart';
 
 part 'profile_event.dart';
 part 'profile_state.dart';
@@ -84,7 +84,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           state.copyWith(
             updateProfileStatus: FormzSubmissionStatus.success,
             getUserDataStatus: FormzSubmissionStatus.success,
-            user: newUser.copyWith(photo: result.right.photo),
+            user: result.right,
           ),
         );
       } else {

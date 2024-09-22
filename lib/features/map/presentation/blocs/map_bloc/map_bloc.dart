@@ -232,7 +232,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _moveMapCamera(MoveMapCamera event, Emitter<MapState> emit) async {
-    print('_moveMapCamera');
     final lat = event.lat;
     final long = event.long;
     final zoom = event.zoom;

@@ -1,9 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/nav_bar_badge.dart';
@@ -93,12 +90,12 @@ class NavigationBarWidget extends StatelessWidget {
                                     ? context.theme.bottomNavigationBarTheme.selectedLabelStyle
                                     : context.theme.bottomNavigationBarTheme.unselectedLabelStyle,
                               ),
-                              const SizedBox(width: 2),
-                              SvgPicture.asset(
-                                LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).icon,
-                                width: 12,
-                                height: 12,
-                              ),
+                              // const SizedBox(width: 2),
+                              // SvgPicture.asset(
+                              //   LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).icon,
+                              //   width: 12,
+                              //   height: 12,
+                              // ),
                             ],
                           )
                         : null,

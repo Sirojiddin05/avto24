@@ -24,13 +24,10 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   @override
   Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params) async {
     try {
-      final before = DateTime.now();
       final response = await _dio.get(
         'chargers/MapLocationList/',
         queryParameters: params.toJson(),
       );
-      final after = DateTime.now();
-      print('fetch time: ${after.difference(before).inMilliseconds}');
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         try {
           final fetchTime = DateFormat('yyyy-MM-ddThh:mm:ss').format(DateTime.now().toLocal());
@@ -69,8 +66,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -102,8 +98,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -135,8 +130,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = List.generate((response.data as List).length, (index) => response.data[index] as int);
         return data;
       } else {
