@@ -3,7 +3,7 @@ description: "I WATT"
 
 publish_to: 'none'
 
-version: 1.0.2+26
+version: 1.0.2+27
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
@@ -53,7 +53,7 @@ dependencies:
   flutter_local_notifications: ^17.1.2
   intl: ^0.19.0
   cached_video_player_plus: ^3.0.1
-  qr_code_scanner: ^1.0.0
+  qr_code_scanner: ^1.0.1
   device_info_plus: ^10.1.0
   qr_flutter: ^4.1.0
   flutter_secure_storage: ^9.2.2
