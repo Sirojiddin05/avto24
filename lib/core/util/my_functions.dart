@@ -21,21 +21,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 class MyFunctions {
   const MyFunctions._();
 
-  // static Future<SecurityContext> get globalContext async {
-  //   SecurityContext securityContext = SecurityContext(withTrustedRoots: false);
-  //   final caCert = File('assets/certificates/ca_cert.pem');
-  //   final chain = File('assets/certificates/client_cert.pem');
-  //   final key = File('assets/certificates/client_key.pem');
-  //   securityContext.setTrustedCertificates(caCert.path); // Optionally add CA certificate if needed
-  //   securityContext.useCertificateChain(chain.path); // Client certificate
-  //   securityContext.usePrivateKey(key.path); // Private key
-  //   return securityContext;
-  // }
-
-  static double getRadiusFromZoom(double zoom) {
-    return 40000 / pow(2, zoom) > 1 ? 40000 / pow(2, zoom) : 1;
-  }
-
   static String getDistanceValue(double dist) {
     final distance = dist.toStringAsFixed(1);
     return '$distance ${LocaleKeys.km.tr()}';
@@ -367,35 +352,6 @@ class MyFunctions {
     return 'V $version';
   }
 
-  static String getChargeTypeIconByStatus(String name, [String? status]) {
-    String title = name.replaceAll(' ', '').replaceAll('/', '');
-    if (title == 'NACSAC(Tesla)') {
-      title = title.replaceAll('NACSAC(Tesla)', 'CHadeMO');
-    }
-    if (title == 'NACSDC(Tesla)') {
-      title = title.replaceAll('NACSDC(Tesla)', 'CHadeMO');
-    }
-    if (title == 'GBTAC') {
-      title = title.replaceAll('GBTAC', 'TYPE2');
-    }
-    if (title.contains('charging')) {
-      return 'assets/app_icons/charge_type_icons/${title.replaceAll('charging', '')}/charging.svg';
-    }
-    final ConnectorStatus s = getConnectorStatus(status);
-    switch (s) {
-      case ConnectorStatus.free:
-        return 'assets/app_icons/charge_type_icons/$title/free.svg';
-      case ConnectorStatus.busy:
-        return 'assets/app_icons/charge_type_icons/$title/busy.svg';
-      case ConnectorStatus.notWorking:
-        return 'assets/app_icons/charge_type_icons/$title/not_working.svg';
-      case ConnectorStatus.booked:
-        return 'assets/app_icons/charge_type_icons/$title/busy.svg';
-      default:
-        return 'assets/app_icons/charge_type_icons/$title/default.svg';
-    }
-  }
-
   static ThemeMode getThemeMode() {
     final themeMode = StorageRepository.getString(StorageKeys.themeMode);
     if (themeMode == 'light') {
@@ -421,31 +377,6 @@ class MyFunctions {
     final brightness = WidgetsBinding.instance.platformDispatcher.platformBrightness;
     final theme = brightness == Brightness.light ? AppTheme.light : AppTheme.dark;
     return theme;
-  }
-
-  static ConnectorStatus getConnectorStatus(String? status) {
-    switch (status) {
-      case 'Available':
-        return ConnectorStatus.free;
-      case 'Charging':
-        return ConnectorStatus.busy;
-      case 'Finishing':
-        return ConnectorStatus.busy;
-      case 'Reserved':
-        return ConnectorStatus.booked;
-      case 'SuspendedEVSE':
-        return ConnectorStatus.notWorking;
-      case 'SuspendedEV':
-        return ConnectorStatus.notWorking;
-      case 'Faulted':
-        return ConnectorStatus.notWorking;
-      case 'Preparing':
-        return ConnectorStatus.free;
-      case 'Unavailable':
-        return ConnectorStatus.notWorking;
-      default:
-        return ConnectorStatus.notWorking;
-    }
   }
 
   static Future<Uint8List> getBytesFromCanvas({
@@ -524,10 +455,6 @@ class MyFunctions {
           textDirection: ui.TextDirection.ltr,
           child: widget,
         )).attachToRenderTree(buildOwner);
-    // final rootElement = RenderObjectToWidgetAdapter<RenderBox>(
-    //   container: repaintBoundary,
-    //   child: widget,
-    // ).attachToRenderTree(buildOwner);
     buildOwner.buildScope(rootElement);
     buildOwner
       ..buildScope(rootElement)

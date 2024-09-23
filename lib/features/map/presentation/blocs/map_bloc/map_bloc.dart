@@ -10,6 +10,7 @@ import 'package:formz/formz.dart';
 import 'package:geolocator/geolocator.dart' as locator;
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
@@ -127,7 +128,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
     locations = event.locations;
-    setLocations();
+    _setLocations();
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {
@@ -191,10 +192,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final style = event.mapStyle;
     final styleUri = style.styleUrl;
     await mapController.loadStyleURI(styleUri);
-    setLocations();
+    _setLocations();
+    _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
-  void setLocations() async {
+  void _setLocations() async {
     final clusterLayerExists = await mapController.style.styleLayerExists("clusters");
     final clusterCountLayerExists = await mapController.style.styleLayerExists("cluster-count");
     final unClusteredLayerExists = await mapController.style.styleLayerExists("unclustered-point");
@@ -209,17 +211,17 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
     await mapController.style.styleSourceExists("earthquakes").then((value) async {
       if (!value) {
-        final source = await _getClusterSource();
+        final source = jsonEncode(MapSources.clusterSource(locations));
         mapController.style.addStyleSource("earthquakes", source);
       }
     });
     await mapController.style.styleLayerExists("clusters").then((value) async {
       if (!value) {
-        final layer = _getClusterLayer();
+        final layer = jsonEncode(MapSources.clusterLayer);
         await mapController.style.addStyleLayer(layer, null);
-        final clusterCountLayer = _getClusterCount();
+        final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
         await mapController.style.addStyleLayer(clusterCountLayer, null);
-        final unClusteredLayer = _getUnClusteredLayer();
+        final unClusteredLayer = jsonEncode(MapSources.unClusteredLayer);
         await mapController.style.addStyleLayer(unClusteredLayer, null);
       }
     });
@@ -266,9 +268,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
     final image = await rootBundle.load(imagePath);
     _addSingleImageToMap('user-location', MbxImage(width: 20, height: 40, data: image.buffer.asUint8List()));
-    final source = _getUserLocationSource(latitude, longitude);
+    final source = jsonEncode(MapSources.userLocationSource(latitude, longitude));
     await mapController.style.addStyleSource("user-location", source);
-    final layer = _getUserLocationLayerSource();
+    final layer = jsonEncode(MapSources.userLocationLayer);
     await mapController.style.addStyleLayer(layer, null);
   }
 
@@ -313,7 +315,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       return Position(coordinates[0] as double, coordinates[1] as double);
     });
     final point = _getAveragePointOfClusterPoints(points);
-    final distance = _getDistanceBetweenClusterPlacemarks(points);
+    final distance = _getDistanceBetweenClusterMarkers(points);
     final neededZoom = _determineZoomLevel(distance).toDouble();
     add(MoveMapCamera(point.lat.toDouble(), point.lng.toDouble(), neededZoom));
   }
@@ -351,7 +353,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     return zoomLevel.toInt();
   }
 
-  double _getDistanceBetweenClusterPlacemarks(List<Position> points) {
+  double _getDistanceBetweenClusterMarkers(List<Position> points) {
     double maxDistance = 0;
     for (int i = 0; i < points.length; i++) {
       for (int j = i + 1; j < points.length; j++) {
@@ -374,10 +376,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     var earthRadius = 6378137.0;
     var dLat = _toRadians(endLatitude - startLatitude);
     var dLon = _toRadians(endLongitude - startLongitude);
-
-    var a = pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
+    var a =
+        pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
     var c = 2 * asin(sqrt(a));
-
     return earthRadius * c;
   }
 
@@ -407,163 +408,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
   }
 
-  Future<String> _getClusterSource() async {
-    final clusterSource = {
-      "type": "geojson",
-      "cluster": true,
-      "clusterMaxZoom": 23,
-      "clusterRadius": 20,
-    };
-    clusterSource.putIfAbsent('data', () {
-      return {
-        "type": "FeatureCollection",
-        "crs": {
-          "type": "name",
-          "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}
-        },
-      };
-    });
-    final features = <Map<String, dynamic>>[];
-    for (final location in locations) {
-      final lat = double.tryParse(location.latitude) ?? 0;
-      final long = double.tryParse(location.longitude) ?? 0;
-      final newFeature = {
-        "type": "Feature",
-        "properties": {
-          "id": location.id,
-          "mag": 2.3,
-          "time": 1507425650893,
-          "felt": null,
-          "tsunami": 0,
-          "icon": "unclustered-point-${location.id}",
-          "anchor": location.vendor.integrated ? "bottom" : "center",
-        },
-        "geometry": {
-          "type": "Point",
-          "coordinates": [long, lat, 0.0]
-        }
-      };
-      features.add(newFeature);
-    }
-    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
-    return jsonEncode(clusterSource);
-  }
-
-  String _getClusterLayer() {
-    final clusterLayer = {
-      "id": "clusters",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": ["has", "point_count"],
-      "layout": {
-        "icon-image": "cluster-icon", // Use the custom cluster image
-        "icon-size": [
-          "step",
-          ["get", "point_count"],
-          0.22, // Default size for small clusters
-          9,
-          0.3, // Default size for small clusters
-          99, // If point_count is greater than 10
-          0.4, // Icon size for medium clusters
-          1000, // If point_count is greater than 50
-          0.4 // Icon size for large clusters
-        ],
-        "icon-allow-overlap": true, // Allow overlapping icons if needed
-        "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
-      },
-      "paint": {
-        "icon-opacity": 1.0 // Ensure icons are fully visible
-      }
-    };
-    return jsonEncode(clusterLayer);
-  }
-
-  String _getClusterCount() {
-    final count = {
-      "id": "cluster-count",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": ["has", "point_count"],
-      "layout": {
-        "text-field": "{point_count_abbreviated}",
-        "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
-        "text-size": 14,
-        "text-anchor": "center",
-        "text-allow-overlap": true,
-        "text-ignore-placement": true
-      },
-      "minzoom": 0,
-      "maxzoom": 22,
-    };
-    return jsonEncode(count);
-  }
-
-  String _getUnClusteredLayer() {
-    final unClusteredLayer = {
-      "id": "unclustered-point",
-      "type": "symbol",
-      "source": "earthquakes",
-      "filter": [
-        "!",
-        ["has", "point_count"]
-      ],
-      "layout": {
-        "icon-image": ["get", "icon"],
-        "icon-size": 0.3,
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-      },
-      "paint": {
-        "icon-opacity": 1.0,
-        "icon-anchor": ["get", "anchor"],
-      },
-      "minzoom": 0,
-      "maxzoom": 22,
-    };
-    return jsonEncode(unClusteredLayer);
-  }
-
-  String _getUserLocationSource(double lat, double long) {
-    final userLocationSource = {
-      "type": "geojson",
-      "data": {
-        "type": "FeatureCollection",
-        "features": [
-          {
-            "type": "Feature",
-            "geometry": {
-              "type": "Point",
-              "coordinates": [long, lat]
-            },
-            "properties": {
-              "icon": "user-location",
-            }
-          }
-        ]
-      }
-    };
-    return jsonEncode(userLocationSource);
-  }
-
-  String _getUserLocationLayerSource() {
-    final userLocation = {
-      "id": "user-location-layer",
-      "type": "symbol",
-      "source": "user-location", // Reference the user location source
-      "layout": {
-        "icon-image": "user-location",
-        "icon-size": 0.3,
-        "icon-anchor": "center",
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true, // Ignore placement to always display the user icon
-      },
-      "minzoom": 8,
-      "maxzoom": 22,
-    };
-    return jsonEncode(userLocation);
-  }
-
-  // 38.7965121,70.9846848
   void _determineCurrency(double? currentLat, double? currentLong) async {
     if (StorageRepository.getString(StorageKeys.currentCurrency).isNotEmpty) {
       return;

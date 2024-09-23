@@ -23,7 +23,7 @@ class MapLocationsLoadingIndicator extends StatelessWidget {
             return LinearProgressIndicator(
               valueColor: const AlwaysStoppedAnimation(AppColors.dodgerBlue),
               color: context.bottomNavigationBarTheme.backgroundColor,
-              minHeight: 2,
+              minHeight: 4,
             );
           }
           return const SizedBox.shrink();
