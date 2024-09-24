@@ -6,8 +6,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:geolocator/geolocator.dart' as locator;
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
@@ -15,12 +13,10 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/core/util/extensions/map_camera_options_extension.dart';
 import 'package:i_watt_app/core/util/extensions/map_camera_state_extension.dart';
 import 'package:i_watt_app/core/util/extensions/map_point_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
@@ -43,10 +39,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   MapBloc(this.getMapBoxApiKeyUseCase, this.determineCurrencyUseCase) : super(const MapState()) {
     on<GetMapBoxApiKeyEvent>(_getMapBoxApiKey);
     add(const GetMapBoxApiKeyEvent());
-    on<RequestLocationAccess>(_requestLocationAccess);
-    on<CheckIfSettingsTriggered>(_checkIfSettingsTriggered);
-    on<SetLocationAccessStateEvent>(_setLocationAccessState);
-    on<SetMyPositionEvent>(_setMyPosition, transformer: droppable());
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -57,6 +49,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
     on<SetMapStyleEvent>(_setMapStyle);
     on<MoveMapCamera>(_moveMapCamera);
+    on<SetUserLocationEvent>(_setUserLocationEvent);
   }
 
   void _getMapBoxApiKey(GetMapBoxApiKeyEvent event, Emitter<MapState> emit) async {
@@ -70,10 +63,17 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
+  void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
+    final lat = event.lat;
+    final long = event.long;
+    emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
+    _setUserLocationObject(lat, long);
+    add(MoveMapCamera(lat, long, 16));
+    // _determineCurrency(lat, long);
+  }
+
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
-    final currentStyle = StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name);
-    mapController.loadStyleURI(MapStylesEnum.values.firstWhere((element) => element.name == currentStyle).styleUrl);
     _removeMapBoxUiElements();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
@@ -83,43 +83,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     mapController.setOnMapTapListener(_mapTapListener);
   }
 
-  void _setMyPosition(SetMyPositionEvent event, Emitter<MapState> emit) async {
-    emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.inProgress));
-    final locationStatus = await MyFunctions.getWhetherPermissionGranted();
-    if (!locationStatus.isPermissionGranted) {
-      add(SetLocationAccessStateEvent(status: locationStatus));
-    }
-    final value = await MyFunctions.getCurrentLocation();
-    _determineCurrency(value?.latitude, value?.longitude);
-    if (value == null) return;
-
-    if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
-      await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);
-      await StorageRepository.putDouble(StorageKeys.longitude, value.longitude);
-      _setUserLocationObject(value.latitude, value.longitude);
-      emit(state.copyWith(
-        userLocationAccessingStatus: FormzSubmissionStatus.success,
-        userCurrentLat: value.latitude,
-        userCurrentLong: value.longitude,
-        locationAccessStatus: LocationPermissionStatus.permissionGranted,
-      ));
-    } else {
-      emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.success));
-    }
-    add(MoveMapCamera(value.latitude, value.longitude, 16));
-    add(const ChangeLuminosityStateEvent(hasLuminosity: false));
-  }
-
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
-    if (!state.locationAccessStatus.isPermissionGranted) return;
-    _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
-  }
-
-  void _setLocationAccessState(SetLocationAccessStateEvent event, Emitter<MapState> emit) {
-    emit(state.copyWith(
-      userLocationAccessingStatus: FormzSubmissionStatus.failure,
-      locationAccessStatus: event.status,
-    ));
+    if (state.userCurrentLat == -1 || state.userCurrentLong == -1) return;
   }
 
   void _setLocationSingleOpened(SetLocationSingleOpened event, Emitter<MapState> emit) {
@@ -131,39 +96,20 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     _setLocations();
   }
 
-  void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<MapState> emit) async {
-    if (state.locationSettingsTriggered) {
-      emit(state.copyWith(locationSettingsTriggered: false));
-      add(const SetMyPositionEvent());
-    }
-  }
-
-  void _requestLocationAccess(RequestLocationAccess event, Emitter<MapState> emit) async {
-    if (state.locationAccessStatus.isLocationServiceDisabled) {
-      emit(state.copyWith(locationSettingsTriggered: true));
-      await locator.Geolocator.openLocationSettings();
-    } else if (state.locationAccessStatus.isPermissionDenied) {
-      emit(state.copyWith(locationSettingsTriggered: true));
-      await locator.Geolocator.openAppSettings();
-    } else {
-      add(const SetMyPositionEvent());
-    }
-  }
-
   void _changeLuminosityState(ChangeLuminosityStateEvent event, Emitter<MapState> emit) async {
-    if (state.hasLuminosity == event.hasLuminosity) return;
-    final hasLocationAccess = state.locationAccessStatus.isPermissionGranted;
-    if (event.hasLuminosity) {
-      if (hasLocationAccess) return;
-      emit(state.copyWith(hasLuminosity: true));
-      mapController.loadStyleURI(MapboxStyles.LIGHT);
-      return;
-    }
-    emit(state.copyWith(hasLuminosity: false));
-    mapController.loadStyleURI(MapboxStyles.STANDARD);
-    if (hasLocationAccess) return;
-    await Future.delayed(const Duration(seconds: 10));
-    add(const ChangeLuminosityStateEvent(hasLuminosity: true));
+    // if (state.hasLuminosity == event.hasLuminosity) return;
+    // final hasLocationAccess = state.locationAccessStatus.isPermissionGranted;
+    // if (event.hasLuminosity) {
+    //   if (hasLocationAccess) return;
+    //   emit(state.copyWith(hasLuminosity: true));
+    //   mapController.loadStyleURI(MapboxStyles.LIGHT);
+    //   return;
+    // }
+    // emit(state.copyWith(hasLuminosity: false));
+    // mapController.loadStyleURI(MapboxStyles.STANDARD);
+    // if (hasLocationAccess) return;
+    // await Future.delayed(const Duration(seconds: 10));
+    // add(const ChangeLuminosityStateEvent(hasLuminosity: true));
   }
 
   void _cameraMoved(CameraMovedEvent event, Emitter<MapState> emit) async {
@@ -193,7 +139,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final styleUri = style.styleUrl;
     await mapController.loadStyleURI(styleUri);
     _setLocations();
-    _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
+    // _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
   void _setLocations() async {
@@ -336,6 +282,36 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
+  void _addImagesToMap() async {
+    final clusterImage = await rootBundle.load(AppImages.clusterMark);
+    final imageData = clusterImage.buffer.asUint8List();
+    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
+    for (var location in locations) {
+      final id = 'unclustered-point-${location.id}';
+      final imageData = base64Decode(location.locationAppearance);
+      _addSingleImageToMap(id, MbxImage(width: 63, height: 78, data: imageData));
+      locationMap.putIfAbsent(location.id, () => location);
+    }
+  }
+
+  void _addSingleImageToMap(String id, MbxImage image) async {
+    await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
+  }
+
+  void _determineCurrency(double? currentLat, double? currentLong) async {
+    if (StorageRepository.getString(StorageKeys.currentCurrency).isNotEmpty) {
+      return;
+    }
+    if (currentLat == null || currentLong == null) {
+      await StorageRepository.putString(StorageKeys.currentCurrency, 'UZS');
+      return;
+    }
+    final result = await determineCurrencyUseCase(Position(currentLong, currentLat));
+    if (result.isRight) {
+      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
+    }
+  }
+
   Future<bool> _isSamePosition(Position position) async {
     final cameraState = await mapController.getCameraState();
     final center = cameraState.center.coordinates;
@@ -390,36 +366,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     double averageLongitude = points.map((e) => e.lng).reduce((a, b) => a + b) / points.length;
     double averageLatitude = points.map((e) => e.lat).reduce((a, b) => a + b) / points.length;
     return Position(averageLongitude, averageLatitude);
-  }
-
-  void _addImagesToMap() async {
-    final clusterImage = await rootBundle.load(AppImages.clusterMark);
-    final imageData = clusterImage.buffer.asUint8List();
-    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
-    for (var location in locations) {
-      final id = 'unclustered-point-${location.id}';
-      final imageData = base64Decode(location.locationAppearance);
-      _addSingleImageToMap(id, MbxImage(width: 63, height: 78, data: imageData));
-      locationMap.putIfAbsent(location.id, () => location);
-    }
-  }
-
-  void _addSingleImageToMap(String id, MbxImage image) async {
-    await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
-  }
-
-  void _determineCurrency(double? currentLat, double? currentLong) async {
-    if (StorageRepository.getString(StorageKeys.currentCurrency).isNotEmpty) {
-      return;
-    }
-    if (currentLat == null || currentLong == null) {
-      await StorageRepository.putString(StorageKeys.currentCurrency, 'UZS');
-      return;
-    }
-    final result = await determineCurrencyUseCase(Position(currentLong, currentLat));
-    if (result.isRight) {
-      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
-    }
   }
 
   EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) {

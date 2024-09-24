@@ -4,28 +4,12 @@ abstract class MapEvent {
   const MapEvent();
 }
 
-class RequestLocationAccess extends MapEvent {
-  const RequestLocationAccess();
-}
-
-class SetLocationAccessStateEvent extends MapEvent {
-  final LocationPermissionStatus status;
-  const SetLocationAccessStateEvent({required this.status});
-}
-
-class SetMyPositionEvent extends MapEvent {
-  const SetMyPositionEvent({this.forceSet = false});
-  final bool forceSet;
-}
-
 class InitializeMapControllerEvent extends MapEvent {
   const InitializeMapControllerEvent({required this.mapController, required this.context});
 
   final MapboxMap mapController;
   final BuildContext context;
 }
-
-class CheckIfSettingsTriggered extends MapEvent {}
 
 class ChangeLuminosityStateEvent extends MapEvent {
   const ChangeLuminosityStateEvent({required this.hasLuminosity});
@@ -76,4 +60,10 @@ class MoveMapCamera extends MapEvent {
   final double lat;
   final double long;
   final double zoom;
+}
+
+class SetUserLocationEvent extends MapEvent {
+  const SetUserLocationEvent({required this.lat, required this.long});
+  final double lat;
+  final double long;
 }

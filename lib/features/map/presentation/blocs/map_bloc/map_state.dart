@@ -2,41 +2,29 @@ part of 'map_bloc.dart';
 
 class MapState extends Equatable {
   const MapState({
-    this.userLocationAccessingStatus = FormzSubmissionStatus.initial,
     this.userCurrentLat = 0,
     this.userCurrentLong = 0,
-    this.locationSettingsTriggered = false,
-    this.locationAccessStatus = LocationPermissionStatus.permissionGranted,
     this.hasLuminosity = false,
     this.isMapInitialized = false,
     this.locationSingleOpened = false,
   });
 
-  final FormzSubmissionStatus userLocationAccessingStatus;
-  final LocationPermissionStatus locationAccessStatus;
   final double userCurrentLat;
   final double userCurrentLong;
-  final bool locationSettingsTriggered;
   final bool hasLuminosity;
   final bool isMapInitialized;
   final bool locationSingleOpened;
 
   MapState copyWith({
-    FormzSubmissionStatus? userLocationAccessingStatus,
-    double? userCurrentLat,
-    double? userCurrentLong,
-    bool? locationSettingsTriggered,
-    LocationPermissionStatus? locationAccessStatus,
     bool? hasLuminosity,
     bool? isMapInitialized,
     bool? locationSingleOpened,
+    double? userCurrentLat,
+    double? userCurrentLong,
   }) {
     return MapState(
       userCurrentLat: userCurrentLat ?? this.userCurrentLat,
       userCurrentLong: userCurrentLong ?? this.userCurrentLong,
-      locationSettingsTriggered: locationSettingsTriggered ?? this.locationSettingsTriggered,
-      locationAccessStatus: locationAccessStatus ?? this.locationAccessStatus,
-      userLocationAccessingStatus: userLocationAccessingStatus ?? this.userLocationAccessingStatus,
       hasLuminosity: hasLuminosity ?? this.hasLuminosity,
       isMapInitialized: isMapInitialized ?? this.isMapInitialized,
       locationSingleOpened: locationSingleOpened ?? this.locationSingleOpened,
@@ -45,11 +33,8 @@ class MapState extends Equatable {
 
   @override
   List<Object?> get props => [
-        userLocationAccessingStatus,
-        locationAccessStatus,
         userCurrentLat,
         userCurrentLong,
-        locationSettingsTriggered,
         hasLuminosity,
         isMapInitialized,
         locationSingleOpened,

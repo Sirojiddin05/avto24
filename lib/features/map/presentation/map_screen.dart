@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -31,12 +35,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final AnimationController headerSizeController;
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
+  late final UserLocationBloc userLocationBloc;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     mapBloc = BlocProvider.of<MapBloc>(context);
+    userLocationBloc = UserLocationBloc();
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
@@ -55,6 +61,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
         BlocProvider<ChargeLocationsBloc>.value(
           value: chargeLocationsBloc,
         ),
+        BlocProvider<UserLocationBloc>.value(
+          value: userLocationBloc,
+        ),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -62,6 +71,18 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
+                BlocListener<UserLocationBloc, UserLocationState>(
+                  listenWhen: (o, n) => o.userCurrentLat != n.userCurrentLat || o.userCurrentLong != n.userCurrentLong,
+                  listener: (ctx, state) {
+                    print('SetUserLocationEvent');
+                    mapBloc.add(
+                      SetUserLocationEvent(
+                        lat: state.userCurrentLat,
+                        long: state.userCurrentLong,
+                      ),
+                    );
+                  },
+                ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {
@@ -107,6 +128,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               child: MapWidget(
                 key: const ValueKey("mapWidget"),
                 onMapCreated: _onMapCreated,
+                styleUri: MapStylesEnum.values
+                    .firstWhere((element) =>
+                        element.name ==
+                        StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
+                    .styleUrl,
                 onLongTapListener: (MapContentGestureContext c) async {
                   await showModalBottomSheet(
                     context: context,
@@ -139,7 +165,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      mapBloc.add(CheckIfSettingsTriggered());
+      userLocationBloc.add(CheckIfSettingsTriggered());
     }
     super.didChangeAppLifecycleState(state);
   }

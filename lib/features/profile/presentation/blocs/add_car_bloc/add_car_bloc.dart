@@ -97,18 +97,14 @@ class AddCarBloc extends Bloc<AddCarEvent, AddCarState> {
     final car = state.car.copyWith(
       manufacturer: state.temporaryManufacturer.id == 0 ? state.otherMark : null,
     );
-    try {
-      final result = await addCarUseCase.call(car);
-      if (result.isRight) {
-        emit(state.copyWith(status: FormzSubmissionStatus.success));
-      } else {
-        emit(state.copyWith(
-          status: FormzSubmissionStatus.failure,
-          error: result.left.errorMessage,
-        ));
-      }
-    } catch (e) {
-      print(e);
+    final result = await addCarUseCase.call(car);
+    if (result.isRight) {
+      emit(state.copyWith(status: FormzSubmissionStatus.success));
+    } else {
+      emit(state.copyWith(
+        status: FormzSubmissionStatus.failure,
+        error: result.left.errorMessage,
+      ));
     }
   }
 }

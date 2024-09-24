@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/entities/vendor_entity.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/pages/qr_screen.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/location_button.dart';
@@ -34,25 +35,28 @@ class MapControllers extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             const MapZoomButtons(),
-            BlocConsumer<MapBloc, MapState>(
+            BlocListener<MapBloc, MapState>(
               listenWhen: (o, n) => o.isMapInitialized != n.isMapInitialized,
               listener: (BuildContext context, MapState state) {
                 if (state.isMapInitialized) {
-                  context.read<MapBloc>().add(const SetMyPositionEvent());
+                  print('SetMyPositionEvent');
+                  context.read<UserLocationBloc>().add(const SetMyPositionEvent());
                 }
               },
-              buildWhen: (o, n) {
-                final isLocationAccessStatusChanged = o.locationAccessStatus != n.locationAccessStatus;
-                final isUserLocationAccessingStatusChanged =
-                    o.userLocationAccessingStatus != n.userLocationAccessingStatus;
-                return isLocationAccessStatusChanged || isUserLocationAccessingStatusChanged;
-              },
-              builder: (context, state) {
-                return LocateMeButton(
-                  onTap: () => _currentLocationTap(context, state),
-                  isLoading: state.userLocationAccessingStatus.isInProgress,
-                );
-              },
+              child: BlocBuilder<UserLocationBloc, UserLocationState>(
+                buildWhen: (o, n) {
+                  final isLocationAccessStatusChanged = o.locationAccessStatus != n.locationAccessStatus;
+                  final isUserLocationAccessingStatusChanged =
+                      o.userLocationAccessingStatus != n.userLocationAccessingStatus;
+                  return isLocationAccessStatusChanged || isUserLocationAccessingStatusChanged;
+                },
+                builder: (context, state) {
+                  return LocateMeButton(
+                    onTap: () => _currentLocationTap(context, state),
+                    isLoading: state.userLocationAccessingStatus.isInProgress,
+                  );
+                },
+              ),
             ),
             QrButton(
               onTap: () {
@@ -103,11 +107,11 @@ class MapControllers extends StatelessWidget {
     );
   }
 
-  void _currentLocationTap(BuildContext context, MapState state) {
+  void _currentLocationTap(BuildContext context, UserLocationState state) {
     if (state.locationAccessStatus.isLocationServiceDisabled) {
-      context.read<MapBloc>().add(const RequestLocationAccess());
+      context.read<UserLocationBloc>().add(const RequestLocationAccess());
     } else {
-      context.read<MapBloc>().add(const SetMyPositionEvent());
+      context.read<UserLocationBloc>().add(const SetMyPositionEvent());
     }
   }
 }
