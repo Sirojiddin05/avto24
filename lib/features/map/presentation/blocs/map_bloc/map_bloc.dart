@@ -20,7 +20,6 @@ import 'package:i_watt_app/core/util/extensions/map_point_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:rxdart/rxdart.dart';
@@ -30,13 +29,12 @@ part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
   final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
-  final DetermineCurrencyUseCase determineCurrencyUseCase;
   late final MapboxMap mapController;
   late final BuildContext context;
   List<ChargeLocationEntity> locations = [];
   Map<int, ChargeLocationEntity> locationMap = {};
 
-  MapBloc(this.getMapBoxApiKeyUseCase, this.determineCurrencyUseCase) : super(const MapState()) {
+  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
     on<GetMapBoxApiKeyEvent>(_getMapBoxApiKey);
     add(const GetMapBoxApiKeyEvent());
     on<InitializeMapControllerEvent>(_initializeController);
@@ -66,10 +64,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
     final lat = event.lat;
     final long = event.long;
+    if (state.userCurrentLat != event.lat || state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
-    _setUserLocationObject(lat, long);
     add(MapCameraMovedEvent(lat, long, 16));
-    // _determineCurrency(lat, long);
   }
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
@@ -85,6 +82,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
     if (state.userCurrentLat == -1 || state.userCurrentLong == -1) return;
+    _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
   void _setLocationSingleOpened(SetLocationSingleOpened event, Emitter<MapState> emit) {
@@ -296,20 +294,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _addSingleImageToMap(String id, MbxImage image) async {
     await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
-  }
-
-  void _determineCurrency(double? currentLat, double? currentLong) async {
-    if (StorageRepository.getString(StorageKeys.currentCurrency).isNotEmpty) {
-      return;
-    }
-    if (currentLat == null || currentLong == null) {
-      await StorageRepository.putString(StorageKeys.currentCurrency, 'UZS');
-      return;
-    }
-    final result = await determineCurrencyUseCase(Position(currentLong, currentLat));
-    if (result.isRight) {
-      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
-    }
   }
 
   Future<bool> _isSamePosition(Position position) async {

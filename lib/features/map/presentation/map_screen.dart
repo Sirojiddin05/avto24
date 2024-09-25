@@ -19,6 +19,7 @@ import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dar
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/map_styles_sheet.dart';
 import 'package:i_watt_app/service_locator.dart';
@@ -36,12 +37,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
   late final UserLocationBloc userLocationBloc;
+  late final CurrencyBloc currencyBloc;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     mapBloc = BlocProvider.of<MapBloc>(context);
+    currencyBloc = BlocProvider.of<CurrencyBloc>(context);
     userLocationBloc = UserLocationBloc();
     chargeLocationsBloc = ChargeLocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
@@ -72,7 +75,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
             MultiBlocListener(
               listeners: [
                 BlocListener<UserLocationBloc, UserLocationState>(
-                  listenWhen: (o, n) => o.userCurrentLat != n.userCurrentLat || o.userCurrentLong != n.userCurrentLong,
                   listener: (ctx, state) {
                     mapBloc.add(
                       SetUserLocationEvent(
@@ -80,6 +82,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
+                    if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false)) {
+                      currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
+                    }
                   },
                 ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
@@ -163,7 +168,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    print('AppLifecycleState $state');
     if (state == AppLifecycleState.resumed) {
       userLocationBloc.add(CheckIfSettingsTriggered());
     }

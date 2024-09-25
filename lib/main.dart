@@ -146,7 +146,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => MapBloc(
             GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()),
-            DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
           ),
         ),
         BlocProvider(create: (context) => DeepLinkBloc()),
@@ -156,6 +155,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           create: (context) => CurrencyBloc(
             GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),
             SetCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
+            DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
           ),
         ),
         BlocProvider(create: (context) => LocationTappedBloc()),

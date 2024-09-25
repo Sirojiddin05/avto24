@@ -39,7 +39,6 @@ class MapControllers extends StatelessWidget {
               listenWhen: (o, n) => o.isMapInitialized != n.isMapInitialized,
               listener: (BuildContext context, MapState state) {
                 if (state.isMapInitialized) {
-                  print('SetMyPositionEvent');
                   context.read<UserLocationBloc>().add(const SetMyPositionEvent());
                 }
               },

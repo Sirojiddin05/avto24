@@ -482,21 +482,20 @@ class MyFunctions {
       final isLocationServiceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!isLocationServiceEnabled) {
         return LocationPermissionStatus.locationServiceDisabled;
-      } else {
-        final geoPermission = await Geolocator.checkPermission();
-        if (geoPermission == LocationPermission.denied || geoPermission == LocationPermission.deniedForever) {
-          final permission = await Geolocator.requestPermission();
-          if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
-            return LocationPermissionStatus.permissionGranted;
-          } else {
-            return LocationPermissionStatus.permissionDenied;
-          }
-        }
-        if (geoPermission == LocationPermission.always || geoPermission == LocationPermission.whileInUse) {
+      }
+      final geoPermission = await Geolocator.checkPermission();
+      if (geoPermission == LocationPermission.denied || geoPermission == LocationPermission.deniedForever) {
+        final permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
           return LocationPermissionStatus.permissionGranted;
         } else {
           return LocationPermissionStatus.permissionDenied;
         }
+      }
+      if (geoPermission == LocationPermission.always || geoPermission == LocationPermission.whileInUse) {
+        return LocationPermissionStatus.permissionGranted;
+      } else {
+        return LocationPermissionStatus.permissionDenied;
       }
     } on Exception {
       return LocationPermissionStatus.permissionDenied;

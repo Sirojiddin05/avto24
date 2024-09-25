@@ -17,3 +17,10 @@ class SetCurrencyEvent extends CurrencyEvent {
   const SetCurrencyEvent(this.code);
   final String code;
 }
+
+class DetermineCurrencyEvent extends CurrencyEvent {
+  const DetermineCurrencyEvent(this.lat, this.long);
+
+  final double lat;
+  final double long;
+}
