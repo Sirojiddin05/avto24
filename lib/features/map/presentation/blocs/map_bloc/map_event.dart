@@ -41,8 +41,8 @@ class CameraMovedEvent extends MapEvent {
   const CameraMovedEvent();
 }
 
-class SetMapStyleEvent extends MapEvent {
-  const SetMapStyleEvent({required this.mapStyle});
+class MapStyleSetEvent extends MapEvent {
+  const MapStyleSetEvent({required this.mapStyle});
   final MapStylesEnum mapStyle;
 }
 
@@ -55,8 +55,8 @@ class GetMapBoxApiKeyEvent extends MapEvent {
   const GetMapBoxApiKeyEvent();
 }
 
-class MoveMapCamera extends MapEvent {
-  const MoveMapCamera(this.lat, this.long, this.zoom);
+class MapCameraMovedEvent extends MapEvent {
+  const MapCameraMovedEvent(this.lat, this.long, this.zoom);
   final double lat;
   final double long;
   final double zoom;

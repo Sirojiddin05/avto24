@@ -47,8 +47,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetPresentPlaceMarks>(_setPresentPlaceMarks);
     on<CameraMovedEvent>(_cameraMoved);
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
-    on<SetMapStyleEvent>(_setMapStyle);
-    on<MoveMapCamera>(_moveMapCamera);
+    on<MapStyleSetEvent>(_setMapStyle);
+    on<MapCameraMovedEvent>(_moveMapCamera);
     on<SetUserLocationEvent>(_setUserLocationEvent);
   }
 
@@ -68,7 +68,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final long = event.long;
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
     _setUserLocationObject(lat, long);
-    add(MoveMapCamera(lat, long, 16));
+    add(MapCameraMovedEvent(lat, long, 16));
     // _determineCurrency(lat, long);
   }
 
@@ -77,7 +77,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     _removeMapBoxUiElements();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
-    if (lastLat != -1 && lastLong != -1) add(MoveMapCamera(lastLat, lastLong, 14));
+    if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
     mapController.setOnMapTapListener(_mapTapListener);
@@ -134,7 +134,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     );
   }
 
-  void _setMapStyle(SetMapStyleEvent event, Emitter<MapState> emit) async {
+  void _setMapStyle(MapStyleSetEvent event, Emitter<MapState> emit) async {
     final style = event.mapStyle;
     final styleUri = style.styleUrl;
     await mapController.loadStyleURI(styleUri);
@@ -179,7 +179,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await mapController.logo.updateSettings(LogoSettings(enabled: false));
   }
 
-  void _moveMapCamera(MoveMapCamera event, Emitter<MapState> emit) async {
+  void _moveMapCamera(MapCameraMovedEvent event, Emitter<MapState> emit) async {
     final lat = event.lat;
     final long = event.long;
     final zoom = event.zoom;
@@ -263,11 +263,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final point = _getAveragePointOfClusterPoints(points);
     final distance = _getDistanceBetweenClusterMarkers(points);
     final neededZoom = _determineZoomLevel(distance).toDouble();
-    add(MoveMapCamera(point.lat.toDouble(), point.lng.toDouble(), neededZoom));
+    add(MapCameraMovedEvent(point.lat.toDouble(), point.lng.toDouble(), neededZoom));
   }
 
   void _handlePointTap(int id, double lat, double lng) async {
-    add(MoveMapCamera(lat, lng, 18));
+    add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     await showLocationSingle(context, locationMap[id]!);
     add(const SetLocationSingleOpened(isOpened: false));
@@ -278,7 +278,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     if (isSamePosition) {
       showCarOnMapSheet(context);
     } else {
-      add(MoveMapCamera(state.userCurrentLat, state.userCurrentLong, 16));
+      add(MapCameraMovedEvent(state.userCurrentLat, state.userCurrentLong, 16));
     }
   }
 

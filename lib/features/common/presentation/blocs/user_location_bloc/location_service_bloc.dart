@@ -41,22 +41,23 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
       ));
     }
     final value = await MyFunctions.getCurrentLocation();
-    // _determineCurrency(value?.latitude, value?.longitude);
     if (value == null) return;
-
-    if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
-      await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);
-      await StorageRepository.putDouble(StorageKeys.longitude, value.longitude);
-      // _setUserLocationObject(value.latitude, value.longitude);
-      emit(state.copyWith(
+    await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);
+    await StorageRepository.putDouble(StorageKeys.longitude, value.longitude);
+    emit(
+      state.copyWith(
         userLocationAccessingStatus: FormzSubmissionStatus.success,
         userCurrentLat: value.latitude,
         userCurrentLong: value.longitude,
         locationAccessStatus: LocationPermissionStatus.permissionGranted,
-      ));
-    } else {
-      emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.success));
-    }
+      ),
+    );
+
+    // if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
+    //
+    // } else {
+    //   emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.success));
+    // }
     // add(MoveMapCamera(value.latitude, value.longitude, 16));
     // add(const ChangeLuminosityStateEvent(hasLuminosity: false));
   }

@@ -108,7 +108,7 @@ class MapControllers extends StatelessWidget {
   }
 
   void _currentLocationTap(BuildContext context, UserLocationState state) {
-    if (state.locationAccessStatus.isLocationServiceDisabled) {
+    if (!state.locationAccessStatus.isPermissionGranted) {
       context.read<UserLocationBloc>().add(const RequestLocationAccess());
     } else {
       context.read<UserLocationBloc>().add(const SetMyPositionEvent());

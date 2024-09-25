@@ -74,7 +74,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 BlocListener<UserLocationBloc, UserLocationState>(
                   listenWhen: (o, n) => o.userCurrentLat != n.userCurrentLat || o.userCurrentLong != n.userCurrentLong,
                   listener: (ctx, state) {
-                    print('SetUserLocationEvent');
                     mapBloc.add(
                       SetUserLocationEvent(
                         lat: state.userCurrentLat,
@@ -108,7 +107,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 BlocListener<MapStyleBloc, MapStyleState>(
                   listenWhen: (o, n) => o.mapStyle != n.mapStyle,
                   listener: (context, state) {
-                    mapBloc.add(SetMapStyleEvent(mapStyle: state.mapStyle));
+                    mapBloc.add(MapStyleSetEvent(mapStyle: state.mapStyle));
                   },
                 ),
                 BlocListener<LocationTappedBloc, LocationTappedState>(
@@ -117,7 +116,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final location = state.location;
                       final lat = double.tryParse(location.latitude) ?? 0;
                       final long = double.tryParse(location.longitude) ?? 0;
-                      mapBloc.add(MoveMapCamera(lat, long, 18));
+                      mapBloc.add(MapCameraMovedEvent(lat, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
                       await showLocationSingle(context, state.location);
                       mapBloc.add(const SetLocationSingleOpened(isOpened: false));
@@ -164,6 +163,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    print('AppLifecycleState $state');
     if (state == AppLifecycleState.resumed) {
       userLocationBloc.add(CheckIfSettingsTriggered());
     }

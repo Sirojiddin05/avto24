@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
@@ -78,24 +79,19 @@ class NavigationBarWidget extends StatelessWidget {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                '${user.currency.symbol} ',
-                                style: currentIndex == index
-                                    ? context.theme.bottomNavigationBarTheme.selectedLabelStyle?.copyWith(fontWeight: FontWeight.w700)
-                                    : context.theme.bottomNavigationBarTheme.unselectedLabelStyle?.copyWith(fontWeight: FontWeight.w700),
-                              ),
+                              if (user.currency.symbol.isNotEmpty) ...{
+                                SvgPicture.network(
+                                  user.currency.symbol,
+                                  width: 12,
+                                  height: 12,
+                                ),
+                              },
                               Text(
                                 user.balance,
                                 style: currentIndex == index
                                     ? context.theme.bottomNavigationBarTheme.selectedLabelStyle
                                     : context.theme.bottomNavigationBarTheme.unselectedLabelStyle,
                               ),
-                              // const SizedBox(width: 2),
-                              // SvgPicture.asset(
-                              //   LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).icon,
-                              //   width: 12,
-                              //   height: 12,
-                              // ),
                             ],
                           )
                         : null,
