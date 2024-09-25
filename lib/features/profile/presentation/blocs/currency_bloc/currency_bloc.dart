@@ -104,8 +104,9 @@ class CurrencyBloc extends Bloc<CurrencyEvent, CurrencyState> {
     }
     final result = await determineCurrencyUseCase(Position(event.long, event.lat));
     if (result.isRight) {
-      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
+      print('Currency determined: ${result.right.code}');
       await StorageRepository.putBool(key: StorageKeys.isCurrencySet, value: true);
+      await StorageRepository.putString(StorageKeys.currentCurrency, result.right.code);
     }
   }
 

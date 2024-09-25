@@ -79,7 +79,7 @@ class NavigationBarWidget extends StatelessWidget {
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              if (user.currency.symbol.isNotEmpty) ...{
+                              if (user.currency.symbol.isNotEmpty && user.currency.symbol.contains('https')) ...{
                                 SvgPicture.network(
                                   user.currency.symbol,
                                   width: 12,

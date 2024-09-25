@@ -114,7 +114,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     final isUserAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
     if (isUserAuthenticated) {
       getAuthorizedUserData();
-      checkIfUserDataSynchronized();
     }
   }
 
@@ -135,8 +134,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
 
   void checkIfUserDataSynchronized() async {
     final profileState = context.read<ProfileBloc>().state;
+    final isCurrencySet = StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false);
     final currentCurrency = StorageRepository.getString(StorageKeys.currentCurrency);
-    if (currentCurrency.isNotEmpty && profileState.user.currency.code != currentCurrency) {
+    if (isCurrencySet && currentCurrency.isNotEmpty && profileState.user.currency.code != currentCurrency) {
       await runWithDelay(() {
         context.read<CurrencyBloc>().add(SetCurrencyEvent(currentCurrency));
       });
@@ -283,7 +283,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                   final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
                   final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);
                   if (vendorScanned != 0 && locationScanned != 0) {
-                    BlocProvider.of<MapLocationsBloc>(context).add(SetVendorForMapLocationsEvent(vendor: vendorScanned));
+                    BlocProvider.of<MapLocationsBloc>(context)
+                        .add(SetVendorForMapLocationsEvent(vendor: vendorScanned));
                   }
                   showLocationSingle(context, const ChargeLocationEntity().copyWith(id: state.locationId));
                 }
@@ -325,7 +326,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                     controller: _tabController,
                     child: PopScope(
                       onPopInvoked: (bool didPop) async {
-                        final isFirstRouteInCurrentTab = !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
+                        final isFirstRouteInCurrentTab =
+                            !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
                         if (isFirstRouteInCurrentTab) {
                           _changePage(0);
                         }
@@ -410,7 +412,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     }
   }
 
-  Widget _buildPageNavigator(NavItemEnum tabItem) => TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
+  Widget _buildPageNavigator(NavItemEnum tabItem) =>
+      TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
 
   Future<void> _changePage(int index) async {
     _tabController.animateTo(index);
