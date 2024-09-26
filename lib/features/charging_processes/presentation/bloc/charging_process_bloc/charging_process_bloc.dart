@@ -273,7 +273,19 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
       emit(
         state.copyWith(
           getChargingProcesses: FormzSubmissionStatus.success,
-          processes: [...processes],
+          processes: [
+            ...processes,
+            ChargingProcessEntity(
+              transactionId: 1,
+              startCommandId: 1,
+              connector: ConnectorEntity(),
+              locationName: '',
+              status: ChargingProcessStatus.IN_PROGRESS.name,
+              batteryPercent: 10,
+              consumedKwh: '',
+              money: '',
+            )
+          ],
         ),
       );
       for (final process in processes) {
