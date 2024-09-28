@@ -66,6 +66,7 @@ dependencies:
   flutter_gradient_animation_text: ^1.0.2
   map_launcher: ^3.3.1
   mapbox_maps_flutter: ^2.2.1
+  particles_flutter: ^1.0.1
 
 dev_dependencies:
   flutter_test:
