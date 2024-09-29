@@ -211,7 +211,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     });
     final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
     final image = await rootBundle.load(imagePath);
-    _addSingleImageToMap('user-location', MbxImage(width: 20, height: 40, data: image.buffer.asUint8List()));
+    final uInt = image.buffer.asUint8List();
+    final parsedImage = await decodeImageFromList(uInt);
+    _addSingleImageToMap('user-location', MbxImage(width: parsedImage.width, height: parsedImage.height, data: uInt));
     final source = jsonEncode(MapSources.userLocationSource(latitude, longitude));
     await mapController.style.addStyleSource("user-location", source);
     final layer = jsonEncode(MapSources.userLocationLayer);
@@ -283,17 +285,23 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _addImagesToMap() async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
-    _addSingleImageToMap('cluster-icon', MbxImage(width: 20, height: 20, data: imageData));
+    final parsedCluster = await decodeImageFromList(imageData);
+    _addSingleImageToMap('cluster-icon', MbxImage(width: parsedCluster.width, height: parsedCluster.height, data: imageData));
     for (var location in locations) {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
-      _addSingleImageToMap(id, MbxImage(width: 63, height: 78, data: imageData));
+      final parsedImage = await decodeImageFromList(imageData);
+      _addSingleImageToMap(id, MbxImage(width: parsedImage.width, height: parsedImage.height, data: imageData));
       locationMap.putIfAbsent(location.id, () => location);
     }
   }
 
   void _addSingleImageToMap(String id, MbxImage image) async {
-    await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
+    try {
+      await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
+    } catch (e) {
+      print('_addSingleImageToMap $e');
+    }
   }
 
   Future<bool> _isSamePosition(Position position) async {
@@ -336,8 +344,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     var earthRadius = 6378137.0;
     var dLat = _toRadians(endLatitude - startLatitude);
     var dLon = _toRadians(endLongitude - startLongitude);
-    var a =
-        pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
+    var a = pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
     var c = 2 * asin(sqrt(a));
     return earthRadius * c;
   }

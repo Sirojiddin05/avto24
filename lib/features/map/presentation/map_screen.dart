@@ -45,6 +45,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     mapBloc = BlocProvider.of<MapBloc>(context);
+    final apiKey = StorageRepository.getString(StorageKeys.mapBoxApiKey);
+    MapboxOptions.setAccessToken('sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
     currencyBloc = BlocProvider.of<CurrencyBloc>(context);
     userLocationBloc = UserLocationBloc();
     chargeLocationsBloc = ChargeLocationsBloc(
@@ -83,8 +85,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated =
-                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
@@ -136,9 +137,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 key: const ValueKey("mapWidget"),
                 onMapCreated: _onMapCreated,
                 styleUri: MapStylesEnum.values
-                    .firstWhere((element) =>
-                        element.name ==
-                        StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
+                    .firstWhere(
+                        (element) => element.name == StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
                     .styleUrl,
                 onLongTapListener: (MapContentGestureContext c) async {
                   await showModalBottomSheet(
