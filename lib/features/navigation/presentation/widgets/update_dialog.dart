@@ -68,11 +68,10 @@ class UpdateDialog extends StatelessWidget {
                       onTap: () {
                         if (Platform.isAndroid) {
                           launchUrlString(
-                            'https://play.google.com/store/apps/details?id=app.i-watt.uz',
+                            'https://play.google.com/store/apps/details?id=org.uicgroup.iwatt',
                             mode: LaunchMode.externalApplication,
                           );
                         } else if (Platform.isIOS) {
-                          //TODO: Add App Store link
                           launchUrlString(
                             'https://apps.apple.com/uz/app/i-watt/id6479287593',
                             mode: LaunchMode.externalApplication,
