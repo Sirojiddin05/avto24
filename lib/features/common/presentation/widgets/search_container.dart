@@ -57,7 +57,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                   padding: const EdgeInsets.all(6),
                   child: Row(
                     children: [
-                      SvgPicture.asset(context.themedIcons.plugAlt),
+                      SvgPicture.asset(AppIcons.avo24Small),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(

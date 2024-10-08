@@ -71,6 +71,7 @@ class AppIcons {
   static const logOutIcon = 'assets/icons/ic_log_out_icon.svg';
   static const language = 'assets/icons/ic_language.svg';
   static const currency = 'assets/icons/ic_currency.svg';
+  static const avo24Small = 'assets/icons/ic_avto_24.svg';
   static const mapStyle = 'assets/icons/ic_map_style.svg';
   static const unit = 'assets/icons/ic_unit.svg';
   static const carOnMap = 'assets/icons/ic_car_on_map.svg';
@@ -160,4 +161,8 @@ class AppIcons {
   static const commetaID = 'assets/icons/ic_commeta_id.svg';
   static const nearest = 'assets/icons/ic_nearest.svg';
   static const selectedNearest = 'assets/icons/ic_selected_nearest.svg';
+  static const fuel = 'assets/icons/ic_fuel.svg';
+  static const clock = 'assets/icons/ic_clock.svg';
+  static const wc = 'assets/icons/ic_wc.svg';
+  static const signIn = 'assets/icons/ic_sign_in.svg';
 }

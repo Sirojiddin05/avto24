@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/auth_page_subtitle.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/auth_page_title.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/chevron_back_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
@@ -46,13 +48,36 @@ class BaseAuthWrapper extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: ChevronBackButton(),
                   ),
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(16, 36, 0, 16),
+                    padding: const EdgeInsets.all(17),
+                    decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AppColors.white.withOpacity(0.4),
+                          width: 1.5,
+                        ),
+                        shape: BoxShape.circle,
+                        gradient: const LinearGradient(
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Color(0xFF7EB5FC),
+                            Color(0xFF006EFC),
+                          ],
+                        )),
+                    child: SvgPicture.asset(
+                      AppIcons.signIn,
+                    ),
+                  ),
                   AuthPageTitle(title: title),
-                  const SizedBox(height: 8),
-                  subtitleWidget ?? AuthPageSubTitle(subtitle: subtitle),
+                  if (subtitleWidget != null) ...{
+                    const SizedBox(height: 8),
+                    subtitleWidget!,
+                  },
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: bodyWidgets,

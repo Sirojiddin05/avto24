@@ -24,6 +24,7 @@ class PhoneTextField extends StatelessWidget {
       maxLines: 1,
       prefixMaxWidth: 70,
       hintText: '00 000 00 00',
+      title: 'Telefon raqamingiz',
       controller: controller,
       onSubmitted: onSubmitted,
       onChanged: onChanged,

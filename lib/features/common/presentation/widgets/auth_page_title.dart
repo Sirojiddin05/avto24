@@ -8,7 +8,7 @@ class AuthPageTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Text(
         title,
         style: context.textTheme.displayLarge?.copyWith(fontSize: 32),

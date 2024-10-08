@@ -19,6 +19,7 @@ import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/ma
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/map_quick_filters.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
@@ -156,6 +157,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
             const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
             MapControllers(sizeController: headerSizeController),
+            MapQuickFilters(headerSizeController: headerSizeController),
             const MapLocationsLoadingIndicator(),
           ],
         ),

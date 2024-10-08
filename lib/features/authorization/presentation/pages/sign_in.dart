@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
@@ -19,8 +19,8 @@ import 'package:i_watt_app/features/authorization/presentation/blocs/authenticat
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_qr_bloc/sign_in_with_qr_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_telegram_bloc/sign_in_with_telegram_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/pages/phone_number_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/login_with_qr.dart';
+import 'package:i_watt_app/features/authorization/presentation/pages/phone_number_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/telegram_user_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/social_auth_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
@@ -30,7 +30,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class SignInPage extends StatefulWidget {
@@ -91,7 +90,7 @@ class _SignInPageState extends State<SignInPage> {
         title: LocaleKeys.authorization.tr(),
         subtitle: LocaleKeys.you_need_input_phone_number_for_login.tr(),
         bodyWidgets: [
-          const SizedBox(height: 32),
+          const SizedBox(height: 20),
           BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) => o.signInStatus != n.signInStatus,
             listener: (context, state) {
@@ -120,96 +119,6 @@ class _SignInPageState extends State<SignInPage> {
           ),
         ],
         bottomWidgets: [
-          Align(
-            alignment: Alignment.center,
-            child: BlocBuilder<SignInWithTelegramBloc, SignInWithTelegramState>(
-              builder: (context, state) {
-                return SocialAuthWidget(
-                  socialAuthType: SocialAuthType.values[0],
-                  onTap: () async {
-                    await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
-                    Navigator.push(
-                      context,
-                      MaterialWithModalsPageRoute(
-                        builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
-                          value: signInWithTelegramBloc,
-                          child: const TelegramUserVerificationPage(),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ),
-          // const SizedBox(height: 16),
-          // Align(
-          //   alignment: Alignment.center,
-          //   child: SocialAuthWidget(
-          //     socialAuthType: SocialAuthType.values[1],
-          //     onTap: () {},
-          //   ),
-          // ),
-          const SizedBox(height: 12),
-          BlocListener<SignInWithQrBloc, SignInWithQrState>(
-            listenWhen: (o, n) {
-              final statusChanged = o.signInStatus != n.signInStatus;
-              final messageChanged = o.signInErrorMessage != n.signInErrorMessage;
-              return statusChanged || messageChanged;
-            },
-            listener: (context, state) {
-              if (state.signInStatus.isInProgress) {
-                showCommonLoaderDialog(context);
-              } else if (state.signInStatus.isSuccess) {
-                context.read<AuthenticationBloc>().add(
-                      AuthenticationStatusChanged(
-                        authenticationStatus: AuthenticationStatus.authenticated,
-                        isRebuild: false,
-                      ),
-                    );
-                Navigator.of(context)
-                  ..pop()
-                  ..pop();
-              } else if (state.signInStatus.isFailure) {
-                Navigator.pop(context);
-                context.showPopUp(
-                  context,
-                  PopUpStatus.failure,
-                  message: state.signInErrorMessage,
-                );
-              }
-            },
-            child: WButton(
-              color: context.themedColors.solitudeToSolitudeO4,
-              margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(AppIcons.qrIcon),
-                  const SizedBox(width: 6),
-                  Text(
-                    LocaleKeys.authorization_through_qr.tr(),
-                    style: context.textTheme.bodySmall,
-                  ),
-                ],
-              ),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialWithModalsPageRoute(
-                    builder: (ctx) => const LoginWithQr(),
-                  ),
-                ).then((value) {
-                  if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
-                    return;
-                  }
-                  final token = value.replaceAll('refresh ', '');
-                  signInWithQrBloc.add(SignInWithQr(token: token));
-                });
-              },
-            ),
-          ),
           BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) {
               final isStatusChanged = o.signInStatus != n.signInStatus;
@@ -242,13 +151,141 @@ class _SignInPageState extends State<SignInPage> {
             },
             builder: (context, state) {
               return WButton(
-                margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 text: LocaleKeys.resume.tr(),
                 isLoading: state.signInStatus.isInProgress,
                 isDisabled: state.tempPhone.length < 12,
                 onTap: () => signInWithPhoneNumberBloc.add(SignIn()),
               );
             },
+          ),
+          Row(
+            children: [
+              const Expanded(
+                child: Divider(
+                  color: AppColors.solitude,
+                  indent: 20,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                child: Text("Yoki quidagilar orqali kiring",
+                    style: context.textTheme.titleMedium?.copyWith(
+                      color: AppColors.raven,
+                      fontSize: 12,
+                    )),
+              ),
+              const Expanded(
+                child: Divider(
+                  color: AppColors.solitude,
+                  endIndent: 20,
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: BlocBuilder<SignInWithTelegramBloc, SignInWithTelegramState>(
+                    builder: (context, state) {
+                      return SocialAuthWidget(
+                        socialAuthType: SocialAuthType.values[0],
+                        onTap: () async {
+                          await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
+                          Navigator.push(
+                            context,
+                            MaterialWithModalsPageRoute(
+                              builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
+                                value: signInWithTelegramBloc,
+                                child: const TelegramUserVerificationPage(),
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+                Expanded(
+                  child: BlocListener<SignInWithQrBloc, SignInWithQrState>(
+                    listenWhen: (o, n) {
+                      final statusChanged = o.signInStatus != n.signInStatus;
+                      final messageChanged = o.signInErrorMessage != n.signInErrorMessage;
+                      return statusChanged || messageChanged;
+                    },
+                    listener: (context, state) {
+                      if (state.signInStatus.isInProgress) {
+                        showCommonLoaderDialog(context);
+                      } else if (state.signInStatus.isSuccess) {
+                        context.read<AuthenticationBloc>().add(
+                              AuthenticationStatusChanged(
+                                authenticationStatus: AuthenticationStatus.authenticated,
+                                isRebuild: false,
+                              ),
+                            );
+                        Navigator.of(context)
+                          ..pop()
+                          ..pop();
+                      } else if (state.signInStatus.isFailure) {
+                        Navigator.pop(context);
+                        context.showPopUp(
+                          context,
+                          PopUpStatus.failure,
+                          message: state.signInErrorMessage,
+                        );
+                      }
+                    },
+                    child: WButton(
+                      color: context.themedColors.solitudeToSolitudeO4,
+                      margin: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                      rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
+                      child: SvgPicture.asset(
+                        AppIcons.qrIcon,
+                        height: 28,
+                        width: 28,
+                      ),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialWithModalsPageRoute(
+                            builder: (ctx) => const LoginWithQr(),
+                          ),
+                        ).then((value) {
+                          if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
+                            return;
+                          }
+                          final token = value.replaceAll('refresh ', '');
+                          signInWithQrBloc.add(SignInWithQr(token: token));
+                        });
+                      },
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: BlocBuilder<SignInWithTelegramBloc, SignInWithTelegramState>(
+                    builder: (context, state) {
+                      return SocialAuthWidget(
+                        socialAuthType: SocialAuthType.values[1],
+                        onTap: () async {
+                          // await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
+                          // Navigator.push(
+                          //   context,
+                          //   MaterialWithModalsPageRoute(
+                          //     builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
+                          //       value: signInWithTelegramBloc,
+                          //       child: const TelegramUserVerificationPage(),
+                          //     ),
+                          //   ),
+                          // );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
