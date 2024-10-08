@@ -18,7 +18,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
@@ -69,19 +68,25 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       icon: AppIcons.language,
                       rippleColor: context.theme.splashColor,
                       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                      borderRadius:
+                          const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                       actions: [
                         Row(
                           children: [
                             SvgPicture.asset(
-                              LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).icon,
+                              LanguageEnum.values
+                                  .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
+                                  .icon,
                               width: 16,
                               height: 16,
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).title,
-                              style: context.theme.textTheme.titleMedium?.copyWith(color: AppColors.taxBreak, fontSize: 12),
+                              LanguageEnum.values
+                                  .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
+                                  .title,
+                              style: context.theme.textTheme.titleMedium
+                                  ?.copyWith(color: AppColors.taxBreak, fontSize: 12),
                             ),
                           ],
                         )
@@ -138,17 +143,17 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       icon: AppIcons.mapStyle,
                       rippleColor: context.theme.splashColor,
                       actions: [
-                        BlocBuilder<MapStyleBloc, MapStyleState>(
-                          builder: (context, state) {
-                            return Text(
-                              state.mapStyle.name.tr(),
-                              style: context.theme.textTheme.titleMedium?.copyWith(
-                                color: AppColors.taxBreak,
-                                fontSize: 12,
-                              ),
-                            );
-                          },
-                        ),
+                        // BlocBuilder<MapStyleBloc, MapStyleState>(
+                        //   builder: (context, state) {
+                        //     return Text(
+                        //       state.mapStyle.name.tr(),
+                        //       style: context.theme.textTheme.titleMedium?.copyWith(
+                        //         color: AppColors.taxBreak,
+                        //         fontSize: 12,
+                        //       ),
+                        //     );
+                        //   },
+                        // ),
                       ],
                       onTap: () async {
                         await showModalBottomSheet(
@@ -192,7 +197,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                   ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
                                   : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                               borderRadius: !isAuthenticated
-                                  ? const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
+                                  ? const BorderRadius.only(
+                                      bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
                                   : BorderRadius.zero,
                               actions: [
                                 BlocBuilder<CarOnMapBloc, CarOnMapState>(
@@ -216,7 +222,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                               Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                               BlocConsumer<ProfileBloc, ProfileState>(
                                 listenWhen: (o, n) {
-                                  final notificationsChanged = o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                  final notificationsChanged =
+                                      o.user.isNotificationEnabled != n.user.isNotificationEnabled;
                                   final updateStatusChanged = o.updateProfileStatus != n.updateProfileStatus;
                                   return notificationsChanged && updateStatusChanged;
                                 },
@@ -239,7 +246,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                     icon: AppIcons.notificationsGrey,
                                     rippleColor: context.theme.splashColor,
                                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
-                                    borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                                    borderRadius: const BorderRadius.only(
+                                        bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                                     actions: [
                                       WCupertinoSwitch(
                                         isSwitched: areNotificationsOn,

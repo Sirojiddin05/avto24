@@ -70,41 +70,32 @@ import 'package:i_watt_app/features/map/domain/usecases/delete_locations_usecase
 import 'package:i_watt_app/features/map/domain/usecases/get_created_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_deleted_locations.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_updated_locations.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/instructions_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
-import 'package:i_watt_app/features/profile/data/repositories_impl/currency_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_credit_card_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_currencies_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/set_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
 import 'package:i_watt_app/firebase_options.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:sentry_flutter/sentry_flutter.dart';
 
 void main() async {
   runZonedGuarded(() async {
@@ -112,16 +103,16 @@ void main() async {
     await EasyLocalization.ensureInitialized();
     await setupLocator();
     serviceLocator<LocationsDbHelper>().init();
-    await SentryFlutter.init((options) {
-      options.dsn = 'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
-      options.tracesSampleRate = 1.0;
-    }, appRunner: () async {
-      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-      await MyFunctions.currentVersionAsync;
-      return runApp(const App());
-    });
+    // await SentryFlutter.init((options) {
+    //   options.dsn = 'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
+    //   options.tracesSampleRate = 1.0;
+    // }, appRunner: () async {
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await MyFunctions.currentVersionAsync;
+    return runApp(const App());
+    // });
   }, (error, stack) async {
-    await Sentry.captureException(error, stackTrace: stack);
+    // await Sentry.captureException(error, stackTrace: stack);
   });
 }
 
@@ -143,21 +134,21 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (context) => MapBloc(
-            GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()),
-          ),
-        ),
+        // BlocProvider(
+        //   create: (context) => MapBloc(
+        //     GetMapBoxApiKeyUseCase(serviceLocator<MapRepositoryImpl>()),
+        //   ),
+        // ),
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
-        BlocProvider(create: (context) => MapStyleBloc()),
-        BlocProvider(
-          create: (context) => CurrencyBloc(
-            GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-            SetCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-            DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-          ),
-        ),
+        // BlocProvider(create: (context) => MapStyleBloc()),
+        // BlocProvider(
+        //   create: (context) => CurrencyBloc(
+        //     GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),
+        //     SetCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
+        //     DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
+        //   ),
+        // ),
         BlocProvider(create: (context) => LocationTappedBloc()),
         BlocProvider(
           create: (context) => MapLocationsBloc(
@@ -404,22 +395,22 @@ class _MyAppState extends State<MyApp> {
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
             onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
-            builder: (context, child) {
-              return BlocListener<AuthenticationBloc, AuthenticationState>(
-                child: child,
-                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-                listener: (context, state) async {
-                  if (!state.authenticationStatus.isUnKnown) {
-                    _navigator.pushAndRemoveUntil(
-                      MaterialWithModalsPageRoute(
-                        builder: (context) => const HomeScreen(),
-                      ),
-                      (route) => false,
-                    );
-                  }
-                },
-              );
-            },
+            // builder: (context, child) {
+            //   return BlocListener<AuthenticationBloc, AuthenticationState>(
+            //     child: child,
+            //     listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+            //     listener: (context, state) async {
+            //       if (!state.authenticationStatus.isUnKnown) {
+            //         _navigator.pushAndRemoveUntil(
+            //           MaterialWithModalsPageRoute(
+            //             builder: (context) => const HomeScreen(),
+            //           ),
+            //           (route) => false,
+            //         );
+            //       }
+            //     },
+            //   );
+            // },
             // home: const HomeScreen(),
           );
         },

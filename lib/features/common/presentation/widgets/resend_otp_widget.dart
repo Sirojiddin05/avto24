@@ -1,9 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_code.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class ResendOtpWidget extends StatefulWidget {
   final int leftSeconds;
@@ -49,47 +53,67 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: AppConstants.animationDuration,
-      transitionBuilder: (child, animation) {
-        return SizeTransition(
-          sizeFactor: animation,
-          axis: Axis.horizontal,
-          child: ScaleTransition(
-            scale: animation,
-            child: child,
-          ),
-        );
-      },
-      child: widget.leftSeconds == 0
-          ? GestureDetector(
-              onTap: widget.onResend,
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: const EdgeInsets.all(4),
-                child: AnimatedBuilder(
-                  animation: rotationController,
-                  builder: (BuildContext context, Widget? child) {
-                    return Transform.rotate(
-                      angle: rotationController.value * 2 * 3.14,
-                      child: child,
-                    );
-                  },
-                  child: SvgPicture.asset(
-                    AppIcons.resend,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        if (widget.leftSeconds != 0) const ResendOtpText(),
+        AnimatedSwitcher(
+          duration: AppConstants.animationDuration,
+          transitionBuilder: (child, animation) {
+            return SizeTransition(
+              sizeFactor: animation,
+              axis: Axis.horizontal,
+              child: ScaleTransition(
+                scale: animation,
+                child: child,
+              ),
+            );
+          },
+          child: widget.leftSeconds == 0
+              ? GestureDetector(
+                  onTap: widget.onResend,
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Row(
+                      children: [
+                        Text(
+                          LocaleKeys.send_back.tr(),
+                          style: context.textTheme.titleSmall?.copyWith(fontSize: 13),
+                        ),
+                        AnimatedBuilder(
+                          animation: rotationController,
+                          builder: (BuildContext context, Widget? child) {
+                            return Transform.rotate(
+                              angle: rotationController.value * 2 * 3.14,
+                              child: child,
+                            );
+                          },
+                          child: SvgPicture.asset(
+                            AppIcons.resend,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              : Container(
+                  height: 24,
+                  margin: const EdgeInsets.only(left: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: AppColors.solitude,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: Text(
+                    MyFunctions.getFormattedTimerTime(widget.leftSeconds),
+                    style: context.textTheme.titleMedium?.copyWith(fontSize: 12),
                   ),
                 ),
-              ),
-            )
-          : Container(
-              padding: const EdgeInsets.only(left: 4, top: 2),
-              width: 42,
-              alignment: Alignment.center,
-              child: Text(
-                MyFunctions.getFormattedTimerTime(widget.leftSeconds),
-                style: context.textTheme.titleMedium?.copyWith(fontSize: 13),
-              ),
-            ),
+        ),
+      ],
     );
   }
 }

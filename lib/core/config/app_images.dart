@@ -42,4 +42,11 @@ class AppImages {
   static const satelliteMap = 'assets/images/satellite_maps.png';
   static const lightMap = 'assets/images/light_map.png';
   static const darkMap = 'assets/images/dark_map.png';
+  static const auto24Logo = 'assets/images/logo.svg';
+  static const splashBackground = 'assets/images/splash_background.png';
+  static const splashItem1 = 'assets/images/splash_item1.svg';
+  static const splashItem2 = 'assets/images/splash_item2.svg';
+  static const splashItem3 = 'assets/images/splash_item3.svg';
+  static const splashItem4 = 'assets/images/splash_item4.svg';
+  static const splashItem5 = 'assets/images/splash_item5.svg';
 }

@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:i_watt_app/core/util/enums/nav_bat_item.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/chargings_screen.dart';
 import 'package:i_watt_app/features/list/presentation/list_screen.dart';
-import 'package:i_watt_app/features/map/presentation/map_screen.dart';
 import 'package:i_watt_app/features/profile/presentation/profile_screen.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -37,7 +36,8 @@ class _TabNavigatorState extends State<TabNavigator> with AutomaticKeepAliveClie
   Map<String, WidgetBuilder> _routeBuilders({required BuildContext context, required RouteSettings routeSettings}) {
     final tabItem = widget.tabItem;
     if (tabItem.isHome) {
-      return {TabNavigatorRoutes.root: (context) => const MapScreen()};
+      // return {TabNavigatorRoutes.root: (context) => const MapScreen()};
+      return {TabNavigatorRoutes.root: (context) => const SizedBox()};
     }
     if (tabItem.isList) {
       return {TabNavigatorRoutes.root: (context) => const ListScreen()};
