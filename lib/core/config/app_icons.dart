@@ -166,4 +166,5 @@ class AppIcons {
   static const wc = 'assets/icons/ic_wc.svg';
   static const signIn = 'assets/icons/ic_sign_in.svg';
   static const pencil = 'assets/icons/ic_pencil.svg';
+  static const refresh = 'assets/icons/ic_refresh.svg';
 }

@@ -74,14 +74,22 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
               ? GestureDetector(
                   onTap: widget.onResend,
                   behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: const EdgeInsets.all(4),
+                  child: Container(
+                    padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(50),
+                      color: AppColors.dodgerBlue,
+                    ),
                     child: Row(
                       children: [
                         Text(
                           LocaleKeys.send_back.tr(),
-                          style: context.textTheme.titleSmall?.copyWith(fontSize: 13),
+                          style: context.textTheme.titleSmall?.copyWith(
+                            fontSize: 13,
+                            color: AppColors.white,
+                          ),
                         ),
+                        const SizedBox(width: 4),
                         AnimatedBuilder(
                           animation: rotationController,
                           builder: (BuildContext context, Widget? child) {
@@ -90,9 +98,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                               child: child,
                             );
                           },
-                          child: SvgPicture.asset(
-                            AppIcons.resend,
-                          ),
+                          child: SvgPicture.asset(AppIcons.refresh),
                         ),
                       ],
                     ),
@@ -104,12 +110,13 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                   padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppColors.solitude,
+                    color: widget.leftSeconds < 20 ? AppColors.amaranth.withOpacity(.12) : AppColors.solitude,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: Text(
                     MyFunctions.getFormattedTimerTime(widget.leftSeconds),
-                    style: context.textTheme.titleMedium?.copyWith(fontSize: 12),
+                    style: context.textTheme.titleMedium
+                        ?.copyWith(fontSize: 12, color: widget.leftSeconds < 30 ? AppColors.amaranth : null),
                   ),
                 ),
         ),
