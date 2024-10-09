@@ -164,6 +164,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   void dispose() {
     timer?.cancel();
     logoController.dispose();
+    pinsController.dispose();
     super.dispose();
   }
 

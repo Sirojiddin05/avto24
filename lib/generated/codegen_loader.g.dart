@@ -404,7 +404,9 @@ class CodegenLoader extends AssetLoader{
   "nearest": "最接近的",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -796,7 +798,9 @@ static const Map<String,dynamic> kk = {
   "nearest": "Ең жақын",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1188,7 +1192,9 @@ static const Map<String,dynamic> ms = {
   "nearest": "Terhampir",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1580,7 +1586,9 @@ static const Map<String,dynamic> ru = {
   "nearest": "Рядом",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -1972,7 +1980,9 @@ static const Map<String,dynamic> uk = {
   "nearest": "Найближчий",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2364,7 +2374,9 @@ static const Map<String,dynamic> ky = {
   "nearest": "Эң жакыны",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2756,7 +2768,9 @@ static const Map<String,dynamic> ta = {
   "nearest": "Наздиктарин",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3148,7 +3162,9 @@ static const Map<String,dynamic> en = {
   "nearest": "Nearest",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Send back"
+  "send_back": "Send back",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3540,7 +3556,9 @@ static const Map<String,dynamic> ka = {
   "nearest": "Jaqın",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -3932,7 +3950,9 @@ static const Map<String,dynamic> am = {
   "nearest": "الأقرب",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4324,7 +4344,9 @@ static const Map<String,dynamic> ro = {
   "nearest": "Энг яқин",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Повторная отправка"
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4418,6 +4440,7 @@ static const Map<String,dynamic> uz = {
   "login_with_qr": "QR bilan tizimga kiring",
   "login_to_system": "Tizimdan to‘liq foydalaning",
   "you_are_not_authorized": "O‘z proflingizni yarating va tizimdan to‘liq foydalaning",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
   "login": "Tizimga kirish",
   "interface_language": "Interfeys tili",
   "currency": "Valyuta",
@@ -4717,7 +4740,8 @@ static const Map<String,dynamic> uz = {
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
   "or_sign_in_with": "Yoki quidagilar orqali kiring",
-  "send_back": "Qayta yuborish"
+  "send_back": "Qayta yuborish",
+  "no_connection": "Ulanish mavjud emas"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

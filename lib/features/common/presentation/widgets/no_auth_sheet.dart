@@ -1,0 +1,109 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
+
+class NoAuthSheet extends StatelessWidget {
+  final Function() onConfirm;
+  const NoAuthSheet({super.key, required this.onConfirm});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
+      decoration: BoxDecoration(
+        color: context.theme.appBarTheme.backgroundColor,
+        borderRadius: const BorderRadius.only(
+          topRight: Radius.circular(16),
+          topLeft: Radius.circular(16),
+        ),
+      ),
+      child: Stack(
+        children: [
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Image.asset(
+                AppImages.loginVector,
+                width: context.sizeOf.width * .6,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 45.0),
+                child: Column(
+                  children: [
+                    Text(
+                      LocaleKeys.login.tr(),
+                      textAlign: TextAlign.center,
+                      style: context.textTheme.displayLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      LocaleKeys.login_description.tr(),
+                      textAlign: TextAlign.center,
+                      style: context.textTheme.titleLarge?.copyWith(color: AppColors.eastBay),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 36),
+              Row(
+                children: [
+                  Expanded(
+                    child: WButton(
+                      onTap: () async {
+                        Navigator.pop(context);
+                      },
+                      color: AppColors.solitude,
+                      borderRadius: 8,
+                      margin: EdgeInsets.fromLTRB(0, 12, 5.5, context.padding.bottom + 10),
+                      text: LocaleKeys.cancel.tr(),
+                      textColor: AppColors.cyprus,
+                    ),
+                  ),
+                  Expanded(
+                    child: WButton(
+                      onTap: () {
+                        Navigator.pop(context);
+                        onConfirm();
+                      },
+                      text: LocaleKeys.login.tr(),
+                      borderRadius: 8,
+                      margin: EdgeInsets.fromLTRB(5.5, 12, 0, context.padding.bottom + 10),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: WScaleAnimation(
+              onTap: () => Navigator.pop(context),
+              child: Container(
+                width: 28,
+                height: 28,
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: AppColors.blueBayoux.withOpacity(.5),
+                  borderRadius: BorderRadius.circular(50),
+                ),
+                child: SvgPicture.asset(
+                  AppIcons.close,
+                  colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

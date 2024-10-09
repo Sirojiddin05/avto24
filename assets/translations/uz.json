@@ -90,6 +90,7 @@
   "login_with_qr": "QR bilan tizimga kiring",
   "login_to_system": "Tizimdan to‘liq foydalaning",
   "you_are_not_authorized": "O‘z proflingizni yarating va tizimdan to‘liq foydalaning",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
   "login": "Tizimga kirish",
   "interface_language": "Interfeys tili",
   "currency": "Valyuta",
@@ -389,5 +390,6 @@
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
   "or_sign_in_with": "Yoki quidagilar orqali kiring",
-  "send_back": "Qayta yuborish"
+  "send_back": "Qayta yuborish",
+  "no_connection": "Ulanish mavjud emas"
 }

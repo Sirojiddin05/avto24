@@ -75,7 +75,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                   onTap: widget.onResend,
                   behavior: HitTestBehavior.opaque,
                   child: Container(
-                    padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
+                    padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
                       color: AppColors.dodgerBlue,
@@ -116,7 +116,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                   child: Text(
                     MyFunctions.getFormattedTimerTime(widget.leftSeconds),
                     style: context.textTheme.titleMedium
-                        ?.copyWith(fontSize: 12, color: widget.leftSeconds < 30 ? AppColors.amaranth : null),
+                        ?.copyWith(fontSize: 12, color: widget.leftSeconds < 20 ? AppColors.amaranth : null),
                   ),
                 ),
         ),

@@ -307,14 +307,14 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           Locale('uz'),
           Locale('ro'),
           Locale('ka'),
-          Locale('zh'),
-          Locale('am'),
-          Locale('ta'),
-          Locale('kk'),
-          Locale('ky'),
-          Locale('uk'),
+          // Locale('zh'),
+          // Locale('am'),
+          // Locale('ta'),
+          // Locale('kk'),
+          // Locale('ky'),
+          // Locale('uk'),
           Locale('ru'),
-          Locale('ms'),
+          // Locale('ms'),
         ],
         fallbackLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
         startLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
@@ -395,22 +395,22 @@ class _MyAppState extends State<MyApp> {
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
             onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
-            // builder: (context, child) {
-            //   return BlocListener<AuthenticationBloc, AuthenticationState>(
-            //     child: child,
-            //     listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-            //     listener: (context, state) async {
-            //       if (!state.authenticationStatus.isUnKnown) {
-            //         _navigator.pushAndRemoveUntil(
-            //           MaterialWithModalsPageRoute(
-            //             builder: (context) => const HomeScreen(),
-            //           ),
-            //           (route) => false,
-            //         );
-            //       }
-            //     },
-            //   );
-            // },
+            builder: (context, child) {
+              return BlocListener<AuthenticationBloc, AuthenticationState>(
+                child: child,
+                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+                listener: (context, state) async {
+                  if (!state.authenticationStatus.isUnKnown) {
+                    _navigator.pushAndRemoveUntil(
+                      MaterialWithModalsPageRoute(
+                        builder: (context) => const HomeScreen(),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                },
+              );
+            },
             // home: const HomeScreen(),
           );
         },

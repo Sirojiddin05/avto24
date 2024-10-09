@@ -2,12 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/pages/registration_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/blocked_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/phone_edit_container.dart';
@@ -15,7 +16,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/pin_code_text_fi
 import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class CodeVerificationPage extends StatefulWidget {
   const CodeVerificationPage({super.key});
@@ -40,10 +40,15 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
   @override
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
+      icon: AppIcons.shieldAlt,
       title: LocaleKeys.verification_code.tr(),
-      subtitle: LocaleKeys.we_send_otp_to_your_phone.tr(),
       bodyWidgets: [
-        const SizedBox(height: 8),
+        const SizedBox(height: 20),
+        Text(
+          LocaleKeys.we_send_otp_to_your_phone.tr(),
+          style: context.textTheme.headlineSmall?.copyWith(color: AppColors.eastBay),
+        ),
+        const SizedBox(height: 6),
         BlocBuilder<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
           buildWhen: (o, n) => o.verifiedPhone != n.verifiedPhone,
           builder: (context, state) {
@@ -54,12 +59,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
             );
           },
         ),
-        const SizedBox(height: 32),
-        Text(
-          LocaleKeys.input_code.tr(),
-          style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
           listenWhen: (o, n) => o.verifyCodeStatus != n.verifyCodeStatus,
           listener: (context, state) {
@@ -146,19 +146,11 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                 );
               }
             } else if (state.verifyCodeStatus.isSuccess) {
-              // if (state.isNewUser) {
-                Navigator.push(
-                  context,
-                  MaterialWithModalsPageRoute(
-                    builder: (ctx) => const RegistrationPage(),
-                  ),
-                );
-              // }
-              // context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
-              //     authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
-              // Navigator.of(context)
-              //   ..pop()
-              //   ..pop();
+              context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
+                  authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+              Navigator.of(context)
+                ..pop()
+                ..pop();
             }
           },
           buildWhen: (o, n) {

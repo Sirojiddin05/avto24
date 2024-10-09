@@ -388,5 +388,7 @@
   "nearest": "Nearest",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "send_back": "Send back"
+  "send_back": "Send back",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas"
 }

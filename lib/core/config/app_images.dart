@@ -22,7 +22,7 @@ class AppImages {
   static const systemTheme = 'assets/images/system_theme.png';
   static const carsEmpty = 'assets/images/cars_empty.png';
   static const shareQrExample = 'assets/images/share_qr_example.png';
-  static const logo = 'assets/images/logo.png';
+  static const logo = 'assets/images/ic_splash_logo.png';
   static const qrLogo = 'assets/images/qr_logo.png';
   static const uicLogo = 'assets/images/uic_logo.png';
   static const uicLogoDark = 'assets/images/uic_logo_dark.png';
@@ -42,11 +42,12 @@ class AppImages {
   static const satelliteMap = 'assets/images/satellite_maps.png';
   static const lightMap = 'assets/images/light_map.png';
   static const darkMap = 'assets/images/dark_map.png';
-  static const auto24Logo = 'assets/images/logo.svg';
+  static const auto24Logo = 'assets/images/ic_splash_logo.svg';
   static const splashBackground = 'assets/images/splash_background.png';
   static const splashItem1 = 'assets/images/splash_item1.svg';
   static const splashItem2 = 'assets/images/splash_item2.svg';
   static const splashItem3 = 'assets/images/splash_item3.svg';
   static const splashItem4 = 'assets/images/splash_item4.svg';
   static const splashItem5 = 'assets/images/splash_item5.svg';
+  static const loginVector = 'assets/images/login_vector.png';
 }
