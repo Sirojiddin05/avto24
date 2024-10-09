@@ -68,13 +68,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
-    _removeMapBoxUiElements();
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
     if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
-    // mapController.setOnMapTapListener(_mapTapListener);
   }
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
@@ -112,25 +110,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _zoomIn(ZoomInEvent event, Emitter<MapState> emit) async {
-    // final cameraState = await mapController.getCameraState();
-    // final options = cameraState.cameraOptionsFromState();
-    // mapController.easeTo(
-    //   options.copyWith(zoom: cameraState.zoom + 1),
-    //   MapAnimationOptions(duration: AppConstants.animationDuration.inMilliseconds),
-    // );
-    final cameraState = mapController.cameraPosition;
-    mapController.moveCamera(CameraUpdate.zoomIn());
+    mapController.animateCamera(CameraUpdate.zoomIn());
   }
 
   void _zoomOut(ZoomOutEvent event, Emitter<MapState> emit) async {
-    // final cameraState = await mapController.getCameraState();
-    // final options = cameraState.cameraOptionsFromState();
-    // mapController.easeTo(
-    //   options.copyWith(zoom: cameraState.zoom - 1),
-    //   MapAnimationOptions(duration: AppConstants.animationDuration.inMilliseconds),
-    // );
-    final cameraState = mapController.cameraPosition;
-    mapController.moveCamera(CameraUpdate.zoomOut());
+    mapController.animateCamera(CameraUpdate.zoomOut());
   }
 
   void _setMapStyle(MapStyleSetEvent event, Emitter<MapState> emit) async {
@@ -142,75 +126,78 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setLocations() async {
-    // final clusterLayerExists = await mapController.style.styleLayerExists("clusters");
-    // final clusterCountLayerExists = await mapController.style.styleLayerExists("cluster-count");
-    // final unClusteredLayerExists = await mapController.style.styleLayerExists("unclustered-point");
-    // final sourceExists = await mapController.style.styleSourceExists("earthquakes");
-    // if (clusterLayerExists || clusterCountLayerExists || unClusteredLayerExists && sourceExists) {
-    //   await mapController.style.removeStyleLayer("clusters");
-    //   await mapController.style.removeStyleLayer("cluster-count");
-    //   await mapController.style.removeStyleLayer("unclustered-point");
-    //   await mapController.style.removeStyleSource("earthquakes");
-    // } else {
-    //   _addImagesToMap();
-    // }
-    // await mapController.style.styleSourceExists("earthquakes").then((value) async {
-    //   if (!value) {
-    //     final source = jsonEncode(MapSources.clusterSource(locations));
-    //     mapController.style.addStyleSource("earthquakes", source);
-    //   }
-    // });
-    // await mapController.style.styleLayerExists("clusters").then((value) async {
-    //   if (!value) {
-    //     final layer = jsonEncode(MapSources.clusterLayer);
-    //     await mapController.style.addStyleLayer(layer, null);
-    //     final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
-    //     await mapController.style.addStyleLayer(clusterCountLayer, null);
-    //     final unClusteredLayer = jsonEncode(MapSources.unClusteredLayer);
-    //     await mapController.style.addStyleLayer(unClusteredLayer, null);
-    //   }
-    // });
-    // final clusterCountLayerExists = await mapController.style.styleLayerExists("cluster-count");
-    // final unClusteredLayerExists = await mapController.style.styleLayerExists("unclustered-point");
-    // final sourceExists = await mapController.style.styleSourceExists("earthquakes");
-    // if (clusterLayerExists || clusterCountLayerExists || unClusteredLayerExists && sourceExists) {
+    print('_setLocations');
+
+    await mapController.removeSource("earthquakes");
     await mapController.removeSource("clusters");
     await mapController.removeSource("cluster-count");
     await mapController.removeSource("unclustered-point");
-    await mapController.removeSource("earthquakes");
-    // } else {
     _addImagesToMap();
-    // }
+
     final source = MapSources.clusterSource(locations);
     mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(source));
-    final layer = jsonEncode(MapSources.clusterLayer);
-    await mapController.addLayer('earthquakes', 'clusters', SymbolLayerProperties.fromJson(MapSources.clusterLayer));
-    final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
-    await mapController.addLayer('earthquakes', 'cluster-count', SymbolLayerProperties.fromJson(MapSources.clusterCountLayer));
     final unClusteredLayer = jsonEncode(MapSources.unClusteredLayer);
-    await mapController.addLayer('earthquakes', 'unclustered-point', SymbolLayerProperties.fromJson(MapSources.unClusteredLayer));
-  }
-
-  void _removeMapBoxUiElements() async {
-    // await mapController.compass.updateSettings(CompassSettings(enabled: false));
-    // await mapController.scaleBar.updateSettings(ScaleBarSettings(enabled: false));
-    // await mapController.logo.updateSettings(LogoSettings(enabled: false));
+    await mapController.addLayer(
+      'earthquakes',
+      'unclustered-point',
+      SymbolLayerProperties.fromJson(
+        {
+          "icon-image": ["get", "icon"],
+          "icon-anchor": ["get", "anchor"],
+          "icon-size": 1,
+          "visible": true,
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      ),
+    );
+    final layer = jsonEncode(MapSources.clusterLayer);
+    await mapController.addLayer(
+      'earthquakes',
+      'clusters',
+      SymbolLayerProperties.fromJson(
+        {
+          "icon-image": "cluster-icon", // Use the custom cluster image
+          "icon-size": [
+            "step",
+            ["get", "point_count"],
+            1, // Default size for small clusters
+            9,
+            1.25, // Default size for small clusters
+            99, // If point_count is greater than 10
+            1.5, // Icon size for medium clusters
+            1000, // If point_count is greater than 50
+            1.5 // Icon size for large clusters
+          ],
+          "visible": true,
+        },
+      ),
+    );
+    final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
+    await mapController.addLayer(
+      'earthquakes',
+      'cluster-count',
+      SymbolLayerProperties.fromJson(
+        {
+          "text-field": ["get", "point_count"],
+          "text-size": 14,
+          "text-anchor": "center",
+          // "text-allow-overlap": true,
+          // "text-ignore-placement": true,
+          "visible": true,
+        },
+      ),
+    );
+    await mapController.setFilter(
+      'clusters',
+      ["has", "point_count"],
+    );
   }
 
   void _moveMapCamera(MapCameraMovedEvent event, Emitter<MapState> emit) async {
-    // final lat = event.lat;
-    // final long = event.long;
-    // final zoom = event.zoom;
-    // final cameraState = await mapController.getCameraState();
-    // final options = cameraState.cameraOptionsFromState();
-    // final newOptions = options.copyWith(
-    //   center: options.center?.copyWith(latitude: lat, longitude: long),
-    //   zoom: zoom,
-    // );
-    // await mapController.flyTo(
-    //   newOptions,
-    //   MapAnimationOptions(duration: 400),
-    // );
+    final nePos = LatLng(event.lat, event.long);
+    final newCameraPosition = CameraPosition(target: nePos, zoom: event.zoom);
+    mapController.animateCamera(CameraUpdate.newCameraPosition(newCameraPosition));
   }
 
   void _setUserLocationObject(double latitude, double longitude) async {

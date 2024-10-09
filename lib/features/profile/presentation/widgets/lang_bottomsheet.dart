@@ -4,19 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_radio_tile.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/change_language_repository_impl.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -42,8 +38,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   void initState() {
     super.initState();
     language = LanguageEnum.values.firstWhere(
-      (element) =>
-          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
+      (element) => element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
     );
     changeLanguageBloc = ChangeLanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()));
   }

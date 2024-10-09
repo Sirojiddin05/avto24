@@ -23,7 +23,6 @@ import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.d
 import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 class MapScreen extends StatefulWidget {
@@ -45,8 +44,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     mapBloc = BlocProvider.of<MapBloc>(context);
-    final apiKey = StorageRepository.getString(StorageKeys.mapBoxApiKey);
-    MapboxOptions.setAccessToken('sk.eyJ1Ijoic2lyb2ppZGRpbjA1IiwiYSI6ImNtMGh4dXY5ZDA2Nmsya3M4bzY3OTloMjUifQ.2IZKorAYGIih1MO6PnfNXQ');
     currencyBloc = BlocProvider.of<CurrencyBloc>(context);
     userLocationBloc = UserLocationBloc();
     chargeLocationsBloc = ChargeLocationsBloc(
@@ -134,9 +131,16 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
               ],
               child: MapLibreMap(
-                initialCameraPosition: const CameraPosition(target: LatLng(0, 0), zoom: 0),
+                initialCameraPosition: CameraPosition(
+                  target: LatLng(
+                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
+                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
+                  ),
+                  zoom: 18,
+                ),
                 onMapCreated: _onMapCreated,
                 styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
+                compassEnabled: false,
               ),
               // MapWidget(
               //   key: const ValueKey("mapWidget"),

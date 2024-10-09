@@ -27,8 +27,8 @@ class MapSources {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
-      "clusterMaxZoom": 23,
-      "clusterRadius": 20,
+      "clusterMaxZoom": 23.0,
+      "clusterRadius": 20.0,
     };
     clusterSource.putIfAbsent('data', () {
       return {

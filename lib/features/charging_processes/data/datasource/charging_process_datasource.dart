@@ -75,10 +75,11 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
     try {
       final response = await _dio.get('chargers/InProgressChargingTransactionList/');
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(
+        final res = GenericPagination.fromJson(
           {'results': response.data},
           (p0) => InProgressChargingModel.fromJson(p0 as Map<String, dynamic>),
         );
+        return res;
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
