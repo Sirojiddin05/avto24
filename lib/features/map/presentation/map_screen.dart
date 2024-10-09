@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
@@ -23,9 +22,9 @@ import 'package:i_watt_app/features/map/presentation/widgets/map_quick_filters.d
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/map_styles_sheet.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -134,25 +133,30 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                   },
                 ),
               ],
-              child: MapWidget(
-                key: const ValueKey("mapWidget"),
+              child: MapLibreMap(
+                initialCameraPosition: const CameraPosition(target: LatLng(0, 0), zoom: 0),
                 onMapCreated: _onMapCreated,
-                styleUri: MapStylesEnum.values
-                    .firstWhere(
-                        (element) => element.name == StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
-                    .styleUrl,
-                onLongTapListener: (MapContentGestureContext c) async {
-                  await showModalBottomSheet(
-                    context: context,
-                    isScrollControlled: true,
-                    useRootNavigator: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (ctx) {
-                      return const MapStylesBottomSheet();
-                    },
-                  );
-                },
               ),
+              // MapWidget(
+              //   key: const ValueKey("mapWidget"),
+              //   onMapCreated: _onMapCreated,
+              //
+              //   styleUri: MapStylesEnum.values
+              //       .firstWhere(
+              //           (element) => element.name == StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
+              //       .styleUrl,
+              //   onLongTapListener: (MapContentGestureContext c) async {
+              //     await showModalBottomSheet(
+              //       context: context,
+              //       isScrollControlled: true,
+              //       useRootNavigator: true,
+              //       backgroundColor: Colors.transparent,
+              //       builder: (ctx) {
+              //         return const MapStylesBottomSheet();
+              //       },
+              //     );
+              //   },
+              // ),
             ),
             const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
@@ -165,7 +169,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     );
   }
 
-  void _onMapCreated(MapboxMap controller) async {
+  void _onMapCreated(MapLibreMapController controller) async {
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();

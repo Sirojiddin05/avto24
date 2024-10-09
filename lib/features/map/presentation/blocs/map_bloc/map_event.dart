@@ -7,7 +7,7 @@ abstract class MapEvent {
 class InitializeMapControllerEvent extends MapEvent {
   const InitializeMapControllerEvent({required this.mapController, required this.context});
 
-  final MapboxMap mapController;
+  final MapLibreMapController mapController;
   final BuildContext context;
 }
 

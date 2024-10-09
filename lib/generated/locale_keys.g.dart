@@ -368,5 +368,6 @@ abstract class  LocaleKeys {
   static const nearest = 'nearest';
   static const map_style = 'map_style';
   static const fuel = 'fuel';
+  static const working_mode = 'working_mode';
 
 }

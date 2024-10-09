@@ -403,7 +403,8 @@ class CodegenLoader extends AssetLoader{
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "最接近的",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -794,7 +795,8 @@ static const Map<String,dynamic> kk = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Ең жақын",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1185,7 +1187,8 @@ static const Map<String,dynamic> ms = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Terhampir",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1576,7 +1579,8 @@ static const Map<String,dynamic> ru = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Рядом",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -1967,7 +1971,8 @@ static const Map<String,dynamic> uk = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Найближчий",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2358,7 +2363,8 @@ static const Map<String,dynamic> ky = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Эң жакыны",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2749,7 +2755,8 @@ static const Map<String,dynamic> ta = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Наздиктарин",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3140,7 +3147,8 @@ static const Map<String,dynamic> en = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Nearest",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3531,7 +3539,8 @@ static const Map<String,dynamic> ka = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Jaqın",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -3922,7 +3931,8 @@ static const Map<String,dynamic> am = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "الأقرب",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4313,7 +4323,8 @@ static const Map<String,dynamic> ro = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Энг яқин",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4704,7 +4715,9 @@ static const Map<String,dynamic> uz = {
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Eng yaqin",
   "map_style": "Стиль карты",
-  "fuel": "Yoqilg‘i"
+  "fuel": "Yoqilg‘i",
+  "or_sign_in_with": "Yoki quidagilar orqali kiring",
+  "working_mode": "Ishlash rejimi"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

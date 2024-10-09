@@ -68,6 +68,7 @@ dependencies:
   map_launcher: ^3.3.1
   mapbox_maps_flutter: ^2.2.1
   particles_flutter: ^1.0.1
+  maplibre_gl: ^0.20.0
 
 dev_dependencies:
   flutter_test:

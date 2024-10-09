@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
@@ -53,7 +54,7 @@ class _StationStatusSwitchesState extends State<StationStatusSwitches> {
                     return WSwitchTile(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       includeIcon: true,
-                      icon: filterKey.icon,
+                      icon: SvgPicture.network(filterKey.icon, width: 40, height: 40),
                       hasDivider: index != state.filterKeys.length - 1,
                       title: filterKey.title,
                       isSelectedDefault: filterKeys.value.contains(filterKey.key),

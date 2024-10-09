@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
@@ -52,7 +53,7 @@ class _ConnectorTypesListState extends State<ConnectorTypesList> {
                   return WSwitchTile(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     includeIcon: true,
-                    icon: connector.icon,
+                    icon: SvgPicture.network(connector.icon, width: 40, height: 40),
                     hasDivider: index != state.acConnectionTypes.length - 1,
                     title: connector.name,
                     isSelectedDefault: connectorTypes.value.contains(connector.id),
@@ -82,7 +83,7 @@ class _ConnectorTypesListState extends State<ConnectorTypesList> {
                 valueListenable: connectorTypes,
                 builder: (context, v, child) {
                   return WSwitchTile(
-                    icon: connector.icon,
+                    icon: SvgPicture.network(connector.icon, width: 40, height: 40),
                     hasDivider: index != state.dcConnectionTypes.length - 1,
                     includeIcon: true,
                     title: connector.name,

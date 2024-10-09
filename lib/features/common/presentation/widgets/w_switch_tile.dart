@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -13,7 +12,7 @@ class WSwitchTile extends StatelessWidget {
   final bool hasDivider;
   final bool isSelectedDefault;
   final bool includeIcon;
-  final String icon;
+  final Widget? icon;
   final EdgeInsets padding;
   final Function(bool) onSwitch;
 
@@ -24,7 +23,7 @@ class WSwitchTile extends StatelessWidget {
     required this.onSwitch,
     super.key,
     this.includeIcon = false,
-    this.icon = '',
+    required this.icon,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
   });
 
@@ -47,8 +46,8 @@ class WSwitchTile extends StatelessWidget {
             padding: padding,
             child: Row(
               children: [
-                if (icon.isNotEmpty) ...{
-                  SvgPicture.network(icon, width: 40, height: 40),
+                if (icon != null) ...{
+                  icon!,
                   const SizedBox(width: 12),
                 },
                 Text(
@@ -71,8 +70,7 @@ class WSwitchTile extends StatelessWidget {
             ),
           ),
         ),
-        if (hasDivider)
-          Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: includeIcon ? 68 : 16)
+        if (hasDivider) Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: includeIcon ? 68 : 16)
       ],
     );
   }

@@ -68,6 +68,7 @@ class FilterFirstPage extends StatelessWidget {
                       (index) {
                         final power = state.powerTypes[index];
                         return WSwitchTile(
+                          icon: null,
                           hasDivider: index != state.powerTypes.length - 1,
                           title: '${power.maxElectricPower} ${LocaleKeys.kW.tr()}',
                           includeIcon: false,
