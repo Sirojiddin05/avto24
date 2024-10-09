@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_controller.dart' as carousel;
+// import 'package:carousel_slider/carousel_controller.dart' as carousel;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -94,7 +94,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
   late final AnimationController animationController;
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
-  late final carousel.CarouselController carouselController;
+  // late final carousel.CarouselController carouselController;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
@@ -115,7 +115,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
           }
         },
       );
-    carouselController = carousel.CarouselController();
+    // carouselController = carousel.CarouselController();
     animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(widget.midSize ? 1 : 0);
     dragStickTop = ValueNotifier(widget.midSize ? 20 : 0);
@@ -147,7 +147,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
         child: BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
           listenWhen: (o, n) => o.selectedStationIndex != n.selectedStationIndex,
           listener: (context, state) {
-            carouselController.animateToPage(state.selectedStationIndex);
+            // carouselController.animateToPage(state.selectedStationIndex);
           },
           child: AnimatedBuilder(
             animation: animationController,
@@ -191,10 +191,10 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                           ),
                         );
                       },
-                      child: StationSingleSheet(
-                        carouselController: carouselController,
-                        onClose: onToggled,
-                      ),
+                      // child: StationSingleSheet(
+                      //   carouselController: carouselController,
+                      //   onClose: onToggled,
+                      // ),
                     )
                   ],
                 ),

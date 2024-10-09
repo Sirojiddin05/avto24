@@ -371,5 +371,17 @@ abstract class  LocaleKeys {
   static const send_back = 'send_back';
   static const login_description = 'login_description';
   static const no_connection = 'no_connection';
+  static const information_about_characters = 'information_about_characters';
+  static const station_gasoline = 'station_gasoline';
+  static const station_electric = 'station_electric';
+  static const station_fast_electric = 'station_fast_electric';
+  static const station_metan = 'station_metan';
+  static const station_propan = 'station_propan';
+  static const station_diesel = 'station_diesel';
+  static const station_cheapest = 'station_cheapest';
+  static const station_has_discount = 'station_has_discount';
+  static const station_simple = 'station_simple';
+  static const station_not_working = 'station_not_working';
+  static const stations_statuses = 'stations_statuses';
 
 }

@@ -1,5 +1,5 @@
 {
-   "other": {
+  "other": {
     "masculine": "آخر",
     "feminine": "أخرى",
     "neuter": "آخر"
@@ -98,7 +98,7 @@
   "app_mode": "الوضع",
   "light": "فاتح",
   "dark": "داكن",
-   "system": "النظام",
+  "system": "النظام",
   "delete_account": "حذف الحساب",
   "meter": "عداد",
   "language": "اللغة",
@@ -286,7 +286,7 @@
   "sorry_qr_code_is_invalid": "عذرًا، رمز QR غير صالح. حاول مرة أخرى.",
   "card_is_added": "تمت إضافة البطاقة",
   "balance": "الرصيد:",
-   "january": {
+  "january": {
     "capital": "يناير",
     "small": "يناير",
     "short": "ينا",
@@ -383,12 +383,24 @@
   "download": "تحميل",
   "not_integrated_hint_text": "يمكنك شحن سيارة كهربائية في هذه المحطة في تطبيق {}.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
-  "receive_code_again" : "Получить код снова",
+  "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "الأقرب",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 }

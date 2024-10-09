@@ -406,7 +406,19 @@ class CodegenLoader extends AssetLoader{
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -800,7 +812,19 @@ static const Map<String,dynamic> kk = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1194,7 +1218,19 @@ static const Map<String,dynamic> ms = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1588,7 +1624,19 @@ static const Map<String,dynamic> ru = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -1982,7 +2030,19 @@ static const Map<String,dynamic> uk = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2376,7 +2436,19 @@ static const Map<String,dynamic> ky = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2770,7 +2842,19 @@ static const Map<String,dynamic> ta = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3164,7 +3248,19 @@ static const Map<String,dynamic> en = {
   "fuel": "Yoqilg‘i",
   "send_back": "Send back",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3558,7 +3654,19 @@ static const Map<String,dynamic> ka = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -3952,7 +4060,19 @@ static const Map<String,dynamic> am = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4346,7 +4466,19 @@ static const Map<String,dynamic> ro = {
   "fuel": "Yoqilg‘i",
   "send_back": "Повторная отправка",
   "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4741,7 +4873,19 @@ static const Map<String,dynamic> uz = {
   "fuel": "Yoqilg‘i",
   "or_sign_in_with": "Yoki quidagilar orqali kiring",
   "send_back": "Qayta yuborish",
-  "no_connection": "Ulanish mavjud emas"
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }
