@@ -136,6 +136,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               child: MapLibreMap(
                 initialCameraPosition: const CameraPosition(target: LatLng(0, 0), zoom: 0),
                 onMapCreated: _onMapCreated,
+                styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
               ),
               // MapWidget(
               //   key: const ValueKey("mapWidget"),
