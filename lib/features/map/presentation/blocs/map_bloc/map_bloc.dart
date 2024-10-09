@@ -6,6 +6,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
@@ -17,7 +18,6 @@ import 'package:i_watt_app/features/charge_location_single/presentation/location
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -50,11 +50,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _getMapBoxApiKey(GetMapBoxApiKeyEvent event, Emitter<MapState> emit) async {
     final result = await getMapBoxApiKeyUseCase(NoParams());
     if (result.isRight) {
-      MapboxOptions.setAccessToken(result.right);
+      // MapboxOptions.setAccessToken(result.right);
       await StorageRepository.putString(StorageKeys.mapBoxApiKey, StorageKeys.mapBoxApiKey);
     } else {
       final apiKey = StorageRepository.getString(StorageKeys.mapBoxApiKey);
-      MapboxOptions.setAccessToken(apiKey);
+      // MapboxOptions.setAccessToken(apiKey);
     }
   }
 
@@ -73,6 +73,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
+    print('_initializeController');
+    mapController.onFeatureTapped.add(_onFeatureTapped);
+  }
+
+  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
+    print('Feature tapped: $id, point: $point, coordinates: $coordinates');
+    _handlePointTap(id, coordinates.latitude, coordinates.longitude);
+    final res = await mapController.querySourceFeatures(id, 'clusters', null);
+    print('res: $res');
   }
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
@@ -110,11 +119,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _zoomIn(ZoomInEvent event, Emitter<MapState> emit) async {
-    mapController.animateCamera(CameraUpdate.zoomIn());
+    mapController.animateCamera(CameraUpdate.zoomIn(), duration: AppConstants.animationDuration);
   }
 
   void _zoomOut(ZoomOutEvent event, Emitter<MapState> emit) async {
-    mapController.animateCamera(CameraUpdate.zoomOut());
+    mapController.animateCamera(CameraUpdate.zoomOut(), duration: AppConstants.animationDuration);
   }
 
   void _setMapStyle(MapStyleSetEvent event, Emitter<MapState> emit) async {
@@ -137,7 +146,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final source = MapSources.clusterSource(locations);
     mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(source));
     final unClusteredLayer = jsonEncode(MapSources.unClusteredLayer);
-    await mapController.addLayer(
+    await mapController.addSymbolLayer(
       'earthquakes',
       'unclustered-point',
       SymbolLayerProperties.fromJson(
@@ -152,7 +161,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       ),
     );
     final layer = jsonEncode(MapSources.clusterLayer);
-    await mapController.addLayer(
+    await mapController.addSymbolLayer(
       'earthquakes',
       'clusters',
       SymbolLayerProperties.fromJson(
@@ -170,11 +179,13 @@ class MapBloc extends Bloc<MapEvent, MapState> {
             1.5 // Icon size for large clusters
           ],
           "visible": true,
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
         },
       ),
     );
     final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
-    await mapController.addLayer(
+    await mapController.addSymbolLayer(
       'earthquakes',
       'cluster-count',
       SymbolLayerProperties.fromJson(
@@ -182,8 +193,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           "text-field": ["get", "point_count"],
           "text-size": 14,
           "text-anchor": "center",
-          // "text-allow-overlap": true,
-          // "text-ignore-placement": true,
+          "text-allow-overlap": true,
+          "text-ignore-placement": true,
           "visible": true,
         },
       ),
@@ -227,38 +238,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     // await mapController.style.addStyleLayer(layer, null);
   }
 
-  void _mapTapListener(MapContentGestureContext ctx) async {
-    // final renderedQueryGeometry = RenderedQueryGeometry.decode([ctx.touchPosition.encode().toString(), 1]);
-    // final renderQueryOptions = RenderedQueryOptions.decode([
-    //   ['unclustered-point', 'clusters', 'user-location-layer'],
-    //   null
-    // ]);
-    // final features = await mapController.queryRenderedFeatures(renderedQueryGeometry, renderQueryOptions);
-    // if (features.isEmpty) return;
-    // final feature = features.first;
-    // if (feature == null) return;
-    // final isCluster = feature.layers.contains('clusters');
-    // if (isCluster) {
-    //   _handleClusterTap(feature.queriedFeature.source, feature.queriedFeature.feature);
-    //   return;
-    // }
-    // final isUnClusteredPoint = feature.layers.contains('unclustered-point');
-    // if (isUnClusteredPoint) {
-    //   final properties = feature.queriedFeature.feature['properties'] as Map;
-    //   final geometry = feature.queriedFeature.feature['geometry'] as Map;
-    //   _handlePointTap(
-    //     properties['id'] as int,
-    //     geometry['coordinates'][1] as double,
-    //     geometry['coordinates'][0] as double,
-    //   );
-    //   return;
-    // }
-    // final isUserLocation = feature.layers.contains('user-location-layer');
-    // if (isUserLocation) {
-    //   _handleUserLocationTap();
-    // }
-  }
-
   void _handleClusterTap(String source, Map<String?, Object?> feature) async {
     // final children = await mapController.getGeoJsonClusterChildren(source, feature);
     // if (children.featureCollection == null) return;
@@ -274,54 +253,50 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _handlePointTap(int id, double lat, double lng) async {
+    print('_handlePointTap');
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     await showLocationSingle(context, locationMap[id]!);
     add(const SetLocationSingleOpened(isOpened: false));
   }
 
-  void _handleUserLocationTap() async {
-    final isSamePosition = await _isSamePosition(Position(state.userCurrentLong, state.userCurrentLat));
-    if (isSamePosition) {
-      showCarOnMapSheet(context);
-    } else {
-      add(MapCameraMovedEvent(state.userCurrentLat, state.userCurrentLong, 16));
-    }
-  }
+  // void _handleUserLocationTap() async {
+  //   final isSamePosition = await _isSamePosition(Position(state.userCurrentLong, state.userCurrentLat));
+  //   if (isSamePosition) {
+  //     showCarOnMapSheet(context);
+  //   } else {
+  //     add(MapCameraMovedEvent(state.userCurrentLat, state.userCurrentLong, 16));
+  //   }
+  // }
 
   void _addImagesToMap() async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
     final parsedCluster = await decodeImageFromList(imageData);
-    _addSingleImageToMap('cluster-icon', MbxImage(width: parsedCluster.width, height: parsedCluster.height, data: imageData));
+    _addSingleImageToMap('cluster-icon', imageData);
     for (var location in locations) {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
       final parsedImage = await decodeImageFromList(imageData);
-      _addSingleImageToMap(id, MbxImage(width: parsedImage.width, height: parsedImage.height, data: imageData));
+      _addSingleImageToMap(id, imageData);
       locationMap.putIfAbsent(location.id, () => location);
     }
   }
 
-  void _addSingleImageToMap(String id, MbxImage image) async {
-    try {
-      // await mapController.style.addStyleImage(id, 1, image, false, [], [], null);
-      mapController.addImage(id, image.data);
-    } catch (e) {
-      print('_addSingleImageToMap $e');
-    }
+  void _addSingleImageToMap(String id, Uint8List image) async {
+    mapController.addImage(id, image);
   }
 
-  Future<bool> _isSamePosition(Position position) async {
-    // final cameraState = await mapController.getCameraState();
-    // final center = cameraState.center.coordinates;
-    // final zoomLevel = cameraState.zoom;
-    // final isSameLat = center.lat.toStringAsFixed(6) == position.lat.toStringAsFixed(6);
-    // final isSameLong = center.lng.toStringAsFixed(6) == position.lng.toStringAsFixed(6);
-    // final isSameZoom = zoomLevel == 16;
-    // return isSameLat && isSameLong && isSameZoom;
-    return true;
-  }
+  // Future<bool> _isSamePosition(Position position) async {
+  // final cameraState = await mapController.getCameraState();
+  // final center = cameraState.center.coordinates;
+  // final zoomLevel = cameraState.zoom;
+  // final isSameLat = center.lat.toStringAsFixed(6) == position.lat.toStringAsFixed(6);
+  // final isSameLong = center.lng.toStringAsFixed(6) == position.lng.toStringAsFixed(6);
+  // final isSameZoom = zoomLevel == 16;
+  // return isSameLat && isSameLong && isSameZoom;
+  //   return true;
+  // }
 
   int _determineZoomLevel(double distance, {double maxZoom = 14}) {
     const double scale = 1200;
@@ -330,47 +305,55 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     return zoomLevel.toInt();
   }
 
-  double _getDistanceBetweenClusterMarkers(List<Position> points) {
-    double maxDistance = 0;
-    for (int i = 0; i < points.length; i++) {
-      for (int j = i + 1; j < points.length; j++) {
-        final firstPoint = points[i];
-        final secondPoint = points[j];
-        double distance = getDistanceBetweenTwoPoints(firstPoint, secondPoint);
-        if (distance > maxDistance) {
-          maxDistance = distance;
-        }
-      }
-    }
-    return maxDistance;
-  }
+  // double _getDistanceBetweenClusterMarkers(List<Position> points) {
+  //   double maxDistance = 0;
+  //   for (int i = 0; i < points.length; i++) {
+  //     for (int j = i + 1; j < points.length; j++) {
+  //       final firstPoint = points[i];
+  //       final secondPoint = points[j];
+  //       double distance = getDistanceBetweenTwoPoints(firstPoint, secondPoint);
+  //       if (distance > maxDistance) {
+  //         maxDistance = distance;
+  //       }
+  //     }
+  //   }
+  //   return maxDistance;
+  // }
 
-  static double getDistanceBetweenTwoPoints(Position start, Position end) {
-    double startLatitude = start.lat.toDouble();
-    double startLongitude = start.lng.toDouble();
-    double endLatitude = end.lat.toDouble();
-    double endLongitude = end.lng.toDouble();
-    var earthRadius = 6378137.0;
-    var dLat = _toRadians(endLatitude - startLatitude);
-    var dLon = _toRadians(endLongitude - startLongitude);
-    var a = pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
-    var c = 2 * asin(sqrt(a));
-    return earthRadius * c;
-  }
+  // static double getDistanceBetweenTwoPoints(Position start, Position end) {
+  //   double startLatitude = start.lat.toDouble();
+  //   double startLongitude = start.lng.toDouble();
+  //   double endLatitude = end.lat.toDouble();
+  //   double endLongitude = end.lng.toDouble();
+  //   var earthRadius = 6378137.0;
+  //   var dLat = _toRadians(endLatitude - startLatitude);
+  //   var dLon = _toRadians(endLongitude - startLongitude);
+  //   var a =
+  //       pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
+  //   var c = 2 * asin(sqrt(a));
+  //   return earthRadius * c;
+  // }
 
   static _toRadians(double degree) {
     return degree * pi / 180;
   }
 
-  Position _getAveragePointOfClusterPoints(List<Position> points) {
-    double averageLongitude = points.map((e) => e.lng).reduce((a, b) => a + b) / points.length;
-    double averageLatitude = points.map((e) => e.lat).reduce((a, b) => a + b) / points.length;
-    return Position(averageLongitude, averageLatitude);
-  }
+  // Position _getAveragePointOfClusterPoints(List<Position> points) {
+  //   double averageLongitude = points.map((e) => e.lng).reduce((a, b) => a + b) / points.length;
+  //   double averageLatitude = points.map((e) => e.lat).reduce((a, b) => a + b) / points.length;
+  //   return Position(averageLongitude, averageLatitude);
+  // }
 
   EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) {
     return (events, mapper) {
       return events.debounceTime(duration).flatMap(mapper);
     };
+  }
+
+  @override
+  Future<void> close() {
+    mapController.onFeatureTapped.remove(_onFeatureTapped);
+    mapController.dispose();
+    return super.close();
   }
 }

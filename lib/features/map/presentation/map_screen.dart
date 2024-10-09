@@ -82,7 +82,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated =
+                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
@@ -131,6 +132,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
               ],
               child: MapLibreMap(
+                styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
                     StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
@@ -139,8 +141,16 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                   zoom: 18,
                 ),
                 onMapCreated: _onMapCreated,
-                styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
                 compassEnabled: false,
+                onStyleLoadedCallback: () {
+                  print('onStyleLoadedCallback');
+                  mapController.onSymbolTapped.add((id) {
+                    print('Symbol tapped: $id');
+                  });
+                  mapController.onSymbolTapped.add((id) {
+                    print('Symbol tapped: $id');
+                  });
+                },
               ),
               // MapWidget(
               //   key: const ValueKey("mapWidget"),
@@ -174,7 +184,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     );
   }
 
+  late MapLibreMapController mapController;
+
   void _onMapCreated(MapLibreMapController controller) async {
+    mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();
