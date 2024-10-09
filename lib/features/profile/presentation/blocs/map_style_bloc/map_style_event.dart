@@ -1,10 +1,10 @@
-part of 'map_style_bloc.dart';
+// part of 'map_style_bloc.dart';
 
-@immutable
-abstract class MapStyleEvent {}
+// @immutable
+// abstract class MapStyleEvent {}
 
-class SetMapStylesEvent extends MapStyleEvent {
-  final MapStylesEnum mapStyle;
+// class SetMapStylesEvent extends MapStyleEvent {
+//   final MapStylesEnum mapStyle;
 
-  SetMapStylesEvent(this.mapStyle);
-}
+//   SetMapStylesEvent(this.mapStyle);
+// }

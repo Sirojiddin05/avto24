@@ -37,7 +37,8 @@ class SettingsPage extends StatefulWidget {
   State<SettingsPage> createState() => _SettingsPageState();
 }
 
-class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver {
+class _SettingsPageState extends State<SettingsPage>
+    with WidgetsBindingObserver {
   bool areAppSettingsOpened = false;
 
   @override
@@ -69,19 +70,31 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       icon: AppIcons.language,
                       rippleColor: context.theme.splashColor,
                       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(12),
+                          topRight: Radius.circular(12)),
                       actions: [
                         Row(
                           children: [
                             SvgPicture.asset(
-                              LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).icon,
+                              LanguageEnum.values
+                                  .firstWhere((element) =>
+                                      element.locale.languageCode ==
+                                      context.locale.languageCode)
+                                  .icon,
                               width: 16,
                               height: 16,
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              LanguageEnum.values.firstWhere((element) => element.locale.languageCode == context.locale.languageCode).title,
-                              style: context.theme.textTheme.titleMedium?.copyWith(color: AppColors.taxBreak, fontSize: 12),
+                              LanguageEnum.values
+                                  .firstWhere((element) =>
+                                      element.locale.languageCode ==
+                                      context.locale.languageCode)
+                                  .title,
+                              style: context.theme.textTheme.titleMedium
+                                  ?.copyWith(
+                                      color: AppColors.taxBreak, fontSize: 12),
                             ),
                           ],
                         )
@@ -100,14 +113,19 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                         );
                       },
                     ),
-                    Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: context.theme.dividerColor,
+                        indent: 48),
                     IconTextButton(
                       title: LocaleKeys.currency.tr(),
                       icon: AppIcons.currency,
                       rippleColor: context.theme.splashColor,
                       actions: [
                         Text(
-                          StorageRepository.getString(StorageKeys.currentCurrency),
+                          StorageRepository.getString(
+                              StorageKeys.currentCurrency),
                           style: context.theme.textTheme.titleMedium?.copyWith(
                             color: AppColors.taxBreak,
                             fontSize: 12,
@@ -132,36 +150,45 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                         });
                       },
                     ),
-                    Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: context.theme.dividerColor,
+                        indent: 48),
                     IconTextButton(
                       title: LocaleKeys.map_style.tr(),
                       icon: AppIcons.mapStyle,
                       rippleColor: context.theme.splashColor,
                       actions: [
-                        BlocBuilder<MapStyleBloc, MapStyleState>(
-                          builder: (context, state) {
-                            return Text(
-                              state.mapStyle.name.tr(),
-                              style: context.theme.textTheme.titleMedium?.copyWith(
-                                color: AppColors.taxBreak,
-                                fontSize: 12,
-                              ),
-                            );
-                          },
-                        ),
+                        // BlocBuilder<MapStyleBloc, MapStyleState>(
+                        //   builder: (context, state) {
+                        //     return Text(
+                        //       state.mapStyle.name.tr(),
+                        //       style: context.theme.textTheme.titleMedium?.copyWith(
+                        //         color: AppColors.taxBreak,
+                        //         fontSize: 12,
+                        //       ),
+                        //     );
+                        //   },
+                        // ),
                       ],
                       onTap: () async {
-                        await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (ctx) {
-                            return const MapStylesBottomSheet();
-                          },
-                        );
+                        // await 
+                        // showModalBottomSheet(
+                        //   context: context,
+                        //   isScrollControlled: true,
+                        //   backgroundColor: Colors.transparent,
+                        //   builder: (ctx) {
+                        //     return const MapStylesBottomSheet();
+                        //   },
+                        // );
                       },
                     ),
-                    Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    Divider(
+                        height: 1,
+                        thickness: 1,
+                        color: context.theme.dividerColor,
+                        indent: 48),
                     //TODO next version
                     // IconTextButton(
                     //   title: LocaleKeys.unit.tr(),
@@ -181,7 +208,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                     // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                     BlocBuilder<AuthenticationBloc, AuthenticationState>(
                       builder: (ctx, state) {
-                        final isAuthenticated = state.authenticationStatus.isAuthenticated;
+                        final isAuthenticated =
+                            state.authenticationStatus.isAuthenticated;
                         return Column(
                           children: [
                             IconTextButton(
@@ -190,9 +218,12 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                               rippleColor: context.theme.splashColor,
                               padding: !isAuthenticated
                                   ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
-                                  : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                                  : const EdgeInsets.symmetric(
+                                      vertical: 8, horizontal: 12),
                               borderRadius: !isAuthenticated
-                                  ? const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
+                                  ? const BorderRadius.only(
+                                      bottomLeft: Radius.circular(12),
+                                      bottomRight: Radius.circular(12))
                                   : BorderRadius.zero,
                               actions: [
                                 BlocBuilder<CarOnMapBloc, CarOnMapState>(
@@ -200,7 +231,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                   builder: (context, state) {
                                     return Text(
                                       state.carOnMap.title.tr(),
-                                      style: context.theme.textTheme.titleMedium?.copyWith(
+                                      style: context.theme.textTheme.titleMedium
+                                          ?.copyWith(
                                         color: AppColors.taxBreak,
                                         fontSize: 12,
                                       ),
@@ -213,12 +245,21 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                               },
                             ),
                             if (isAuthenticated) ...{
-                              Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                              Divider(
+                                  height: 1,
+                                  thickness: 1,
+                                  color: context.theme.dividerColor,
+                                  indent: 48),
                               BlocConsumer<ProfileBloc, ProfileState>(
                                 listenWhen: (o, n) {
-                                  final notificationsChanged = o.user.isNotificationEnabled != n.user.isNotificationEnabled;
-                                  final updateStatusChanged = o.updateProfileStatus != n.updateProfileStatus;
-                                  return notificationsChanged && updateStatusChanged;
+                                  final notificationsChanged =
+                                      o.user.isNotificationEnabled !=
+                                          n.user.isNotificationEnabled;
+                                  final updateStatusChanged =
+                                      o.updateProfileStatus !=
+                                          n.updateProfileStatus;
+                                  return notificationsChanged &&
+                                      updateStatusChanged;
                                 },
                                 listener: (context, state) {
                                   if (state.updateProfileStatus.isFailure) {
@@ -230,26 +271,33 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                   }
                                 },
                                 buildWhen: (o, n) {
-                                  return o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                  return o.user.isNotificationEnabled !=
+                                      n.user.isNotificationEnabled;
                                 },
                                 builder: (context, state) {
-                                  final areNotificationsOn = state.user.isNotificationEnabled;
+                                  final areNotificationsOn =
+                                      state.user.isNotificationEnabled;
                                   return IconTextButton(
                                     title: LocaleKeys.notifications.tr(),
                                     icon: AppIcons.notificationsGrey,
                                     rippleColor: context.theme.splashColor,
-                                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
-                                    borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                                    padding: const EdgeInsets.fromLTRB(
+                                        12, 8, 12, 14),
+                                    borderRadius: const BorderRadius.only(
+                                        bottomLeft: Radius.circular(12),
+                                        bottomRight: Radius.circular(12)),
                                     actions: [
                                       WCupertinoSwitch(
                                         isSwitched: areNotificationsOn,
                                         onChange: (v) async {
-                                          areAppSettingsOpened = await openAppSettings();
+                                          areAppSettingsOpened =
+                                              await openAppSettings();
                                         },
                                       ),
                                     ],
                                     onTap: () async {
-                                      areAppSettingsOpened = await openAppSettings();
+                                      areAppSettingsOpened =
+                                          await openAppSettings();
                                     },
                                   );
                                 },
@@ -266,7 +314,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
             ],
           ),
         ),
-        bottomNavigationBar: BlocBuilder<AuthenticationBloc, AuthenticationState>(
+        bottomNavigationBar:
+            BlocBuilder<AuthenticationBloc, AuthenticationState>(
           builder: (ctx, state) {
             if (state.authenticationStatus.isAuthenticated) {
               return WButton(
@@ -274,26 +323,31 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                   showCustomAdaptiveDialog(
                     context,
                     title: LocaleKeys.log_out_from_account.tr(),
-                    description: LocaleKeys.are_you_sure_you_want_to_log_out.tr(),
+                    description:
+                        LocaleKeys.are_you_sure_you_want_to_log_out.tr(),
                     confirmText: LocaleKeys.log_out.tr(),
-                    confirmStyle: context.textTheme.titleLarge?.copyWith(color: AppColors.redOrange, fontSize: 17),
+                    confirmStyle: context.textTheme.titleLarge
+                        ?.copyWith(color: AppColors.redOrange, fontSize: 17),
                     onConfirm: () {
                       context.read<AuthenticationBloc>().add(
                             AuthenticationStatusChanged(
-                              authenticationStatus: AuthenticationStatus.unauthenticated,
+                              authenticationStatus:
+                                  AuthenticationStatus.unauthenticated,
                             ),
                           );
                     },
                   );
                 },
-                margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 16),
+                margin: EdgeInsets.fromLTRB(
+                    16, 16, 16, context.padding.bottom + 16),
                 color: AppColors.amaranth,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
                       LocaleKeys.log_out.tr(),
-                      style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
+                      style: context.textTheme.bodySmall
+                          ?.copyWith(color: AppColors.white),
                     ),
                     const SizedBox(width: 4),
                     SvgPicture.asset(AppIcons.logOutIcon)
@@ -315,9 +369,13 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
         areAppSettingsOpened = false;
         final permissionIsGranted = await Permission.notification.status;
         if (permissionIsGranted.isGranted) {
-          context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: true));
+          context
+              .read<ProfileBloc>()
+              .add(UpdateProfile(isNotificationEnabled: true));
         } else {
-          context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: false));
+          context
+              .read<ProfileBloc>()
+              .add(UpdateProfile(isNotificationEnabled: false));
         }
       }
     }

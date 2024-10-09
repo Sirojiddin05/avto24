@@ -58,6 +58,8 @@ class AppColors {
   static const blackPearl1 = Color(0xff11171C);
   static const malibu = Color(0xff57A4E0);
   static const raven = Color(0xff666E79);
+  static const grey = Color(0xff4d5b6e);
+
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [
