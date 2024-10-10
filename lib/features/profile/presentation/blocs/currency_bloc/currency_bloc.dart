@@ -1,4 +1,5 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,9 +10,8 @@ import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart
 import 'package:i_watt_app/features/profile/domain/entities/user_entity.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_currencies_usecase.dart';
-import 'package:collection/collection.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/set_currency_usecase.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
+import 'package:maplibre_gl/maplibre_gl.dart';
 
 part 'currency_event.dart';
 part 'currency_state.dart';
@@ -21,8 +21,7 @@ class CurrencyBloc extends Bloc<CurrencyEvent, CurrencyState> {
   final SetCurrencyUseCase setCurrencyUseCase;
   final DetermineCurrencyUseCase determineCurrencyUseCase;
 
-  CurrencyBloc(this.getCurrenciesUseCase, this.setCurrencyUseCase, this.determineCurrencyUseCase)
-      : super(const CurrencyState()) {
+  CurrencyBloc(this.getCurrenciesUseCase, this.setCurrencyUseCase, this.determineCurrencyUseCase) : super(const CurrencyState()) {
     if (StorageRepository.getString(StorageKeys.currentCurrency).isEmpty) {
       StorageRepository.putString(StorageKeys.currentCurrency, 'UZS');
     }
@@ -102,7 +101,7 @@ class CurrencyBloc extends Bloc<CurrencyEvent, CurrencyState> {
     if (isCurrencySet) {
       return;
     }
-    final result = await determineCurrencyUseCase(Position(event.long, event.lat));
+    final result = await determineCurrencyUseCase(LatLng(event.lat, event.long));
     if (result.isRight) {
       print('Currency determined: ${result.right.code}');
       await StorageRepository.putBool(key: StorageKeys.isCurrencySet, value: true);

@@ -97,7 +97,6 @@ import 'package:i_watt_app/features/profile/domain/usecases/set_currency_usecase
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
@@ -150,7 +149,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         ),
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
-        BlocProvider(create: (context) => MapStyleBloc()),
         BlocProvider(
           create: (context) => CurrencyBloc(
             GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),

@@ -13,7 +13,6 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
@@ -41,7 +40,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetPresentPlaceMarks>(_setPresentPlaceMarks);
     on<CameraMovedEvent>(_cameraMoved);
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
-    on<MapStyleSetEvent>(_setMapStyle);
     on<MapCameraMovedEvent>(_moveMapCamera);
     on<SetUserLocationEvent>(_setUserLocationEvent);
   }
@@ -131,14 +129,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _zoomOut(ZoomOutEvent event, Emitter<MapState> emit) async {
     mapController.animateCamera(CameraUpdate.zoomOut(), duration: AppConstants.animationDuration);
-  }
-
-  void _setMapStyle(MapStyleSetEvent event, Emitter<MapState> emit) async {
-    final style = event.mapStyle;
-    final styleUri = style.styleUrl;
-    // await mapController.loadStyleURI(styleUri);
-    _setLocations();
-    // _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
   void _setLocations() async {

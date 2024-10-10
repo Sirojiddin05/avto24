@@ -21,7 +21,6 @@ import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loadi
 import 'package:i_watt_app/features/map/presentation/widgets/map_quick_filters.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/opacity_container.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
@@ -82,8 +81,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated =
-                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
@@ -109,12 +107,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     } else {
                       headerSizeController.forward();
                     }
-                  },
-                ),
-                BlocListener<MapStyleBloc, MapStyleState>(
-                  listenWhen: (o, n) => o.mapStyle != n.mapStyle,
-                  listener: (context, state) {
-                    mapBloc.add(MapStyleSetEvent(mapStyle: state.mapStyle));
                   },
                 ),
                 BlocListener<LocationTappedBloc, LocationTappedState>(

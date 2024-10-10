@@ -18,13 +18,11 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/map_style_bloc/map_style_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/currency_bottom_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/lang_bottomsheet.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/map_styles_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/theme_swither_widget.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -133,35 +131,35 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       },
                     ),
                     Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                    IconTextButton(
-                      title: LocaleKeys.map_style.tr(),
-                      icon: AppIcons.mapStyle,
-                      rippleColor: context.theme.splashColor,
-                      actions: [
-                        BlocBuilder<MapStyleBloc, MapStyleState>(
-                          builder: (context, state) {
-                            return Text(
-                              state.mapStyle.name.tr(),
-                              style: context.theme.textTheme.titleMedium?.copyWith(
-                                color: AppColors.taxBreak,
-                                fontSize: 12,
-                              ),
-                            );
-                          },
-                        ),
-                      ],
-                      onTap: () async {
-                        await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (ctx) {
-                            return const MapStylesBottomSheet();
-                          },
-                        );
-                      },
-                    ),
-                    Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    // IconTextButton(
+                    //   title: LocaleKeys.map_style.tr(),
+                    //   icon: AppIcons.mapStyle,
+                    //   rippleColor: context.theme.splashColor,
+                    //   actions: [
+                    //     BlocBuilder<MapStyleBloc, MapStyleState>(
+                    //       builder: (context, state) {
+                    //         return Text(
+                    //           state.mapStyle.name.tr(),
+                    //           style: context.theme.textTheme.titleMedium?.copyWith(
+                    //             color: AppColors.taxBreak,
+                    //             fontSize: 12,
+                    //           ),
+                    //         );
+                    //       },
+                    //     ),
+                    //   ],
+                    //   onTap: () async {
+                    //     await showModalBottomSheet(
+                    //       context: context,
+                    //       isScrollControlled: true,
+                    //       backgroundColor: Colors.transparent,
+                    //       builder: (ctx) {
+                    //         return const MapStylesBottomSheet();
+                    //       },
+                    //     );
+                    //   },
+                    // ),
+                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                     //TODO next version
                     // IconTextButton(
                     //   title: LocaleKeys.unit.tr(),

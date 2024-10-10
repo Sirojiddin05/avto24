@@ -41,11 +41,6 @@ class CameraMovedEvent extends MapEvent {
   const CameraMovedEvent();
 }
 
-class MapStyleSetEvent extends MapEvent {
-  const MapStyleSetEvent({required this.mapStyle});
-  final MapStylesEnum mapStyle;
-}
-
 class SetLocationSingleOpened extends MapEvent {
   const SetLocationSingleOpened({required this.isOpened});
   final bool isOpened;
