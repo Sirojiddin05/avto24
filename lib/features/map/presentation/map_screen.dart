@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -81,7 +81,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated =
+                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
@@ -117,7 +118,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final long = double.tryParse(location.longitude) ?? 0;
                       mapBloc.add(MapCameraMovedEvent(lat, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
-                      await showLocationSingle(context, state.location);
+                      await showFuelLocationSingle(context, state.location);
                       mapBloc.add(const SetLocationSingleOpened(isOpened: false));
                     });
                   },
