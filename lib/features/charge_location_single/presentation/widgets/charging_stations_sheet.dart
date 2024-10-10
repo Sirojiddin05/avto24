@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart' as carousel;
+// import 'package:carousel_slider/carousel_slider.dart' as carousel;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,8 +13,10 @@ import 'connector_card.dart';
 
 class StationSingleSheet extends StatelessWidget {
   final VoidCallback onClose;
-  final carousel.CarouselController carouselController;
-  const StationSingleSheet({super.key, required this.onClose, required this.carouselController});
+
+  // final carousel.CarouselController carouselController;
+  const StationSingleSheet({super.key, required this.onClose /*required this.carouselController*/
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -48,48 +50,48 @@ class StationSingleSheet extends StatelessWidget {
                   child: Stack(
                     children: [
                       const StationBackgroundImage(),
-                      Positioned.fill(
-                        child: BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                          builder: (ctx, state) {
-                            return carousel.CarouselSlider(
-                              carouselController: carouselController,
-                              options: carousel.CarouselOptions(
-                                onPageChanged: (index, reason) {
-                                  if (reason == carousel.CarouselPageChangedReason.manual) {
-                                    context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(index));
-                                  }
-                                },
-                                enableInfiniteScroll: false,
-                                viewportFraction: .6,
-                                disableCenter: true,
-                                enlargeStrategy: carousel.CenterPageEnlargeStrategy.scale,
-                                enlargeCenterPage: true,
-                                enlargeFactor: .5,
-                                initialPage: state.selectedStationIndex,
-                              ),
-                              items: List.generate(
-                                state.location.chargers.length,
-                                (stationIndex) {
-                                  final station = state.location.chargers[stationIndex];
-                                  return Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: List.generate(station.connectors.length, (connectorIndex) {
-                                      final connector = station.connectors[connectorIndex];
-                                      return ConnectorCard(
-                                        connector: connector,
-                                        price: station.price,
-                                        isNearToStation: state.isNearToStation,
-                                        locationName: '${state.location.vendor.name} "${state.location.name}"',
-                                        onClose: onClose,
-                                      );
-                                    }),
-                                  );
-                                },
-                              ),
-                            );
-                          },
-                        ),
-                      ),
+                      // Positioned.fill(
+                      //   child: BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
+                      //     builder: (ctx, state) {
+                      //       return carousel.CarouselSlider(
+                      //         carouselController: carouselController,
+                      //         options: carousel.CarouselOptions(
+                      //           onPageChanged: (index, reason) {
+                      //             if (reason == carousel.CarouselPageChangedReason.manual) {
+                      //               context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(index));
+                      //             }
+                      //           },
+                      //           enableInfiniteScroll: false,
+                      //           viewportFraction: .6,
+                      //           disableCenter: true,
+                      //           enlargeStrategy: carousel.CenterPageEnlargeStrategy.scale,
+                      //           enlargeCenterPage: true,
+                      //           enlargeFactor: .5,
+                      //           initialPage: state.selectedStationIndex,
+                      //         ),
+                      //         items: List.generate(
+                      //           state.location.chargers.length,
+                      //           (stationIndex) {
+                      //             final station = state.location.chargers[stationIndex];
+                      //             return Column(
+                      //               mainAxisAlignment: MainAxisAlignment.center,
+                      //               children: List.generate(station.connectors.length, (connectorIndex) {
+                      //                 final connector = station.connectors[connectorIndex];
+                      //                 return ConnectorCard(
+                      //                   connector: connector,
+                      //                   price: station.price,
+                      //                   isNearToStation: state.isNearToStation,
+                      //                   locationName: '${state.location.vendor.name} "${state.location.name}"',
+                      //                   onClose: onClose,
+                      //                 );
+                      //               }),
+                      //             );
+                      //           },
+                      //         ),
+                      //       );
+                      //     },
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),

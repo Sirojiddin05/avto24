@@ -1,14 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/app_jsons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:lottie/lottie.dart';
+// import 'package:lottie/lottie.dart';
 
 class NoInternetBottomSheet extends StatelessWidget {
   const NoInternetBottomSheet({super.key});
@@ -31,7 +32,7 @@ class NoInternetBottomSheet extends StatelessWidget {
               bottom: 16,
             ),
             decoration: BoxDecoration(
-              color: context.theme.scaffoldBackgroundColor,
+              color: context.theme.appBarTheme.backgroundColor,
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(16),
                 topLeft: Radius.circular(16),
@@ -41,11 +42,11 @@ class NoInternetBottomSheet extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 46),
-                SvgPicture.asset(AppIcons.noInternet),
-                const SizedBox(height: 10),
+                const SizedBox(height: 28),
+                Lottie.asset(AppJsons.noConnection, width: 142, height: 142),
+                const SizedBox(height: 25),
                 Text(
-                  '🙈${LocaleKeys.no_network.tr()}',
+                  '🙈${LocaleKeys.no_connection.tr()}',
                   style: context.textTheme.displayLarge,
                 ),
                 const SizedBox(height: 4),

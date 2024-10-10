@@ -21,17 +21,17 @@ class ReceiveCodeAgainText extends StatelessWidget {
             launchUrlString(state.telegramBotLink);
           },
           borderRadius: BorderRadius.circular(8),
-          rippleColor: AppColors.blueBayoux.withAlpha(50),
+          rippleColor: AppColors.eastBay.withAlpha(50),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
               color: AppColors.blueBayoux.withOpacity(0.1),
-              border: Border.all(color: AppColors.blueBayoux, width: 0.5),
+              border: Border.all(color: AppColors.eastBay, width: 0.5),
             ),
             child: Text(
               LocaleKeys.receive_code_again.tr(),
-              style: context.textTheme.titleSmall?.copyWith(fontSize: 13),
+              style: context.textTheme.titleSmall?.copyWith(fontSize: 13, color: AppColors.eastBay),
             ),
           ),
         );

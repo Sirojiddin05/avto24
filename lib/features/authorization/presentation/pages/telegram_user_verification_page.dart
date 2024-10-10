@@ -4,19 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:highlight_text/highlight_text.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_telegram_bloc/sign_in_with_telegram_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/blocked_sheet.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/receive_code_again_text.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/pin_code_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_code.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -43,13 +40,14 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
   @override
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
+      icon: AppIcons.signIn,
       title: LocaleKeys.verification_code.tr(),
       subtitleWidget: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        padding: const EdgeInsets.fromLTRB(20, 0, 16, 0),
         child: TextHighlight(
           text: LocaleKeys.input_code_from_telegram.tr(),
           textAlign: TextAlign.end,
-          textStyle: context.textTheme.titleSmall,
+          textStyle: context.textTheme.titleSmall?.copyWith(color: AppColors.eastBay),
           words: {
             "Telegram": HighlightedWord(
               textStyle: context.textTheme.titleSmall!.copyWith(
@@ -64,11 +62,11 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
         ),
       ),
       bodyWidgets: [
-        const SizedBox(height: 32),
-        Text(
-          LocaleKeys.input_code.tr(),
-          style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
-        ),
+        // const SizedBox(height: 32),
+        // Text(
+        //   LocaleKeys.input_code.tr(),
+        //   style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
+        // ),
         const SizedBox(height: 8),
         BlocListener<SignInWithTelegramBloc, SignInWithTelegramState>(
           listenWhen: (o, n) => o.verifyUserStatus != n.verifyUserStatus,

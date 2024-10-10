@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
@@ -36,6 +37,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     return BlocProvider<RegistrationBloc>.value(
       value: registrationBloc,
       child: BaseAuthWrapper(
+        icon: AppIcons.signIn,
         title: LocaleKeys.registration.tr(),
         subtitle: LocaleKeys.input_necessary_fields.tr(),
         bodyWidgets: [

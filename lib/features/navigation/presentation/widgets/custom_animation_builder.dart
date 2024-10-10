@@ -65,38 +65,54 @@ class _CustomBuilderAnimationState extends State<CustomBuilderAnimation> {
     return Column(
       children: [
         Expanded(
-          child: Builder(
-            builder: (context) {
-              if (isImage) {
-                return WImage(imageUrl: widget.feature.file, fit: BoxFit.fitHeight);
-              } else {
-                if (controller.value.isInitialized) {
-                  return AspectRatio(
-                    aspectRatio: controller.value.aspectRatio,
-                    child: GestureDetector(
-                      onTapDown: (event) {
-                        controller.pause();
-                      },
-                      onTapUp: (event) {
-                        controller.play();
-                      },
-                      onTapCancel: () {
-                        controller.play();
-                      },
-                      child: CachedVideoPlayerPlus(controller),
-                    ),
-                  );
+          child: Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: context.theme.appBarTheme.backgroundColor,
+              gradient: const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0xff08313E),
+                  Color(0xff07141C),
+                ],
+              ),
+            ),
+            child: Builder(
+              builder: (context) {
+                if (isImage) {
+                  return WImage(imageUrl: widget.feature.file, fit: BoxFit.fitHeight);
                 } else {
-                  return const Center(child: CircularProgressIndicator());
+                  if (controller.value.isInitialized) {
+                    return AspectRatio(
+                      aspectRatio: controller.value.aspectRatio,
+                      child: GestureDetector(
+                        onTapDown: (event) {
+                          controller.pause();
+                        },
+                        onTapUp: (event) {
+                          controller.play();
+                        },
+                        onTapCancel: () {
+                          controller.play();
+                        },
+                        child: CachedVideoPlayerPlus(controller),
+                      ),
+                    );
+                  } else {
+                    return const Center(child: CircularProgressIndicator());
+                  }
                 }
-              }
-            },
+              },
+            ),
           ),
         ),
         Container(
           width: double.infinity,
-          color: context.theme.appBarTheme.backgroundColor,
           padding: const EdgeInsets.all(16.0),
+          decoration: BoxDecoration(
+            color: context.theme.appBarTheme.backgroundColor,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [

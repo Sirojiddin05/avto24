@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 
 class PhoneRepresenter extends StatelessWidget {
   final String phone;
@@ -13,17 +15,23 @@ class PhoneRepresenter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(8, 6, hasEdit ? 22 : 12, 6),
+      padding: const EdgeInsets.fromLTRB(10, 6, 6, 6),
       decoration: BoxDecoration(
-        //Todo: adapt to theme
-        color: AppColors.geyser.withOpacity(0.32),
-        borderRadius: BorderRadius.circular(6),
-        //Todo: adapt to theme
-        border: Border.all(color: AppColors.zircon, width: 0.5),
+        color: AppColors.solitude,
+        borderRadius: BorderRadius.circular(50),
       ),
-      child: Text(
-        phone,
-        style: Theme.of(context).textTheme.headlineSmall,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            phone,
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontSize: 12),
+          ),
+          const SizedBox(width: 4),
+          if (hasEdit) ...{
+            SvgPicture.asset(AppIcons.pencil),
+          },
+        ],
       ),
     );
   }

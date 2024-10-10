@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 Future showCustomAdaptiveDialog(
@@ -43,13 +44,21 @@ Future showLoginDialog(
   BuildContext context, {
   required Function() onConfirm,
 }) async {
-  return await showCustomAdaptiveDialog(
-    context,
-    title: LocaleKeys.you_need_to_login_to_do_this_action.tr(),
-    cancelText: LocaleKeys.cancel.tr(),
-    confirmText: LocaleKeys.login.tr(),
-    onConfirm: onConfirm,
+  showModalBottomSheet(
+    context: context,
+    useSafeArea: true,
+    isScrollControlled: true,
+    useRootNavigator: true,
+    backgroundColor: Colors.transparent,
+    builder: (context) => NoAuthSheet(onConfirm: onConfirm),
   );
+  // return await showCustomAdaptiveDialog(
+  //   context,
+  //   title: LocaleKeys.you_need_to_login_to_do_this_action.tr(),
+  //   cancelText: LocaleKeys.cancel.tr(),
+  //   confirmText: LocaleKeys.login.tr(),
+  //   onConfirm: onConfirm,
+  // );
 }
 
 class CustomAdaptiveDialog extends StatelessWidget {

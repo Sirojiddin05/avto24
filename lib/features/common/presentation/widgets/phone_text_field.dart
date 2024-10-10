@@ -10,12 +10,14 @@ class PhoneTextField extends StatelessWidget {
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onSubmitted;
   final bool hasError;
+  final FocusNode? focusNode;
   const PhoneTextField({
     super.key,
     required this.controller,
     required this.onSubmitted,
     required this.onChanged,
     required this.hasError,
+    this.focusNode,
   });
 
   @override
@@ -25,10 +27,12 @@ class PhoneTextField extends StatelessWidget {
       prefixMaxWidth: 70,
       hintText: '00 000 00 00',
       title: 'Telefon raqamingiz',
+      titleStyle: context.textTheme.headlineSmall?.copyWith(color: AppColors.eastBay),
       controller: controller,
       onSubmitted: onSubmitted,
       onChanged: onChanged,
       keyboardType: TextInputType.phone,
+      focusNode: focusNode,
       hasError: hasError,
       hintStyle: context.textTheme.headlineSmall?.copyWith(fontSize: 20, color: AppColors.zircon),
       style: context.textTheme.headlineSmall?.copyWith(fontSize: 20),

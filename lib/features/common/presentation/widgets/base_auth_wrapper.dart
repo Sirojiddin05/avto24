@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/auth_page_title.dart';
@@ -16,8 +15,10 @@ class BaseAuthWrapper extends StatelessWidget {
   final String subtitle;
   final Widget? subtitleWidget;
   final String title;
+  final String icon;
 
   const BaseAuthWrapper({
+    required this.icon,
     required this.title,
     this.subtitle = '',
     required this.bodyWidgets,
@@ -52,22 +53,21 @@ class BaseAuthWrapper extends StatelessWidget {
                     margin: const EdgeInsets.fromLTRB(16, 36, 0, 16),
                     padding: const EdgeInsets.all(17),
                     decoration: BoxDecoration(
-                        border: Border.all(
-                          color: AppColors.white.withOpacity(0.4),
-                          width: 1.5,
-                        ),
-                        shape: BoxShape.circle,
-                        gradient: const LinearGradient(
-                          begin: Alignment.topRight,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFF7EB5FC),
-                            Color(0xFF006EFC),
-                          ],
-                        )),
-                    child: SvgPicture.asset(
-                      AppIcons.signIn,
+                      border: Border.all(
+                        color: AppColors.white.withOpacity(0.4),
+                        width: 1.5,
+                      ),
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: Alignment.topRight,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Color(0xFF7EB5FC),
+                          Color(0xFF006EFC),
+                        ],
+                      ),
                     ),
+                    child: SvgPicture.asset(icon),
                   ),
                   AuthPageTitle(title: title),
                   if (subtitleWidget != null) ...{

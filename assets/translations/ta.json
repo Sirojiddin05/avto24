@@ -388,5 +388,20 @@
   "nearest": "Наздиктарин",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "working_mode": "Ishlash rejimi"
+  "working_mode": "Ishlash rejimi",
+  "send_back": "Повторная отправка",
+  "login_description": "Ilova imkoniyatlaridan to‘liq foydalanish uchun tizimga kiring",
+  "no_connection": "Ulanish mavjud emas",
+  "information_about_characters": "Belgilar haqida ma'lumotlar",
+  "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
+  "station_electric": "EV’larni zaryadlash shoxobchasi",
+  "station_fast_electric": "EV’larni tezkor zaryadlash shoxobchasi",
+  "station_metan": "Metan yoqilg‘i shoxobchasi",
+  "station_propan": "Propan yoqilg‘i shoxobchasi",
+  "station_diesel": "Dizel yoqilg‘i shoxobchasi",
+  "station_cheapest": "Eng arzon",
+  "station_has_discount": "Chegirma mavjud",
+  "station_simple": "Odatiy",
+  "station_not_working": "Ishlamayapti",
+  "stations_statuses": "Shoxobcha holatlari"
 }
