@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -14,6 +15,7 @@ class WSwitchTile extends StatelessWidget {
   final bool includeIcon;
   final Widget? icon;
   final EdgeInsets padding;
+  final Color switchColor;
   final Function(bool) onSwitch;
 
   const WSwitchTile({
@@ -23,6 +25,7 @@ class WSwitchTile extends StatelessWidget {
     required this.onSwitch,
     super.key,
     this.includeIcon = false,
+    this.switchColor = AppColors.dodgerBlue,
     required this.icon,
     this.padding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
   });
@@ -41,14 +44,14 @@ class WSwitchTile extends StatelessWidget {
             onSwitch(!isSelectedDefault);
           },
           borderRadius: BorderRadius.zero,
-          rippleColor: context.theme.primaryColor.withAlpha(30),
+          rippleColor: switchColor.withAlpha(30),
           child: Container(
             padding: padding,
             child: Row(
               children: [
                 if (icon != null) ...{
                   icon!,
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 16),
                 },
                 Text(
                   title,
@@ -65,12 +68,14 @@ class WSwitchTile extends StatelessWidget {
                     onSwitch(value);
                   },
                   isSwitched: isSelectedDefault,
+                  activeColor: switchColor,
                 )
               ],
             ),
           ),
         ),
-        if (hasDivider) Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: includeIcon ? 68 : 16)
+        if (hasDivider)
+          Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: includeIcon ? 68 : 16)
       ],
     );
   }

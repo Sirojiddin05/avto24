@@ -402,6 +402,7 @@ class _MyAppState extends State<MyApp> {
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
                   if (!state.authenticationStatus.isUnKnown) {
+                    await Future.delayed(const Duration(seconds: 1));
                     _navigator.pushAndRemoveUntil(
                       MaterialWithModalsPageRoute(
                         builder: (context) => const HomeScreen(),

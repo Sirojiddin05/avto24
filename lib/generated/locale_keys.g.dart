@@ -384,5 +384,10 @@ abstract class  LocaleKeys {
   static const station_simple = 'station_simple';
   static const station_not_working = 'station_not_working';
   static const stations_statuses = 'stations_statuses';
+  static const gas_metan = 'gas_metan';
+  static const gas_propan = 'gas_propan';
+  static const gasoline = 'gasoline';
+  static const diesel = 'diesel';
+  static const diesel_winter = 'diesel_winter';
 
 }

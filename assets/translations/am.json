@@ -403,5 +403,10 @@
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki"
 }

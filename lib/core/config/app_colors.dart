@@ -70,7 +70,8 @@ class AppColors {
   static const moderationApproved = Color(0xFF00B67A);
   static const moderationRejected = Color(0xFFEC7E7F);
   static const transparent = Color(0x00000000);
-
+  static const internationOrange = Color(0xffFC5511);
+  static const limeGreen1 = Color(0xff34C759);
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [
@@ -79,7 +80,7 @@ class AppColors {
   ];
 
   static List<BoxShadow> notificationSingleReviewShadow = [
-    BoxShadow(
+    const BoxShadow(
       color: AppColors.componentShadow1,
       blurRadius: 20,
       offset: Offset(4, 6),
