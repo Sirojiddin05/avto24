@@ -17,7 +17,6 @@ import 'package:i_watt_app/core/util/enums/map_styles_enum.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -73,15 +72,23 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
     context = event.context;
     emit(state.copyWith(isMapInitialized: true));
-    print('_initializeController');
     mapController.onFeatureTapped.add(_onFeatureTapped);
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    print('Feature tapped: $id, point: $point, coordinates: $coordinates');
-    _handlePointTap(id, coordinates.latitude, coordinates.longitude);
-    final res = await mapController.querySourceFeatures(id, 'clusters', null);
-    print('res: $res');
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point'], null);
+    if (res.isNotEmpty && res.first['properties'].containsKey('cluster')) {
+      final lat = res.first['geometry']['coordinates'][1];
+      final long = res.first['geometry']['coordinates'][0];
+      final pointCount = res.first['properties']['point_count'];
+      final coordinates = LatLng(lat, long);
+      _handleClusterTap(coordinates, pointCount);
+    } else {
+      final pointId = res.first['properties']['id'];
+      final lat = res.first['geometry']['coordinates'][1];
+      final long = res.first['geometry']['coordinates'][0];
+      _handlePointTap(pointId, lat, long);
+    }
   }
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
@@ -160,6 +167,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         },
       ),
     );
+
     final layer = jsonEncode(MapSources.clusterLayer);
     await mapController.addSymbolLayer(
       'earthquakes',
@@ -238,18 +246,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     // await mapController.style.addStyleLayer(layer, null);
   }
 
-  void _handleClusterTap(String source, Map<String?, Object?> feature) async {
-    // final children = await mapController.getGeoJsonClusterChildren(source, feature);
-    // if (children.featureCollection == null) return;
-    // final points = List<Position>.generate(children.featureCollection!.length, (index) {
-    //   final feature = children.featureCollection![index] as Map<String?, Object?>;
-    //   final coordinates = (feature['geometry'] as Map)['coordinates'] as List;
-    //   return Position(coordinates[0] as double, coordinates[1] as double);
-    // });
-    // final point = _getAveragePointOfClusterPoints(points);
-    // final distance = _getDistanceBetweenClusterMarkers(points);
-    // final neededZoom = _determineZoomLevel(distance).toDouble();
-    // add(MapCameraMovedEvent(point.lat.toDouble(), point.lng.toDouble(), neededZoom));
+  void _handleClusterTap(LatLng coors, int featureCount) async {
+    final zoom = _determineZoomLevel(featureCount);
+    add(MapCameraMovedEvent(coors.latitude, coors.longitude, zoom));
   }
 
   void _handlePointTap(int id, double lat, double lng) async {
@@ -298,51 +297,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   //   return true;
   // }
 
-  int _determineZoomLevel(double distance, {double maxZoom = 14}) {
-    const double scale = 1200;
-    const double base = 2;
-    double zoomLevel = maxZoom - log(distance / scale) / log(base);
-    return zoomLevel.toInt();
+  double _determineZoomLevel(int featureCount) {
+    if (featureCount <= 2) {
+      return 18.0;
+    } else if (featureCount <= 4) {
+      return 15.0;
+    } else if (featureCount <= 5) {
+      return 13.0;
+    } else if (featureCount <= 10) {
+      return 12.0;
+    } else if (featureCount <= 20) {
+      return 11.0;
+    } else {
+      return 10.0;
+    }
   }
-
-  // double _getDistanceBetweenClusterMarkers(List<Position> points) {
-  //   double maxDistance = 0;
-  //   for (int i = 0; i < points.length; i++) {
-  //     for (int j = i + 1; j < points.length; j++) {
-  //       final firstPoint = points[i];
-  //       final secondPoint = points[j];
-  //       double distance = getDistanceBetweenTwoPoints(firstPoint, secondPoint);
-  //       if (distance > maxDistance) {
-  //         maxDistance = distance;
-  //       }
-  //     }
-  //   }
-  //   return maxDistance;
-  // }
-
-  // static double getDistanceBetweenTwoPoints(Position start, Position end) {
-  //   double startLatitude = start.lat.toDouble();
-  //   double startLongitude = start.lng.toDouble();
-  //   double endLatitude = end.lat.toDouble();
-  //   double endLongitude = end.lng.toDouble();
-  //   var earthRadius = 6378137.0;
-  //   var dLat = _toRadians(endLatitude - startLatitude);
-  //   var dLon = _toRadians(endLongitude - startLongitude);
-  //   var a =
-  //       pow(sin(dLat / 2), 2) + pow(sin(dLon / 2), 2) * cos(_toRadians(startLatitude)) * cos(_toRadians(endLatitude));
-  //   var c = 2 * asin(sqrt(a));
-  //   return earthRadius * c;
-  // }
-
-  static _toRadians(double degree) {
-    return degree * pi / 180;
-  }
-
-  // Position _getAveragePointOfClusterPoints(List<Position> points) {
-  //   double averageLongitude = points.map((e) => e.lng).reduce((a, b) => a + b) / points.length;
-  //   double averageLatitude = points.map((e) => e.lat).reduce((a, b) => a + b) / points.length;
-  //   return Position(averageLongitude, averageLatitude);
-  // }
 
   EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) {
     return (events, mapper) {

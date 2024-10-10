@@ -48,11 +48,11 @@ class MapSources {
         "properties": {
           "id": location.id,
           "mag": 2.3,
-          "time": 1507425650893,
           "felt": null,
           "tsunami": 0,
           "icon": "unclustered-point-${location.id}",
           "anchor": location.vendor.integrated ? "bottom" : "center",
+          "cluster_id": ['get', 'cluster_id']
         },
         "geometry": {
           "type": "Point",
