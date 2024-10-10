@@ -1,4 +1,4 @@
-// import 'package:carousel_slider/carousel_slider.dart' as carousel;
+import 'package:carousel_slider/carousel_slider.dart' as slider_controller;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,11 +17,15 @@ class StationSingleSheet extends StatelessWidget {
   // final carousel.CarouselController carouselController;
   const StationSingleSheet({super.key, required this.onClose /*required this.carouselController*/
       });
+  final slider_controller.CarouselController carouselController;
+  const StationSingleSheet(
+      {super.key, required this.onClose, required this.carouselController});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.only(top: MediaQueryData.fromView(View.of(context)).padding.top),
+      margin: EdgeInsets.only(
+          top: MediaQueryData.fromView(View.of(context)).padding.top),
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16),
@@ -39,7 +43,8 @@ class StationSingleSheet extends StatelessWidget {
               titleFotSize: 18,
               hasCloseIcon: true,
               onCloseTap: onClose,
-              paddingOfCloseIcon: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+              paddingOfCloseIcon:
+                  const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
             ),
           ),
           Divider(color: context.theme.dividerColor, thickness: 1, height: 1),
@@ -50,48 +55,59 @@ class StationSingleSheet extends StatelessWidget {
                   child: Stack(
                     children: [
                       const StationBackgroundImage(),
-                      // Positioned.fill(
-                      //   child: BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                      //     builder: (ctx, state) {
-                      //       return carousel.CarouselSlider(
-                      //         carouselController: carouselController,
-                      //         options: carousel.CarouselOptions(
-                      //           onPageChanged: (index, reason) {
-                      //             if (reason == carousel.CarouselPageChangedReason.manual) {
-                      //               context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(index));
-                      //             }
-                      //           },
-                      //           enableInfiniteScroll: false,
-                      //           viewportFraction: .6,
-                      //           disableCenter: true,
-                      //           enlargeStrategy: carousel.CenterPageEnlargeStrategy.scale,
-                      //           enlargeCenterPage: true,
-                      //           enlargeFactor: .5,
-                      //           initialPage: state.selectedStationIndex,
-                      //         ),
-                      //         items: List.generate(
-                      //           state.location.chargers.length,
-                      //           (stationIndex) {
-                      //             final station = state.location.chargers[stationIndex];
-                      //             return Column(
-                      //               mainAxisAlignment: MainAxisAlignment.center,
-                      //               children: List.generate(station.connectors.length, (connectorIndex) {
-                      //                 final connector = station.connectors[connectorIndex];
-                      //                 return ConnectorCard(
-                      //                   connector: connector,
-                      //                   price: station.price,
-                      //                   isNearToStation: state.isNearToStation,
-                      //                   locationName: '${state.location.vendor.name} "${state.location.name}"',
-                      //                   onClose: onClose,
-                      //                 );
-                      //               }),
-                      //             );
-                      //           },
-                      //         ),
-                      //       );
-                      //     },
-                      //   ),
-                      // ),
+                      Positioned.fill(
+                        child: BlocBuilder<ChargeLocationSingleBloc,
+                            ChargeLocationSingleState>(
+                          builder: (ctx, state) {
+                            return slider_controller.CarouselSlider(
+                              carouselController: carouselController,
+                              options: slider_controller.CarouselOptions(
+                                onPageChanged: (index, reason) {
+                                  if (reason ==
+                                      slider_controller
+                                          .CarouselPageChangedReason.manual) {
+                                    context
+                                        .read<ChargeLocationSingleBloc>()
+                                        .add(ChangeSelectedStationIndex(index));
+                                  }
+                                },
+                                enableInfiniteScroll: false,
+                                viewportFraction: .6,
+                                disableCenter: true,
+                                enlargeStrategy: slider_controller
+                                    .CenterPageEnlargeStrategy.scale,
+                                enlargeCenterPage: true,
+                                enlargeFactor: .5,
+                                initialPage: state.selectedStationIndex,
+                              ),
+                              items: List.generate(
+                                state.location.chargers.length,
+                                (stationIndex) {
+                                  final station =
+                                      state.location.chargers[stationIndex];
+                                  return Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children:
+                                        List.generate(station.connectors.length,
+                                            (connectorIndex) {
+                                      final connector =
+                                          station.connectors[connectorIndex];
+                                      return ConnectorCard(
+                                        connector: connector,
+                                        price: station.price,
+                                        isNearToStation: state.isNearToStation,
+                                        locationName:
+                                            '${state.location.vendor.name} "${state.location.name}"',
+                                        onClose: onClose,
+                                      );
+                                    }),
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),

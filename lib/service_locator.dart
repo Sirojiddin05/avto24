@@ -18,6 +18,8 @@ import 'package:i_watt_app/features/charging_processes/data/datasource/transacti
 import 'package:i_watt_app/features/charging_processes/data/repositories_impl/charging_process_repository_impl.dart';
 import 'package:i_watt_app/features/charging_processes/data/repositories_impl/transaction_history_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/datasources/about_us_datasource.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/datasources/review_data_source.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/review_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/datasources/change_language_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/connector_types_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/location_filter_key_datasource.dart';
@@ -80,74 +82,122 @@ Future<void> setupLocator() async {
 
   serviceLocator.registerLazySingleton(() => DioSettings());
   serviceLocator.registerLazySingleton(() => LocationsDbHelper());
-  serviceLocator.registerFactory(() => AuthenticationDatasourceImpl(dio: serviceLocator<DioSettings>().dio));
-  serviceLocator.registerFactory(() => AuthenticationRepositoryImpl(serviceLocator<AuthenticationDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => SignInDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => SignInRepositoryImpl(serviceLocator<SignInDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ProfileDatasourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => ProfileRepositoryImpl(serviceLocator<ProfileDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ConnectorTypesDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerFactory(() =>
+      AuthenticationDatasourceImpl(dio: serviceLocator<DioSettings>().dio));
+  serviceLocator.registerFactory(() => AuthenticationRepositoryImpl(
+      serviceLocator<AuthenticationDatasourceImpl>()));
   serviceLocator.registerLazySingleton(
-    () => ConnectorTypesRepositoryImpl(serviceLocator<ConnectorTypesDataSourceImpl>()),
+      () => SignInDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => SignInRepositoryImpl(serviceLocator<SignInDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => ProfileDatasourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => ProfileRepositoryImpl(serviceLocator<ProfileDatasourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => ConnectorTypesDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => ConnectorTypesRepositoryImpl(
+        serviceLocator<ConnectorTypesDataSourceImpl>()),
   );
-  serviceLocator.registerLazySingleton(() => PowerTypesDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => PowerTypesRepositoryImpl(serviceLocator<PowerTypesDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => VendorsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => VendorsRepositoryImpl(serviceLocator<VendorsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => MapRemoteDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => MapLocalDataSourceImpl(serviceLocator<LocationsDbHelper>()));
+  serviceLocator.registerLazySingleton(
+      () => PowerTypesDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() =>
+      PowerTypesRepositoryImpl(serviceLocator<PowerTypesDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => VendorsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => VendorsRepositoryImpl(serviceLocator<VendorsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => MapRemoteDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => MapLocalDataSourceImpl(serviceLocator<LocationsDbHelper>()));
   serviceLocator.registerLazySingleton(
     () => MapRepositoryImpl(
       serviceLocator<MapRemoteDataSourceImpl>(),
       serviceLocator<MapLocalDataSourceImpl>(),
     ),
   );
-  serviceLocator.registerLazySingleton(() => ChargeLocationsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator
-      .registerLazySingleton(() => ChargeLocationsRepositoryImpl(serviceLocator<ChargeLocationsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => VersionCheckDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => VersionCheckRepositoryImpl(serviceLocator<VersionCheckDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => InstructionsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => InstructionsRepositoryImpl(serviceLocator<InstructionsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => SearchHistoryDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator
-      .registerLazySingleton(() => SearchHistoryRepositoryImpl(serviceLocator<SearchHistoryDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => AboutUsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => AboutUsRepositoryImpl(serviceLocator<AboutUsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => NotificationDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => NotificationsRepositoryImpl(serviceLocator<NotificationDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ChangeLanguageDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(
-    () => ChangeLanguageRepositoryImpl(serviceLocator<ChangeLanguageDataSourceImpl>()),
-  );
-  serviceLocator.registerLazySingleton(() => CarsDatasourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => CarsRepositoryImpl(serviceLocator<CarsDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => CarBrandsDatasourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => CarBrandsRepositoryImpl(serviceLocator<CarBrandsDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ChargeLocationSingleDataSourceImpl(serviceLocator<DioSettings>().dio));
+      () => ChargeLocationsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => ChargeLocationsRepositoryImpl(
+      serviceLocator<ChargeLocationsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(
-    () => ChargeLocationSingleRepositoryImpl(serviceLocator<ChargeLocationSingleDataSourceImpl>()),
+      () => VersionCheckDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() =>
+      VersionCheckRepositoryImpl(serviceLocator<VersionCheckDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => InstructionsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() =>
+      InstructionsRepositoryImpl(serviceLocator<InstructionsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => SearchHistoryDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => SearchHistoryRepositoryImpl(
+      serviceLocator<SearchHistoryDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => AboutUsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => AboutUsRepositoryImpl(serviceLocator<AboutUsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => NotificationDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => NotificationsRepositoryImpl(
+      serviceLocator<NotificationDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => ChangeLanguageDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => ChangeLanguageRepositoryImpl(
+        serviceLocator<ChangeLanguageDataSourceImpl>()),
   );
-  serviceLocator.registerLazySingleton(() => AppealDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => AppealRepositoryImpl(serviceLocator<AppealDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => CarsDatasourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => CarsRepositoryImpl(serviceLocator<CarsDatasourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => CarBrandsDatasourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => CarBrandsRepositoryImpl(serviceLocator<CarBrandsDatasourceImpl>()));
+  serviceLocator.registerLazySingleton(() =>
+      ChargeLocationSingleDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => ChargeLocationSingleRepositoryImpl(
+        serviceLocator<ChargeLocationSingleDataSourceImpl>()),
+  );
+  serviceLocator.registerLazySingleton(
+      () => AppealDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => AppealRepositoryImpl(serviceLocator<AppealDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => SocketDataSourceImpl());
-  serviceLocator.registerLazySingleton(() => SocketRepositoryImpl(serviceLocator<SocketDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ChargingProcessDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(
-    () => ChargingProcessRepositoryImpl(serviceLocator<ChargingProcessDataSourceImpl>()),
+      () => SocketRepositoryImpl(serviceLocator<SocketDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => ChargingProcessDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => ChargingProcessRepositoryImpl(
+        serviceLocator<ChargingProcessDataSourceImpl>()),
   );
-  serviceLocator.registerLazySingleton(() => PaymentsDataSourceImpl(dio: serviceLocator<DioSettings>().dio));
-  serviceLocator
-      .registerLazySingleton(() => PaymentsRepositoryImpl(dataSource: serviceLocator<PaymentsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => TransactionHistoryDatasourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(
-      () => TransactionHistoryRepositoryImpl(serviceLocator<TransactionHistoryDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => LocationFilterKeyDataSourceImpl(serviceLocator<DioSettings>().dio));
+      () => PaymentsDataSourceImpl(dio: serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => PaymentsRepositoryImpl(
+      dataSource: serviceLocator<PaymentsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() =>
+      TransactionHistoryDatasourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => TransactionHistoryRepositoryImpl(
+      serviceLocator<TransactionHistoryDatasourceImpl>()));
   serviceLocator.registerLazySingleton(
-    () => LocationFilterKeyRepositoryImpl(serviceLocator<LocationFilterKeyDataSourceImpl>()),
+      () => LocationFilterKeyDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => LocationFilterKeyRepositoryImpl(
+        serviceLocator<LocationFilterKeyDataSourceImpl>()),
   );
-  serviceLocator.registerLazySingleton(() => CurrencyDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => CurrencyRepositoryImpl(serviceLocator<CurrencyDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(
+      () => CurrencyDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => CurrencyRepositoryImpl(serviceLocator<CurrencyDataSourceImpl>()));
+
+  serviceLocator.registerLazySingleton(
+      () => ReviewDataSourceImpl(serviceLocator<DioSettings>().reviewDio));
+  serviceLocator.registerLazySingleton(
+      () => ReviewRepositoryImpl(serviceLocator<ReviewDataSourceImpl>()));
 }
 
 Future resetLocator() async {

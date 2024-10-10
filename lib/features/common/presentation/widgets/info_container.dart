@@ -14,24 +14,26 @@ class InfoContainer extends StatelessWidget {
   final Color? iconColor;
   final EdgeInsets? margin;
   final Widget? suffix;
-  const InfoContainer({
-    super.key,
-    required this.infoText,
-    this.color = AppColors.dodgerBlue,
-    this.margin,
-    this.title,
-    this.suffix,
-    this.iconColor,
-    this.infoTextStyle,
-    this.titleTextStyle,
-    this.icon = AppIcons.info,
-  });
+  final EdgeInsets? padding;
+  const InfoContainer(
+      {super.key,
+      required this.infoText,
+      this.color = AppColors.dodgerBlue,
+      this.margin,
+      this.title,
+      this.suffix,
+      this.iconColor,
+      this.infoTextStyle,
+      this.titleTextStyle,
+      this.icon = AppIcons.info,
+      this.padding});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       margin: margin ?? const EdgeInsets.all(16),
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+      padding:
+          padding ?? const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
@@ -47,7 +49,8 @@ class InfoContainer extends StatelessWidget {
                 if (title != null) ...{
                   Text(
                     title!,
-                    style: titleTextStyle ?? context.textTheme.displaySmall?.copyWith(fontSize: 12),
+                    style: titleTextStyle ??
+                        context.textTheme.displaySmall?.copyWith(fontSize: 12),
                   ),
                   const SizedBox(height: 2),
                 },

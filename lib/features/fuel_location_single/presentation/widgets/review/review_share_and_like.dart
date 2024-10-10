@@ -1,0 +1,152 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/streams/like_stream.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/like_animation.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:i_watt_app/service_locator.dart';
+import 'package:share_plus/share_plus.dart';
+
+class ReviewShareAndLike extends StatefulWidget {
+  const ReviewShareAndLike(
+      {Key? key, required this.context, required this.review})
+      : super(key: key);
+
+  final BuildContext context;
+  final ReviewEntity review;
+
+  @override
+  State<ReviewShareAndLike> createState() => _ReviewShareAndLikeState();
+}
+
+class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
+  late bool liked;
+
+  late int likeCount;
+
+  @override
+  void initState() {
+    super.initState();
+    liked = widget.review.isLiked;
+    likeCount = widget.review.likesCount;
+  }
+
+  @override
+  void didUpdateWidget(covariant ReviewShareAndLike oldWidget) {
+    liked = widget.review.isLiked;
+
+    likeCount = widget.review.likesCount;
+
+    super.didUpdateWidget(oldWidget);
+  }
+
+  /// --- Methods ---
+
+  // Function to handle sharing the review.
+  onShare() async {
+    await Share.share(widget.review.shortUrl);
+  }
+
+  void generallyLocalChangeReviewLike(bool isLiked) {
+    serviceLocator<LikeStream>()
+        .sink
+        .add({"review_id": widget.review.id, "is_liked": isLiked});
+    // context
+    //     .read<ProfileBloc>()
+    //     .add(ChangeProfileDetailEvent(change: {'reaction': isLiked}));
+  }
+
+  void onLikeTapped() {
+    // if (context.read<AuthenticationBloc>().state.status.isAuthenticated) {
+    setState(() {
+      liked = !liked;
+      likeCount += liked ? 1 : (-1);
+    });
+
+    generallyLocalChangeReviewLike(liked);
+
+    context.read<ReviewBloc>().add(OnLikeReactionEvent(
+        onSuccess: () {},
+        isLiked: liked,
+        id: widget.review.id,
+        onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
+    // } else {
+    //   showCupertinoDialog(
+    //       barrierDismissible: true,
+    //       context: context,
+    //       builder: (ctx) => AskAuthDialog(ctx));
+    // }
+  }
+
+  /// --- Widgets ---
+  Widget get shareButton => WScaleAnimation(
+      onTap: onShare,
+      child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 72, 12),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            SvgPicture.asset(AppIcons.share),
+            const SizedBox(width: 4),
+            Text(
+                'Share'
+                // context.watch<LocaleBloc>().state.localeEntity.share
+                ,
+                style: context.textTheme.labelMedium!
+                    .copyWith(color: AppColors.shuttleGrey))
+          ])));
+
+  Widget get likeCountWidget => likeCount > 0
+      ? Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Row(
+            children: [
+              SvgPicture.asset(AppIcons.likedUser),
+              const SizedBox(width: 8),
+              Text("$likeCount odam",
+
+                  // "$likeCount ${context.watch<LocaleBloc>().state.localeEntity.peopleLiked}",
+                  style: context.textTheme.labelMedium!.copyWith(
+                      color: liked
+                          ? AppColors.dodgerBlue1
+                          : AppColors.secondaryText)),
+            ],
+          ),
+        )
+      : Padding(
+          padding: const EdgeInsets.only(left: 16),
+          child: Row(
+            children: [
+              SvgPicture.asset(AppIcons.likedUserGrey),
+              const SizedBox(width: 8),
+              Text('No rated yet',
+                  // context.watch<LocaleBloc>().state.localeEntity.noRatedYet,
+                  style: context.textTheme.labelMedium!.copyWith(
+                      color: liked
+                          ? AppColors.dodgerBlue1
+                          : AppColors.secondaryText)),
+            ],
+          ),
+        );
+  //const SizedBox();
+
+  Widget get likeIconButton => RepaintBoundary(
+      child: LikeAnimation(
+          onTap: onLikeTapped,
+          usefulText: 'Foydali',
+          // context.watch<LocaleBloc>().state.localeEntity.useful,
+          isLiked: liked,
+          child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 12, 12, 12),
+              child: SvgPicture.asset(
+                  liked ? AppIcons.likedActive : AppIcons.likedInActive))));
+
+  @override
+  Widget build(BuildContext c) =>
+      Row(children: [likeCountWidget, const Spacer(), likeIconButton]);
+}

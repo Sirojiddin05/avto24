@@ -6,27 +6,40 @@ part of 'charge_location_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ChargeLocationModel _$ChargeLocationModelFromJson(Map<String, dynamic> json) => ChargeLocationModel(
+ChargeLocationModel _$ChargeLocationModelFromJson(Map<String, dynamic> json) =>
+    ChargeLocationModel(
       longitude: json['longitude'] as String? ?? '',
       latitude: json['latitude'] as String? ?? '',
       id: (json['id'] as num?)?.toInt() ?? -1,
       address: json['address'] as String? ?? '',
       connectorsCount: (json['connectors_count'] as num?)?.toInt() ?? 0,
-      connectorsStatus: (json['connectors_status'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
+      connectorsStatus: (json['connectors_status'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
       distance: (json['distance'] as num?)?.toDouble() ?? -1,
       locationName: json['location_name'] as String? ?? '',
       isFavorite: json['is_favorite'] as bool? ?? false,
       chargersCount: (json['chargers_count'] as num?)?.toInt() ?? -1,
       logo: json['logo'] as String? ?? '',
-      maxElectricPowers: (json['max_electric_powers'] as List<dynamic>?)?.map((e) => e as num).toList() ?? const [],
+      maxElectricPowers: (json['max_electric_powers'] as List<dynamic>?)
+              ?.map((e) => e as num)
+              .toList() ??
+          const [],
       locationAppearance: json['location_appearance'] as String? ?? '',
-      status: (json['status'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
+      status: (json['status'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
       vendor: json['vendor'] == null
           ? const VendorEntity()
-          : const VendorConverter().fromJson(json['vendor'] as Map<String, dynamic>),
+          : const VendorConverter()
+              .fromJson(json['vendor'] as Map<String, dynamic>),
     );
 
-Map<String, dynamic> _$ChargeLocationModelToJson(ChargeLocationModel instance) => <String, dynamic>{
+Map<String, dynamic> _$ChargeLocationModelToJson(
+        ChargeLocationModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'latitude': instance.latitude,
       'longitude': instance.longitude,

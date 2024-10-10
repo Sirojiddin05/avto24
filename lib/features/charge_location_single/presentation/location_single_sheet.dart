@@ -32,7 +32,8 @@ import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
 
-Future<void> showLocationSingle(BuildContext context, ChargeLocationEntity location) async {
+Future<void> showLocationSingle(
+    BuildContext context, ChargeLocationEntity location) async {
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
@@ -85,7 +86,8 @@ class LocationSingleSheet extends StatefulWidget {
   State<LocationSingleSheet> createState() => _LocationSingleSheetState();
 }
 
-class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerProviderStateMixin {
+class _LocationSingleSheetState extends State<LocationSingleSheet>
+    with TickerProviderStateMixin {
   late final TabController tabController;
   late final DraggableScrollableController draggableScrollableController;
   late final ValueNotifier<double> headerOpacity;
@@ -94,7 +96,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
   late final AnimationController animationController;
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
-  // late final carousel.CarouselController carouselController;
+  late final slider_controller.CarouselController carouselController;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
@@ -109,17 +111,23 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
     )..addStatusListener(
         (status) {
           if (status == AnimationStatus.completed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+            context
+                .read<PresentBottomSheetBloc>()
+                .add(ShowPresentBottomSheet(isPresented: true));
           } else if (status == AnimationStatus.dismissed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: false));
+            context
+                .read<PresentBottomSheetBloc>()
+                .add(ShowPresentBottomSheet(isPresented: false));
           }
         },
       );
-    // carouselController = carousel.CarouselController();
-    animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
+    carouselController = slider_controller.CarouselController();
+    animation =
+        CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(widget.midSize ? 1 : 0);
     dragStickTop = ValueNotifier(widget.midSize ? 20 : 0);
-    draggableScrollableController = DraggableScrollableController()..addListener(draggableListener);
+    draggableScrollableController = DraggableScrollableController()
+      ..addListener(draggableListener);
     chargeLocationSingleBloc = ChargeLocationSingleBloc(
       getChargeLocationSingleUseCase: GetChargeLocationSingleUseCase(
         serviceLocator<ChargeLocationSingleRepositoryImpl>(),
@@ -144,17 +152,20 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
       ),
       child: BlocProvider(
         create: (ctx) => chargeLocationSingleBloc,
-        child: BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-          listenWhen: (o, n) => o.selectedStationIndex != n.selectedStationIndex,
+        child:
+            BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
+          listenWhen: (o, n) =>
+              o.selectedStationIndex != n.selectedStationIndex,
           listener: (context, state) {
-            // carouselController.animateToPage(state.selectedStationIndex);
+            carouselController.animateToPage(state.selectedStationIndex);
           },
           child: AnimatedBuilder(
             animation: animationController,
             builder: (context, child) {
               double scaleAnimation = 1 - (animationController.value * .1);
               final h = context.sizeOf.height - context.padding.top - 8;
-              double transformY = context.sizeOf.height - (h * animationController.value);
+              double transformY =
+                  context.sizeOf.height - (h * animationController.value);
               double transformY2 = animationController.value;
               double borderRadius = 12 * animationController.value;
               return PopScope(
@@ -191,10 +202,10 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                           ),
                         );
                       },
-                      // child: StationSingleSheet(
-                      //   carouselController: carouselController,
-                      //   onClose: onToggled,
-                      // ),
+                      child: StationSingleSheet(
+                        carouselController: carouselController,
+                        onClose: onToggled,
+                      ),
                     )
                   ],
                 ),
@@ -213,7 +224,8 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                 onTap: () {
                                   Navigator.pop(context);
                                 },
-                                child: const ColoredBox(color: Colors.transparent),
+                                child:
+                                    const ColoredBox(color: Colors.transparent),
                               )
                             : const SizedBox(),
                       );
@@ -231,15 +243,18 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                         return SizedBox(
                           height: context.sizeOf.height,
                           child: NotificationListener(
-                            onNotification: (OverscrollIndicatorNotification notification) {
+                            onNotification:
+                                (OverscrollIndicatorNotification notification) {
                               notification.disallowIndicator();
                               return false;
                             },
                             child: Stack(
                               children: [
                                 LocationSingleBodyWrapper(
-                                  child: BlocConsumer<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                                    listenWhen: (o, n) => o.getSingleStatus != n.getSingleStatus,
+                                  child: BlocConsumer<ChargeLocationSingleBloc,
+                                      ChargeLocationSingleState>(
+                                    listenWhen: (o, n) =>
+                                        o.getSingleStatus != n.getSingleStatus,
                                     listener: (context, state) {
                                       if (state.getSingleStatus.isSuccess &&
                                           widget.connectorId != -1 &&
@@ -247,7 +262,11 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                           widget.id != -1 &&
                                           !isOpened) {
                                         isOpened = true;
-                                        context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
+                                        context
+                                            .read<ChargeLocationSingleBloc>()
+                                            .add(
+                                                ChangeSelectedStationIndexByConnectorId(
+                                                    widget.connectorId));
                                         isStationsSheet.value = 1;
                                         onToggled();
                                       }
@@ -265,52 +284,91 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                           SliverPersistentHeader(
                                             pinned: true,
                                             delegate: LocationSingleHeaderTop(
-                                              locationName: widget.title.replaceAll('"', '').replaceAll(' ', '').isEmpty
+                                              locationName: widget.title
+                                                      .replaceAll('"', '')
+                                                      .replaceAll(' ', '')
+                                                      .isEmpty
                                                   ? '${location.vendor.name} "${location.name}"'
                                                   : widget.title,
                                             ),
                                           ),
                                           SliverPersistentHeader(
-                                            delegate: LocationSingleHeaderAddress(
-                                              locationAddress: widget.address.isEmpty ? location.address : widget.address,
+                                            delegate:
+                                                LocationSingleHeaderAddress(
+                                              locationAddress:
+                                                  widget.address.isEmpty
+                                                      ? location.address
+                                                      : widget.address,
                                               distance: widget.distance == -1
-                                                  ? MyFunctions.getDistanceValue(location.distance)
-                                                  : MyFunctions.getDistanceValue(widget.distance),
+                                                  ? MyFunctions
+                                                      .getDistanceValue(
+                                                          location.distance)
+                                                  : MyFunctions
+                                                      .getDistanceValue(
+                                                          widget.distance),
                                             ),
                                           ),
                                           SliverList.list(
                                             children: [
-                                              if (state.getSingleStatus.isSuccess) ...{
+                                              if (state.getSingleStatus
+                                                  .isSuccess) ...{
                                                 if (vendor.integrated) ...{
                                                   const IntegratedCard(),
                                                 },
-                                                if (vendor.minimumBalance.isNotEmpty) ...{
-                                                  MinBalanceCard(minBalance: vendor.minimumBalance),
+                                                if (vendor.minimumBalance
+                                                    .isNotEmpty) ...{
+                                                  MinBalanceCard(
+                                                      minBalance: vendor
+                                                          .minimumBalance),
                                                 },
                                                 ConnectorsCard(
                                                   chargers: chargers,
                                                   onTap: () {
                                                     isStationsSheet.value = 1;
-                                                    context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                    context
+                                                        .read<
+                                                            PresentBottomSheetBloc>()
+                                                        .add(
+                                                            ShowPresentBottomSheet(
+                                                                isPresented:
+                                                                    true));
                                                     onToggled();
                                                   },
-                                                  isIntegrated: vendor.integrated,
-                                                  locationName: '${location.vendor.name} "${location.name}"',
-                                                  locationAddress: location.address,
-                                                  distance: location.distance.toString(),
-                                                  vendorLogo: state.location.vendor.logo,
-                                                  vendorName: state.location.vendor.name,
-                                                  organizationName: state.location.vendor.organizationName,
-                                                  appStoreUrl: state.location.vendor.appStoreUrl,
-                                                  playMarketUrl: state.location.vendor.playMarketUrl,
-                                                  appName: state.location.vendor.appName,
+                                                  isIntegrated:
+                                                      vendor.integrated,
+                                                  locationName:
+                                                      '${location.vendor.name} "${location.name}"',
+                                                  locationAddress:
+                                                      location.address,
+                                                  distance: location.distance
+                                                      .toString(),
+                                                  vendorLogo: state
+                                                      .location.vendor.logo,
+                                                  vendorName: state
+                                                      .location.vendor.name,
+                                                  organizationName: state
+                                                      .location
+                                                      .vendor
+                                                      .organizationName,
+                                                  appStoreUrl: state.location
+                                                      .vendor.appStoreUrl,
+                                                  playMarketUrl: state.location
+                                                      .vendor.playMarketUrl,
+                                                  appName: state
+                                                      .location.vendor.appName,
                                                 ),
                                                 if (facilities.isNotEmpty) ...{
                                                   FacilitiesCard(
                                                     facilities: facilities,
                                                     onAll: () {
                                                       isStationsSheet.value = 2;
-                                                      context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                      context
+                                                          .read<
+                                                              PresentBottomSheetBloc>()
+                                                          .add(
+                                                              ShowPresentBottomSheet(
+                                                                  isPresented:
+                                                                      true));
                                                       onToggled();
                                                       //
                                                     },
@@ -319,16 +377,22 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                                 if (vendor.name.isNotEmpty ||
                                                     vendor.phone.isNotEmpty ||
                                                     vendor.website.isNotEmpty ||
-                                                    vendor.socialMedia.isNotEmpty) ...{
+                                                    vendor.socialMedia
+                                                        .isNotEmpty) ...{
                                                   ContactsCard(
                                                     email: vendor.name,
                                                     phone: vendor.phone,
                                                     website: vendor.website,
-                                                    socialMedia: vendor.socialMedia,
+                                                    socialMedia:
+                                                        vendor.socialMedia,
                                                   ),
                                                 },
-                                                SizedBox(height: context.padding.bottom + 56),
-                                              } else if (state.getSingleStatus.isInProgress) ...{
+                                                SizedBox(
+                                                    height:
+                                                        context.padding.bottom +
+                                                            56),
+                                              } else if (state.getSingleStatus
+                                                  .isInProgress) ...{
                                                 const LocationSingleLoaderView()
                                               }
                                             ],
@@ -346,12 +410,15 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                       },
                     ),
                   ),
-                  BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
+                  BlocBuilder<ChargeLocationSingleBloc,
+                      ChargeLocationSingleState>(
                     builder: (context, state) {
                       return LocationSingleSheetBottomWidget(
                         onChargeTap: () {
                           isStationsSheet.value = 1;
-                          context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                          context
+                              .read<PresentBottomSheetBloc>()
+                              .add(ShowPresentBottomSheet(isPresented: true));
                           onToggled();
                         },
                       );
@@ -383,8 +450,11 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
   bool _canBeDragged = false;
 
   void _onDragStart(DragStartDetails details) {
-    bool isDragOpenFromLeft = animationController.isDismissed && details.globalPosition.dy < stationSingleSheetHeight;
-    bool isDragCloseFromRight = animationController.isCompleted && details.globalPosition.dy > context.sizeOf.height - stationSingleSheetHeight;
+    bool isDragOpenFromLeft = animationController.isDismissed &&
+        details.globalPosition.dy < stationSingleSheetHeight;
+    bool isDragCloseFromRight = animationController.isCompleted &&
+        details.globalPosition.dy >
+            context.sizeOf.height - stationSingleSheetHeight;
     _canBeDragged = isDragOpenFromLeft || isDragCloseFromRight;
   }
 

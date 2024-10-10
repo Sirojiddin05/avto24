@@ -1,8 +1,10 @@
 class AppImages {
-  static const stationSmallWithLuminosity = 'assets/images/location_pin_luminosity.png';
+  static const stationSmallWithLuminosity =
+      'assets/images/location_pin_luminosity.png';
   static const selectedStationSmall = 'assets/images/selected_location_pin.png';
   static const stationSmall = 'assets/images/location_pin.png';
-  static const clusterMarkWithLuminosity = 'assets/images/cluster_mark_luminosity.png';
+  static const clusterMarkWithLuminosity =
+      'assets/images/cluster_mark_luminosity.png';
   static const sportCar = 'assets/images/user_icon.png';
   static const whiteCar = 'assets/images/white_car.png';
   static const taxiCar = 'assets/images/taxi_car.png';
@@ -30,7 +32,8 @@ class AppImages {
   static const humo = 'assets/images/humo.png';
   static const masterCard = 'assets/images/master_card.png';
   static const uzcard = 'assets/images/uzcard.png';
-  static const locationSingleHeaderBg = 'assets/images/location_single_header_bg.png';
+  static const locationSingleHeaderBg =
+      'assets/images/location_single_header_bg.png';
   static const creditCards = 'assets/images/credit_cards.svg';
   static const updateDialogVector = 'assets/images/update_dialog_vector.svg';
   static const transparentCar = 'assets/images/transparent_car.png';
@@ -42,6 +45,9 @@ class AppImages {
   static const satelliteMap = 'assets/images/satellite_maps.png';
   static const lightMap = 'assets/images/light_map.png';
   static const darkMap = 'assets/images/dark_map.png';
+  static const userNoPhoto = "assets/images/user.png";
+  static const anonymousUser = "assets/images/anonym_user.png";
+  static const networkError2 = 'assets/images/network_error.png';
   static const auto24Logo = 'assets/images/ic_splash_logo.svg';
   static const splashBackground = 'assets/images/splash_background.png';
   static const splashItem1 = 'assets/images/splash_item1.svg';
