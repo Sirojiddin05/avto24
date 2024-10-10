@@ -134,36 +134,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
                 onMapCreated: _onMapCreated,
                 compassEnabled: false,
-                onStyleLoadedCallback: () {
-                  print('onStyleLoadedCallback');
-                  mapController.onSymbolTapped.add((id) {
-                    print('Symbol tapped: $id');
-                  });
-                  mapController.onSymbolTapped.add((id) {
-                    print('Symbol tapped: $id');
-                  });
-                },
               ),
-              // MapWidget(
-              //   key: const ValueKey("mapWidget"),
-              //   onMapCreated: _onMapCreated,
-              //
-              //   styleUri: MapStylesEnum.values
-              //       .firstWhere(
-              //           (element) => element.name == StorageRepository.getString(StorageKeys.currentMapStyle, defValue: MapStylesEnum.streets.name))
-              //       .styleUrl,
-              //   onLongTapListener: (MapContentGestureContext c) async {
-              //     await showModalBottomSheet(
-              //       context: context,
-              //       isScrollControlled: true,
-              //       useRootNavigator: true,
-              //       backgroundColor: Colors.transparent,
-              //       builder: (ctx) {
-              //         return const MapStylesBottomSheet();
-              //       },
-              //     );
-              //   },
-              // ),
             ),
             const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
@@ -176,10 +147,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     );
   }
 
-  late MapLibreMapController mapController;
-
   void _onMapCreated(MapLibreMapController controller) async {
-    mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();

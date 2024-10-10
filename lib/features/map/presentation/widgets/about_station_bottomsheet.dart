@@ -1,28 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/map/domain/entities/station_category_entity.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_radio_tile.dart';
-import 'package:i_watt_app/features/profile/data/repositories_impl/change_language_repository_impl.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:i_watt_app/features/map/domain/entities/station_category_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
 
 class AboutStationBottomSheet extends StatefulWidget {
   const AboutStationBottomSheet({
@@ -39,7 +24,6 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     stationTypes = [
       StationCategoryEntity(
@@ -196,9 +180,6 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
                     thickness: 1,
                   );
                 },
-              ),
-              SizedBox(
-                height: 100,
               ),
             ],
           ),
