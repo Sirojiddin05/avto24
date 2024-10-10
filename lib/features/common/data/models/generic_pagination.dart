@@ -10,7 +10,16 @@ class GenericPagination<T> {
   final int count;
   @JsonKey(name: 'next')
   final String? next;
+  @JsonKey(name: 'previous')
+  final String? previous;
 
-  GenericPagination({required this.results, required this.count, required this.next});
-  factory GenericPagination.fromJson(Map<String, dynamic> json, T Function(Object?) fetch) => _$GenericPaginationFromJson(json, fetch);
+  GenericPagination({
+    required this.results,
+    required this.count,
+    required this.next,
+    required this.previous,
+  });
+  factory GenericPagination.fromJson(
+          Map<String, dynamic> json, T Function(Object?) fetch) =>
+      _$GenericPaginationFromJson(json, fetch);
 }

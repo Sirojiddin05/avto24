@@ -59,10 +59,12 @@ class ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
         stops: widget.linearGradient.stops,
         begin: widget.linearGradient.begin,
         end: widget.linearGradient.end,
-        transform: _SlidingGradientTransform(slidePercent: _shimmerController.value),
+        transform:
+            _SlidingGradientTransform(slidePercent: _shimmerController.value),
       );
 
-  bool get isSized => (context.findRenderObject() as RenderBox?)?.hasSize ?? false;
+  bool get isSized =>
+      (context.findRenderObject() as RenderBox?)?.hasSize ?? false;
 
   Size get size => (context.findRenderObject() as RenderBox).size;
 
@@ -180,19 +182,17 @@ class ShimmerContainer extends StatelessWidget {
   final double? width;
   final double? height;
   final double? borderRadius;
+  final EdgeInsets? margin;
 
-  const ShimmerContainer({
-    super.key,
-    this.width,
-    this.height,
-    this.borderRadius,
-  });
+  const ShimmerContainer(
+      {super.key, this.width, this.height, this.borderRadius, this.margin});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: width ?? 36,
       height: height ?? 36,
+      margin: margin ?? EdgeInsets.all(0),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius ?? 8),
         color: context.theme.appBarTheme.backgroundColor,

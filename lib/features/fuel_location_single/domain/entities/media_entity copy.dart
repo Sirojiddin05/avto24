@@ -1,0 +1,32 @@
+import 'dart:typed_data';
+
+import 'package:equatable/equatable.dart';
+import 'package:i_watt_app/core/util/enums.dart';
+
+class MediaEntityLocal extends Equatable {
+  final String id;
+  final String mediaUrl;
+  final MediaType mediaType;
+  final Uint8List? uint8list;
+  final bool isUrl;
+  final bool isDeleted;
+
+  const MediaEntityLocal({
+    this.id = '',
+    required this.mediaUrl,
+    required this.mediaType,
+    this.uint8list,
+    this.isUrl = false,
+    this.isDeleted = false,
+  });
+
+  @override
+  List<Object?> get props => [
+        id,
+        mediaUrl,
+        mediaType,
+        uint8list,
+        isUrl,
+        isDeleted,
+      ];
+}

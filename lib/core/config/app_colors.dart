@@ -59,12 +59,46 @@ class AppColors {
   static const malibu = Color(0xff57A4E0);
   static const raven = Color(0xff666E79);
   static const grey = Color(0xff4d5b6e);
+  static const componentShadow1 = Color(0x23121C25);
+  static const componentShadow2 = Color(0x0C121C25);
+  static const selectedTabBadge = Color(0xFFE8F0FE);
+  static const moderation = Color(0xFFF3C63E);
+  static const flagBg = Color(0xFF8D9AA7);
+  static const secondaryText = Color(0xFF8E9BA8);
+  static const moderationBG = Color(0xFFFD9459);
+  static const moderationApproved = Color(0xFF00B67A);
+  static const moderationRejected = Color(0xFFEC7E7F);
+  static const transparent = Color(0x00000000);
 
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [
     Color(0xff0AE8FE),
     Color(0xff2A83FF),
+  ];
+
+  static List<BoxShadow> notificationSingleReviewShadow = [
+    BoxShadow(
+      color: AppColors.componentShadow1,
+      blurRadius: 20,
+      offset: Offset(4, 6),
+      spreadRadius: 2,
+    )
+  ];
+
+  static List<BoxShadow> componentShadow = [
+    const BoxShadow(
+      color: AppColors.componentShadow1,
+      blurRadius: 20,
+      offset: Offset(0, 6),
+      spreadRadius: -12,
+    ),
+    const BoxShadow(
+      color: AppColors.componentShadow2,
+      blurRadius: 1,
+      offset: Offset(0, 2),
+      spreadRadius: -1,
+    )
   ];
 
   static const brightSun2 = Color(0xffEBC032);
