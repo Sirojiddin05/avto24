@@ -68,6 +68,10 @@ dependencies:
   map_launcher: ^3.3.1
   particles_flutter: ^1.0.1
   maplibre_gl: ^0.20.0
+  expandable: ^5.0.1
+  video_thumbnail: ^0.5.3
+  photo_view: ^0.15.0
+
 
 dev_dependencies:
   flutter_test:

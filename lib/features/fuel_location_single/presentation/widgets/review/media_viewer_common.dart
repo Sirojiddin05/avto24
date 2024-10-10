@@ -59,10 +59,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
       if (media.media.original.toLowerCase().contains(".mp4") ||
           media.media.original.toLowerCase().contains(".mov") ||
           media.media.original.toLowerCase().contains(".avi")) {
-        final uint8list = await VideoThumbnail.thumbnailData(
-            video: media.media.original,
-            imageFormat: ImageFormat.WEBP,
-            quality: 100);
+        final uint8list = await VideoThumbnail.thumbnailData(video: media.media.original, imageFormat: ImageFormat.WEBP, quality: 100);
         localMediaList.add(MediaEntityLocal(
           id: media.id,
           mediaUrl: media.media.original,
@@ -75,11 +72,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
           media.media.original.toLowerCase().contains(".jpeg") ||
           media.media.original.toLowerCase().contains(".svg") ||
           media.media.original.toLowerCase().contains(".png")) {
-        localMediaList.add(MediaEntityLocal(
-            id: media.id,
-            mediaUrl: media.media.original,
-            mediaType: MediaType.image,
-            isUrl: true));
+        localMediaList.add(MediaEntityLocal(id: media.id, mediaUrl: media.media.original, mediaType: MediaType.image, isUrl: true));
       }
       mediaProcess = false;
       setState(() {});
@@ -101,9 +94,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
             scrollPhysics: const BouncingScrollPhysics(),
             onPageChanged: _opPageChanged,
             pageController: pageController,
-            loadingBuilder: (context, event) => const Center(
-                child: CircularProgressIndicator.adaptive(
-                    backgroundColor: AppColors.white)),
+            loadingBuilder: (context, event) => const Center(child: CircularProgressIndicator.adaptive(backgroundColor: AppColors.white)),
             itemCount: localMediaList.length,
             builder: (context, index) {
               MediaEntityLocal localMedia = localMediaList.elementAt(index);
@@ -127,36 +118,26 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
                 height: 26,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                 margin: const EdgeInsets.only(bottom: 60),
-                decoration: BoxDecoration(
-                    color: AppColors.white.withOpacity(.08),
-                    borderRadius: BorderRadius.circular(28)),
+                decoration: BoxDecoration(color: AppColors.white.withOpacity(.08), borderRadius: BorderRadius.circular(28)),
                 child: ValueListenableBuilder(
                     valueListenable: indexCarousel,
                     builder: (context, value, child) {
                       return Text("${value + 1}/${localMediaList.length}",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(color: AppColors.secondaryText));
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.secondaryText));
                     })))
       ]);
 
-  PhotoViewGalleryPageOptions video(MediaEntityLocal localMedia) =>
-      PhotoViewGalleryPageOptions.customChild(child: videoItem(localMedia));
+  PhotoViewGalleryPageOptions video(MediaEntityLocal localMedia) => PhotoViewGalleryPageOptions.customChild(child: videoItem(localMedia));
 
   Widget videoItem(MediaEntityLocal localMedia) => mediaProcess
-      ? const Center(
-          child: CircularProgressIndicator.adaptive(
-              backgroundColor: AppColors.white))
+      ? const Center(child: CircularProgressIndicator.adaptive(backgroundColor: AppColors.white))
       : Padding(
           padding: const EdgeInsets.all(16),
           child: Stack(alignment: Alignment.center, children: [
             ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: Image.memory(localMedia.uint8list!,
-                    fit: BoxFit.contain,
-                    colorBlendMode: BlendMode.plus,
-                    height: MediaQuery.of(context).size.height * .7)),
+                    fit: BoxFit.contain, colorBlendMode: BlendMode.plus, height: MediaQuery.of(context).size.height * .7)),
             Container(
               color: AppColors.tangaroa.withOpacity(.2),
               height: MediaQuery.of(context).size.height * .7,
@@ -187,9 +168,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
                   onTap: () {
                     Navigator.of(context).pop();
                   },
-                  child: Padding(
-                      padding: const EdgeInsets.only(right: 16),
-                      child: SvgPicture.asset(AppIcons.closeMediaReview)))
+                  child: Padding(padding: const EdgeInsets.only(right: 16), child: SvgPicture.asset(AppIcons.closeMediaReview)))
             ]),
         backgroundColor: AppColors.black,
         extendBodyBehindAppBar: true,
