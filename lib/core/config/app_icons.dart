@@ -209,4 +209,5 @@ class AppIcons {
   static const deleteMedia = "assets/icons/delete_media.svg";
   static const infoCircle = 'assets/icons/info_circle.svg';
   static const arrowLeft = 'assets/icons/arrow_left.svg';
+  static const shareReview = 'assets/icons/share.svg';
 }
