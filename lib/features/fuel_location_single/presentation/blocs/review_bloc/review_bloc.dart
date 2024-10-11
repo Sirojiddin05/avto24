@@ -6,6 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/answer_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/icon_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/product_entity.dart';
@@ -13,8 +17,11 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/rating_
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_user_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/upload_file_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
@@ -24,9 +31,9 @@ part 'review_state.dart';
 class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   // late final BlockUserUseCase blockUserUseCase = BlockUserUseCase();
   // late final GetReasonsUseCase getReasonsUseCase = GetReasonsUseCase();
-  // late final UploadFileUseCase uploadFileUseCase = UploadFileUseCase();
+  late final UploadFileUseCase uploadFileUseCase = UploadFileUseCase();
   // late final DeleteReviewUseCase deleteReviewUseCase = DeleteReviewUseCase();
-  // late final AddNewReviewUseCase addNewReviewUseCase = AddNewReviewUseCase();
+  late final AddNewReviewUseCase addNewReviewUseCase = AddNewReviewUseCase();
   // late final UpdateReviewUseCase updateReviewUseCase = UpdateReviewUseCase();
   // late final GetRegionListUseCase getRegionListUseCase = GetRegionListUseCase();
   late final GetReviewListUseCase getReviewListUseCase = GetReviewListUseCase();
@@ -77,9 +84,9 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
     // );
 
     //Events
-    // on<GetMedia>(_getMedia);
+    on<GetMedia>(_getMedia);
     // on<OnBackEvent>(_onBack);
-    // on<RemoveMedia>(_removeMedia);
+    on<RemoveMedia>(_removeMedia);
     // on<BlockUserEvent>(_blockUser);
     // on<SetRatingsEvent>(_setRatings);
     // on<ClearFilterEvent>(_clearFilter);
@@ -87,7 +94,7 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
     // on<SetUrlMediaEvent>(_setUrlMedias);
     // on<UpdateReviewEvent>(_updateReview);
     // on<GetReasonsEvent>(_getReasonEvent);
-    // on<AddNewReviewEvent>(_addNewReview);
+    on<AddNewReviewEvent>(_addNewReview);
     // on<SetOnlyMediaEvent>(_setOnlyMedia);
     // on<CheckUncheckEvent>(_checkUncheck);
     on<GetReviewListEvent>(_getReviewList);
@@ -312,65 +319,65 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   //   }
   // }
 
-  // _addNewReview(AddNewReviewEvent event, Emitter<ReviewState> emit) async {
-  //   emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.inProgress));
-  //   List<String> mediaIdList = [];
-  //   List<String> mediaUrlList = [];
-  //   for (var media in event.mediaList) {
-  //     final mediaResult = await uploadFileUseCase(media.mediaUrl);
-  //     if (mediaResult.isRight) {
-  //       mediaIdList.add(mediaResult.right.id!);
-  //       mediaUrlList.add(mediaResult.right.file!);
-  //     } else {
-  //       event.onMediaUploadError(media.mediaUrl);
-  //     }
-  //   }
-  //   final result = await addNewReviewUseCase(AddReviewParams(
-  //       id: event.id,
-  //       comment: event.comment,
-  //       isCompany: event.isCompany,
-  //       isProduct: event.isProduct,
-  //       mediaIdList: mediaIdList,
-  //       rating: event.rating,
-  //       isAnonymous: event.isAnonymous));
-  //   if (result.isRight) {
-  //     var newReview = ReviewEntity(
-  //       id: result.right.id,
-  //       answers: const AnswerEntity(),
-  //       company: event.reviewCompany ?? const ReviewCompanyEntity(),
-  //       product: event.reviewProduct ?? const ProductEntity(),
-  //       parent: '',
-  //       isAnonymous: event.isAnonymous,
-  //       user: event.user,
-  //       comment: event.comment,
-  //       rating: event.rating.toDouble(),
-  //       likesCount: 0,
-  //       isLiked: false,
-  //       isMyReview: true,
-  //       status: 0,
-  //       canEdit: true,
-  //       canDelete: true,
-  //       createdAt: DateTime.now().toString(),
-  //       media: mediaUrlList
-  //           .map(
-  //             (e) => MediaEntity(
-  //               media: IconEntity(
-  //                 original: e,
-  //                 s100x100: e,
-  //                 s500x500: e,
-  //                 s1000x1000: e,
-  //               ),
-  //             ),
-  //           )
-  //           .toList(),
-  //     );
-  //     event.onSuccess(newReview, result.right.userReviewCount);
-  //     emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.success));
-  //   } else {
-  //     emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.failure));
-  //     event.onError(result.left.errorMessage!);
-  //   }
-  // }
+  _addNewReview(AddNewReviewEvent event, Emitter<ReviewState> emit) async {
+    emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.inProgress));
+    List<String> mediaIdList = [];
+    List<String> mediaUrlList = [];
+    for (var media in event.mediaList) {
+      final mediaResult = await uploadFileUseCase(media.mediaUrl);
+      if (mediaResult.isRight) {
+        mediaIdList.add(mediaResult.right.id!);
+        mediaUrlList.add(mediaResult.right.file!);
+      } else {
+        event.onMediaUploadError(media.mediaUrl);
+      }
+    }
+    final result = await addNewReviewUseCase(AddReviewParams(
+        id: event.id,
+        comment: event.comment,
+        isCompany: event.isCompany,
+        isProduct: event.isProduct,
+        mediaIdList: mediaIdList,
+        rating: event.rating,
+        isAnonymous: event.isAnonymous));
+    if (result.isRight) {
+      var newReview = ReviewEntity(
+        id: result.right.id,
+        answers: const AnswerEntity(),
+        company: event.reviewCompany ?? const ReviewCompanyEntity(),
+        // product: event.reviewProduct ?? const ProductEntity(),
+        parent: '',
+        isAnonymous: event.isAnonymous,
+        // user: event.user,
+        comment: event.comment,
+        rating: event.rating.toDouble(),
+        likesCount: 0,
+        isLiked: false,
+        isMyReview: true,
+        status: 0,
+        canEdit: true,
+        canDelete: true,
+        createdAt: DateTime.now().toString(),
+        media: mediaUrlList
+            .map(
+              (e) => MediaEntity(
+                media: IconEntity(
+                  original: e,
+                  s100x100: e,
+                  s500x500: e,
+                  s1000x1000: e,
+                ),
+              ),
+            )
+            .toList(),
+      );
+      event.onSuccess(newReview, result.right.userReviewCount);
+      emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.success));
+    } else {
+      emit(state.copyWith(addNewReviewStatus: FormzSubmissionStatus.failure));
+      event.onError(result.left.errorMessage!);
+    }
+  }
 
   // _addNewReviewWithCompany(
   //     AddNewReviewWithCompanyEvent event, Emitter<ReviewState> emit) async {
@@ -674,114 +681,114 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   //   ));
   // }
 
-  // _removeMedia(RemoveMedia event, Emitter<ReviewState> emit) {
-  //   List<MediaEntityLocal> mediaItems = [];
-  //   for (var element in state.mediaEntities) {
-  //     if (element == event.mediaEntity) {
-  //       if (event.mediaEntity.isUrl) {
-  //         mediaItems.add(
-  //           MediaEntityLocal(
-  //             id: element.id,
-  //             mediaUrl: element.mediaUrl,
-  //             mediaType: element.mediaType,
-  //             uint8list: element.uint8list,
-  //             isUrl: true,
-  //             isDeleted: true,
-  //           ),
-  //         );
-  //       } else {
-  //         continue;
-  //       }
-  //     } else {
-  //       mediaItems.add(
-  //         MediaEntityLocal(
-  //           id: element.id,
-  //           mediaUrl: element.mediaUrl,
-  //           mediaType: element.mediaType,
-  //           uint8list: element.uint8list,
-  //           isUrl: element.isUrl,
-  //           isDeleted: element.isDeleted,
-  //         ),
-  //       );
-  //     }
-  //   }
-  //   // if(event.mediaEntity.isUrl) {
-  //   //   mediaItems.remove(event.mediaEntity);
-  //   // }
-  //   emit(state.copyWith(mediaEntities: mediaItems));
-  // }
+  _removeMedia(RemoveMedia event, Emitter<ReviewState> emit) {
+    List<MediaEntityLocal> mediaItems = [];
+    for (var element in state.mediaEntities) {
+      if (element == event.mediaEntity) {
+        if (event.mediaEntity.isUrl) {
+          mediaItems.add(
+            MediaEntityLocal(
+              id: element.id,
+              mediaUrl: element.mediaUrl,
+              mediaType: element.mediaType,
+              uint8list: element.uint8list,
+              isUrl: true,
+              isDeleted: true,
+            ),
+          );
+        } else {
+          continue;
+        }
+      } else {
+        mediaItems.add(
+          MediaEntityLocal(
+            id: element.id,
+            mediaUrl: element.mediaUrl,
+            mediaType: element.mediaType,
+            uint8list: element.uint8list,
+            isUrl: element.isUrl,
+            isDeleted: element.isDeleted,
+          ),
+        );
+      }
+    }
+    // if(event.mediaEntity.isUrl) {
+    //   mediaItems.remove(event.mediaEntity);
+    // }
+    emit(state.copyWith(mediaEntities: mediaItems));
+  }
 
-  // _getMedia(GetMedia event, Emitter<ReviewState> emit) async {
-  //   final ImagePicker picker = ImagePicker();
-  //   XFile? file;
+  _getMedia(GetMedia event, Emitter<ReviewState> emit) async {
+    final ImagePicker picker = ImagePicker();
+    XFile? file;
 
-  //   try {
-  //     if (event.mediaSource == ImageSource.camera) {
-  //       file = await picker.pickImage(source: event.mediaSource);
-  //     } else {
-  //       file = await picker.pickMedia();
-  //     }
-  //     if (file != null) {
-  //       emit(state.copyWith(getMediaState: FormzSubmissionStatus.inProgress));
+    try {
+      if (event.mediaSource == ImageSource.camera) {
+        file = await picker.pickImage(source: event.mediaSource);
+      } else {
+        file = await picker.pickMedia();
+      }
+      if (file != null) {
+        emit(state.copyWith(getMediaState: FormzSubmissionStatus.inProgress));
 
-  //       if (file.path.toLowerCase().contains(".mp4") ||
-  //           file.path.toLowerCase().contains(".mov") ||
-  //           file.path.toLowerCase().contains(".avi")) {
-  //         var videoSize = await file.length();
-  //         if (videoSize <= AppConstants.reviewVideoMaxSize) {
-  //           final uint8list = await VideoThumbnail.thumbnailData(
-  //             video: file.path,
-  //             imageFormat: ImageFormat.JPEG,
-  //           );
-  //           var mediaItems = [...state.mediaEntities];
-  //           mediaItems.add(MediaEntityLocal(
-  //             mediaUrl: file.path,
-  //             mediaType: MediaType.video,
-  //             uint8list: uint8list!,
-  //           ));
-  //           emit(state.copyWith(mediaEntities: mediaItems));
-  //         } else {
-  //           Fluttertoast.showToast(msg: event.videoExceedAlert);
-  //         }
-  //       }
-  //       if (file.path.toLowerCase().contains(".jpg") ||
-  //           file.path.toLowerCase().contains(".jpeg") ||
-  //           file.path.toLowerCase().contains(".png")) {
-  //         var mediaItems = [...state.mediaEntities];
-  //         final croppedFile = await ImageCropper().cropImage(
-  //           sourcePath: file.path,
-  //           compressFormat: ImageCompressFormat.jpg,
-  //           compressQuality: 100,
-  //           uiSettings: [
-  //             AndroidUiSettings(
-  //                 toolbarTitle: '',
-  //                 toolbarColor: Colors.white,
-  //                 toolbarWidgetColor: Colors.black,
-  //                 initAspectRatio: CropAspectRatioPreset.original,
-  //                 lockAspectRatio: false),
-  //             IOSUiSettings(
-  //               title: '',
-  //             ),
-  //           ],
-  //         );
-  //         if (croppedFile != null) {
-  //           Uint8List uint8list = await croppedFile.readAsBytes();
-  //           mediaItems.add(MediaEntityLocal(
-  //             mediaUrl: croppedFile.path,
-  //             mediaType: MediaType.image,
-  //             uint8list: uint8list,
-  //           ));
-  //         }
-  //         emit(state.copyWith(mediaEntities: mediaItems));
-  //       }
-  //       emit(state.copyWith(getMediaState: FormzSubmissionStatus.success));
-  //     } else {
-  //       emit(state.copyWith(getMediaState: FormzSubmissionStatus.failure));
-  //     }
-  //   } catch (e) {
-  //     emit(state.copyWith(getMediaState: FormzSubmissionStatus.failure));
-  //   }
-  // }
+        if (file.path.toLowerCase().contains(".mp4") ||
+            file.path.toLowerCase().contains(".mov") ||
+            file.path.toLowerCase().contains(".avi")) {
+          var videoSize = await file.length();
+          if (videoSize <= AppConstants.reviewVideoMaxSize) {
+            final uint8list = await VideoThumbnail.thumbnailData(
+              video: file.path,
+              imageFormat: ImageFormat.JPEG,
+            );
+            var mediaItems = [...state.mediaEntities];
+            mediaItems.add(MediaEntityLocal(
+              mediaUrl: file.path,
+              mediaType: MediaType.video,
+              uint8list: uint8list!,
+            ));
+            emit(state.copyWith(mediaEntities: mediaItems));
+          } else {
+            // Fluttertoast.showToast(msg: event.videoExceedAlert);
+          }
+        }
+        if (file.path.toLowerCase().contains(".jpg") ||
+            file.path.toLowerCase().contains(".jpeg") ||
+            file.path.toLowerCase().contains(".png")) {
+          var mediaItems = [...state.mediaEntities];
+          final croppedFile = await ImageCropper().cropImage(
+            sourcePath: file.path,
+            compressFormat: ImageCompressFormat.jpg,
+            compressQuality: 100,
+            uiSettings: [
+              AndroidUiSettings(
+                  toolbarTitle: '',
+                  toolbarColor: Colors.white,
+                  toolbarWidgetColor: Colors.black,
+                  initAspectRatio: CropAspectRatioPreset.original,
+                  lockAspectRatio: false),
+              IOSUiSettings(
+                title: '',
+              ),
+            ],
+          );
+          if (croppedFile != null) {
+            Uint8List uint8list = await croppedFile.readAsBytes();
+            mediaItems.add(MediaEntityLocal(
+              mediaUrl: croppedFile.path,
+              mediaType: MediaType.image,
+              uint8list: uint8list,
+            ));
+          }
+          emit(state.copyWith(mediaEntities: mediaItems));
+        }
+        emit(state.copyWith(getMediaState: FormzSubmissionStatus.success));
+      } else {
+        emit(state.copyWith(getMediaState: FormzSubmissionStatus.failure));
+      }
+    } catch (e) {
+      emit(state.copyWith(getMediaState: FormzSubmissionStatus.failure));
+    }
+  }
 
   // _setUrlMedias(SetUrlMediaEvent event, Emitter<ReviewState> emit) async {
   //   List<MediaEntityLocal> newList = [];

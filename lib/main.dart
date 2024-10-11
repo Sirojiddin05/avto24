@@ -112,10 +112,12 @@ void main() async {
     await setupLocator();
     serviceLocator<LocationsDbHelper>().init();
     await SentryFlutter.init((options) {
-      options.dsn = 'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
+      options.dsn =
+          'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
       options.tracesSampleRate = 1.0;
     }, appRunner: () async {
-      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      await Firebase.initializeApp(
+          options: DefaultFirebaseOptions.currentPlatform);
       await MyFunctions.currentVersionAsync;
       return runApp(const App());
     });
@@ -160,7 +162,8 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(create: (context) => LocationTappedBloc()),
         BlocProvider(
           create: (context) => MapLocationsBloc(
-            GetLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetLocationsFromLocalSourceUseCase(
+                serviceLocator<MapRepositoryImpl>()),
             GetMapLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             SaveLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
             GetCreatedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
@@ -168,7 +171,8 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetDeletedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             DeleteLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
-            CheckIfLocationsDbUpdatedUseCase(serviceLocator<MapRepositoryImpl>()),
+            CheckIfLocationsDbUpdatedUseCase(
+                serviceLocator<MapRepositoryImpl>()),
             context,
           ),
         ),
@@ -184,16 +188,22 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         ),
         BlocProvider(
           create: (context) => CreditCardsBloc(
-            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+            createCreditCardUseCase: CreateCreditCardUseCase(
+                serviceLocator<PaymentsRepositoryImpl>()),
+            confirmCreditCardUseCase: ConfirmCreditCardUseCase(
+                serviceLocator<PaymentsRepositoryImpl>()),
+            deleteCardUseCase: DeleteCreditCardUseCase(
+                serviceLocator<PaymentsRepositoryImpl>()),
+            getCreditCardsUseCase:
+                GetCreditCardsUseCase(serviceLocator<PaymentsRepositoryImpl>()),
           ),
         ),
         BlocProvider(
           create: (context) => AuthenticationBloc(
-            GetAuthenticationStatusUseCase(serviceLocator<AuthenticationRepositoryImpl>()),
-            RegisterDeviceIdAndKeyUseCase(serviceLocator<NotificationsRepositoryImpl>()),
+            GetAuthenticationStatusUseCase(
+                serviceLocator<AuthenticationRepositoryImpl>()),
+            RegisterDeviceIdAndKeyUseCase(
+                serviceLocator<NotificationsRepositoryImpl>()),
           ),
         ),
         BlocProvider(
@@ -317,8 +327,12 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           Locale('ka'),
           Locale('ru'),
         ],
-        fallbackLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
-        startLocale: Locale(StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')),
+        fallbackLocale: Locale(StorageRepository.getString(
+            StorageKeys.currentLanguage,
+            defValue: 'ru')),
+        startLocale: Locale(StorageRepository.getString(
+            StorageKeys.currentLanguage,
+            defValue: 'ru')),
         saveLocale: true,
         child: const MyApp(),
       ),
@@ -373,17 +387,22 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
-    bool onBoarding = StorageRepository.getBool(StorageKeys.onBoarding, defValue: false);
+    SystemChrome.setPreferredOrientations(
+        [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+    bool onBoarding =
+        StorageRepository.getBool(StorageKeys.onBoarding, defValue: false);
     if (!onBoarding) {
-      context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.onboarding.name));
+      context
+          .read<InstructionsBloc>()
+          .add(GetInstructionsEvent(InstructionsType.onboarding.name));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: const TextScaler.linear(1.0)),
       child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
         builder: (context, themeState) {
           return MaterialApp(
@@ -393,13 +412,18 @@ class _MyAppState extends State<MyApp> {
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             navigatorKey: _navigatorKey,
-            theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
+            theme: themeState.appTheme.isLight
+                ? LightTheme.theme()
+                : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
-            onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
+            onGenerateRoute: (settings) =>
+                MaterialPageRoute(builder: (ctx) => const SplashScreen()),
             builder: (context, child) {
               return BlocListener<AuthenticationBloc, AuthenticationState>(
                 child: child,
-                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+                listenWhen: (o, n) =>
+                    o.authenticationStatus != n.authenticationStatus &&
+                    n.isRebuild,
                 listener: (context, state) async {
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(

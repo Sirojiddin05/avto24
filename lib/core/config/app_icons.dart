@@ -6,7 +6,8 @@ class AppIcons {
   static const selectedLightning = 'assets/icons/ic_selected_lightning.svg';
   static const plug = 'assets/icons/ic_plug.svg';
   static const batteryBackground = 'assets/icons/ic_battery_back.svg';
-  static const selectedBatteryBack = 'assets/icons/ic_selected_battery_back.svg';
+  static const selectedBatteryBack =
+      'assets/icons/ic_selected_battery_back.svg';
   static const user = 'assets/icons/ic_user.svg';
   static const selectedUser = 'assets/icons/ic_selected_user.svg';
   static const noInternet = 'assets/icons/ic_no_internet.svg';
@@ -50,7 +51,8 @@ class AppIcons {
   static const closeBoldGrey = 'assets/icons/ic_close_bold_grey.svg';
   static const calendar = 'assets/icons/ic_calendar.svg';
   static const qrCode = 'assets/icons/ic_qr_code.svg';
-  static const userImagePlaceholder = 'assets/icons/ic_user_image_placeholder.svg';
+  static const userImagePlaceholder =
+      'assets/icons/ic_user_image_placeholder.svg';
   static const cardBlue = 'assets/icons/ic_cards_blue.svg';
   static const savings = 'assets/icons/ic_savings.svg';
   static const notificationsBlue = 'assets/icons/ic_notification_blue.svg';
@@ -101,7 +103,8 @@ class AppIcons {
   static const numberUzb = 'assets/icons/ic_number_uzb.svg';
   static const uz = 'assets/icons/ic_uz.svg';
   static const carBigBlue = 'assets/icons/ic_car_blue_big.svg';
-  static const smallCarPlaceHolder = 'assets/icons/ic_small_car_placeholder.svg';
+  static const smallCarPlaceHolder =
+      'assets/icons/ic_small_car_placeholder.svg';
   static const bigFlag = 'assets/icons/ic_big_flag.svg';
   static const bigUz = 'assets/icons/ic_big_uz.svg';
   static const searchLong = 'assets/icons/ic_search_long.svg';
@@ -142,7 +145,8 @@ class AppIcons {
   static const parking = 'assets/icons/ic_parking.svg';
   static const plugRight = 'assets/icons/ic_plug_right.svg';
   static const timerYellow = 'assets/icons/ic_timer_yellow.svg';
-  static const batteryChargeMinimalistic = 'assets/icons/ic_batteryChargeMinimalistic.svg';
+  static const batteryChargeMinimalistic =
+      'assets/icons/ic_batteryChargeMinimalistic.svg';
   static const billCheck = 'assets/icons/ic_check_bill.svg';
   static const stopCharging = 'assets/icons/ic_stop.svg';
   static const stationBackground = 'assets/icons/ic_station_back.svg';
@@ -174,7 +178,8 @@ class AppIcons {
   static const stationPropan = 'assets/icons/ic_station_propan.svg';
   static const stationMetan = 'assets/icons/ic_station_metan.svg';
   static const stationElectric = 'assets/icons/ic_station_electric.svg';
-  static const stationFastElectric = 'assets/icons/ic_station_fast_electric.svg';
+  static const stationFastElectric =
+      'assets/icons/ic_station_fast_electric.svg';
 
   static const stationCheapest = 'assets/icons/ic_station_cheapest.svg';
   static const stationHasDiscount = 'assets/icons/ic_station_has_discount.svg';
@@ -199,4 +204,9 @@ class AppIcons {
   static const likedUser = "assets/icons/liked_user_blue.svg";
   static const arrowBack = "assets/icons/arrow_left.svg";
   static const emptyResult = 'assets/icons/empty.svg';
+  static const gallery = 'assets/icons/gallery.svg';
+  static const addMedia = "assets/icons/add_media.svg";
+  static const deleteMedia = "assets/icons/delete_media.svg";
+  static const infoCircle = 'assets/icons/info_circle.svg';
+  static const arrowLeft = 'assets/icons/arrow_left.svg';
 }

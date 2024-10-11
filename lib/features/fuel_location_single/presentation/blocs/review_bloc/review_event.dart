@@ -54,8 +54,8 @@ class AddNewReviewEvent extends ReviewEvent {
   final Function(String errorMessage) onError;
   final Function(String errorMessage) onMediaUploadError;
   final ReviewCompanyEntity? reviewCompany;
-  final ProductEntity? reviewProduct;
-  final ReviewUserEntity user;
+  // final ProductEntity? reviewProduct;
+  // final ReviewUserEntity user;
 
   const AddNewReviewEvent({
     required this.id,
@@ -69,8 +69,8 @@ class AddNewReviewEvent extends ReviewEvent {
     required this.onError,
     required this.onMediaUploadError,
     required this.reviewCompany,
-    required this.reviewProduct,
-    required this.user,
+    // required this.reviewProduct,
+    // required this.user,
   });
 }
 

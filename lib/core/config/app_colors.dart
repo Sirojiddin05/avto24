@@ -70,6 +70,12 @@ class AppColors {
   static const moderationApproved = Color(0xFF00B67A);
   static const moderationRejected = Color(0xFFEC7E7F);
   static const transparent = Color(0x00000000);
+  static const bottomsheetIndicator = Color(0xFFC6CFD7);
+  static const scaffoldBackground = Color(0xFFF5F7F6);
+  static const disableButton = Color(0xFFE0E5E9);
+  static const mediaBack = Color(0xFF0F171F);
+    static const negativeButton = Color(0xFFFDEAEA);
+
 
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
