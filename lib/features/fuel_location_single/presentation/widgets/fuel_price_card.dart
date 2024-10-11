@@ -16,6 +16,7 @@ class FuelPriceCard extends StatefulWidget {
 
 class _FuelPriceCardState extends State<FuelPriceCard> {
   late final TextEditingController fuelController;
+  bool? isSelected; 
 
   @override
   void initState() {
@@ -27,6 +28,28 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
   void dispose() {
     fuelController.dispose();
     super.dispose();
+  }
+
+  void showCupertinoConfirmationDialog() {
+    showCupertinoDialog(
+        context: context,
+        builder: (BuildContext context) => CupertinoAlertDialog(
+                title: Text("Rostan ham ushbu yoqilg'i mavjud emasmi?"),
+                actions: [
+                  CupertinoDialogAction(
+                      child: Text("Bekor qilish",
+                          style: TextStyle(color: CupertinoColors.systemBlue)),
+                      onPressed: () => Navigator.of(context).pop()),
+                  CupertinoDialogAction(
+                      child: Text("Tasdiqlash",
+                          style: TextStyle(color: CupertinoColors.systemRed)),
+                      onPressed: () {
+                        setState(() {
+                          isSelected = false;
+                        });
+                        Navigator.of(context).pop();
+                      })
+                ]));
   }
 
   @override
@@ -105,29 +128,47 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
               ),
             ),
             SizedBox(width: 12),
-            Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: AppColors.limeGreen.withOpacity(0.12)),
-                padding: EdgeInsets.fromLTRB(28, 10, 28, 10),
-                child: Text(
-                  "Bor",
-                  style: context.textTheme.bodySmall!
-                      .copyWith(color: AppColors.black),
-                )),
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  isSelected = true;
+                });
+              },
+              child: Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: isSelected == true
+                          ? AppColors.limeGreen
+                          : AppColors.limeGreen.withOpacity(0.12)),
+                  padding: EdgeInsets.fromLTRB(28, 10, 28, 10),
+                  child: Text(
+                    "Bor",
+                    style: context.textTheme.bodySmall!.copyWith(
+                        color: isSelected == true
+                            ? AppColors.white
+                            : AppColors.black),
+                  )),
+            ),
             SizedBox(width: 8),
-            Container(
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: AppColors.amaranth.withOpacity(0.12)),
-                padding: EdgeInsets.fromLTRB(28, 10, 28, 10),
-                child: Text(
-                  "Yo‘q",
-                  style: context.textTheme.bodySmall!
-                      .copyWith(color: AppColors.black),
-                ))
+            GestureDetector(
+              onTap: showCupertinoConfirmationDialog,
+              child: Container(
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: isSelected == false
+                          ? AppColors.amaranth
+                          : AppColors.amaranth.withOpacity(0.12)),
+                  padding: EdgeInsets.fromLTRB(28, 10, 28, 10),
+                  child: Text(
+                    "Yo‘q",
+                    style: context.textTheme.bodySmall!.copyWith(
+                        color: isSelected == false
+                            ? AppColors.white
+                            : AppColors.black),
+                  )),
+            )
           ],
         ),
         SizedBox(height: 16),
