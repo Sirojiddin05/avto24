@@ -384,5 +384,6 @@ abstract class  LocaleKeys {
   static const station_simple = 'station_simple';
   static const station_not_working = 'station_not_working';
   static const stations_statuses = 'stations_statuses';
+  static const you_sure_the_fuel_does_not_exist = 'you_sure_the_fuel_does_not_exist';
 
 }
