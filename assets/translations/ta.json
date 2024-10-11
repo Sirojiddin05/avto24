@@ -408,5 +408,9 @@
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 }

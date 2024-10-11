@@ -5,8 +5,9 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 enum OtherFuelTypes {
-  metan(LocaleKeys.gas_metan, AppIcons.selectedMetan, AppIcons.unSelectedMetan, AppColors.internationOrange, 'METHANE'),
-  propan(LocaleKeys.gas_propan, AppIcons.selectedPropan, AppIcons.unSelectedPropan, AppColors.limeGreen1, 'PROPANE'),
+  metan(LocaleKeys.gas_metan, AppIcons.selectedPropan, AppIcons.unSelectedPropan, AppColors.limeGreen1, 'METHANE'),
+  propan(
+      LocaleKeys.gas_propan, AppIcons.selectedMetan, AppIcons.unSelectedMetan, AppColors.internationOrange, 'PROPANE'),
   diesel(LocaleKeys.diesel, AppIcons.diesel, AppIcons.unSelectedDiesel, AppColors.dodgerBlue, 'DIESEL'),
   diesel_winter(
       LocaleKeys.diesel_winter, AppIcons.diesel, AppIcons.unSelectedDiesel, AppColors.dodgerBlue, 'DIESEL_COOL'),

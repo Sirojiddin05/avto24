@@ -114,7 +114,9 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                 ),
               ),
               WButton(
-                onTap: () {},
+                onTap: () {
+                  Navigator.pop(context);
+                },
                 text: LocaleKeys.save.tr(),
                 margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
               ),

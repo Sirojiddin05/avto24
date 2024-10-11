@@ -204,4 +204,5 @@ class AppIcons {
   static const unSelectedDiesel = 'assets/icons/ic_unselected_diesel.svg';
   static const selectedGasoline = 'assets/icons/ic_selected_gasoline.svg';
   static const unSelectedGasoline = 'assets/icons/ic_unselected_gasoline.svg';
+  static const electricStation = 'assets/icons/ic_electric_station.svg';
 }

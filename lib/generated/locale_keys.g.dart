@@ -389,5 +389,9 @@ abstract class  LocaleKeys {
   static const gasoline = 'gasoline';
   static const diesel = 'diesel';
   static const diesel_winter = 'diesel_winter';
+  static const fuel_types = 'fuel_types';
+  static const electric_stations = 'electric_stations';
+  static const electric_station_types = 'electric_station_types';
+  static const gasoline_types = 'gasoline_types';
 
 }

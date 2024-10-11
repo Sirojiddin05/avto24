@@ -424,7 +424,11 @@ class CodegenLoader extends AssetLoader{
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -836,7 +840,11 @@ static const Map<String,dynamic> kk = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1248,7 +1256,11 @@ static const Map<String,dynamic> ms = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1660,7 +1672,11 @@ static const Map<String,dynamic> ru = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -2072,7 +2088,11 @@ static const Map<String,dynamic> uk = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2484,7 +2504,11 @@ static const Map<String,dynamic> ky = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2896,7 +2920,11 @@ static const Map<String,dynamic> ta = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3308,7 +3336,11 @@ static const Map<String,dynamic> en = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3720,7 +3752,11 @@ static const Map<String,dynamic> ka = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -4132,7 +4168,11 @@ static const Map<String,dynamic> am = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4544,7 +4584,11 @@ static const Map<String,dynamic> ro = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4957,7 +5001,11 @@ static const Map<String,dynamic> uz = {
   "gas_propan": "Gaz (propan)",
   "gasoline": "Benzin",
   "diesel": "Dizel",
-  "diesel_winter": "Dizel-Qishki"
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

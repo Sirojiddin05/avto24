@@ -68,3 +68,21 @@ class ChangeVendorsList extends FilterEvent {
 
   const ChangeVendorsList({required this.vendors});
 }
+
+class SelectUnSelectGasolineTypeEvent extends FilterEvent {
+  final String gasolineKey;
+
+  const SelectUnSelectGasolineTypeEvent({required this.gasolineKey});
+}
+
+class SelectUnSelectOtherFuelTypeEvent extends FilterEvent {
+  final String otherFuelKey;
+
+  const SelectUnSelectOtherFuelTypeEvent({required this.otherFuelKey});
+}
+
+class SetSecondPageType extends FilterEvent {
+  final int page;
+
+  const SetSecondPageType({required this.page});
+}

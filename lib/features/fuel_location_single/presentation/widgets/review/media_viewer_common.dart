@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums.dart';
 import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
@@ -20,10 +19,10 @@ class MediaViewerCommon extends StatefulWidget {
   final List<MediaEntity> mediaList;
 
   const MediaViewerCommon({
-    Key? key,
+    super.key,
     required this.index,
     required this.mediaList,
-  }) : super(key: key);
+  });
 
   @override
   State<MediaViewerCommon> createState() => _MediaViewerCommonState();
