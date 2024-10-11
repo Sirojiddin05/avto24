@@ -405,5 +405,6 @@
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 }

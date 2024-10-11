@@ -10,26 +10,25 @@ import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_c
 import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/background_image.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/contacts_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_address.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_tab_bar.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_top.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_body_wrapper.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/socket_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/connector_status_stream_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fuel_types_card.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/review_screen.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/about_station_view.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:linked_scroll_controller/linked_scroll_controller.dart';
 
 Future<void> showFuelLocationSingle(BuildContext context, ChargeLocationEntity location) async {
   await showModalBottomSheet(
@@ -94,12 +93,18 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
   late final slider_controller.CarouselController carouselController;
+  late LinkedScrollControllerGroup linkedScrollControllerGroup;
+  late ScrollController child;
+  late ScrollController parent;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
   @override
   void initState() {
     super.initState();
+    linkedScrollControllerGroup = LinkedScrollControllerGroup();
+    parent = linkedScrollControllerGroup.addAndGet();
+    child = linkedScrollControllerGroup.addAndGet();
     tabController = TabController(length: 2, vsync: this);
     isStationsSheet = ValueNotifier(0);
     animationController = AnimationController(
@@ -257,9 +262,6 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                     buildWhen: (o, n) => o.getSingleStatus != n.getSingleStatus,
                                     builder: (context, state) {
                                       final location = state.location;
-                                      final vendor = location.vendor;
-                                      final chargers = location.chargers;
-                                      final facilities = location.facilities;
                                       return CustomScrollView(
                                         physics: const BouncingScrollPhysics(),
                                         controller: controller,
@@ -276,47 +278,23 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                             delegate: LocationSingleHeaderAddress(
                                               locationAddress:
                                                   widget.address.isEmpty ? location.address : widget.address,
-                                              distance: widget.distance == -1
-                                                  ? MyFunctions.getDistanceValue(location.distance)
-                                                  : MyFunctions.getDistanceValue(widget.distance),
                                             ),
                                           ),
                                           SliverPersistentHeader(
                                             pinned: true,
                                             delegate: LocationSingleHeaderTabBar(tabController: tabController),
                                           ),
-                                          SliverList.list(
-                                            children: [
-                                              const FuelTypesCard(),
-                                              if (state.getSingleStatus.isSuccess) ...{
-                                                if (facilities.isNotEmpty) ...{
-                                                  FacilitiesCard(
-                                                    facilities: facilities,
-                                                    onAll: () {
-                                                      isStationsSheet.value = 2;
-                                                      context
-                                                          .read<PresentBottomSheetBloc>()
-                                                          .add(ShowPresentBottomSheet(isPresented: true));
-                                                      onToggled();
-                                                    },
-                                                  ),
-                                                },
-                                                if (vendor.name.isNotEmpty ||
-                                                    vendor.phone.isNotEmpty ||
-                                                    vendor.website.isNotEmpty ||
-                                                    vendor.socialMedia.isNotEmpty) ...{
-                                                  ContactsCard(
-                                                    email: vendor.name,
-                                                    phone: vendor.phone,
-                                                    website: vendor.website,
-                                                    socialMedia: vendor.socialMedia,
-                                                  ),
-                                                },
-                                                SizedBox(height: context.padding.bottom + 56),
-                                              } else if (state.getSingleStatus.isInProgress) ...{
-                                                const LocationSingleLoaderView()
-                                              }
-                                            ],
+                                          SliverFillRemaining(
+                                            child: TabBarView(
+                                              controller: tabController,
+                                              children: [
+                                                AboutStationView(
+                                                  onToggled: onToggled,
+                                                  scrollController: child,
+                                                ),
+                                                ReviewScreen(),
+                                              ],
+                                            ),
                                           ),
                                         ],
                                       );
@@ -334,6 +312,9 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                   BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                     builder: (context, state) {
                       return LocationSingleSheetBottomWidget(
+                        distance: widget.distance == -1
+                            ? MyFunctions.getDistanceValue(state.location.distance)
+                            : MyFunctions.getDistanceValue(widget.distance),
                         onChargeTap: () {
                           isStationsSheet.value = 1;
                           context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));

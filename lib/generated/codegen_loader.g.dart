@@ -419,7 +419,8 @@ class CodegenLoader extends AssetLoader{
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -826,7 +827,8 @@ static const Map<String,dynamic> kk = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -1233,7 +1235,8 @@ static const Map<String,dynamic> ms = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1640,7 +1643,8 @@ static const Map<String,dynamic> ru = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -2047,7 +2051,8 @@ static const Map<String,dynamic> uk = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2454,7 +2459,8 @@ static const Map<String,dynamic> ky = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2861,7 +2867,8 @@ static const Map<String,dynamic> ta = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3268,7 +3275,8 @@ static const Map<String,dynamic> en = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3675,7 +3683,8 @@ static const Map<String,dynamic> ka = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -4082,7 +4091,8 @@ static const Map<String,dynamic> am = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4489,7 +4499,8 @@ static const Map<String,dynamic> ro = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4897,7 +4908,8 @@ static const Map<String,dynamic> uz = {
   "station_has_discount": "Chegirma mavjud",
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
-  "stations_statuses": "Shoxobcha holatlari"
+  "stations_statuses": "Shoxobcha holatlari",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

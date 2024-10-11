@@ -1,7 +1,9 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/custom_tab_indicator.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   final TabController tabController;
@@ -9,6 +11,38 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return _HeaderTabBar(tabController: tabController);
+  }
+
+  @override
+  double get maxExtent => 39;
+
+  @override
+  double get minExtent => 39;
+
+  @override
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
+}
+
+class _HeaderTabBar extends StatefulWidget {
+  final TabController tabController;
+  const _HeaderTabBar({super.key, required this.tabController});
+
+  @override
+  State<_HeaderTabBar> createState() => _HeaderTabBarState();
+}
+
+class _HeaderTabBarState extends State<_HeaderTabBar> {
+  @override
+  void initState() {
+    super.initState();
+    widget.tabController.addListener(() {
+      setState(() {});
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       height: 39,
       decoration: BoxDecoration(
@@ -22,7 +56,7 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
         ],
       ),
       child: TabBar(
-        controller: tabController,
+        controller: widget.tabController,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
         indicatorSize: TabBarIndicatorSize.label,
@@ -33,11 +67,17 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
         tabs: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
-            child: Text("About company", style: context.textTheme.bodyLarge),
+            child: Text(
+              LocaleKeys.about_station.tr(),
+              style: context.textTheme.bodyLarge
+                  ?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
+            ),
           ),
           Row(
             children: [
-              Text("Reviews", style: context.textTheme.bodyLarge),
+              Text("Sharh",
+                  style: context.textTheme.bodyLarge
+                      ?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
               const SizedBox(width: 4),
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
@@ -48,7 +88,7 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
                 child: Text(
                   "325",
                   style: context.textTheme.titleMedium!.copyWith(
-                    color: AppColors.lightSlateGrey,
+                    color: AppColors.eastBay,
                     fontSize: 10,
                   ),
                 ),
@@ -59,13 +99,4 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
       ),
     );
   }
-
-  @override
-  double get maxExtent => 39;
-
-  @override
-  double get minExtent => 39;
-
-  @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
 }

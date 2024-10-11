@@ -1,23 +1,29 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String locationAddress;
   final String distance;
 
-  const LocationSingleHeaderAddress({required this.locationAddress, required this.distance});
+  const LocationSingleHeaderAddress({required this.locationAddress, this.distance = ''});
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return Container(
-      color: context.colorScheme.primaryContainer,
       height: 56,
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+      decoration: BoxDecoration(
+        color: context.colorScheme.primaryContainer,
+        border: const Border(
+          bottom: BorderSide(
+            color: AppColors.solitude,
+            width: 1,
+          ),
+        ),
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

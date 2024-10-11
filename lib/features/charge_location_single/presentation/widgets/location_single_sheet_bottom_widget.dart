@@ -16,10 +16,12 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleSheetBottomWidget extends StatelessWidget {
   final VoidCallback onChargeTap;
+  final String? distance;
 
   const LocationSingleSheetBottomWidget({
     super.key,
     required this.onChargeTap,
+    this.distance,
   });
 
   @override
@@ -119,7 +121,7 @@ class LocationSingleSheetBottomWidget extends StatelessWidget {
                               ),
                               const SizedBox(width: 2),
                               Text(
-                                "250 m",
+                                distance ?? '',
                                 style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
                               ),
                             ],
