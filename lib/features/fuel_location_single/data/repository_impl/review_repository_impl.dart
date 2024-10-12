@@ -4,8 +4,12 @@ import 'package:i_watt_app/core/error/failure_handler.dart';
 import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/datasources/review_data_source.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/static_page_detail_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/add_review_success_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/upload_file_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/repositories/review_repository.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
 
@@ -24,6 +28,48 @@ class ReviewRepositoryImpl extends ReviewRepository {
       return Left(DioFailure(errorMessage: ''));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AddReviewSuccessEntity>> addNewReview(
+      {required AddReviewParams params}) async {
+    try {
+      final result = await dataSource.addNewReview(params: params);
+      return Right(result);
+    } on DioException {
+      return Left(DioFailure(errorMessage: ''));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, StaticPageDetailModel>> getStaticPageDetail(
+      {required String type}) async {
+    try {
+      var result = await dataSource.getStaticPageDetail(type: type);
+      return Right(result);
+    } on DioException catch (_) {
+      return Left(DioFailure(errorMessage: ''));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UploadFileEntity>> uploadFile(String filePath) async {
+    try {
+      final result = await dataSource.uploadMedia(filePath: filePath);
+      return Right(result);
+    } on DioException {
+      return Left(DioFailure(errorMessage: ''));
+    } on ServerException catch (error) {
+      return Left(ServerFailure(errorMessage: error.errorMessage));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
     }
   }
 }

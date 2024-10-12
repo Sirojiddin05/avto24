@@ -72,6 +72,13 @@ class AppColors {
   static const transparent = Color(0x00000000);
   static const internationOrange = Color(0xffFC5511);
   static const limeGreen1 = Color(0xff34C759);
+  static const bottomsheetIndicator = Color(0xFFC6CFD7);
+  static const scaffoldBackground = Color(0xFFF5F7F6);
+  static const disableButton = Color(0xFFE0E5E9);
+  static const mediaBack = Color(0xFF0F171F);
+    static const negativeButton = Color(0xFFFDEAEA);
+
+
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
   static const List<Color> stationActiveGradient = [

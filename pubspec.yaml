@@ -71,6 +71,9 @@ dependencies:
   expandable: ^5.0.1
   video_thumbnail: ^0.5.3
   photo_view: ^0.15.0
+  video_player: ^2.9.2
+  image_cropper: ^8.0.2
+  flutter_widget_from_html_core: ^0.15.2
 
 
 dev_dependencies:
@@ -111,6 +114,32 @@ flutter:
           weight: 700
         - asset: assets/fonts/inter/Inter-ExtraBold.ttf
           weight: 800
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Black.ttf
+          weight: 900
+        - asset: assets/fonts/Roboto-BlackItalic.ttf
+          weight: 900
+          style: italic
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 800
+        - asset: assets/fonts/Roboto-BoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/Roboto-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Roboto-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Thin.ttf
+          weight: 100
     - family: UZBauto
       fonts:
         - asset: assets/fonts/UZBAUTO_0.TTF
