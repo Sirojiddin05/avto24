@@ -16,7 +16,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_cards_loader.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
+import 'package:i_watt_app/features/list/presentation/widgets/list_fuel_card.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:vibration/vibration.dart';
@@ -82,7 +82,8 @@ class LocationsList extends StatelessWidget {
         ),
         Expanded(
           child: BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
-            buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+            buildWhen: (o, n) =>
+                o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
             builder: (context, state) {
               if (state.getChargeLocationsStatus.isInProgress) {
                 return const ChargeLocationCardsLoader();
@@ -118,7 +119,7 @@ class LocationsList extends StatelessWidget {
                     hasMoreToFetch: state.fetchMore,
                     itemBuilder: (ctx, index) {
                       final location = state.chargeLocations[index];
-                      return ChargeLocationCard(
+                      return ListFuelCard(
                         location: location,
                         highlightedTitle: state.searchPattern,
                         onTap: () {

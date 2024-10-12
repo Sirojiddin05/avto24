@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/activity_indicator.dart';
 import 'package:i_watt_app/core/util/paginator_new.dart';
 import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
+import 'package:i_watt_app/core/util/sliver_paginator.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/empty_page.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_card.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/w_appbar.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -21,11 +19,13 @@ class ReviewScreen extends StatefulWidget {
 }
 
 class _ReviewScreenState extends State<ReviewScreen> {
+  late final ScrollController _scrollController;
   late ReviewBloc _reviewBloc;
 
   @override
   void initState() {
     super.initState();
+    _scrollController = ScrollController();
     _reviewBloc = ReviewBloc()
       ..add(GetReviewListEvent(
           companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
@@ -51,6 +51,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
         _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
       });
 
+  Widget reviewList(ReviewState state) => ReviewPaginator(
+        scrollController: _scrollController,
+        fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
+        itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
+        hasMoreToFetch: state.reviewsFetchMore,
+        length: state.reviewsList.length,
+        fetchMoreListStatus: state.reviewFetchMoreListStatus,
+      );
+
   Widget paginatedReviewList(ReviewState state) => PaginatorNew(
       itemCount: state.reviewsList.length,
       paginatorStatus: state.reviewListStatus,
@@ -67,38 +76,35 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: _reviewBloc,
-      child: Scaffold(
-        appBar: WAppBar(
-            hasUnderline: true,
-            underlineColor: AppColors.lavender,
-            title: 'Reviews'),
-        body: BlocConsumer<ReviewBloc, ReviewState>(
-          listener: (_, state) {
-            if (state.reviewListStatus.isFailure) {}
-          },
-          builder: (context, state) {
-            if (state.reviewListStatus.isSuccess) {
-              if (state.reviewsList.isNotEmpty) {
-                return RefreshIndicator.adaptive(
-                    onRefresh: () async {
-                      getReviewList();
-                    },
-                    child: paginatedReviewList(state));
-              } else {
-                return const EmptyPage(description: '');
-              }
-            } else if (state.reviewListStatus.isFailure) {
-              return SliverErrorCaseWidget(
+      child: BlocConsumer<ReviewBloc, ReviewState>(
+        listener: (_, state) {
+          if (state.reviewListStatus.isFailure) {}
+        },
+        builder: (context, state) {
+          if (state.reviewListStatus.isSuccess) {
+            if (state.reviewsList.isNotEmpty) {
+              return RefreshIndicator.adaptive(
                 onRefresh: () async {
-                  _reviewBloc.add(GetReviewListEvent(
-                      companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
+                  // state.isFiltered
+                  //     ? _reviewBloc.add(SetFilterEvent())
+                  //     :
+                  getReviewList();
                 },
+                child: paginatedReviewList(state),
               );
             } else {
-              return const ReviewListShimmer();
+              return const EmptyPage(description: '');
             }
-          },
-        ),
+          } else if (state.reviewListStatus.isFailure) {
+            return SliverErrorCaseWidget(
+              onRefresh: () async {
+                _reviewBloc.add(GetReviewListEvent());
+              },
+            );
+          } else {
+            return const ReviewListShimmer();
+          }
+        },
       ),
     );
   }

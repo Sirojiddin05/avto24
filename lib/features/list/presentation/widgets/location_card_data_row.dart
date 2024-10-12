@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 
 class LocationCardDataRow extends StatelessWidget {
@@ -17,7 +18,12 @@ class LocationCardDataRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset(icon),
+          SvgPicture.asset(
+            icon,
+            width: 20,
+            height: 20,
+            colorFilter: const ColorFilter.mode(AppColors.jungleMist, BlendMode.srcIn),
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: Text(

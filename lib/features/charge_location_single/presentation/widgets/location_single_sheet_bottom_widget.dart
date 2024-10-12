@@ -16,10 +16,12 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleSheetBottomWidget extends StatelessWidget {
   final VoidCallback onChargeTap;
+  final String? distance;
 
   const LocationSingleSheetBottomWidget({
     super.key,
     required this.onChargeTap,
+    this.distance,
   });
 
   @override
@@ -65,9 +67,9 @@ class LocationSingleSheetBottomWidget extends StatelessWidget {
                 Expanded(
                   child: WButton(
                     height: 40,
-                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    padding: const EdgeInsets.all(8),
                     borderRadius: 20,
-                    color: AppColors.limeGreen,
+                    color: AppColors.dodgerBlue,
                     rippleColor: AppColors.white.withAlpha(30),
                     onTap: () {
                       if (isIntegrated) {
@@ -95,11 +97,35 @@ class LocationSingleSheetBottomWidget extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SvgPicture.asset(AppIcons.stationWhite),
+                        const Spacer(),
+                        SvgPicture.asset(AppIcons.route),
                         const SizedBox(width: 6),
                         Text(
-                          LocaleKeys.charge.tr(),
+                          LocaleKeys.route.tr(),
                           style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
+                        ),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                          decoration: BoxDecoration(
+                            color: AppColors.white.withOpacity(.1),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                AppIcons.runner,
+                                width: 16,
+                                height: 16,
+                                colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                              ),
+                              const SizedBox(width: 2),
+                              Text(
+                                distance ?? '',
+                                style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),

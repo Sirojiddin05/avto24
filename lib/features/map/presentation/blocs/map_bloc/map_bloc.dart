@@ -13,7 +13,7 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
@@ -226,7 +226,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     print('_handlePointTap');
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
-    await showLocationSingle(context, locationMap[id]!);
+    await showFuelLocationSingle(context, locationMap[id]!);
     add(const SetLocationSingleOpened(isOpened: false));
   }
 
