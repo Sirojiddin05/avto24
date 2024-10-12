@@ -285,10 +285,7 @@ class _SignInPageState extends State<SignInPage> {
                                       builder: (ctx) => const LoginWithQr(),
                                     ),
                                   ).then((value) {
-                                    if (value == null ||
-                                        value is! String ||
-                                        value.isEmpty ||
-                                        !value.contains('refresh ')) {
+                                    if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
                                       return;
                                     }
                                     final token = value.replaceAll('refresh ', '');
