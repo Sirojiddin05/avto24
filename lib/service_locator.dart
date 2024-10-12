@@ -5,6 +5,7 @@ import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/network/dio_settings.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/streams/like_stream.dart';
 import 'package:i_watt_app/core/util/db_helpers/locations_db_helper.dart';
 import 'package:i_watt_app/features/authorization/data/datasources/authentication_datasource.dart';
 import 'package:i_watt_app/features/authorization/data/datasources/sign_in_datasource.dart';
@@ -204,6 +205,8 @@ Future<void> setupLocator() async {
       ));
   serviceLocator.registerLazySingleton(
       () => ReviewRepositoryImpl(serviceLocator<ReviewDataSourceImpl>()));
+
+  serviceLocator.registerLazySingleton<LikeStream>(() => LikeStream());
 }
 
 Future resetLocator() async {

@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
@@ -6,6 +7,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/streams/like_stream.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
@@ -64,25 +66,31 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
   }
 
   void onLikeTapped() {
-    // if (context.read<AuthenticationBloc>().state.status.isAuthenticated) {
-    setState(() {
-      liked = !liked;
-      likeCount += liked ? 1 : (-1);
-    });
+    if (context
+        .read<AuthenticationBloc>()
+        .state
+        .authenticationStatus
+        .isAuthenticated) {
+      setState(() {
+        liked = !liked;
+        likeCount += liked ? 1 : (-1);
+      });
 
-    generallyLocalChangeReviewLike(liked);
+      generallyLocalChangeReviewLike(liked);
 
-    context.read<ReviewBloc>().add(OnLikeReactionEvent(
-        onSuccess: () {},
-        isLiked: liked,
-        id: widget.review.id,
-        onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
-    // } else {
-    //   showCupertinoDialog(
-    //       barrierDismissible: true,
-    //       context: context,
-    //       builder: (ctx) => AskAuthDialog(ctx));
-    // }
+      context.read<ReviewBloc>().add(OnLikeReactionEvent(
+          onSuccess: () {},
+          isLiked: liked,
+          id: widget.review.id,
+          onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
+    } else {
+      showModalBottomSheet(
+          context: context,
+          builder: (ctx) => NoAuthSheet(
+                ctx,
+                onConfirm: () {},
+              ));
+    }
   }
 
   /// --- Widgets ---

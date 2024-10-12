@@ -5,6 +5,7 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/review_screen.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/pages/about_us.dart';
@@ -38,17 +39,36 @@ class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
             child: Column(
               children: [
                 IconTextButton(
+                    title: LocaleKeys.settings.tr(),
+                    icon: AppIcons.settings,
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                    borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(12),
+                        topRight: Radius.circular(12)),
+                    onTap: () =>
+                        Navigator.of(context, rootNavigator: true).push(
+                          MaterialWithModalsPageRoute(
+                            builder: (ctx) => const ReviewScreen(),
+                          ),
+                        )),
+                IconTextButton(
                   title: LocaleKeys.settings.tr(),
                   icon: AppIcons.settings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(12),
+                      topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => const SettingsPage(),
                     ),
                   ),
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 IconTextButton(
                   title: LocaleKeys.usage_instructions.tr(),
                   onTap: () {
@@ -58,7 +78,8 @@ class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
+                      builder: (context) =>
+                          BlocBuilder<InstructionsBloc, InstructionsState>(
                         builder: (context, state) {
                           return VersionFeaturesSheet(list: state.instructions);
                         },
@@ -67,7 +88,11 @@ class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
                   },
                   icon: AppIcons.doc,
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 IconTextButton(
                   title: LocaleKeys.help.tr(),
                   icon: AppIcons.help,
@@ -79,12 +104,18 @@ class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
                     );
                   },
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 IconTextButton(
                   title: LocaleKeys.about_us.tr(),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(12),
+                      bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),

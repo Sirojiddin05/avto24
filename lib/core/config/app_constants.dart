@@ -5,10 +5,15 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 class AppConstants {
   static const String baseUrl = 'https://avto24.uicgroup.tech/api/v1/';
   static const String shareUrl = 'https://app.i-watt.uz/AppRedirect/';
-  static const String CDN_PROD = 'https://cdn.commeta.uz';
-  static const BASE_URL_PROD_REVIEW = 'https://commeta.uz/review/api/v1';
-  static const BASE_URL_PROD_CND_REVIEW = 'https://commeta.uz/cdn/api/v1';
-  static const BASE_URL_PROD_COMMON = 'https://commeta.uz/common/api/v1';
+  // static const String CDN_PROD = 'https://cdn.commeta.uz';
+  // static const BASE_URL_PROD_REVIEW = 'https://commeta.uz/review/api/v1';
+  // static const BASE_URL_PROD_CND_REVIEW = 'https://commeta.uz/cdn/api/v1';
+  // static const BASE_URL_PROD_COMMON = 'https://commeta.uz/common/api/v1';
+
+  static const String CDN_PROD = 'https://cdn-dev.commeta.uz';
+  static const BASE_URL_PROD_REVIEW = 'https://dev.commeta.uz/review/api/v1';
+  static const BASE_URL_PROD_CND_REVIEW = 'https://dev.commeta.uz/cdn/api/v1';
+  static const BASE_URL_PROD_COMMON = 'https://dev.commeta.uz/common/api/v1';
 
   static const reviewVideoMaxSize = 30000000;
 

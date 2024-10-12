@@ -72,4 +72,18 @@ class ReviewRepositoryImpl extends ReviewRepository {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, bool>> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked}) async {
+    try {
+      final result = await dataSource.addOrRemoveUserReviewReaction(
+          reviewId: reviewId, isLiked: isLiked);
+      return Right(result);
+    } on DioException {
+      return Left(DioFailure(errorMessage: ''));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    }
+  }
 }

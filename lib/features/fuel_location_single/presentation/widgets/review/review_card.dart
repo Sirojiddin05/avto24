@@ -177,8 +177,8 @@ class _ReviewCardState extends State<ReviewCard> {
                     ],
                   ),
                 )
-              // else if (widget.review.status == 1)
-              //   ReviewShareAndLike(context: context, review: widget.review)
+              else if (widget.review.status == 1)
+                ReviewShareAndLike(context: context, review: widget.review)
             ],
           ),
         )

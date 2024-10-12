@@ -18,4 +18,7 @@ abstract class ReviewRepository {
   Future<Either<Failure, UploadFileEntity>> uploadFile(String filePath);
   Future<Either<Failure, StaticPageDetailEntity>> getStaticPageDetail(
       {required String type});
+
+  Future<Either<Failure, bool>> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked});
 }
