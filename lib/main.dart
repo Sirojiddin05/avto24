@@ -401,6 +401,7 @@ class _MyAppState extends State<MyApp> {
                 child: child,
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
+                  await Future.delayed(const Duration(seconds: 3));
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(
                       MaterialWithModalsPageRoute(
