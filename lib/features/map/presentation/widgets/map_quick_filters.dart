@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/fuel_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/quick_filter_row.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -31,7 +32,20 @@ class MapQuickFilters extends StatelessWidget {
                 child: QuickFilterWidget(
                   title: LocaleKeys.fuel.tr(),
                   icon: AppIcons.fuel,
-                  onTap: () {},
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      useRootNavigator: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (ctx) {
+                        return const FuelTypesSheet(
+                          selectedGazolines: [],
+                          selectedOtherFuelTypes: [],
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
               Expanded(

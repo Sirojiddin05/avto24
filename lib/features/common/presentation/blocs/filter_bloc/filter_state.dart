@@ -9,7 +9,10 @@ class FilterState extends Equatable {
     this.allVendors = const [],
     this.vendors = const [],
     this.temporaryVendors = const [],
+    this.selectedOtherFuelTypes = const [],
+    this.selectedGasolineTypes = const [],
     this.page = 0,
+    this.secondPageType = 0,
   });
 
   final List<int> connectorTypes;
@@ -18,8 +21,11 @@ class FilterState extends Equatable {
   final List<IdNameEntity> allVendors;
   final List<IdNameEntity> vendors;
   final List<IdNameEntity> temporaryVendors;
+  final List<String> selectedGasolineTypes;
+  final List<String> selectedOtherFuelTypes;
   final bool integrated;
   final int page;
+  final int secondPageType;
 
   FilterState copyWith({
     bool? integrated,
@@ -29,7 +35,10 @@ class FilterState extends Equatable {
     List<IdNameEntity>? vendors,
     List<IdNameEntity>? allVendors,
     List<IdNameEntity>? temporaryVendors,
+    List<String>? selectedGasolineTypes,
+    List<String>? selectedOtherFuelTypes,
     int? page,
+    int? secondPageType,
   }) {
     return FilterState(
       integrated: integrated ?? this.integrated,
@@ -39,7 +48,10 @@ class FilterState extends Equatable {
       allVendors: allVendors ?? this.allVendors,
       vendors: vendors ?? this.vendors,
       temporaryVendors: temporaryVendors ?? this.temporaryVendors,
+      selectedGasolineTypes: selectedGasolineTypes ?? this.selectedGasolineTypes,
+      selectedOtherFuelTypes: selectedOtherFuelTypes ?? this.selectedOtherFuelTypes,
       page: page ?? this.page,
+      secondPageType: secondPageType ?? this.secondPageType,
     );
   }
 
@@ -53,5 +65,8 @@ class FilterState extends Equatable {
         temporaryVendors,
         page,
         allVendors,
+        selectedGasolineTypes,
+        selectedOtherFuelTypes,
+        secondPageType,
       ];
 }

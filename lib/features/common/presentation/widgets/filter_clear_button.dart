@@ -21,7 +21,15 @@ class FilterClearButton extends StatelessWidget {
         final isVendorsChanged = previous.vendors != current.vendors;
         final isStatusesChanged = previous.statuses != current.statuses;
         final isIntegratedChanged = previous.integrated != current.integrated;
-        return isConnectorTypesChanged || isPowerTypesChanged || isVendorsChanged || isStatusesChanged || isIntegratedChanged;
+        final isGasolinesChanged = previous.selectedGasolineTypes != current.selectedGasolineTypes;
+        final isOtherFuelsTypesChanged = previous.selectedOtherFuelTypes != current.selectedOtherFuelTypes;
+        return isConnectorTypesChanged ||
+            isPowerTypesChanged ||
+            isVendorsChanged ||
+            isStatusesChanged ||
+            isIntegratedChanged ||
+            isGasolinesChanged ||
+            isOtherFuelsTypesChanged;
       },
       builder: (context, state) {
         final connectorTypes = state.connectorTypes;
@@ -29,7 +37,15 @@ class FilterClearButton extends StatelessWidget {
         final vendors = state.vendors;
         final statuses = state.statuses;
         final integrated = state.integrated;
-        final isActive = powers.isNotEmpty || connectorTypes.isNotEmpty || vendors.isNotEmpty || statuses.isNotEmpty || integrated;
+        final gasolines = state.selectedGasolineTypes;
+        final otherFuelTypes = state.selectedOtherFuelTypes;
+        final isActive = powers.isNotEmpty ||
+            connectorTypes.isNotEmpty ||
+            vendors.isNotEmpty ||
+            statuses.isNotEmpty ||
+            integrated ||
+            gasolines.isNotEmpty ||
+            otherFuelTypes.isNotEmpty;
         return IgnorePointer(
           ignoring: !isActive,
           child: WScaleAnimation(
@@ -40,7 +56,8 @@ class FilterClearButton extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
               child: Text(
                 LocaleKeys.clear.tr(),
-                style: context.textTheme.headlineSmall!.copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
+                style: context.textTheme.headlineSmall!
+                    .copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
               ),
             ),
           ),

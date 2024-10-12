@@ -163,7 +163,7 @@
   "kW": "kW",
   "minimum_balance_to_start": "Baki minimum untuk memulakan",
   "car_is_successfully_added": "Kereta berjaya ditambah",
-  "did_not_manage_to_do_your_request": "Permintaan anda tidak dapat diselesaikan.",
+  "did_not_manage_to_do_your_request": "Permintaan anda tidak dapat dieselesaikan.",
   "try_again": "Cuba lagi!",
   "pay": "Bayar",
   "you_owe": "Anda berhutang",
@@ -405,5 +405,14 @@
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 }

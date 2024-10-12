@@ -1,0 +1,13 @@
+enum PetrolTypes {
+  ai_100('AI-100', 'PETROL_100'),
+  ai_98('AI-98', 'PETROL_98'),
+  ai_95('AI-95', 'PETROL_95'),
+  ai_92('AI-92', 'PETROL_92'),
+  ai_91('AI-91', 'PETROL_91'),
+  ai_80('AI-80', 'PETROL_80');
+
+  const PetrolTypes(this.title, this.key);
+
+  final String title;
+  final String key;
+}

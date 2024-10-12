@@ -9,6 +9,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/aplly_filter_but
 import 'package:i_watt_app/features/common/presentation/widgets/filter_first_page.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_header.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_second_page.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/filter_third_page.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FilterSheet extends StatefulWidget {
@@ -42,6 +43,7 @@ class FilterSheet extends StatefulWidget {
 class _FilterSheetState extends State<FilterSheet> {
   late final ScrollController firstPageController;
   late final ScrollController secondPageController;
+  late final ScrollController thirdPageController;
   late final PageController pageController;
   late final ValueNotifier<bool> haShadow;
   late final FilterBloc filterBloc;
@@ -60,6 +62,7 @@ class _FilterSheetState extends State<FilterSheet> {
     pageController = PageController();
     firstPageController = ScrollController()..addListener(firstPageControllerListener);
     secondPageController = ScrollController()..addListener(secondPageControllerListener);
+    thirdPageController = ScrollController()..addListener(thirdPageControllerListener);
   }
 
   void firstPageControllerListener() {
@@ -74,6 +77,14 @@ class _FilterSheetState extends State<FilterSheet> {
     if (secondPageController.offset > 50 && !haShadow.value) {
       haShadow.value = true;
     } else if (secondPageController.offset < 50 && haShadow.value) {
+      haShadow.value = false;
+    }
+  }
+
+  void thirdPageControllerListener() {
+    if (thirdPageController.offset > 50 && !haShadow.value) {
+      haShadow.value = true;
+    } else if (thirdPageController.offset < 50 && haShadow.value) {
       haShadow.value = false;
     }
   }
@@ -99,7 +110,6 @@ class _FilterSheetState extends State<FilterSheet> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.decelerate,
             );
-            haShadow.value = false;
           },
           child: Container(
             decoration: BoxDecoration(
@@ -124,7 +134,14 @@ class _FilterSheetState extends State<FilterSheet> {
                     physics: const NeverScrollableScrollPhysics(),
                     children: [
                       FilterFirstPage(controller: firstPageController),
-                      FilterSecondPage(controller: secondPageController),
+                      BlocBuilder<FilterBloc, FilterState>(
+                        builder: (ctx, state) {
+                          if (state.secondPageType == 0) {
+                            return FilterSecondPage(controller: secondPageController);
+                          }
+                          return FilterThirdPage(controller: thirdPageController);
+                        },
+                      ),
                     ],
                   ),
                 ),

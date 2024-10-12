@@ -59,6 +59,7 @@ class ChargeLocationSingleBloc extends Bloc<ChargeLocationSingleEvent, ChargeLoc
           location: result.right,
           allConnectors: allConnectors,
         ));
+        initializeLocationStream();
       } else {
         emit(state.copyWith(
           getSingleStatus: FormzSubmissionStatus.failure,

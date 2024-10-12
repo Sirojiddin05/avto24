@@ -37,6 +37,9 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     on<ClearFilterEvent>(_clearFilter);
     on<ChangeVendorsList>(_changeVendorsList);
     on<SwitchIntegratedEvent>(_switchIntegrated);
+    on<SelectUnSelectGasolineTypeEvent>(_selectUnSelectGasolineType);
+    on<SelectUnSelectOtherFuelTypeEvent>(_selectUnSelectOtherFuelType);
+    on<SetSecondPageType>(_setSecondPageType);
   }
 
   void _selectStatuses(SelectStatusesEvent event, Emitter<FilterState> emit) {
@@ -59,6 +62,26 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       powerTypes.add(event.powerType);
     }
     emit(state.copyWith(powerTypes: powerTypes));
+  }
+
+  void _selectUnSelectGasolineType(SelectUnSelectGasolineTypeEvent event, Emitter<FilterState> emit) {
+    final gasolineTypes = [...state.selectedGasolineTypes];
+    if (gasolineTypes.contains(event.gasolineKey)) {
+      gasolineTypes.remove(event.gasolineKey);
+    } else {
+      gasolineTypes.add(event.gasolineKey);
+    }
+    emit(state.copyWith(selectedGasolineTypes: [...gasolineTypes]));
+  }
+
+  void _selectUnSelectOtherFuelType(SelectUnSelectOtherFuelTypeEvent event, Emitter<FilterState> emit) {
+    final otherFuelTypes = [...state.selectedOtherFuelTypes];
+    if (otherFuelTypes.contains(event.otherFuelKey)) {
+      otherFuelTypes.remove(event.otherFuelKey);
+    } else {
+      otherFuelTypes.add(event.otherFuelKey);
+    }
+    emit(state.copyWith(selectedOtherFuelTypes: [...otherFuelTypes]));
   }
 
   void _selectAllVendors(SelectAllVendorsEvent event, Emitter<FilterState> emit) {
@@ -112,6 +135,8 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       vendors: [],
       statuses: [],
       integrated: false,
+      selectedGasolineTypes: [],
+      selectedOtherFuelTypes: [],
     ));
   }
 
@@ -140,5 +165,10 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     if (customVendor.id == 0) {
       add(SelectAllVendorsEvent(event.vendors));
     }
+  }
+
+  void _setSecondPageType(SetSecondPageType event, Emitter<FilterState> emit) {
+    emit(state.copyWith(secondPageType: event.page));
+    add(const SetPageEvent(page: 1));
   }
 }

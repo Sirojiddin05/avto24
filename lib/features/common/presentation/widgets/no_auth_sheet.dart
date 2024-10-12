@@ -65,6 +65,7 @@ class NoAuthSheet extends StatelessWidget {
                       margin: EdgeInsets.fromLTRB(0, 12, 5.5, context.padding.bottom + 10),
                       text: LocaleKeys.cancel.tr(),
                       textColor: AppColors.cyprus,
+                      rippleColor: AppColors.cyprus.withAlpha(30),
                     ),
                   ),
                   Expanded(

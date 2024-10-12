@@ -1,31 +1,36 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
+import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/fuel_types_bloc/fuel_types_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class FuelSheet extends StatefulWidget {
-  final List<int> defaultSelectedFuels;
-  const FuelSheet({super.key, required this.defaultSelectedFuels});
+class FuelTypesSheet extends StatefulWidget {
+  final List<String> selectedGazolines;
+  final List<String> selectedOtherFuelTypes;
+  const FuelTypesSheet({super.key, required this.selectedOtherFuelTypes, required this.selectedGazolines});
 
   @override
-  State<FuelSheet> createState() => _FuelSheetState();
+  State<FuelTypesSheet> createState() => _FuelTypesSheetState();
 }
 
-class _FuelSheetState extends State<FuelSheet> {
-  late final List<int> selectedFuels;
+class _FuelTypesSheetState extends State<FuelTypesSheet> {
+  late List<String> selectedGazolines;
+  late List<String> selectedOtherFuels;
 
   @override
   void initState() {
     super.initState();
-    selectedFuels = [...widget.defaultSelectedFuels];
+    selectedGazolines = [...widget.selectedGazolines];
+    selectedOtherFuels = [...widget.selectedOtherFuelTypes];
   }
 
   @override
@@ -44,50 +49,76 @@ class _FuelSheetState extends State<FuelSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SheetHeaderWidget(
-                title: LocaleKeys.working_mode.tr(),
+                title: LocaleKeys.fuel.tr(),
               ),
-              BlocBuilder<FuelTypesBloc, FuelTypesState>(
-                builder: (context, state) {
-                  final fuelTypes = state.fuelTypes;
-                  return Flexible(
-                    child: Paginator(
-                      shrinkWrap: true,
-                      padding: EdgeInsets.only(bottom: context.padding.bottom + 12),
-                      paginatorStatus: state.getFuelTypesStatus,
-                      physics: const BouncingScrollPhysics(),
-                      itemCount: fuelTypes.length,
-                      itemBuilder: (context, index) {
-                        final fuel = fuelTypes[index];
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Column(children: [
+                    ...List.generate(PetrolTypes.values.length, (index) {
+                      final gasoline = PetrolTypes.values[index];
+                      final isSelected = selectedGazolines.contains(gasoline.key);
+                      return WSwitchTile(
+                        title: gasoline.title,
+                        isSelectedDefault: isSelected,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                        includeIcon: true,
+                        icon: AnimatedCrossFade(
+                          crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                          firstChild: SvgPicture.asset(AppIcons.selectedGasoline, width: 40, height: 40),
+                          secondChild: SvgPicture.asset(AppIcons.unSelectedGasoline, width: 40, height: 40),
+                          duration: const Duration(milliseconds: 300),
+                        ),
+                        onSwitch: (val) {
+                          if (val) {
+                            selectedGazolines = [...selectedGazolines, gasoline.key];
+                          } else {
+                            selectedGazolines.remove(gasoline.key);
+                            selectedGazolines = [...selectedGazolines];
+                          }
+                          setState(() {});
+                        },
+                      );
+                    }),
+                    ...List.generate(
+                      OtherFuelTypes.values.length,
+                      (index) {
+                        final fuelType = OtherFuelTypes.values[index];
+                        final isSelected = selectedOtherFuels.contains(fuelType.key);
                         return WSwitchTile(
-                          title: fuel.name,
-                          isSelectedDefault: selectedFuels.contains(fuel.id),
-                          icon: SvgPicture.network(fuel.icon, width: 40, height: 40),
+                          title: fuelType.title.tr(),
+                          isSelectedDefault: isSelected,
+                          hasDivider: index != OtherFuelTypes.values.length - 1,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                          includeIcon: true,
+                          icon: AnimatedCrossFade(
+                            crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                            firstChild: SvgPicture.asset(fuelType.selectedIcon, width: 40, height: 40),
+                            secondChild: SvgPicture.asset(fuelType.unselectedIcon, width: 40, height: 40),
+                            duration: const Duration(milliseconds: 300),
+                          ),
                           onSwitch: (val) {
                             if (val) {
-                              selectedFuels = [...selectedFuels, fuel.id];
+                              selectedOtherFuels = [...selectedOtherFuels, fuelType.key];
                             } else {
-                              selectedFuels.remove(fuel.id);
-                              selectedFuels = [...selectedFuels];
+                              selectedOtherFuels.remove(fuelType.key);
+                              selectedOtherFuels = [...selectedOtherFuels];
                             }
+                            setState(() {});
                           },
+                          switchColor: fuelType.selectedColor,
                         );
                       },
-                      separatorBuilder: (context, index) {
-                        if (index == fuelTypes.length - 1) return const SizedBox();
-                        return Divider(
-                          indent: 52,
-                          color: context.theme.dividerColor,
-                          height: 1,
-                          thickness: 1,
-                        );
-                      },
-                      fetchMoreFunction: () {
-                        context.read<FuelTypesBloc>().add(const GetMoreFuelTypesEvent());
-                      },
-                      hasMoreToFetch: state.hasMoreToFetch,
                     ),
-                  );
+                  ]),
+                ),
+              ),
+              WButton(
+                onTap: () {
+                  Navigator.pop(context);
                 },
+                text: LocaleKeys.save.tr(),
+                margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
               ),
             ],
           ),
