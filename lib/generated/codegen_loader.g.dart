@@ -433,7 +433,8 @@ class CodegenLoader extends AssetLoader{
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif"
+  "middle_name": "Sharif",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -854,7 +855,8 @@ static const Map<String,dynamic> en = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif"
+  "middle_name": "Sharif",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1275,7 +1277,8 @@ static const Map<String,dynamic> ka = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif"
+  "middle_name": "Sharif",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1696,7 +1699,8 @@ static const Map<String,dynamic> ro = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif"
+  "middle_name": "Sharif",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2117,7 +2121,8 @@ static const Map<String,dynamic> uz = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif"
+  "middle_name": "Sharif",
+  "about_station": "Shoxobcha haqida"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

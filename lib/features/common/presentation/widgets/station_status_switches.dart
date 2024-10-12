@@ -37,43 +37,46 @@ class _StationStatusSwitchesState extends State<StationStatusSwitches> {
   Widget build(BuildContext context) {
     return BlocBuilder<LocationStatusesBloc, LocationStatuesState>(
       builder: (context, state) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
-              child: FilterCategoryTitle(title: LocaleKeys.location_status.tr()),
-            ),
-            ...List.generate(
-              state.filterKeys.length,
-              (index) {
-                final filterKey = state.filterKeys[index];
-                return ValueListenableBuilder<List<String>>(
-                  valueListenable: filterKeys,
-                  builder: (context, v, child) {
-                    return WSwitchTile(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                      includeIcon: true,
-                      icon: SvgPicture.network(filterKey.icon, width: 40, height: 40),
-                      hasDivider: index != state.filterKeys.length - 1,
-                      title: filterKey.title,
-                      isSelectedDefault: filterKeys.value.contains(filterKey.key),
-                      onSwitch: (val) {
-                        if (val) {
-                          filterKeys.value = [...filterKeys.value, filterKey.key];
-                        } else {
-                          filterKeys.value.remove(filterKey.key);
-                          filterKeys.value = [...filterKeys.value];
-                        }
-                        widget.onChanged(filterKeys.value);
-                      },
-                    );
-                  },
-                );
-              },
-            ),
-          ],
-        );
+        if (state.filterKeys.isNotEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 0, 0),
+                child: FilterCategoryTitle(title: LocaleKeys.location_status.tr()),
+              ),
+              ...List.generate(
+                state.filterKeys.length,
+                (index) {
+                  final filterKey = state.filterKeys[index];
+                  return ValueListenableBuilder<List<String>>(
+                    valueListenable: filterKeys,
+                    builder: (context, v, child) {
+                      return WSwitchTile(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        includeIcon: true,
+                        icon: SvgPicture.network(filterKey.icon, width: 40, height: 40),
+                        hasDivider: index != state.filterKeys.length - 1,
+                        title: filterKey.title,
+                        isSelectedDefault: filterKeys.value.contains(filterKey.key),
+                        onSwitch: (val) {
+                          if (val) {
+                            filterKeys.value = [...filterKeys.value, filterKey.key];
+                          } else {
+                            filterKeys.value.remove(filterKey.key);
+                            filterKeys.value = [...filterKeys.value];
+                          }
+                          widget.onChanged(filterKeys.value);
+                        },
+                      );
+                    },
+                  );
+                },
+              ),
+            ],
+          );
+        }
+        return const SizedBox();
       },
     );
   }

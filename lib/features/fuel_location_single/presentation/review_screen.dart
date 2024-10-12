@@ -26,9 +26,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
   void initState() {
     super.initState();
     _scrollController = ScrollController();
-    _reviewBloc = ReviewBloc()
-      ..add(GetReviewListEvent(
-          companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
+    _reviewBloc = ReviewBloc()..add(GetReviewListEvent(companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
     // addFunctionToRefreshObserver(context, getReviewList);
   }
 
@@ -40,8 +38,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   /// --- Methods ---
 
-  void getReviewList() => _reviewBloc.add(const GetReviewListEvent(
-      companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
+  void getReviewList() => _reviewBloc.add(const GetReviewListEvent(companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
 
   /// --- Widgets ---
   Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(

@@ -398,5 +398,6 @@ abstract class  LocaleKeys {
   static const first_name = 'first_name';
   static const last_name = 'last_name';
   static const middle_name = 'middle_name';
+  static const about_station = 'about_station';
 
 }
