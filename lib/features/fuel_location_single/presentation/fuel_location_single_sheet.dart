@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_controller.dart' as slider_controller;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
@@ -28,7 +29,6 @@ import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_r
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
-import 'package:linked_scroll_controller/linked_scroll_controller.dart';
 
 Future<void> showFuelLocationSingle(BuildContext context, ChargeLocationEntity location) async {
   await showModalBottomSheet(
@@ -93,18 +93,12 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
   late final slider_controller.CarouselController carouselController;
-  late LinkedScrollControllerGroup linkedScrollControllerGroup;
-  late ScrollController child;
-  late ScrollController parent;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
   @override
   void initState() {
     super.initState();
-    linkedScrollControllerGroup = LinkedScrollControllerGroup();
-    parent = linkedScrollControllerGroup.addAndGet();
-    child = linkedScrollControllerGroup.addAndGet();
     tabController = TabController(length: 2, vsync: this);
     isStationsSheet = ValueNotifier(0);
     animationController = AnimationController(
@@ -290,7 +284,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                               children: [
                                                 AboutStationView(
                                                   onToggled: onToggled,
-                                                  scrollController: child,
+                                                  scrollControllerChanged: scrollControllerChanged,
                                                 ),
                                                 ReviewScreen(),
                                               ],
@@ -330,6 +324,46 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
         ),
       ),
     );
+  }
+
+  void scrollControllerChanged(ScrollController controller) {
+    bool downDirection = controller.position.userScrollDirection == ScrollDirection.forward;
+
+    if (downDirection) {
+      if (draggableScrollableController.size <= 1 && draggableScrollableController.size >= .83) {
+        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      } else if (draggableScrollableController.size <= .83) {
+        draggableScrollableController.animateTo(.5, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      }
+    } else {
+      if (draggableScrollableController.size <= 1 && draggableScrollableController.size >= .83) {
+        draggableScrollableController.animateTo(1, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      } else if (draggableScrollableController.size < .83) {
+        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      }
+    }
+
+    // if (scrollController.offset > 300) {
+    //   wScroll();
+    //   if (controller.offset <= 0) {
+    //     scrollController.animateTo(controller.offset,
+    //         duration: const Duration(milliseconds: 100), curve: Curves.linear);
+    //     // wScroll();
+    //   }
+    // } else {
+    // if (draggableScrollableController.size < .83 &&
+    //     controller.offset < draggableScrollableController.sizeToPixels(.83)) {
+    //   draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+    //   // } else
+    //   // controller.jumpTo(0);
+    // } else if (draggableScrollableController.size > .83 &&
+    //     controller.offset > draggableScrollableController.sizeToPixels(.83)) {
+    //   draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+    // } else if (draggableScrollableController.size == .83 &&
+    //     controller.offset > draggableScrollableController.sizeToPixels(1)) {
+    //   draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+    // }
+    // }
   }
 
   @override

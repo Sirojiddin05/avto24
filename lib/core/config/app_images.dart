@@ -45,7 +45,7 @@ class AppImages {
   static const userNoPhoto = "assets/images/user.png";
   static const anonymousUser = "assets/images/anonym_user.png";
   static const networkError2 = 'assets/images/network_error.png';
-  static const auto24Logo = 'assets/images/ic_splash_logo.svg';
+  static const auto24Logo = 'assets/images/splash_logo.svg';
   static const splashBackground = 'assets/images/splash_background.png';
   static const splashItem1 = 'assets/images/splash_item1.svg';
   static const splashItem2 = 'assets/images/splash_item2.svg';

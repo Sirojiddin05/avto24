@@ -120,7 +120,7 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
-    print('Caught error: $error, stack: $stack');
+    // print('Caught error: $error, stack: $stack');
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
