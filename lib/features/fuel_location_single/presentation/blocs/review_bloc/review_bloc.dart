@@ -7,16 +7,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/answer_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/icon_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/product_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/rating_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_user_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/upload_file_usecase.dart';
@@ -237,22 +235,18 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   }
 
   _getMoreReviewList(GetMoreReviewListEvent event, emit) async {
-    emit(state.copyWith(
-        reviewFetchMoreListStatus: FormzSubmissionStatus.inProgress));
-    final result = await getReviewListUseCase
-        .call(ReviewParams(next: state.reviewsNext, user: event.userId));
+    emit(state.copyWith(reviewFetchMoreListStatus: FormzSubmissionStatus.inProgress));
+    final result = await getReviewListUseCase.call(ReviewParams(next: state.reviewsNext, user: event.userId));
     if (result.isRight) {
       emit(state.copyWith(
           reviewFetchMoreListStatus: FormzSubmissionStatus.success,
-          reviewsList: result.right.previous == null
-              ? result.right.results
-              : [...state.reviewsList, ...result.right.results],
+          reviewsList:
+              result.right.previous == null ? result.right.results : [...state.reviewsList, ...result.right.results],
           reviewsFetchMore: result.right.next != null,
           reviewCount: result.right.count,
           reviewsNext: result.right.next));
     } else {
-      emit(state.copyWith(
-          reviewFetchMoreListStatus: FormzSubmissionStatus.failure));
+      emit(state.copyWith(reviewFetchMoreListStatus: FormzSubmissionStatus.failure));
     }
   }
 

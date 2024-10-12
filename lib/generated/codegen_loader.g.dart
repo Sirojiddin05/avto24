@@ -420,7 +420,16 @@ class CodegenLoader extends AssetLoader{
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> kk = {
   "other": {
@@ -828,7 +837,16 @@ static const Map<String,dynamic> kk = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ms = {
   "other": {
@@ -995,7 +1013,7 @@ static const Map<String,dynamic> ms = {
   "kW": "kW",
   "minimum_balance_to_start": "Baki minimum untuk memulakan",
   "car_is_successfully_added": "Kereta berjaya ditambah",
-  "did_not_manage_to_do_your_request": "Permintaan anda tidak dapat diselesaikan.",
+  "did_not_manage_to_do_your_request": "Permintaan anda tidak dapat dieselesaikan.",
   "try_again": "Cuba lagi!",
   "pay": "Bayar",
   "you_owe": "Anda berhutang",
@@ -1236,7 +1254,16 @@ static const Map<String,dynamic> ms = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ru = {
   "other": {
@@ -1644,7 +1671,16 @@ static const Map<String,dynamic> ru = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> uk = {
   "other": {
@@ -2052,7 +2088,16 @@ static const Map<String,dynamic> uk = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ky = {
   "other": {
@@ -2460,7 +2505,16 @@ static const Map<String,dynamic> ky = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ta = {
   "other": {
@@ -2868,7 +2922,16 @@ static const Map<String,dynamic> ta = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -3276,7 +3339,16 @@ static const Map<String,dynamic> en = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -3684,7 +3756,16 @@ static const Map<String,dynamic> ka = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> am = {
   "other": {
@@ -4092,7 +4173,16 @@ static const Map<String,dynamic> am = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -4500,7 +4590,16 @@ static const Map<String,dynamic> ro = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -4893,8 +4992,8 @@ static const Map<String,dynamic> uz = {
   "nearest": "Eng yaqin",
   "map_style": "Стиль карты",
   "fuel": "Yoqilg‘i",
-  "or_sign_in_with": "Yoki quidagilar orqali kiring",
   "working_mode": "Ishlash rejimi",
+  "or_sign_in_with": "Yoki quidagilar orqali kiring",
   "send_back": "Qayta yuborish",
   "no_connection": "Ulanish mavjud emas",
   "information_about_characters": "Belgilar haqida ma'lumotlar",
@@ -4909,7 +5008,16 @@ static const Map<String,dynamic> uz = {
   "station_simple": "Odatiy",
   "station_not_working": "Ishlamayapti",
   "stations_statuses": "Shoxobcha holatlari",
-  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?"
+  "you_sure_the_fuel_does_not_exist": "Ushbu({}) turdagi yoqilg'i bu shoxobchada yo'qligini tasdiqlaysizmi?",
+  "gas_metan": "Gaz (metan)",
+  "gas_propan": "Gaz (propan)",
+  "gasoline": "Benzin",
+  "diesel": "Dizel",
+  "diesel_winter": "Dizel-Qishki",
+  "fuel_types": "Yoqilg‘i turlari",
+  "electric_stations": "Elektr shoxobchalari",
+  "electric_station_types": "Elektr shoxobcha turlari",
+  "gasoline_types": "Benzin turlari"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"zh": zh, "kk": kk, "ms": ms, "ru": ru, "uk": uk, "ky": ky, "ta": ta, "en": en, "ka": ka, "am": am, "ro": ro, "uz": uz};
 }

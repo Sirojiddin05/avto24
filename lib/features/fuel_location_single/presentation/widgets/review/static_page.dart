@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/core/util/enums/static_pages_enum.dart';
 import 'package:i_watt_app/core/util/url_launch.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/static_page/static_page_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/remove_overscroll_indicator.dart';
@@ -13,8 +13,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 class StaticPage extends StatefulWidget {
   final String title;
   final StaticPagesEnum page;
-  const StaticPage({required this.title, required this.page, Key? key})
-      : super(key: key);
+  const StaticPage({required this.title, required this.page, super.key});
 
   @override
   State<StaticPage> createState() => _StaticPageState();
@@ -26,8 +25,7 @@ class _StaticPageState extends State<StaticPage> {
   @override
   void initState() {
     super.initState();
-    bloc = StaticPageBloc()
-      ..add(GetSingleStaticPageEvent(type: widget.page.type));
+    bloc = StaticPageBloc()..add(GetSingleStaticPageEvent(type: widget.page.type));
   }
 
   @override
@@ -39,8 +37,7 @@ class _StaticPageState extends State<StaticPage> {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion(
-      value: const SystemUiOverlayStyle(
-          systemNavigationBarColor: Color(0xffEEF0F2)),
+      value: const SystemUiOverlayStyle(systemNavigationBarColor: Color(0xffEEF0F2)),
       child: BlocProvider.value(
         value: bloc,
         child: Scaffold(
@@ -64,8 +61,7 @@ class _StaticPageState extends State<StaticPage> {
                   child: BlocBuilder<StaticPageBloc, StaticPageState>(
                     builder: (context, state) {
                       if (state.status.isInProgress) {
-                        return const Center(
-                            child: CircularProgressIndicator.adaptive());
+                        return const Center(child: CircularProgressIndicator.adaptive());
                       } else if (state.status.isSuccess) {
                         return Padding(
                           padding: const EdgeInsets.all(12),
@@ -76,9 +72,7 @@ class _StaticPageState extends State<StaticPage> {
                               child: SingleChildScrollView(
                                   physics: const ClampingScrollPhysics(),
                                   child: SelectionArea(
-                                    child: HtmlWidget(
-                                        state.staticPageDetailEntity.content,
-                                        onTapUrl: (url) {
+                                    child: HtmlWidget(state.staticPageDetailEntity.content, onTapUrl: (url) {
                                       UrlLauncher.getUrl(url);
                                       return true;
                                     }),

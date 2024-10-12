@@ -1,15 +1,10 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/core/util/enums/static_pages_enum.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/static_page.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:top_snackbar_flutter/top_snack_bar.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 extension StringToDouble on String {
   double toDouble() => double.tryParse(this) ?? 0;
@@ -34,8 +29,8 @@ extension StringToDouble on String {
     ];
     final monthName = russianMonthNames[dateTime.month - 1];
     final formattedDateTime = outputFormat.format(dateTime);
-    final russianFormattedDateTime = formattedDateTime.replaceAll(
-        outputFormat.dateSymbols.MONTHS[dateTime.month - 1], monthName);
+    final russianFormattedDateTime =
+        formattedDateTime.replaceAll(outputFormat.dateSymbols.MONTHS[dateTime.month - 1], monthName);
 
     return russianFormattedDateTime;
   }
@@ -157,12 +152,10 @@ extension LatinToCyrillic on String {
     };
     var converted = this;
     for (var i = 0; i < priors.length; i++) {
-      converted = converted.replaceAll(
-          RegExp(priors.keys.elementAt(i)), priors.values.elementAt(i));
+      converted = converted.replaceAll(RegExp(priors.keys.elementAt(i)), priors.values.elementAt(i));
     }
     for (var i = 0; i < secondaries.length; i++) {
-      converted = converted.replaceAll(RegExp(secondaries.keys.elementAt(i)),
-          secondaries.values.elementAt(i));
+      converted = converted.replaceAll(RegExp(secondaries.keys.elementAt(i)), secondaries.values.elementAt(i));
     }
     return converted;
   }
@@ -179,8 +172,7 @@ extension BuildContextExtensions on BuildContext {
 
   // Size get sizeOf => MediaQuery.sizeOf(this);
 
-  Future<void> openStaticPage(
-      {required String title, required StaticPagesEnum page}) async {
+  Future<void> openStaticPage({required String title, required StaticPagesEnum page}) async {
     await showCupertinoModalBottomSheet(
       context: this,
       enableDrag: true,

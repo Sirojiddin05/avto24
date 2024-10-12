@@ -14,8 +14,8 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/activity_indicator.dart';
-import 'package:i_watt_app/core/util/enums.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
+import 'package:i_watt_app/core/util/enums/static_pages_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/extensions/extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
@@ -57,12 +57,10 @@ class AddReviewToCompanyProductPage extends StatefulWidget {
   final Function(ReviewEntity review) whenAdded;
 
   @override
-  State<AddReviewToCompanyProductPage> createState() =>
-      _AddReviewToCompanyProductPageState();
+  State<AddReviewToCompanyProductPage> createState() => _AddReviewToCompanyProductPageState();
 }
 
-class _AddReviewToCompanyProductPageState
-    extends State<AddReviewToCompanyProductPage>
+class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProductPage>
     with SingleTickerProviderStateMixin {
   final TextEditingController controller = TextEditingController();
   bool isAnonymous = false;
@@ -111,8 +109,7 @@ class _AddReviewToCompanyProductPageState
                     ),
                 onPressed: () {
                   reviewBloc.add(GetMedia(
-                      mediaSource: ImageSource.camera,
-                      videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
+                      mediaSource: ImageSource.camera, videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
                       // widget.localeBloc.state.localeEntity.videoExceedAlert,
                       ));
                   Navigator.of(context).pop();
@@ -124,8 +121,7 @@ class _AddReviewToCompanyProductPageState
                     ),
                 onPressed: () {
                   reviewBloc.add(GetMedia(
-                      mediaSource: ImageSource.gallery,
-                      videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
+                      mediaSource: ImageSource.gallery, videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
                       // widget.localeBloc.state.localeEntity.videoExceedAlert,
                       ));
                   Navigator.of(context).pop();
@@ -150,8 +146,7 @@ class _AddReviewToCompanyProductPageState
       context: context,
       backgroundColor: AppColors.lavender,
       useRootNavigator: true,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (BuildContext _) {
         return DefaultBottomSheet(
             height: 140,
@@ -170,23 +165,18 @@ class _AddReviewToCompanyProductPageState
                           onPressed: () {
                             reviewBloc.add(GetMedia(
                                 mediaSource: ImageSource.camera,
-                                videoExceedAlert:
-                                    "Размер видео должен быть меньше 30 МБ"
+                                videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
                                 // widget.localeBloc.state
                                 //     .localeEntity.videoExceedAlert
                                 ));
                             Navigator.of(_).pop();
                           },
                           child: Row(children: [
-                            SvgPicture.asset(AppIcons.camera,
-                                width: 24, height: 24),
+                            SvgPicture.asset(AppIcons.camera, width: 24, height: 24),
                             const SizedBox(width: 12),
                             Text("Open camera",
                                 // widget.localeBloc.state.localeEntity.openCamera,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleSmall!
-                                    .copyWith(fontSize: 15))
+                                style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15))
                           ])),
                       const ProfileItemsDivider(indent: 50, height: 10),
                       TextButton(
@@ -195,23 +185,18 @@ class _AddReviewToCompanyProductPageState
 
                             reviewBloc.add(GetMedia(
                                 mediaSource: ImageSource.gallery,
-                                videoExceedAlert:
-                                    "Размер видео должен быть меньше 30 МБ"
+                                videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
                                 //  widget.localeBloc.state
                                 //     .localeEntity.videoExceedAlert,
                                 ));
                             Navigator.of(_).pop();
                           },
                           child: Row(children: [
-                            SvgPicture.asset(AppIcons.gallery,
-                                width: 24, height: 24),
+                            SvgPicture.asset(AppIcons.gallery, width: 24, height: 24),
                             const SizedBox(width: 12),
                             Text("Gallery",
                                 // widget.localeBloc.state.localeEntity.gallery,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .titleSmall!
-                                    .copyWith(fontSize: 15))
+                                style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15))
                           ]))
                     ])));
       });
@@ -244,8 +229,7 @@ class _AddReviewToCompanyProductPageState
       if (controller.text.length > 85) {
         percent = 100.0;
       } else {
-        percent =
-            (controller.text.length / 85) * 100 + (ratingChanger.value / 5) * 0;
+        percent = (controller.text.length / 85) * 100 + (ratingChanger.value / 5) * 0;
       }
     });
   }
@@ -257,16 +241,14 @@ class _AddReviewToCompanyProductPageState
         height: 20,
         child: CircularProgressIndicator(
           value: percent / 100,
-          valueColor:
-              const AlwaysStoppedAnimation<Color>(AppColors.dodgerBlue1),
+          valueColor: const AlwaysStoppedAnimation<Color>(AppColors.dodgerBlue1),
           backgroundColor: AppColors.dodgerBlue1.withOpacity(.1),
           strokeWidth: 3,
         ),
       );
 
-  Widget getMediaStatusLoader(bool isLoading) => isLoading
-      ? const ActivityIndicator(color: AppColors.transparent)
-      : const SizedBox();
+  Widget getMediaStatusLoader(bool isLoading) =>
+      isLoading ? const ActivityIndicator(color: AppColors.transparent) : const SizedBox();
 
   @override
   Widget build(BuildContext context) {
@@ -282,16 +264,14 @@ class _AddReviewToCompanyProductPageState
                   hasUnderline: true,
                   title: "Sharh qoldirish",
                   // widget.localeBloc.state.localeEntity.leaveReview,
-                  titleStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0,
-                      fontFamily: 'Roboto'),
+                  titleStyle: Theme.of(context)
+                      .textTheme
+                      .titleLarge!
+                      .copyWith(fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: 0, fontFamily: 'Roboto'),
                   hasBackButton: false,
                   childWithButton: WScaleAnimation(
                     onTap: () {
-                      if (controller.text.isNotEmpty ||
-                          state.mediaEntities.isNotEmpty) {
+                      if (controller.text.isNotEmpty || state.mediaEntities.isNotEmpty) {
                         showCupertinoDialog(
                           context: context,
                           builder: (c) {
@@ -308,8 +288,7 @@ class _AddReviewToCompanyProductPageState
                       }
                     },
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       child: Text(
                         "Cancel",
                         // widget.localeBloc.state.localeEntity.cancel,
@@ -330,8 +309,7 @@ class _AddReviewToCompanyProductPageState
                         page: StaticPagesEnum.sharhEvaluateRules,
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                         child: SvgPicture.asset(
                           AppIcons.infoCircle,
                           height: 20,
@@ -353,201 +331,142 @@ class _AddReviewToCompanyProductPageState
                             child: SingleChildScrollView(
                                 child: Padding(
                                     padding: const EdgeInsets.all(0),
-                                    child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.all(16),
-                                            child: Row(
-                                              children: [
-                                                Container(
-                                                  height: 40,
-                                                  width: 40,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            4),
-                                                    border: Border.all(
-                                                        width: 1,
-                                                        color: AppColors.white
-                                                            .withOpacity(.3)),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            4),
-                                                    child: CachedNetworkImage(
-                                                      imageUrl:
-                                                          // widget.isCompany
-                                                          //     ?
-                                                          "https://cdn.commeta.uz/media/uploaded/2023/10/05/Screenshot_62_1.png",
-                                                      // widget.companyDetail
-                                                      //     .brandLogo.original,
-                                                      // : widget.product.image
-                                                      //     .original,
-                                                      fit: BoxFit.cover,
-                                                      errorWidget: (context,
-                                                          url, error) {
-                                                        return Image.asset(
-                                                            AppImages
-                                                                .defCompLogo);
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 12),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      // if (!widget.isCompany)
-                                                      //   Text(
-                                                      //     widget.product.name,
-                                                      //     style: Theme.of(context)
-                                                      //         .textTheme
-                                                      //         .labelLarge!
-                                                      //         .copyWith(
-                                                      //           fontWeight:
-                                                      //               FontWeight
-                                                      //                   .w600,
-                                                      //           letterSpacing: 0,
-                                                      //         ),
-                                                      //     maxLines: 1,
-                                                      //     overflow: TextOverflow
-                                                      //         .ellipsis,
-                                                      //   ),
-                                                      if (widget.isCompany)
-                                                        Row(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Flexible(
-                                                              child: Text(
-                                                                "Besh qozon",
-                                                                // widget
-                                                                //     .companyDetail
-                                                                //     .name,
-                                                                maxLines: 1,
-                                                                overflow:
-                                                                    TextOverflow
-                                                                        .ellipsis,
-                                                                style: Theme.of(
-                                                                        context)
-                                                                    .textTheme
-                                                                    .titleMedium!
-                                                                    .copyWith(
-                                                                        fontSize:
-                                                                            16,
-                                                                        fontWeight:
-                                                                            FontWeight
-                                                                                .w600,
-                                                                        letterSpacing:
-                                                                            0,
-                                                                        fontFamily:
-                                                                            'Roboto'),
-                                                              ),
-                                                            ),
-                                                            const SizedBox(
-                                                                width: 4),
-                                                            if (widget
-                                                                .isVerified!)
-                                                              MyFunctions
-                                                                  .getProTickIcon(
-                                                                widget.type ??
-                                                                    -1,
-                                                              ),
-                                                            const SizedBox(
-                                                                width: 16),
-                                                          ],
-                                                        ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                          const SizedBox(height: 4),
-                                          Padding(
-                                            padding: EdgeInsets.only(left: 16),
-                                            child: CustomShakeWidget(
-                                              key: shakeStateRating,
-                                              duration: const Duration(
-                                                  milliseconds: 300),
-                                              shakeCount: 2,
-                                              shakeOffset: 5,
-                                              child: CustomStarRating(
-                                                normalStar: SvgPicture.asset(
-                                                    AppIcons.empty),
-                                                selectedStar:
-                                                    ValueListenableBuilder<int>(
-                                                  valueListenable:
-                                                      ratingChanger,
-                                                  builder:
-                                                      (BuildContext context,
-                                                          int value,
-                                                          Widget? child) {
-                                                    return SvgPicture.asset(
-                                                        value.fullRating());
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              height: 40,
+                                              width: 40,
+                                              decoration: BoxDecoration(
+                                                borderRadius: BorderRadius.circular(4),
+                                                border: Border.all(width: 1, color: AppColors.white.withOpacity(.3)),
+                                              ),
+                                              child: ClipRRect(
+                                                borderRadius: BorderRadius.circular(4),
+                                                child: CachedNetworkImage(
+                                                  imageUrl:
+                                                      // widget.isCompany
+                                                      //     ?
+                                                      "https://cdn.commeta.uz/media/uploaded/2023/10/05/Screenshot_62_1.png",
+                                                  // widget.companyDetail
+                                                  //     .brandLogo.original,
+                                                  // : widget.product.image
+                                                  //     .original,
+                                                  fit: BoxFit.cover,
+                                                  errorWidget: (context, url, error) {
+                                                    return Image.asset(AppImages.defCompLogo);
                                                   },
                                                 ),
-                                                starsChanged:
-                                                    (realStars, selectedStars) {
-                                                  ratingChanger.value =
-                                                      realStars.floor();
-                                                },
-                                                step: 1,
-                                                defaultStars: ratingChanger
-                                                    .value
-                                                    .toDouble(),
-                                                starMargin: 4,
                                               ),
                                             ),
+                                            const SizedBox(width: 12),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  // if (!widget.isCompany)
+                                                  //   Text(
+                                                  //     widget.product.name,
+                                                  //     style: Theme.of(context)
+                                                  //         .textTheme
+                                                  //         .labelLarge!
+                                                  //         .copyWith(
+                                                  //           fontWeight:
+                                                  //               FontWeight
+                                                  //                   .w600,
+                                                  //           letterSpacing: 0,
+                                                  //         ),
+                                                  //     maxLines: 1,
+                                                  //     overflow: TextOverflow
+                                                  //         .ellipsis,
+                                                  //   ),
+                                                  if (widget.isCompany)
+                                                    Row(
+                                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                                      children: [
+                                                        Flexible(
+                                                          child: Text(
+                                                            "Besh qozon",
+                                                            // widget
+                                                            //     .companyDetail
+                                                            //     .name,
+                                                            maxLines: 1,
+                                                            overflow: TextOverflow.ellipsis,
+                                                            style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                                fontSize: 16,
+                                                                fontWeight: FontWeight.w600,
+                                                                letterSpacing: 0,
+                                                                fontFamily: 'Roboto'),
+                                                          ),
+                                                        ),
+                                                        const SizedBox(width: 4),
+                                                        if (widget.isVerified!)
+                                                          MyFunctions.getProTickIcon(
+                                                            widget.type ?? -1,
+                                                          ),
+                                                        const SizedBox(width: 16),
+                                                      ],
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Padding(
+                                        padding: EdgeInsets.only(left: 16),
+                                        child: CustomShakeWidget(
+                                          key: shakeStateRating,
+                                          duration: const Duration(milliseconds: 300),
+                                          shakeCount: 2,
+                                          shakeOffset: 5,
+                                          child: CustomStarRating(
+                                            normalStar: SvgPicture.asset(AppIcons.empty),
+                                            selectedStar: ValueListenableBuilder<int>(
+                                              valueListenable: ratingChanger,
+                                              builder: (BuildContext context, int value, Widget? child) {
+                                                return SvgPicture.asset(value.fullRating());
+                                              },
+                                            ),
+                                            starsChanged: (realStars, selectedStars) {
+                                              ratingChanger.value = realStars.floor();
+                                            },
+                                            step: 1,
+                                            defaultStars: ratingChanger.value.toDouble(),
+                                            starMargin: 4,
                                           ),
-                                          const SizedBox(height: 12),
-                                          CustomShakeWidget(
-                                              key: shakeStateComment,
-                                              duration: const Duration(
-                                                  milliseconds: 300),
-                                              shakeCount: 2,
-                                              shakeOffset: 5,
-                                              child: CustomTextField(
-                                                  textCapitalization:
-                                                      TextCapitalization
-                                                          .sentences,
-                                                  autoFocus: true,
-                                                  controller: controller,
-                                                  focusNode: focusNode,
-                                                  hasError: hasError,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .bodyLarge!
-                                                      .copyWith(
-                                                          fontFamily: "Roboto",
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w400,
-                                                          color: hasError
-                                                              ? Colors.red
-                                                              : null),
-                                                  cursorColor:
-                                                      AppColors.dodgerBlue1,
-                                                  inputDecoration:
-                                                      const InputDecoration(
-                                                          enabledBorder:
-                                                              InputBorder.none,
-                                                          focusedBorder:
-                                                              InputBorder.none,
-                                                          border:
-                                                              InputBorder.none),
-                                                  onChanged: (v) {
-                                                    hasError = false;
-                                                    setState(() {});
-                                                  }))
-                                        ]))))),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 12),
+                                      CustomShakeWidget(
+                                          key: shakeStateComment,
+                                          duration: const Duration(milliseconds: 300),
+                                          shakeCount: 2,
+                                          shakeOffset: 5,
+                                          child: CustomTextField(
+                                              textCapitalization: TextCapitalization.sentences,
+                                              autoFocus: true,
+                                              controller: controller,
+                                              focusNode: focusNode,
+                                              hasError: hasError,
+                                              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                                  fontFamily: "Roboto",
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: hasError ? Colors.red : null),
+                                              cursorColor: AppColors.dodgerBlue1,
+                                              inputDecoration: const InputDecoration(
+                                                  enabledBorder: InputBorder.none,
+                                                  focusedBorder: InputBorder.none,
+                                                  border: InputBorder.none),
+                                              onChanged: (v) {
+                                                hasError = false;
+                                                setState(() {});
+                                              }))
+                                    ]))))),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -556,54 +475,40 @@ class _AddReviewToCompanyProductPageState
                             height: state.mediaEntities.isNotEmpty ? 104 : 0,
                             child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 10),
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
                                 child: Row(children: [
                                   ...List.generate(
                                       state.mediaEntities.length,
                                       (index) => MediaItem(
-                                          item: state.mediaEntities[index],
-                                          index: index,
-                                          reviewBloc: reviewBloc)),
+                                          item: state.mediaEntities[index], index: index, reviewBloc: reviewBloc)),
                                   const SizedBox(width: 20),
-                                  getMediaStatusLoader(
-                                      state.getMediaState.isInProgress)
+                                  getMediaStatusLoader(state.getMediaState.isInProgress)
                                 ]))),
                         Container(
-                          margin:
-                              EdgeInsets.only(bottom: context.padding.bottom),
+                          margin: EdgeInsets.only(bottom: context.padding.bottom),
                           height: 48,
                           decoration: BoxDecoration(
                             color: AppColors.scaffoldBackground,
                             border: Border(
-                              top: BorderSide(
-                                  width: 1, color: AppColors.disableButton),
+                              top: BorderSide(width: 1, color: AppColors.disableButton),
                             ),
                           ),
                           child: Row(
                             children: [
                               Container(
                                   decoration: BoxDecoration(
-                                      color:
-                                          AppColors.dodgerBlue1.withOpacity(.1),
-                                      borderRadius:
-                                          const BorderRadius.horizontal(
-                                              right:
-                                                  Radius.elliptical(10, 30))),
+                                      color: AppColors.dodgerBlue1.withOpacity(.1),
+                                      borderRadius: const BorderRadius.horizontal(right: Radius.elliptical(10, 30))),
                                   child: WScaleAnimation(
                                       onTap: () => onTapImageIcon(state),
                                       child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 20, vertical: 12),
-                                          child: SvgPicture.asset(
-                                              AppIcons.addMedia)))),
+                                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                          child: SvgPicture.asset(AppIcons.addMedia)))),
                               const Spacer(),
                               progress,
-                              if (state.addNewReviewStatus ==
-                                  FormzSubmissionStatus.inProgress)
+                              if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress)
                                 const SizedBox(width: 22),
-                              state.addNewReviewStatus ==
-                                      FormzSubmissionStatus.inProgress
+                              state.addNewReviewStatus == FormzSubmissionStatus.inProgress
                                   ? Padding(
                                       padding: EdgeInsets.only(right: 42),
                                       child: CupertinoActivityIndicator(
@@ -618,8 +523,7 @@ class _AddReviewToCompanyProductPageState
                                             //     .allowedReviewCharacter
                                             ) {
                                           HapticFeedback.heavyImpact();
-                                          shakeStateComment.currentState!
-                                              .shake();
+                                          shakeStateComment.currentState!.shake();
                                           if (controller.text.length < 85
                                               // widget.companyDetail
                                               //     .allowedReviewCharacter
@@ -627,10 +531,8 @@ class _AddReviewToCompanyProductPageState
                                             hasError = true;
                                             setState(() {});
                                           }
-                                          context.showPopUp(
-                                              context, PopUpStatus.failure,
-                                              message:
-                                                  "Напишите не менее 85 символов"
+                                          context.showPopUp(context, PopUpStatus.failure,
+                                              message: "Напишите не менее 85 символов"
                                               // widget.localeBloc.state
                                               //     .localeEntity.allowedCharacter
                                               //     .replaceAll("{count}",
@@ -639,19 +541,16 @@ class _AddReviewToCompanyProductPageState
                                           FocusScope.of(context).requestFocus();
                                         } else if (ratingChanger.value == 0) {
                                           HapticFeedback.heavyImpact();
-                                          shakeStateRating.currentState!
-                                              .shake();
+                                          shakeStateRating.currentState!.shake();
                                           context.showPopUp(
                                             context, PopUpStatus.failure,
-                                            message:
-                                                "Пожалуйста, оцените компанию",
+                                            message: "Пожалуйста, оцените компанию",
                                             // widget.localeBloc.state
                                             //     .rateMandatory
                                           );
                                         } else {
                                           String originalText = controller.text;
-                                          String modifiedText = originalText
-                                              .replaceAll(RegExp('\\s+'), ' ');
+                                          String modifiedText = originalText.replaceAll(RegExp('\\s+'), ' ');
                                           reviewBloc.add(AddNewReviewEvent(
                                             id:
                                                 // widget.isCompany
@@ -675,12 +574,10 @@ class _AddReviewToCompanyProductPageState
                                               //     .companyDetail.brandLogo
                                             ),
 
-                                            onSuccess: (ReviewEntity newReview,
-                                                int userReviewCount) {
+                                            onSuccess: (ReviewEntity newReview, int userReviewCount) {
                                               widget.whenAdded(newReview);
 
-                                              context.showPopUp(
-                                                  context, PopUpStatus.success,
+                                              context.showPopUp(context, PopUpStatus.success,
                                                   message:
                                                       "Отзыв отправлен на модерацию и ожидает одобрения модератора!"
                                                   // widget
@@ -689,15 +586,12 @@ class _AddReviewToCompanyProductPageState
                                                   //     .localeEntity
                                                   //     .reviewSuccessfullyUploaded
                                                   );
-                                              Future.delayed(
-                                                  const Duration(
-                                                      milliseconds: 600), () {
+                                              Future.delayed(const Duration(milliseconds: 600), () {
                                                 Navigator.pop(context);
                                               });
                                             },
                                             onError: (errorKey) {
-                                              context.showPopUp(
-                                                  context, PopUpStatus.failure,
+                                              context.showPopUp(context, PopUpStatus.failure,
                                                   message:
                                                       "На одну компанию в 24 часа можно оставить отзыв только один раз"
                                                   //  widget
@@ -707,10 +601,8 @@ class _AddReviewToCompanyProductPageState
                                                   //     .companyReviewThrottled24h,
                                                   );
                                             },
-                                            onMediaUploadError:
-                                                (String errorKey) {
-                                              context.showPopUp(
-                                                  context, PopUpStatus.failure,
+                                            onMediaUploadError: (String errorKey) {
+                                              context.showPopUp(context, PopUpStatus.failure,
                                                   message: ""
                                                       // widget.localeBloc
                                                       //             .state.localeJson[
@@ -724,21 +616,17 @@ class _AddReviewToCompanyProductPageState
                                         }
                                       },
                                       child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 16, vertical: 12),
+                                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                                         child: Text(
                                           "Save",
                                           // widget.localeBloc.state
                                           //     .localeEntity.save,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .titleMedium!
-                                              .copyWith(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 16,
-                                                  letterSpacing: 0,
-                                                  color: AppColors.dodgerBlue1,
-                                                  fontFamily: 'Roboto'),
+                                          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 16,
+                                              letterSpacing: 0,
+                                              color: AppColors.dodgerBlue1,
+                                              fontFamily: 'Roboto'),
                                         ),
                                       ),
                                     )

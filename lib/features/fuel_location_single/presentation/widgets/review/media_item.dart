@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
@@ -11,12 +11,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:video_player/video_player.dart';
 
 class MediaItem extends StatefulWidget {
-  const MediaItem(
-      {Key? key,
-      required this.item,
-      required this.index,
-      required this.reviewBloc})
-      : super(key: key);
+  const MediaItem({Key? key, required this.item, required this.index, required this.reviewBloc}) : super(key: key);
 
   final MediaEntityLocal item;
   final int index;
@@ -33,12 +28,11 @@ class _MediaItemState extends State<MediaItem> {
   @override
   void initState() {
     if (widget.item.mediaType == MediaType.video) {
-      _controller =
-          VideoPlayerController.networkUrl(Uri.parse(widget.item.mediaUrl))
-            ..initialize().then((_) {
-              isInitialized = true;
-              setState(() {});
-            });
+      _controller = VideoPlayerController.networkUrl(Uri.parse(widget.item.mediaUrl))
+        ..initialize().then((_) {
+          isInitialized = true;
+          setState(() {});
+        });
     }
     super.initState();
   }
@@ -62,9 +56,7 @@ class _MediaItemState extends State<MediaItem> {
             },
             transitionBuilder: (context, anim1, anim2, child) {
               return SlideTransition(
-                position:
-                    Tween(begin: const Offset(0, 1), end: const Offset(0, 0))
-                        .animate(anim1),
+                position: Tween(begin: const Offset(0, 1), end: const Offset(0, 0)).animate(anim1),
                 child: child,
               );
             },
@@ -121,8 +113,7 @@ class _MediaItemState extends State<MediaItem> {
                           showGeneralDialog(
                             barrierDismissible: false,
                             barrierColor: Colors.black.withOpacity(0.5),
-                            transitionDuration:
-                                const Duration(milliseconds: 400),
+                            transitionDuration: const Duration(milliseconds: 400),
                             context: context,
                             pageBuilder: (context, anim1, anim2) {
                               return MediaViewer(
@@ -132,10 +123,7 @@ class _MediaItemState extends State<MediaItem> {
                             },
                             transitionBuilder: (context, anim1, anim2, child) {
                               return SlideTransition(
-                                position: Tween(
-                                        begin: const Offset(0, 1),
-                                        end: const Offset(0, 0))
-                                    .animate(anim1),
+                                position: Tween(begin: const Offset(0, 1), end: const Offset(0, 0)).animate(anim1),
                                 child: child,
                               );
                             },

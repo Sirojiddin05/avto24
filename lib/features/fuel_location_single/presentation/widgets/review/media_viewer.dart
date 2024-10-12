@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums.dart';
+import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/w_appbar.dart';
@@ -76,42 +76,25 @@ class _MediaViewerState extends State<MediaViewer> {
                       indexCarousel.value = i;
                     },
                     itemBuilder: (BuildContext context, int index) {
-                      return state.mediaEntities[index].mediaType ==
-                              MediaType.image
+                      return state.mediaEntities[index].mediaType == MediaType.image
                           ? Padding(
                               padding: const EdgeInsets.all(16),
                               child: SizedBox(
                                 height: MediaQuery.of(context).size.height * .7,
                                 child: state.mediaEntities[index].isUrl
                                     ? PhotoView(
-                                        imageProvider: NetworkImage(state
-                                            .mediaEntities[index].mediaUrl),
-                                        backgroundDecoration:
-                                            const BoxDecoration(
-                                                color: Colors.transparent),
-                                        minScale:
-                                            PhotoViewComputedScale.contained *
-                                                .6,
-                                        maxScale:
-                                            PhotoViewComputedScale.covered * .8,
-                                        initialScale:
-                                            PhotoViewComputedScale.contained *
-                                                1,
+                                        imageProvider: NetworkImage(state.mediaEntities[index].mediaUrl),
+                                        backgroundDecoration: const BoxDecoration(color: Colors.transparent),
+                                        minScale: PhotoViewComputedScale.contained * .6,
+                                        maxScale: PhotoViewComputedScale.covered * .8,
+                                        initialScale: PhotoViewComputedScale.contained * 1,
                                       )
                                     : PhotoView(
-                                        imageProvider: FileImage(File(state
-                                            .mediaEntities[index].mediaUrl)),
-                                        backgroundDecoration:
-                                            const BoxDecoration(
-                                                color: Colors.transparent),
-                                        minScale:
-                                            PhotoViewComputedScale.contained *
-                                                .6,
-                                        maxScale:
-                                            PhotoViewComputedScale.covered * .8,
-                                        initialScale:
-                                            PhotoViewComputedScale.contained *
-                                                1,
+                                        imageProvider: FileImage(File(state.mediaEntities[index].mediaUrl)),
+                                        backgroundDecoration: const BoxDecoration(color: Colors.transparent),
+                                        minScale: PhotoViewComputedScale.contained * .6,
+                                        maxScale: PhotoViewComputedScale.covered * .8,
+                                        initialScale: PhotoViewComputedScale.contained * 1,
                                       ),
                               ),
                             )
@@ -126,15 +109,12 @@ class _MediaViewerState extends State<MediaViewer> {
                                       state.mediaEntities[index].uint8list!,
                                       fit: BoxFit.contain,
                                       colorBlendMode: BlendMode.plus,
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              .7,
+                                      height: MediaQuery.of(context).size.height * .7,
                                     ),
                                   ),
                                   Container(
                                     color: AppColors.tangaroa.withOpacity(.2),
-                                    height:
-                                        MediaQuery.of(context).size.height * .7,
+                                    height: MediaQuery.of(context).size.height * .7,
                                   ),
                                   WScaleAnimation(
                                     onTap: () {
@@ -161,8 +141,7 @@ class _MediaViewerState extends State<MediaViewer> {
                     alignment: Alignment.bottomCenter,
                     child: Container(
                       height: 26,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 5),
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                       margin: const EdgeInsets.only(bottom: 60),
                       decoration: BoxDecoration(
                         color: AppColors.white.withOpacity(.08),
@@ -172,10 +151,7 @@ class _MediaViewerState extends State<MediaViewer> {
                         valueListenable: indexCarousel,
                         builder: (context, value, child) => Text(
                           "${value + 1}/${state.mediaEntities.length}",
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium!
-                              .copyWith(color: AppColors.secondaryText),
+                          style: Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.secondaryText),
                         ),
                       ),
                     ),
