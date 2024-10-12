@@ -67,19 +67,6 @@ class _SettingsPageState extends State<SettingsPage>
                 WhiteWrapperContainer(
                   child: Column(
                     children: [
-                      ElevatedButton(
-                          onPressed: () {
-                            showCupertinoModalBottomSheet(
-                                backgroundColor: AppColors.white,
-                                topRadius: Radius.circular(12),
-                                context: context,
-                                builder: (_) => AddReviewToCompanyProductPage(
-                                      isCompany: true,
-                                      parentContext: context,
-                                      whenAdded: (ReviewEntity review) {},
-                                    ));
-                          },
-                          child: Text("data")),
                       IconTextButton(
                         title: LocaleKeys.interface_language.tr(),
                         icon: AppIcons.language,
