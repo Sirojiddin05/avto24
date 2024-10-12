@@ -369,6 +369,7 @@ abstract class  LocaleKeys {
   static const map_style = 'map_style';
   static const fuel = 'fuel';
   static const working_mode = 'working_mode';
+  static const or_sign_in_with = 'or_sign_in_with';
   static const send_back = 'send_back';
   static const login_description = 'login_description';
   static const no_connection = 'no_connection';
