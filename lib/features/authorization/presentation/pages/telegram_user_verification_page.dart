@@ -10,12 +10,14 @@ import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_telegram_bloc/sign_in_with_telegram_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/pages/registration_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/blocked_sheet.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/receive_code_again_text.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/pin_code_text_field.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class TelegramUserVerificationPage extends StatefulWidget {
   const TelegramUserVerificationPage({super.key});
@@ -126,12 +128,21 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
                 );
               }
             } else if (state.verifyUserStatus.isSuccess) {
-              context
-                  .read<AuthenticationBloc>()
-                  .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated));
-              Navigator.of(context)
-                ..pop()
-                ..pop();
+              if (state.isNewUser) {
+                Navigator.push(
+                  context,
+                  MaterialWithModalsPageRoute(
+                    builder: (ctx) => const RegistrationPage(),
+                  ),
+                );
+              } else {
+                context
+                    .read<AuthenticationBloc>()
+                    .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated));
+                Navigator.of(context)
+                  ..pop()
+                  ..pop();
+              }
             }
           },
           buildWhen: (o, n) {

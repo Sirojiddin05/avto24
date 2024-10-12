@@ -32,6 +32,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
       } else if (event.authenticationStatus.isUnAuthenticated) {
         await StorageRepository.deleteString(StorageKeys.accessToken);
         await StorageRepository.deleteString(StorageKeys.refreshToken);
+        await StorageRepository.deleteString(StorageKeys.commetaAccessToken);
+        await StorageRepository.deleteString(StorageKeys.commetaRefreshToken);
         emit(AuthenticationState.unauthenticated(event.isRebuild));
       } else if (event.authenticationStatus.isUnKnown) {
         emit(const AuthenticationState.unKnown());

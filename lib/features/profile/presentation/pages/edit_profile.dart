@@ -44,8 +44,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
   void initState() {
     super.initState();
     final user = context.read<ProfileBloc>().state.user;
-    fullNameController = TextEditingController(text: user.fullName);
-    fullName = ValueNotifier(user.fullName);
+    fullNameController = TextEditingController(text: user.firstName);
+    fullName = ValueNotifier(user.firstName);
     gender = ValueNotifier(user.gender);
     dateOfBirth = ValueNotifier(user.dateOfBirth);
     photo = ValueNotifier(user.photo);
@@ -317,7 +317,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ));
             },
             text: LocaleKeys.save.tr(),
-            isDisabled: state.user.fullName == fullName.value &&
+            isDisabled: state.user.firstName == fullName.value &&
                 state.user.photo == photo.value &&
                 state.user.dateOfBirth == dateOfBirth.value &&
                 state.user.gender == gender.value,
