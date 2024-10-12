@@ -64,7 +64,7 @@ class SignInRepositoryImpl implements SignInRepository {
   }
 
   @override
-  Future<Either<Failure, String>> getTelegramBotLink() async {
+  Future<Either<Failure, Map<String, String>>> getTelegramBotLink() async {
     try {
       final result = await _dataSource.getTelegramBotLink();
       return Right(result);
@@ -80,9 +80,26 @@ class SignInRepositoryImpl implements SignInRepository {
   }
 
   @override
-  Future<Either<Failure, void>> loginWithTelegram({required String code}) async {
+  Future<Either<Failure, bool>> loginWithTelegram({required Map<String, String> code}) async {
     try {
       final result = await _dataSource.loginWithTelegram(code: code);
+      return Right(result);
+    } on ServerException catch (e) {
+      final message = e.errorMessage;
+      return Left(ServerFailure(errorMessage: message, error: e.error));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> register(
+      {required String firstName, required String lastName, required String middleName}) async {
+    try {
+      final result = await _dataSource.register(firstName: firstName, lastName: lastName, middleName: middleName);
       return Right(result);
     } on ServerException catch (e) {
       final message = e.errorMessage;

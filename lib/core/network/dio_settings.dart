@@ -15,28 +15,19 @@ class DioSettings {
     receiveTimeout: const Duration(seconds: 33),
     followRedirects: false,
     headers: <String, dynamic>{
-      'Accept-Language': StorageRepository.getString(
-          StorageKeys.currentLanguage,
-          defValue: 'uz'),
-      'Accept-Currency': StorageRepository.getString(
-          StorageKeys.currentCurrency,
-          defValue: 'UZS'),
+      'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+      'Accept-Currency': StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS'),
     },
     validateStatus: (status) => status != null && status <= 500,
   );
 
   BaseOptions _reviewDioOption({String? baseUrl}) => BaseOptions(
-        baseUrl: baseUrl ?? AppConstants.BASE_URL_PROD_REVIEW,
+        baseUrl: baseUrl ?? AppConstants.commetaBaseUrlProd,
         connectTimeout: const Duration(seconds: 35),
         receiveTimeout: const Duration(seconds: 33),
         followRedirects: false,
         headers: <String, dynamic>{
-          'Accept-Language': StorageRepository.getString(
-              StorageKeys.currentLanguage,
-              defValue: 'uz'),
-          'Accept-Currency': StorageRepository.getString(
-              StorageKeys.currentCurrency,
-              defValue: 'UZS'),
+          'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
         },
         validateStatus: (status) => status != null && status <= 500,
       );
@@ -71,7 +62,6 @@ class DioSettings {
             }
           },
         ),
-        TokenRefreshInterceptor(dio: dio),
       ],
     );
 

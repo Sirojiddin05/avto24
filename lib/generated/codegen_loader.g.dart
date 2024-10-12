@@ -430,7 +430,10 @@ class CodegenLoader extends AssetLoader{
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -848,7 +851,10 @@ static const Map<String,dynamic> en = {
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1266,7 +1272,10 @@ static const Map<String,dynamic> ka = {
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1684,7 +1693,10 @@ static const Map<String,dynamic> ro = {
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2102,7 +2114,10 @@ static const Map<String,dynamic> uz = {
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

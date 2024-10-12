@@ -69,7 +69,7 @@ class _SignInPageState extends State<SignInPage> {
       loginWithTelegramUseCase: LoginWithTelegramUseCase(
         serviceLocator<SignInRepositoryImpl>(),
       ),
-    )..add(GetTelegramBotLinkEvent());
+    );
     phoneController = TextEditingController();
     phoneFieldHasError = ValueNotifier<bool>(false);
     focusNodeNotifier = ValueNotifier<bool>(false);
@@ -207,22 +207,35 @@ class _SignInPageState extends State<SignInPage> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: BlocBuilder<SignInWithTelegramBloc, SignInWithTelegramState>(
+                            child: BlocConsumer<SignInWithTelegramBloc, SignInWithTelegramState>(
+                              listenWhen: (o, n) => o.getTelegramBotLinkStatus != n.getTelegramBotLinkStatus,
+                              listener: (ctx, state) async {
+                                if (state.getTelegramBotLinkStatus.isSuccess) {
+                                  await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
+                                  Navigator.push(
+                                    context,
+                                    MaterialWithModalsPageRoute(
+                                      builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
+                                        value: signInWithTelegramBloc,
+                                        child: const TelegramUserVerificationPage(),
+                                      ),
+                                    ),
+                                  );
+                                } else if (state.getTelegramBotLinkStatus.isFailure) {
+                                  context.showPopUp(
+                                    context,
+                                    PopUpStatus.failure,
+                                    message: state.getTelegramBotErrorMessage,
+                                  );
+                                }
+                              },
                               builder: (context, state) {
                                 return SocialAuthWidget(
                                   socialAuthType: SocialAuthType.values[0],
                                   onTap: () async {
-                                    await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
-                                    Navigator.push(
-                                      context,
-                                      MaterialWithModalsPageRoute(
-                                        builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
-                                          value: signInWithTelegramBloc,
-                                          child: const TelegramUserVerificationPage(),
-                                        ),
-                                      ),
-                                    );
+                                    signInWithTelegramBloc.add(GetTelegramBotLinkEvent());
                                   },
+                                  isLoading: state.getTelegramBotLinkStatus.isInProgress,
                                 );
                               },
                             ),

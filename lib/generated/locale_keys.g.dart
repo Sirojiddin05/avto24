@@ -395,5 +395,8 @@ abstract class  LocaleKeys {
   static const electric_stations = 'electric_stations';
   static const electric_station_types = 'electric_station_types';
   static const gasoline_types = 'gasoline_types';
+  static const first_name = 'first_name';
+  static const last_name = 'last_name';
+  static const middle_name = 'middle_name';
 
 }

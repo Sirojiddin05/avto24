@@ -5,10 +5,22 @@ abstract class RegistrationEvent {
   const RegistrationEvent();
 }
 
-class ChangeFullName extends RegistrationEvent {
+class ChangeFirstName extends RegistrationEvent {
   final String fullName;
 
-  const ChangeFullName(this.fullName);
+  const ChangeFirstName(this.fullName);
+}
+
+class ChangeLastName extends RegistrationEvent {
+  final String lastName;
+
+  const ChangeLastName(this.lastName);
+}
+
+class ChangeMiddleName extends RegistrationEvent {
+  final String middleName;
+
+  const ChangeMiddleName(this.middleName);
 }
 
 class ChangeGender extends RegistrationEvent {
@@ -21,6 +33,6 @@ class ChangeBirthDate extends RegistrationEvent {
   const ChangeBirthDate(this.birthDate);
 }
 
-class Register extends RegistrationEvent {
-  const Register();
+class RegisterEvent extends RegistrationEvent {
+  const RegisterEvent();
 }

@@ -414,5 +414,8 @@
   "fuel_types": "Yoqilg‘i turlari",
   "electric_stations": "Elektr shoxobchalari",
   "electric_station_types": "Elektr shoxobcha turlari",
-  "gasoline_types": "Benzin turlari"
+  "gasoline_types": "Benzin turlari",
+  "first_name": "Ismingiz",
+  "last_name": "Familiyangiz",
+  "middle_name": "Sharif"
 }

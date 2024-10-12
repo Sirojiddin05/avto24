@@ -3,7 +3,9 @@ import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart
 class UserEntity {
   const UserEntity({
     this.id = -1,
-    this.fullName = '',
+    this.firstName = '',
+    this.lastName = '',
+    this.middleName = '',
     this.dateOfBirth = '',
     this.phone = '',
     this.photo = '',
@@ -16,7 +18,9 @@ class UserEntity {
   });
 
   final int id;
-  final String fullName;
+  final String firstName;
+  final String lastName;
+  final String middleName;
   final String photo;
   final String phone;
   final String balance;
@@ -42,7 +46,7 @@ class UserEntity {
   }) {
     return UserEntity(
       id: id,
-      fullName: fullName ?? this.fullName,
+      firstName: fullName ?? this.firstName,
       photo: photo ?? this.photo,
       phone: phone ?? this.phone,
       balance: balance ?? this.balance,

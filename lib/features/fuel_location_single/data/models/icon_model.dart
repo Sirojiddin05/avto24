@@ -7,25 +7,16 @@ part 'icon_model.g.dart';
 
 @JsonSerializable(fieldRename: FieldRename.snake)
 class IconModel extends IconEntity {
-  const IconModel(
-      {super.original,
-      super.s100x100,
-      super.s500x500,
-      super.s1000x1000,
-      super.thumbnail});
+  const IconModel({super.original, super.s100x100, super.s500x500, super.s1000x1000, super.thumbnail});
 
   factory IconModel.fromJson(Map<String, dynamic> json) {
     return IconModel(
       original: json['original'] as String? ?? '',
-      s100x100:
-          "${AppConstants.CDN_PROD}/100x100/${(json['s100x100'] as String? ?? '')}",
-      s500x500:
-          "${AppConstants.CDN_PROD}/s500x500/${(json['s500x500'] as String? ?? '')}",
-      s1000x1000:
-          "${AppConstants.CDN_PROD}/s1000x1000/${(json['s1000x1000'] as String? ?? '')}",
+      s100x100: "${AppConstants.commetaCdnProd}/100x100/${(json['s100x100'] as String? ?? '')}",
+      s500x500: "${AppConstants.commetaCdnProd}/s500x500/${(json['s500x500'] as String? ?? '')}",
+      s1000x1000: "${AppConstants.commetaCdnProd}/s1000x1000/${(json['s1000x1000'] as String? ?? '')}",
       thumbnail: json['thumbnail'] != null
-          ? const ThumbEntityConverter()
-              .fromJson(json['thumbnail'] as Map<String, dynamic>?)
+          ? const ThumbEntityConverter().fromJson(json['thumbnail'] as Map<String, dynamic>?)
           : null,
     );
   }

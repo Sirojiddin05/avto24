@@ -89,7 +89,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
   @override
   void dispose() {
     focusNode.dispose();
-    StorageRepository.putBool(key: AppConstants.REVIEW_SHAKING, value: true);
+    StorageRepository.putBool(key: AppConstants.reviewShaking, value: true);
     controller.removeListener(updatePercent);
     super.dispose();
   }

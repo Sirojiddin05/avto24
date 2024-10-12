@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
@@ -9,13 +12,15 @@ abstract class SignInDataSource {
   Future<bool> verifyPhoneNumber(
       {required String code, required String phone, required String session, required String type});
   Future<void> loginWithQr({required String token});
-  Future<String> getTelegramBotLink();
-  Future<void> loginWithTelegram({required String code});
+  Future<Map<String, String>> getTelegramBotLink();
+  Future<bool> loginWithTelegram({required Map<String, String> code});
+  Future<void> register({required String firstName, required String lastName, required String middleName});
 }
 
 class SignInDataSourceImpl extends SignInDataSource {
   final Dio _dio;
-  Map<String, dynamic> cachedData = {};
+  String accessToken = '';
+  String refreshToken = '';
 
   SignInDataSourceImpl(this._dio);
 
@@ -65,9 +70,14 @@ class SignInDataSourceImpl extends SignInDataSource {
         },
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
-        await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
-        return response.data["is_new"];
+        final isNew = response.data["is_new"];
+        accessToken = 'Bearer ${response.data[StorageKeys.accessToken]}';
+        refreshToken = '${response.data[StorageKeys.refreshToken]}';
+        if (!isNew) {
+          await _getCommetaToken();
+          return isNew;
+        }
+        return isNew;
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -95,8 +105,9 @@ class SignInDataSourceImpl extends SignInDataSource {
         data: {"refresh": token},
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data['access']}');
-        await StorageRepository.putString(StorageKeys.refreshToken, '${response.data['refresh']}');
+        accessToken = 'Bearer ${response.data['access']}';
+        refreshToken = '${response.data['refresh']}';
+        await _getCommetaToken();
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -117,12 +128,9 @@ class SignInDataSourceImpl extends SignInDataSource {
   }
 
   @override
-  Future<String> getTelegramBotLink() async {
+  Future<Map<String, String>> getTelegramBotLink() async {
     try {
-      if (cachedData.containsKey('telegram_url')) {
-        return cachedData['telegram_url'];
-      }
-      final response = await _dio.getUri(Uri.parse("https://xn--ls8h.i-watt.uz/telegram-auth/telegram-bot/"));
+      final response = await _dio.getUri(Uri.parse("https://avto24.uicgroup.tech/telegram-auth/telegram-bot/"));
       if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -131,11 +139,11 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
-      final value = cachedData.putIfAbsent('telegram_url', () => response.data['telegram_url']);
-      if (value != response.data['telegram_url']) {
-        cachedData['telegram_url'] = response.data['telegram_url'];
-      }
-      return response.data['telegram_url'];
+
+      return {
+        "telegram_url": response.data['telegram_url'],
+        "session": response.data['session'],
+      };
     } on ServerException {
       rethrow;
     } on DioException catch (e) {
@@ -148,10 +156,15 @@ class SignInDataSourceImpl extends SignInDataSource {
   }
 
   @override
-  Future<void> loginWithTelegram({required String code}) async {
+  Future<bool> loginWithTelegram({required Map<String, String> code}) async {
     try {
-      final response =
-          await _dio.postUri(Uri.parse("https://xn--ls8h.i-watt.uz/telegram-auth/telegram-bot/"), data: {"code": code});
+      final response = await _dio.postUri(
+        Uri.parse("https://avto24.uicgroup.tech/telegram-auth/telegram-bot/"),
+        data: {
+          "code": code['code'],
+          "session": code['session'],
+        },
+      );
       if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -160,8 +173,45 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
-      await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data[StorageKeys.accessToken]}');
-      await StorageRepository.putString(StorageKeys.refreshToken, '${response.data[StorageKeys.refreshToken]}');
+      final isNew = response.data["is_new"];
+      accessToken = 'Bearer ${response.data[StorageKeys.accessToken]}';
+      refreshToken = '${response.data[StorageKeys.refreshToken]}';
+      if (!isNew) {
+        await _getCommetaToken();
+        return isNew;
+      }
+      return isNew;
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> register({required String firstName, required String lastName, required String middleName}) async {
+    try {
+      final response = await _dio.patch(
+        'users/profile-update/',
+        data: {
+          "first_name": firstName,
+          "last_name": lastName,
+          "middle_name": middleName,
+        },
+      );
+      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+      await _getCommetaToken();
       return;
     } on ServerException {
       rethrow;
@@ -172,5 +222,59 @@ class SignInDataSourceImpl extends SignInDataSource {
     } on Exception catch (e) {
       throw ParsingException(errorMessage: e.toString());
     }
+  }
+
+  Future<void> _getCommetaToken() async {
+    final data = await getDeviceInfo();
+    try {
+      final response = await _dio.post(
+        'users/token/obtain-commeta-token/',
+        options: Options(
+          headers: {
+            'Authorization': accessToken,
+          },
+        ),
+        data: data,
+      );
+      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+      await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+      await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
+      await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data['access']}');
+      await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data['refresh']}');
+      return;
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  Future<Map<String, dynamic>> getDeviceInfo() async {
+    late final String deviceId;
+    late final String deviceModel;
+    if (Platform.isAndroid) {
+      final deviceInfo = await DeviceInfoPlugin().androidInfo;
+      deviceId = deviceInfo.id;
+      deviceModel = deviceInfo.model;
+    } else {
+      final deviceInfo = await DeviceInfoPlugin().iosInfo;
+      deviceId = deviceInfo.identifierForVendor ?? '';
+      deviceModel = deviceInfo.model;
+    }
+    return {
+      "device_id": deviceId,
+      "device_model": deviceModel,
+    };
   }
 }

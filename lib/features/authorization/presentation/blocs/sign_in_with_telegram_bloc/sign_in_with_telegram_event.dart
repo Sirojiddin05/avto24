@@ -15,3 +15,5 @@ class ChangeCodeEvent extends SignInWithTelegramEvent {
 class VerifyTelegramUserEvent extends SignInWithTelegramEvent {
   const VerifyTelegramUserEvent();
 }
+
+class ResendTelegramBotLinkEvent extends SignInWithTelegramEvent {}
