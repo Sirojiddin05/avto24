@@ -39,19 +39,6 @@ class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
             child: Column(
               children: [
                 IconTextButton(
-                    title: LocaleKeys.settings.tr(),
-                    icon: AppIcons.settings,
-                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                    borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12)),
-                    onTap: () =>
-                        Navigator.of(context, rootNavigator: true).push(
-                          MaterialWithModalsPageRoute(
-                            builder: (ctx) => const ReviewScreen(),
-                          ),
-                        )),
-                IconTextButton(
                   title: LocaleKeys.settings.tr(),
                   icon: AppIcons.settings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),

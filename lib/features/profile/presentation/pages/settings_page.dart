@@ -18,6 +18,9 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_cupertino_switch.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/send_fuel_price_bottomsheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
@@ -26,6 +29,7 @@ import 'package:i_watt_app/features/profile/presentation/widgets/lang_bottomshee
 import 'package:i_watt_app/features/profile/presentation/widgets/theme_swither_widget.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -63,6 +67,19 @@ class _SettingsPageState extends State<SettingsPage>
                 WhiteWrapperContainer(
                   child: Column(
                     children: [
+                      ElevatedButton(
+                          onPressed: () {
+                            showCupertinoModalBottomSheet(
+                                backgroundColor: AppColors.white,
+                                topRadius: Radius.circular(12),
+                                context: context,
+                                builder: (_) => AddReviewToCompanyProductPage(
+                                      isCompany: true,
+                                      parentContext: context,
+                                      whenAdded: (ReviewEntity review) {},
+                                    ));
+                          },
+                          child: Text("data")),
                       IconTextButton(
                         title: LocaleKeys.interface_language.tr(),
                         icon: AppIcons.language,
