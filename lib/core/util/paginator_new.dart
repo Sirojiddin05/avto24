@@ -57,18 +57,19 @@ class _PaginatorNewState extends State<PaginatorNew> {
   }
 
   void _onScroll() {
-    final maxScroll = _scrollController.position.maxScrollExtent;
-    final currentScroll = _scrollController.offset;
-    final bool isPagination =
-        maxScroll - (MediaQuery.sizeOf(context).height * 2) < currentScroll;
-    _debouncer.run(() {
-      if (!widget.fetchMoreListStatus.isInProgress) {
-        if (isPagination && widget.hasMoreToFetch) {
-          debugPrint('------->>>>> isPagination New');
-          widget.fetchMoreFunction();
+    if (mounted) {
+      final maxScroll = _scrollController.position.maxScrollExtent;
+      final currentScroll = _scrollController.offset;
+      final bool isPagination = maxScroll - (MediaQuery.sizeOf(context).height * 2) < currentScroll;
+      _debouncer.run(() {
+        if (!widget.fetchMoreListStatus.isInProgress) {
+          if (isPagination && widget.hasMoreToFetch) {
+            debugPrint('------->>>>> isPagination New');
+            widget.fetchMoreFunction();
+          }
         }
-      }
-    });
+      });
+    }
   }
 
   /// --- Widgets ---
@@ -93,22 +94,18 @@ class _PaginatorNewState extends State<PaginatorNew> {
         }
         return itemBuilderWidget(context, index);
       },
-      separatorBuilder:
-          widget.separatorBuilder ?? (context, index) => const SizedBox(),
+      separatorBuilder: widget.separatorBuilder ?? (context, index) => const SizedBox(),
       itemCount: widget.itemCount + 1);
 
   @override
   Widget build(BuildContext context) {
     if (widget.paginatorStatus == FormzSubmissionStatus.inProgress) {
-      return widget.loadingWidget ??
-          const Center(child: CupertinoActivityIndicator());
+      return widget.loadingWidget ?? const Center(child: CupertinoActivityIndicator());
     } else if (widget.paginatorStatus == FormzSubmissionStatus.failure) {
       return widget.errorWidget;
-    } else if (widget.paginatorStatus == FormzSubmissionStatus.success &&
-        widget.itemCount != 0) {
+    } else if (widget.paginatorStatus == FormzSubmissionStatus.success && widget.itemCount != 0) {
       return itemList;
-    } else if (widget.paginatorStatus == FormzSubmissionStatus.success &&
-        widget.itemCount == 0) {
+    } else if (widget.paginatorStatus == FormzSubmissionStatus.success && widget.itemCount == 0) {
       return widget.emptyWidget ?? const SizedBox.shrink();
     } else {
       return const SizedBox.shrink();
@@ -155,13 +152,11 @@ class PaginatorNewWithoutController extends StatelessWidget {
   Widget itemBuilderWidget(context, index) {
     if (index == itemCount) {
       if (fetchMoreListStatus == FormzSubmissionStatus.inProgress) {
-        return loadingWidget ??
-            const Center(child: CupertinoActivityIndicator());
+        return loadingWidget ?? const Center(child: CupertinoActivityIndicator());
       }
       if (hasMoreToFetch) {
         fetchMoreFunction();
-        return loadingWidget ??
-            const Center(child: CupertinoActivityIndicator());
+        return loadingWidget ?? const Center(child: CupertinoActivityIndicator());
       }
       return const SizedBox();
     }
@@ -174,8 +169,7 @@ class PaginatorNewWithoutController extends StatelessWidget {
       padding: padding,
       shrinkWrap: shrinkWrap,
       itemBuilder: itemBuilderWidget,
-      separatorBuilder:
-          separatorBuilder ?? (context, index) => const SizedBox(),
+      separatorBuilder: separatorBuilder ?? (context, index) => const SizedBox(),
       itemCount: itemCount + 1);
 
   @override
@@ -184,11 +178,9 @@ class PaginatorNewWithoutController extends StatelessWidget {
       return loadingWidget ?? const Center(child: CupertinoActivityIndicator());
     } else if (paginatorStatus == FormzSubmissionStatus.failure) {
       return errorWidget;
-    } else if (paginatorStatus == FormzSubmissionStatus.success &&
-        itemCount != 0) {
+    } else if (paginatorStatus == FormzSubmissionStatus.success && itemCount != 0) {
       return itemList;
-    } else if (paginatorStatus == FormzSubmissionStatus.success &&
-        itemCount == 0) {
+    } else if (paginatorStatus == FormzSubmissionStatus.success && itemCount == 0) {
       return emptyWidget ?? const SizedBox.shrink();
     } else {
       return const SizedBox.shrink();

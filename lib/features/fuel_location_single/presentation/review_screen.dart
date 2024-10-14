@@ -12,7 +12,13 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 
 class ReviewScreen extends StatefulWidget {
-  const ReviewScreen({super.key});
+  final Function(ScrollController, ScrollController) scrollControllerChanged;
+  final ScrollController scrollController;
+  const ReviewScreen({
+    super.key,
+    required this.scrollControllerChanged,
+    required this.scrollController,
+  });
 
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();
@@ -25,13 +31,17 @@ class _ReviewScreenState extends State<ReviewScreen> {
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
+    _scrollController = ScrollController()
+      ..addListener(() {
+        if (mounted) widget.scrollControllerChanged(_scrollController, widget.scrollController);
+      });
     _reviewBloc = ReviewBloc()..add(GetReviewListEvent());
     // addFunctionToRefreshObserver(context, getReviewList);
   }
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _reviewBloc.close();
     super.dispose();
   }
@@ -58,6 +68,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       );
 
   Widget paginatedReviewList(ReviewState state) => PaginatorNew(
+      scrollController: _scrollController,
       itemCount: state.reviewsList.length,
       paginatorStatus: state.reviewListStatus,
       fetchMoreListStatus: state.reviewFetchMoreListStatus,
