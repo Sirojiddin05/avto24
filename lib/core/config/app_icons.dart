@@ -201,4 +201,5 @@ class AppIcons {
   static const send = 'assets/icons/ic_send.svg';
   static const checkCircle = 'assets/icons/ic_check_circle.svg';
   static const minusCircle = 'assets/icons/ic_minus_circle.svg';
+  static const flash2 = 'assets/icons/ic_flash2.svg';
 }
