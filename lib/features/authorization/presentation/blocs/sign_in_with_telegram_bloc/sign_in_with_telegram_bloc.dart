@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/get_telegram_bot_link_usecase.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/login_with_telegram.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -21,7 +21,7 @@ class SignInWithTelegramBloc extends Bloc<SignInWithTelegramEvent, SignInWithTel
   }) : super(const SignInWithTelegramState()) {
     on<GetTelegramBotLinkEvent>(_getTelegramBotLink);
     on<ChangeCodeEvent>(_changeCode);
-    on<VerifyTelegramUserEvent>(_verifyTelegramUser);
+    on<VerifyTelegramUserEvent>(_verifyTelegramUser, transformer: droppable());
     on<ResendTelegramBotLinkEvent>(_resendTelegramBotLinkEvent);
   }
 

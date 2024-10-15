@@ -4,8 +4,8 @@ import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
-import 'package:i_watt_app/features/map/data/datasource/map_remote_data_source.dart';
 import 'package:i_watt_app/features/map/data/datasource/map_local_data_source.dart';
+import 'package:i_watt_app/features/map/data/datasource/map_remote_data_source.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/repositories/map_repository.dart';
 
@@ -15,8 +15,7 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(
-      GetChargeLocationParamEntity params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(GetChargeLocationParamEntity params) async {
     try {
       final result = await _remoteDataSource.getLocationsList(params);
       return Right(result);
@@ -41,10 +40,9 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromLocal(
-      GetLocationsFromLocalParams params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromLocal(GetLocationsFromLocalParams params) async {
     try {
-      final result = await _localDataSource.getMapLocations(params);
+      final result = await _localDataSource.getMapChargeLocations(params);
       return Right(result);
     } catch (e) {
       return Left(CacheFailure(errorMessage: e.toString()));

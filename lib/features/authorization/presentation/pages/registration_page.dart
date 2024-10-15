@@ -47,73 +47,78 @@ class _RegistrationPageState extends State<RegistrationPage> {
   Widget build(BuildContext context) {
     return BlocProvider<RegistrationBloc>.value(
       value: registrationBloc,
-      child: BaseAuthWrapper(
-        icon: AppIcons.signIn,
-        title: LocaleKeys.registration.tr(),
-        subtitle: LocaleKeys.input_necessary_fields.tr(),
-        bodyWidgets: [
-          const SizedBox(height: 32),
-          DefaultTextField(
-            title: '${LocaleKeys.first_name.tr()} *',
-            controller: firstNameController,
-            inputFormatters: [
-              Formatters.onlyLetters,
-            ],
-            keyboardType: TextInputType.name,
-            onChanged: (val) => registrationBloc.add(ChangeFirstName(val)),
-          ),
-          const SizedBox(height: 20),
-          DefaultTextField(
-            title: '${LocaleKeys.last_name.tr()} *',
-            controller: lastNameController,
-            inputFormatters: [
-              Formatters.onlyLetters,
-            ],
-            keyboardType: TextInputType.name,
-            onChanged: (val) => registrationBloc.add(ChangeLastName(val)),
-          ),
-          const SizedBox(height: 20),
-          DefaultTextField(
-            title: '${LocaleKeys.middle_name.tr()} *',
-            controller: middleNameController,
-            inputFormatters: [
-              Formatters.onlyLetters,
-            ],
-            keyboardType: TextInputType.name,
-            onChanged: (val) => registrationBloc.add(ChangeMiddleName(val)),
-          ),
-        ],
-        bottomWidgets: [
-          BlocConsumer<RegistrationBloc, RegistrationState>(
-            listenWhen: (o, n) => o.registerStatus != n.registerStatus,
-            listener: (BuildContext context, RegistrationState state) {
-              if (state.registerStatus.isSuccess) {
-                context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
-                    authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
-                Navigator.of(context)
-                  ..pop()
-                  ..pop()
-                  ..pop();
-              }
-              if (state.registerStatus.isFailure) {
-                context.showPopUp(
-                  context,
-                  PopUpStatus.failure,
-                  message: state.errorMessage,
+      child: PopScope(
+        canPop: false,
+        child: BaseAuthWrapper(
+          hasBackButton: false,
+          icon: AppIcons.signIn,
+          title: LocaleKeys.registration.tr(),
+          subtitle: LocaleKeys.input_necessary_fields.tr(),
+          bodyWidgets: [
+            const SizedBox(height: 32),
+            DefaultTextField(
+              title: '${LocaleKeys.first_name.tr()} *',
+              controller: firstNameController,
+              inputFormatters: [
+                Formatters.onlyLetters,
+              ],
+              keyboardType: TextInputType.name,
+              onChanged: (val) => registrationBloc.add(ChangeFirstName(val)),
+            ),
+            const SizedBox(height: 20),
+            DefaultTextField(
+              title: '${LocaleKeys.last_name.tr()} *',
+              controller: lastNameController,
+              inputFormatters: [
+                Formatters.onlyLetters,
+              ],
+              keyboardType: TextInputType.name,
+              onChanged: (val) => registrationBloc.add(ChangeLastName(val)),
+            ),
+            const SizedBox(height: 20),
+            DefaultTextField(
+              title: '${LocaleKeys.middle_name.tr()} *',
+              controller: middleNameController,
+              inputFormatters: [
+                Formatters.onlyLetters,
+              ],
+              keyboardType: TextInputType.name,
+              onChanged: (val) => registrationBloc.add(ChangeMiddleName(val)),
+            ),
+          ],
+          bottomWidgets: [
+            BlocConsumer<RegistrationBloc, RegistrationState>(
+              listenWhen: (o, n) => o.registerStatus != n.registerStatus,
+              listener: (BuildContext context, RegistrationState state) {
+                if (state.registerStatus.isSuccess) {
+                  context
+                      .read<AuthenticationBloc>()
+                      .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+                  Navigator.of(context)
+                    ..pop()
+                    ..pop()
+                    ..pop();
+                }
+                if (state.registerStatus.isFailure) {
+                  context.showPopUp(
+                    context,
+                    PopUpStatus.failure,
+                    message: state.errorMessage,
+                  );
+                }
+              },
+              builder: (context, state) {
+                return WButton(
+                  margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  text: LocaleKeys.resume.tr(),
+                  isLoading: state.registerStatus.isInProgress,
+                  isDisabled: state.isButtonDisabled(),
+                  onTap: () => registrationBloc.add(const RegisterEvent()),
                 );
-              }
-            },
-            builder: (context, state) {
-              return WButton(
-                margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                text: LocaleKeys.resume.tr(),
-                isLoading: state.registerStatus.isInProgress,
-                isDisabled: state.isButtonDisabled(),
-                onTap: () => registrationBloc.add(const RegisterEvent()),
-              );
-            },
-          ),
-        ],
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -18,8 +17,8 @@ import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:intl/intl.dart' as intl;
+import 'package:package_info_plus/package_info_plus.dart';
 
 class MyFunctions {
   const MyFunctions._();
@@ -68,8 +67,7 @@ class MyFunctions {
           // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
       } else {
-        String formattedDate =
-            intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
+        String formattedDate = intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
         return formattedDate;
       }
       if (minutes > 0) {
@@ -92,21 +90,13 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes;
     if (years > 0) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
     } else if (days > 7) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
     } else if (days > 1 && days <= 7) {
-      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale).format(dateTime).toString();
     } else if (days == 1) {
-      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale).format(dateTime).toString();
     } else if (hours >= 1) {
       return MyFunctions.geHoursAgoPattern(locale, hours);
     } else if (minutes >= 1) {
@@ -190,8 +180,7 @@ class MyFunctions {
     }
   }
 
-  static List<int> getDifferenceBetweenTwoDates(
-      String firstDate, String secondDate) {
+  static List<int> getDifferenceBetweenTwoDates(String firstDate, String secondDate) {
     final time = List<int>.filled(5, 0);
     final first = DateTime.parse(firstDate);
     final second = DateTime.parse(secondDate);
@@ -200,10 +189,7 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes - hours * 60;
     final seconds = difference.inSeconds - hours * 3600 - minutes * 60;
-    final milliseconds = difference.inMilliseconds -
-        hours * 3600000 -
-        minutes * 60000 -
-        seconds * 1000;
+    final milliseconds = difference.inMilliseconds - hours * 3600000 - minutes * 60000 - seconds * 1000;
     time[0] = days;
     time[1] = hours;
     time[2] = minutes;
@@ -221,8 +207,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.day_singular_genitive;
     }
     return LocaleKeys.day_plural_genitive;
@@ -237,8 +222,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.hour_singular_genitive;
     }
     return LocaleKeys.hour_plural_genitive;
@@ -253,8 +237,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.minute_plural_nominative;
     }
     return LocaleKeys.minute_plural_genitive;
@@ -269,8 +252,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.second_plural_nominative;
     }
     return LocaleKeys.second_plural_genitive;
@@ -288,13 +270,7 @@ class MyFunctions {
   }
 
   static String formatNumber(String number) {
-    final rNumber = number
-        .replaceAll(' ', '')
-        .replaceAll('.', '')
-        .replaceAll(',', '')
-        .split('')
-        .reversed
-        .join();
+    final rNumber = number.replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '').split('').reversed.join();
     String formatted = '';
     for (int i = 0; i < rNumber.length; i++) {
       if ((i + 1) % 3 == 0 && i != rNumber.length - 1) {
@@ -332,8 +308,7 @@ class MyFunctions {
     return 0;
   }
 
-  static String getCarNumberType(int type) =>
-      CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
+  static String getCarNumberType(int type) => CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
 
   static String getFormattedDate(DateTime dateTime) {
     return DateFormat("dd.MM.yyyy").format(dateTime).toString();
@@ -387,8 +362,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.station_plural_nominative;
     }
     return LocaleKeys.station_plural_genitive;
@@ -403,8 +377,7 @@ class MyFunctions {
     return isGreater;
   }
 
-  static bool isValidVersionNumber(String newVersion) =>
-      RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
+  static bool isValidVersionNumber(String newVersion) => RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
 
   static Future<bool> isNewVersionGreater(String newVersion) async {
     final cV = await currentVersionAsync;
@@ -421,8 +394,7 @@ class MyFunctions {
   static Future<String> get currentVersionAsync async {
     final packageInfo = await PackageInfo.fromPlatform();
     final currentVersion = packageInfo.version;
-    await StorageRepository.putString(
-        StorageKeys.currentAppVersion, currentVersion);
+    await StorageRepository.putString(StorageKeys.currentAppVersion, currentVersion);
     return currentVersion;
   }
 
@@ -439,10 +411,10 @@ class MyFunctions {
     if (themeMode == 'dark') {
       return ThemeMode.dark;
     }
-    if (themeMode == 'system') {
-      return ThemeMode.system;
-    }
-    return ThemeMode.system;
+    // if (themeMode == 'system') {
+    //   return ThemeMode.system;
+    // }
+    return ThemeMode.light;
   }
 
   static AppTheme getAppTheme() {
@@ -453,11 +425,11 @@ class MyFunctions {
     if (themeMode == 'dark') {
       return AppTheme.dark;
     }
-    final brightness =
-        WidgetsBinding.instance.platformDispatcher.platformBrightness;
-    final theme =
-        brightness == Brightness.light ? AppTheme.light : AppTheme.dark;
-    return theme;
+    // final brightness =
+    //     WidgetsBinding.instance.platformDispatcher.platformBrightness;
+    // final theme =
+    //     brightness == Brightness.light ? AppTheme.light : AppTheme.dark;
+    return AppTheme.light;
   }
 
   static Future<Uint8List> getBytesFromCanvas({
@@ -476,32 +448,20 @@ class MyFunctions {
     final pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
     if (shouldAddShadow) {
-      Rect rect =
-          ui.Rect.fromCircle(center: Offset(width / 2, height / 2), radius: 8);
-      canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)),
-          AppColors.limeGreen, 18, false);
+      Rect rect = ui.Rect.fromCircle(center: Offset(width / 2, height / 2), radius: 8);
+      canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
     }
     final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(
-        await getImageInfo(context, image).then((value) => value.image),
-        offset ?? const Offset(0, 0),
-        paint);
+    canvas.drawImage(await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
 
     if (shouldAddText) {
       TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
       painter.text = TextSpan(
         text: placeCount.toString(),
-        style: Theme.of(context)
-            .textTheme
-            .labelLarge
-            ?.copyWith(fontSize: 46, color: AppColors.cyprus),
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 46, color: AppColors.cyprus),
       );
       painter.layout();
-      painter.paint(
-          canvas,
-          Offset(
-              (width * (placeCount > 9 ? 0.44 : 0.46)) - painter.width * 0.34,
-              (height * 0.28)));
+      painter.paint(canvas, Offset((width * (placeCount > 9 ? 0.44 : 0.46)) - painter.width * 0.34, (height * 0.28)));
     }
 
     final img = await pictureRecorder.endRecording().toImage(width, height);
@@ -509,11 +469,9 @@ class MyFunctions {
     return data?.buffer.asUint8List() ?? Uint8List(0);
   }
 
-  static Future<ImageInfo> getImageInfo(
-      BuildContext context, String image) async {
+  static Future<ImageInfo> getImageInfo(BuildContext context, String image) async {
     AssetImage assetImage = AssetImage(image);
-    ImageStream stream =
-        assetImage.resolve(createLocalImageConfiguration(context));
+    ImageStream stream = assetImage.resolve(createLocalImageConfiguration(context));
     Completer<ImageInfo> completer = Completer();
     stream.addListener(ImageStreamListener((ImageInfo imageInfo, _) {
       return completer.complete(imageInfo);
@@ -529,12 +487,10 @@ class MyFunctions {
     final repaintBoundary = RenderRepaintBoundary();
     logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
     imageSize ??= ui.window.physicalSize;
-    assert(logicalSize.aspectRatio == imageSize.aspectRatio,
-        'logicalSize and imageSize must not be the same');
+    assert(logicalSize.aspectRatio == imageSize.aspectRatio, 'logicalSize and imageSize must not be the same');
     final renderView = RenderView(
       // window: ui.window,
-      child: RenderPositionedBox(
-          alignment: Alignment.center, child: repaintBoundary),
+      child: RenderPositionedBox(alignment: Alignment.center, child: repaintBoundary),
       configuration: ViewConfiguration(
         devicePixelRatio: 1,
         logicalConstraints: BoxConstraints.tight(logicalSize),
@@ -560,8 +516,7 @@ class MyFunctions {
       ..flushCompositingBits()
       ..flushPaint();
     // await Future.delayed(const Duration(milliseconds: 200));
-    final image = await repaintBoundary.toImage(
-        pixelRatio: imageSize.width / logicalSize.width);
+    final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     return byteData?.buffer.asUint8List();
   }
@@ -576,24 +531,20 @@ class MyFunctions {
 
   static Future<LocationPermissionStatus> getWhetherPermissionGranted() async {
     try {
-      final isLocationServiceEnabled =
-          await Geolocator.isLocationServiceEnabled();
+      final isLocationServiceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!isLocationServiceEnabled) {
         return LocationPermissionStatus.locationServiceDisabled;
       }
       final geoPermission = await Geolocator.checkPermission();
-      if (geoPermission == LocationPermission.denied ||
-          geoPermission == LocationPermission.deniedForever) {
+      if (geoPermission == LocationPermission.denied || geoPermission == LocationPermission.deniedForever) {
         final permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.always ||
-            permission == LocationPermission.whileInUse) {
+        if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
           return LocationPermissionStatus.permissionGranted;
         } else {
           return LocationPermissionStatus.permissionDenied;
         }
       }
-      if (geoPermission == LocationPermission.always ||
-          geoPermission == LocationPermission.whileInUse) {
+      if (geoPermission == LocationPermission.always || geoPermission == LocationPermission.whileInUse) {
         return LocationPermissionStatus.permissionGranted;
       } else {
         return LocationPermissionStatus.permissionDenied;
