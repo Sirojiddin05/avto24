@@ -11,8 +11,14 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fu
 
 class AboutStationView extends StatefulWidget {
   final Function() onToggled;
-  final Function(ScrollController) scrollControllerChanged;
-  const AboutStationView({super.key, required this.onToggled, required this.scrollControllerChanged});
+  final Function(ScrollController, ScrollController) scrollControllerChanged;
+  final ScrollController scrollController;
+  const AboutStationView({
+    super.key,
+    required this.onToggled,
+    required this.scrollControllerChanged,
+    required this.scrollController,
+  });
 
   @override
   State<AboutStationView> createState() => _AboutStationViewState();
@@ -24,9 +30,10 @@ class _AboutStationViewState extends State<AboutStationView> with ChangeNotifier
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController()..addListener(() {
-      widget.scrollControllerChanged(_scrollController);
-    });
+    _scrollController = ScrollController()
+      ..addListener(() {
+        widget.scrollControllerChanged(_scrollController, widget.scrollController);
+      });
   }
 
   @override

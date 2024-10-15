@@ -23,7 +23,7 @@ class FuelTypesCard extends StatelessWidget {
             separatorBuilder: (context, index) => const Divider(height: 1, indent: 60),
             itemCount: 7,
             itemBuilder: (context, index) {
-              return const FuelTypeItem();
+              return FuelTypeItem(notAvailable: index == 2, cheapestOne: index == 0);
             },
           ),
           WButton(

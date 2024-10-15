@@ -285,8 +285,12 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                                 AboutStationView(
                                                   onToggled: onToggled,
                                                   scrollControllerChanged: scrollControllerChanged,
+                                                  scrollController: controller,
                                                 ),
-                                                ReviewScreen(),
+                                                ReviewScreen(
+                                                  scrollControllerChanged: scrollControllerChanged,
+                                                  scrollController: controller,
+                                                ),
                                               ],
                                             ),
                                           ),
@@ -306,6 +310,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                   BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                     builder: (context, state) {
                       return LocationSingleSheetBottomWidget(
+                        tabController: tabController,
                         distance: widget.distance == -1
                             ? MyFunctions.getDistanceValue(state.location.distance)
                             : MyFunctions.getDistanceValue(widget.distance),
@@ -326,20 +331,26 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
     );
   }
 
-  void scrollControllerChanged(ScrollController controller) {
+  void scrollControllerChanged(ScrollController controller, ScrollController sliverScrollController) {
     bool downDirection = controller.position.userScrollDirection == ScrollDirection.forward;
 
     if (downDirection) {
-      if (draggableScrollableController.size <= 1 && draggableScrollableController.size >= .83) {
-        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      if (draggableScrollableController.size <= 1 && draggableScrollableController.size > .83) {
+        // draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        sliverScrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
       } else if (draggableScrollableController.size <= .83) {
-        draggableScrollableController.animateTo(.5, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+        // draggableScrollableController.animateTo(.5, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        // controller.jumpTo(0);
       }
     } else {
-      if (draggableScrollableController.size <= 1 && draggableScrollableController.size >= .83) {
-        draggableScrollableController.animateTo(1, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+      if (draggableScrollableController.size == 1) {
+        sliverScrollController.animateTo(100, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      } else if (draggableScrollableController.size < 1 && draggableScrollableController.size >= .83) {
+        draggableScrollableController.animateTo(1, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
       } else if (draggableScrollableController.size < .83) {
-        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 100), curve: Curves.linear);
+        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
       }
     }
 
