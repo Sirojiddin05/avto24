@@ -7,14 +7,15 @@ import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
 
 abstract class MapRemoteDataSource {
-  Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params);
-  Future<List<ChargeLocationModel>> getCreatedLocations();
-  Future<List<ChargeLocationModel>> getUpdatedLocations();
-  Future<List<int>> getDeletedLocations();
-  Future<String> getMapBoxApiKey();
-  Future<bool> checkIfLocationDbUpdated(String lastUpdate);
+  Future<List<ChargeLocationModel>> getChargeLocationsList(GetChargeLocationParamEntity params);
+  Future<List<ChargeLocationModel>> getCreatedChargeLocations();
+  Future<List<ChargeLocationModel>> getChargeLocations();
+  Future<List<int>> getDeletedChargeLocations();
+  Future<bool> checkIfChargeLocationDbUpdated(String lastUpdate);
+  Future<List<FuelLocationModel>> getFuelLocationsList();
 }
 
 class MapRemoteDataSourceImpl implements MapRemoteDataSource {
@@ -22,7 +23,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   const MapRemoteDataSourceImpl(this._dio);
 
   @override
-  Future<List<ChargeLocationModel>> getLocationsList(GetChargeLocationParamEntity params) async {
+  Future<List<ChargeLocationModel>> getChargeLocationsList(GetChargeLocationParamEntity params) async {
     try {
       final response = await _dio.get(
         'chargers/MapLocationList/',
@@ -58,7 +59,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<List<ChargeLocationModel>> getCreatedLocations() async {
+  Future<List<ChargeLocationModel>> getCreatedChargeLocations() async {
     final lastFetch = StorageRepository.getString(StorageKeys.createdLocationsLastFetch, defValue: '');
     try {
       final response = await _dio.get(
@@ -66,7 +67,8 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(
+            StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -90,7 +92,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<List<ChargeLocationModel>> getUpdatedLocations() async {
+  Future<List<ChargeLocationModel>> getChargeLocations() async {
     final lastFetch = StorageRepository.getString(StorageKeys.updatedLocationsLastFetch, defValue: '');
     try {
       final response = await _dio.get(
@@ -98,7 +100,8 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(
+            StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -122,7 +125,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<List<int>> getDeletedLocations() async {
+  Future<List<int>> getDeletedChargeLocations() async {
     final lastFetch = StorageRepository.getString(StorageKeys.deletedLocationsLastFetch, defValue: '');
     try {
       final response = await _dio.get(
@@ -130,7 +133,8 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(
+            StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = List.generate((response.data as List).length, (index) => response.data[index] as int);
         return data;
       } else {
@@ -153,13 +157,13 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<String> getMapBoxApiKey() async {
+  Future<bool> checkIfChargeLocationDbUpdated(String lastUpdate) async {
     try {
       final response = await _dio.get(
-        'apitoken/mapbox/',
+        'chargers/MobileDBFullUpdate/?last_update=$lastUpdate',
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return response.data['token'];
+        return response.data['refresh_db'];
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -180,13 +184,12 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<bool> checkIfLocationDbUpdated(String lastUpdate) async {
+  Future<List<FuelLocationModel>> getFuelLocationsList() async {
     try {
       final response = await _dio.get(
-        'chargers/MobileDBFullUpdate/?last_update=$lastUpdate',
+        '',
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return response.data['refresh_db'];
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

@@ -10,6 +10,6 @@ class GetUpdatedLocationsUseCase implements UseCase<List<ChargeLocationEntity>, 
 
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> call(NoParams params) async {
-    return await repo.getUpdatedLocations();
+    return await repo.getUpdatedChargeLocations();
   }
 }

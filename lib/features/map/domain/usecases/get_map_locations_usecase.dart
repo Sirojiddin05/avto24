@@ -11,6 +11,6 @@ class GetMapLocationsUseCase implements UseCase<List<ChargeLocationEntity>, GetC
 
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> call(GetChargeLocationParamEntity params) async {
-    return await repo.getMapLocationsFromRemote(params);
+    return await repo.getChargeLocationsFromRemote(params);
   }
 }

@@ -10,6 +10,6 @@ class GetDeletedLocationsUseCase implements UseCase<List<int>, NoParams> {
 
   @override
   Future<Either<Failure, List<int>>> call(NoParams params) async {
-    return await repo.getDeletedLocations();
+    return await repo.getDeletedChargeLocations();
   }
 }

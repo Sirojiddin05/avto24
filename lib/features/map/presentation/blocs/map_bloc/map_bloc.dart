@@ -15,7 +15,6 @@ import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -23,13 +22,12 @@ part 'map_event.dart';
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
-  final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
   late final MapLibreMapController mapController;
   late final BuildContext context;
   List<ChargeLocationEntity> locations = [];
   Map<int, ChargeLocationEntity> locationMap = {};
 
-  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
+  MapBloc() : super(const MapState()) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());

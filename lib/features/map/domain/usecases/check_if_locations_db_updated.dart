@@ -9,6 +9,6 @@ class CheckIfLocationsDbUpdatedUseCase implements UseCase<void, String> {
 
   @override
   Future<Either<Failure, bool>> call(String params) async {
-    return await repo.checkIdLocationsDbUpdated(params);
+    return await repo.checkIfLocationsDbUpdated(params);
   }
 }

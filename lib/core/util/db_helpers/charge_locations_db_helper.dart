@@ -10,16 +10,16 @@ import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.
 import 'package:path/path.dart' show dirname, join;
 import 'package:sqflite/sqflite.dart';
 
-class LocationsDbHelper {
-  LocationsDbHelper._internal();
-  static final LocationsDbHelper _instance = LocationsDbHelper._internal();
-  factory LocationsDbHelper() => _instance;
+class ChargeLocationsDbHelper {
+  ChargeLocationsDbHelper._internal();
+  static final ChargeLocationsDbHelper _instance = ChargeLocationsDbHelper._internal();
+  factory ChargeLocationsDbHelper() => _instance;
 
   static late final Database database;
 
   Future<void> init() async {
     var databasesPath = await getDatabasesPath();
-    var path = join(databasesPath, AppConstants.locationDb);
+    var path = join(databasesPath, AppConstants.chargeLocationDb);
     var exists = await databaseExists(path);
     if (!exists) {
       try {
@@ -33,7 +33,7 @@ class LocationsDbHelper {
   }
 
   Future<void> _createTable() async {
-    await database.execute('''CREATE TABLE IF NOT EXISTS ${AppConstants.locationsTable}(
+    await database.execute('''CREATE TABLE IF NOT EXISTS ${AppConstants.chargeLocationsTable}(
             id INTEGER PRIMARY KEY,
             latitude TEXT NOT NULL,
             longitude TEXT NOT NULL,
@@ -62,13 +62,13 @@ class LocationsDbHelper {
         final location = locations.first;
         final json = location.toJson();
         for (final key in json.keys) {
-          await checkAndAddColumn(AppConstants.locationsTable, key, getTypes(json[key]));
+          await checkAndAddColumn(AppConstants.chargeLocationsTable, key, getTypes(json[key]));
         }
         for (var element in locations) {
           var values = element.toJson();
           try {
             await database.insert(
-              AppConstants.locationsTable,
+              AppConstants.chargeLocationsTable,
               values,
               conflictAlgorithm: ConflictAlgorithm.replace,
             );
@@ -88,7 +88,7 @@ class LocationsDbHelper {
   }) async {
     try {
       final results = await database.rawQuery(
-        'SELECT * FROM ${AppConstants.locationsTable} $where',
+        'SELECT * FROM ${AppConstants.chargeLocationsTable} $where',
         whereArgs,
       );
       final locations = List.generate(
@@ -136,7 +136,7 @@ class LocationsDbHelper {
     try {
       final idsString = ids.join(',');
       await database.delete(
-        AppConstants.locationsTable,
+        AppConstants.chargeLocationsTable,
         where: 'id IN ($idsString)',
       );
     } catch (e) {

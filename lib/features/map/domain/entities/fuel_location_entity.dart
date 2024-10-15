@@ -12,6 +12,7 @@ class FuelLocationEntity {
   final String latitude;
   @FuelConverter()
   final List<FuelEntity> fuels;
+  final String locationAppearance;
 
   const FuelLocationEntity({
     this.id = -1,
@@ -23,6 +24,21 @@ class FuelLocationEntity {
     this.isOpen_24_7 = false,
     this.longitude = '',
     this.latitude = '',
+    this.locationAppearance = '',
     this.fuels = const [],
   });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'legal_name': name,
+      'location_appearance': locationAppearance,
+      'address': address,
+      'is_open_now': isOpenNow ? 1 : 0,
+      'is_open_24_7': isOpen_24_7 ? 1 : 0,
+      'latitude': latitude,
+      'longitude': longitude,
+    };
+  }
 }

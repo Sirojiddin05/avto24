@@ -9,6 +9,6 @@ class DeleteLocationsUseCase implements UseCase<void, List<int>> {
 
   @override
   Future<Either<Failure, void>> call(List<int> params) async {
-    return await repo.deleteLocations(params);
+    return await repo.deleteChargeLocations(params);
   }
 }

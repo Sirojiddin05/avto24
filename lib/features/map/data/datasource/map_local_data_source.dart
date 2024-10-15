@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/util/db_helpers/locations_db_helper.dart';
+import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
@@ -15,7 +15,7 @@ abstract class MapLocalDataSource {
 }
 
 class MapLocalDataSourceImpl implements MapLocalDataSource {
-  final LocationsDbHelper dbHelper;
+  final ChargeLocationsDbHelper dbHelper;
   const MapLocalDataSourceImpl(this.dbHelper);
   @override
   Future<List<ChargeLocationModel>> getMapChargeLocations(GetLocationsFromLocalParams params) async {

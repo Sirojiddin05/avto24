@@ -11,6 +11,6 @@ class GetLocationsFromLocalSourceUseCase implements UseCase<List<ChargeLocationE
 
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> call(GetLocationsFromLocalParams params) async {
-    return await repo.getMapLocationsFromLocal(params);
+    return await repo.getChargeLocationsFromLocal(params);
   }
 }

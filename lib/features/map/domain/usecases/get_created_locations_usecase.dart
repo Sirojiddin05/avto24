@@ -10,6 +10,6 @@ class GetCreatedLocationsUseCase implements UseCase<List<ChargeLocationEntity>, 
 
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> call(NoParams params) async {
-    return await repo.getCreatedLocations();
+    return await repo.getCreatedChargeLocations();
   }
 }

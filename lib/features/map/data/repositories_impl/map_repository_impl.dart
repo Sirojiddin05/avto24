@@ -15,9 +15,10 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromRemote(GetChargeLocationParamEntity params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(
+      GetChargeLocationParamEntity params) async {
     try {
-      final result = await _remoteDataSource.getLocationsList(params);
+      final result = await _remoteDataSource.getChargeLocationsList(params);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -30,7 +31,7 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, void>> saveLocations(List<ChargeLocationEntity> locations) async {
+  Future<Either<Failure, void>> saveChargeLocations(List<ChargeLocationEntity> locations) async {
     try {
       final result = await _localDataSource.saveLocationList(locations);
       return Right(result);
@@ -40,7 +41,8 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getMapLocationsFromLocal(GetLocationsFromLocalParams params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(
+      GetLocationsFromLocalParams params) async {
     try {
       final result = await _localDataSource.getMapChargeLocations(params);
       return Right(result);
@@ -50,9 +52,9 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getCreatedLocations() async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getCreatedChargeLocations() async {
     try {
-      final result = await _remoteDataSource.getCreatedLocations();
+      final result = await _remoteDataSource.getCreatedChargeLocations();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -65,9 +67,9 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<int>>> getDeletedLocations() async {
+  Future<Either<Failure, List<int>>> getDeletedChargeLocations() async {
     try {
-      final result = await _remoteDataSource.getDeletedLocations();
+      final result = await _remoteDataSource.getDeletedChargeLocations();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -80,9 +82,9 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getUpdatedLocations() async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getUpdatedChargeLocations() async {
     try {
-      final result = await _remoteDataSource.getUpdatedLocations();
+      final result = await _remoteDataSource.getChargeLocations();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -95,7 +97,7 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, void>> deleteLocations(List<int> locationIds) async {
+  Future<Either<Failure, void>> deleteChargeLocations(List<int> locationIds) async {
     try {
       final result = await _localDataSource.deleteLocations(locationIds: locationIds);
       return Right(result);
@@ -110,24 +112,9 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, String>> getMapBoxApiKey() async {
+  Future<Either<Failure, bool>> checkIfLocationsDbUpdated(String lastUpdate) async {
     try {
-      final result = await _remoteDataSource.getMapBoxApiKey();
-      return Right(result);
-    } on ServerException catch (e) {
-      return Left(ServerFailure(errorMessage: e.errorMessage));
-    } on CustomDioException catch (e) {
-      final message = e.type.message;
-      return Left(DioFailure(errorMessage: message));
-    } on ParsingException catch (e) {
-      return Left(ParsingFailure(errorMessage: e.errorMessage));
-    }
-  }
-
-  @override
-  Future<Either<Failure, bool>> checkIdLocationsDbUpdated(String lastUpdate) async {
-    try {
-      final result = await _remoteDataSource.checkIfLocationDbUpdated(lastUpdate);
+      final result = await _remoteDataSource.checkIfChargeLocationDbUpdated(lastUpdate);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
