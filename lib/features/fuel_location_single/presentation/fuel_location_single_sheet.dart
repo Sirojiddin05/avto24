@@ -310,6 +310,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                   BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                     builder: (context, state) {
                       return LocationSingleSheetBottomWidget(
+                        tabController: tabController,
                         distance: widget.distance == -1
                             ? MyFunctions.getDistanceValue(state.location.distance)
                             : MyFunctions.getDistanceValue(widget.distance),
