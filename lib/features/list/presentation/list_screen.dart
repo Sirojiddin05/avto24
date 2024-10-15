@@ -5,6 +5,7 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -27,12 +28,16 @@ class _ListScreenState extends State<ListScreen> {
   void initState() {
     super.initState();
     chargeLocationsBloc = ChargeLocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
-      getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(
+          serviceLocator<ChargeLocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(
+          serviceLocator<ChargeLocationsRepositoryImpl>()),
+      getVendorSingleUseCase:
+          GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
     final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
-    final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);
+    final locationScanned =
+        StorageRepository.getInt(StorageKeys.locationScanned);
     if (vendorScanned != 0 && locationScanned != 0) {
       chargeLocationsBloc.add(SetSingleVendorEvent(vendor: vendorScanned));
     } else {
@@ -42,11 +47,13 @@ class _ListScreenState extends State<ListScreen> {
 
   @override
   Future<void> didChangeDependencies() async {
-    final previousLocale = StorageRepository.getString(StorageKeys.previousLanguage);
+    final previousLocale =
+        StorageRepository.getString(StorageKeys.previousLanguage);
     final currentLocale = context.locale.languageCode;
     if (previousLocale != currentLocale) {
       chargeLocationsBloc.add(const GetChargeLocationsEvent());
-      await StorageRepository.putString(StorageKeys.previousLanguage, currentLocale);
+      await StorageRepository.putString(
+          StorageKeys.previousLanguage, currentLocale);
     }
     super.didChangeDependencies();
   }
@@ -55,7 +62,11 @@ class _ListScreenState extends State<ListScreen> {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: chargeLocationsBloc,
-      child: const Scaffold(
+      child: Scaffold(
+        // floatingActionButtonLocation: FloatingActionButtonLocation.centerTop,
+        // floatingActionButton: FloatingActionButton(onPressed: () {
+        //   showFuelLocationSingle(context, 3762);
+        // }),
         appBar: PreferredSize(
           preferredSize: Size(double.infinity, 84),
           child: SearchFilterList(),

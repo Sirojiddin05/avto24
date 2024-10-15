@@ -7,6 +7,9 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fuel_types_card.dart';
 
 class AboutStationView extends StatefulWidget {
@@ -24,7 +27,8 @@ class AboutStationView extends StatefulWidget {
   State<AboutStationView> createState() => _AboutStationViewState();
 }
 
-class _AboutStationViewState extends State<AboutStationView> with ChangeNotifier {
+class _AboutStationViewState extends State<AboutStationView>
+    with ChangeNotifier {
   late final ScrollController _scrollController;
 
   @override
@@ -32,7 +36,8 @@ class _AboutStationViewState extends State<AboutStationView> with ChangeNotifier
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        widget.scrollControllerChanged(_scrollController, widget.scrollController);
+        widget.scrollControllerChanged(
+            _scrollController, widget.scrollController);
       });
   }
 
@@ -44,39 +49,40 @@ class _AboutStationViewState extends State<AboutStationView> with ChangeNotifier
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(builder: (context, state) {
-      final location = state.location;
-      final vendor = location.vendor;
-      final chargers = location.chargers;
-      final facilities = location.facilities;
+    return BlocBuilder<FuelBloc, FuelSingleState>(builder: (context, state) {
+      final fuelDetail = state.fuelDetail;
+      // final vendor = location.vendor;
+      final facilities = fuelDetail.facilities;
       return ListView(
         controller: _scrollController,
         children: [
-          const FuelTypesCard(),
-          if (state.getSingleStatus.isSuccess) ...{
+          FuelTypesCard(fuelDetail: fuelDetail),
+          if (state.fuelDetailStatus.isSuccess) ...{
             if (facilities.isNotEmpty) ...{
-              FacilitiesCard(
+              FuelFacilitiesCard(
                 facilities: facilities,
                 onAll: () {
                   // isStationsSheet.value = 2;
-                  context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                  context
+                      .read<PresentBottomSheetBloc>()
+                      .add(ShowPresentBottomSheet(isPresented: true));
                   widget.onToggled();
                 },
               ),
             },
-            if (vendor.name.isNotEmpty ||
-                vendor.phone.isNotEmpty ||
-                vendor.website.isNotEmpty ||
-                vendor.socialMedia.isNotEmpty) ...{
-              ContactsCard(
-                email: vendor.name,
-                phone: vendor.phone,
-                website: vendor.website,
-                socialMedia: vendor.socialMedia,
-              ),
+            if (fuelDetail.name.isNotEmpty ||
+                fuelDetail.phone.isNotEmpty ||
+                fuelDetail.website.isNotEmpty) ...{
+              FuelContactsCard(
+                  email: fuelDetail.name,
+                  phone: fuelDetail.phone,
+                  website: fuelDetail.website,
+                  fuelDetail: fuelDetail
+                  // fuelDetail: fuelDetail.socialMedia,
+                  ),
             },
             SizedBox(height: context.padding.bottom + 56),
-          } else if (state.getSingleStatus.isInProgress) ...{
+          } else if (state.fuelDetailStatus.isInProgress) ...{
             const LocationSingleLoaderView()
           }
         ],

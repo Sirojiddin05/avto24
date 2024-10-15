@@ -10,9 +10,11 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 
 class BackgroundImage extends StatelessWidget {
   final ValueNotifier<double> headerOpacity;
+  final String logo;
 
   const BackgroundImage({
     super.key,
+    required this.logo,
     required this.headerOpacity,
   });
 
@@ -51,12 +53,8 @@ class BackgroundImage extends StatelessWidget {
                 Positioned(
                   left: 16,
                   bottom: (height - viewInsets.padding.top) * 0.82,
-                  child: BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                    builder: (context, state) {
-                      return LogoContainer(
-                        logo: state.location.vendor.logo,
-                      );
-                    },
+                  child: LogoContainer(
+                    logo: logo,
                   ),
                 )
               ],

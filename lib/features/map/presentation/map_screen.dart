@@ -118,7 +118,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final long = double.tryParse(location.longitude) ?? 0;
                       mapBloc.add(MapCameraMovedEvent(lat, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
-                      await showFuelLocationSingle(context, state.location);
+                      await showFuelLocationSingle(context, 3762);
+                      //fueldetail id
                       mapBloc.add(const SetLocationSingleOpened(isOpened: false));
                     });
                   },

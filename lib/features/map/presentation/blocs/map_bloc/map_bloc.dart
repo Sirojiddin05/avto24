@@ -226,7 +226,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     print('_handlePointTap');
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
-    await showFuelLocationSingle(context, locationMap[id]!);
+    await showFuelLocationSingle(context, 3762);
+    //todo fueldetail id
     add(const SetLocationSingleOpened(isOpened: false));
   }
 

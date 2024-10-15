@@ -5,10 +5,15 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/fuel_type_item.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/send_fuel_price_bottomsheet.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelTypesCard extends StatelessWidget {
-  const FuelTypesCard({super.key});
+  final MapStationDetailEntity fuelDetail;
+  const FuelTypesCard({super.key, required this.fuelDetail});
 
   @override
   Widget build(BuildContext context) {
@@ -20,14 +25,25 @@ class FuelTypesCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            separatorBuilder: (context, index) => const Divider(height: 1, indent: 60),
-            itemCount: 7,
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, indent: 60),
+            itemCount: fuelDetail.fuels.length,
             itemBuilder: (context, index) {
-              return FuelTypeItem(notAvailable: index == 2, cheapestOne: index == 0);
+              return FuelTypeItem(
+                // notAvailable: index == 2,
+                // cheapestOne: index == 0,
+                fuelsEntity: fuelDetail.fuels[index],
+              );
             },
           ),
           WButton(
-            onTap: () {},
+            onTap: () {
+              showCupertinoModalBottomSheet(
+                  backgroundColor: AppColors.white,
+                  topRadius: Radius.circular(12),
+                  context: context,
+                  builder: (_) => SendFuelPriceBottomSheet());
+            },
             color: AppColors.solitude,
             borderRadius: 8,
             margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
