@@ -1,14 +1,18 @@
 part of 'registration_bloc.dart';
 
 class RegistrationState extends Equatable {
-  final String fullName;
+  final String firstName;
+  final String lastName;
+  final String middleName;
   final DateTime? birthDate;
   final Gender gender;
   final FormzSubmissionStatus registerStatus;
   final String errorMessage;
 
   const RegistrationState({
-    this.fullName = '',
+    this.firstName = '',
+    this.lastName = '',
+    this.middleName = '',
     this.birthDate,
     this.gender = Gender.male,
     this.registerStatus = FormzSubmissionStatus.initial,
@@ -16,14 +20,18 @@ class RegistrationState extends Equatable {
   });
 
   RegistrationState copyWith({
-    String? fullName,
+    String? firstName,
+    String? lastName,
+    String? middleName,
     DateTime? birthDate,
     Gender? gender,
     FormzSubmissionStatus? registerStatus,
     String? errorMessage,
   }) {
     return RegistrationState(
-      fullName: fullName ?? this.fullName,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      middleName: middleName ?? this.middleName,
       birthDate: birthDate ?? this.birthDate,
       gender: gender ?? this.gender,
       registerStatus: registerStatus ?? this.registerStatus,
@@ -32,12 +40,14 @@ class RegistrationState extends Equatable {
   }
 
   bool isButtonDisabled() {
-    return fullName.isEmpty || birthDate == null;
+    return firstName.isEmpty || lastName.isEmpty || middleName.isEmpty;
   }
 
   @override
   List<Object?> get props => [
-        fullName,
+        firstName,
+        lastName,
+        middleName,
         birthDate,
         gender,
         registerStatus,

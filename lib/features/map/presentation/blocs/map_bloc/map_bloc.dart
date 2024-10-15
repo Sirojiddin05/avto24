@@ -30,8 +30,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   Map<int, ChargeLocationEntity> locationMap = {};
 
   MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
-    on<GetMapBoxApiKeyEvent>(_getMapBoxApiKey);
-    add(const GetMapBoxApiKeyEvent());
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -42,17 +40,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
     on<MapCameraMovedEvent>(_moveMapCamera);
     on<SetUserLocationEvent>(_setUserLocationEvent);
-  }
-
-  void _getMapBoxApiKey(GetMapBoxApiKeyEvent event, Emitter<MapState> emit) async {
-    final result = await getMapBoxApiKeyUseCase(NoParams());
-    if (result.isRight) {
-      // MapboxOptions.setAccessToken(result.right);
-      await StorageRepository.putString(StorageKeys.mapBoxApiKey, StorageKeys.mapBoxApiKey);
-    } else {
-      final apiKey = StorageRepository.getString(StorageKeys.mapBoxApiKey);
-      // MapboxOptions.setAccessToken(apiKey);
-    }
   }
 
   void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
@@ -132,17 +119,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setLocations() async {
-    print('_setLocations');
-
+    await mapController.removeLayer('cluster-count');
+    await mapController.removeLayer('clusters');
+    await mapController.removeLayer('unclustered-point');
     await mapController.removeSource("earthquakes");
-    await mapController.removeSource("clusters");
-    await mapController.removeSource("cluster-count");
-    await mapController.removeSource("unclustered-point");
     _addImagesToMap();
 
     final source = MapSources.clusterSource(locations);
     mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(source));
-    final unClusteredLayer = jsonEncode(MapSources.unClusteredLayer);
     await mapController.addSymbolLayer(
       'earthquakes',
       'unclustered-point',
@@ -157,8 +141,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         },
       ),
     );
-
-    final layer = jsonEncode(MapSources.clusterLayer);
     await mapController.addSymbolLayer(
       'earthquakes',
       'clusters',
@@ -182,7 +164,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         },
       ),
     );
-    final clusterCountLayer = jsonEncode(MapSources.clusterCountLayer);
     await mapController.addSymbolLayer(
       'earthquakes',
       'cluster-count',

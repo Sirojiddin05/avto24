@@ -174,6 +174,7 @@ class AppIcons {
   static const stationMetan = 'assets/icons/ic_station_metan.svg';
   static const stationElectric = 'assets/icons/ic_station_electric.svg';
   static const stationFastElectric = 'assets/icons/ic_station_fast_electric.svg';
+
   static const stationCheapest = 'assets/icons/ic_station_cheapest.svg';
   static const stationHasDiscount = 'assets/icons/ic_station_has_discount.svg';
   static const stationSimple = 'assets/icons/ic_station_simple.svg';
@@ -198,6 +199,22 @@ class AppIcons {
   static const likedUser = "assets/icons/liked_user_blue.svg";
   static const arrowBack = "assets/icons/arrow_left.svg";
   static const emptyResult = 'assets/icons/empty.svg';
+  static const gallery = 'assets/icons/gallery.svg';
+  static const addMedia = "assets/icons/add_media.svg";
+  static const deleteMedia = "assets/icons/delete_media.svg";
+  static const infoCircle = 'assets/icons/info_circle.svg';
+  static const arrowLeft = 'assets/icons/arrow_left.svg';
+  static const shareReview = 'assets/icons/share.svg';
+  static const selectedMetan = 'assets/icons/ic_selected_metan.svg';
+  static const unSelectedMetan = 'assets/icons/ic_unselected_metan.svg';
+  static const selectedPropan = 'assets/icons/ic_selected_propan.svg';
+  static const unSelectedPropan = 'assets/icons/ic_unselected_metan.svg';
+  static const diesel = 'assets/icons/ic_selected_diesel.svg';
+  static const unSelectedDiesel = 'assets/icons/ic_unselected_diesel.svg';
+  static const selectedGasoline = 'assets/icons/ic_selected_gasoline.svg';
+  static const unSelectedGasoline = 'assets/icons/ic_unselected_gasoline.svg';
+  static const electricStation = 'assets/icons/ic_electric_station.svg';
+  static const activeCheckBox = "assets/icons/checkbox_active.svg";
   static const send = 'assets/icons/ic_send.svg';
   static const checkCircle = 'assets/icons/ic_check_circle.svg';
   static const minusCircle = 'assets/icons/ic_minus_circle.svg';

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
@@ -10,6 +11,7 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ReviewHeader extends StatefulWidget {
   const ReviewHeader({
@@ -32,7 +34,18 @@ class ReviewHeader extends StatefulWidget {
 }
 
 class _ReviewHeaderState extends State<ReviewHeader> {
+  onShare() async {
+    await Share.share("https://sharh.commeta.uz/"
+        // review.shortUrl
+        );
+  }
+
   /// --- Widgets ---
+  Widget get reviewMoreButton => Padding(
+      padding: EdgeInsets.only(right: 12, top: 12),
+      child: GestureDetector(
+          onTap: onShare,
+          child: SvgPicture.asset(AppIcons.shareReview, height: 24)));
 
   @override
   Widget build(BuildContext c) {
@@ -211,6 +224,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
           ])
         }
       ])),
+      reviewMoreButton
     ]);
   }
 

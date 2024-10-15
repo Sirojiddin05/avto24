@@ -53,4 +53,5 @@ class AppImages {
   static const splashItem4 = 'assets/images/splash_item4.svg';
   static const splashItem5 = 'assets/images/splash_item5.svg';
   static const loginVector = 'assets/images/login_vector.png';
+  static const defCompLogo = 'assets/images/def_avatar_commeta.png';
 }

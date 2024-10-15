@@ -15,31 +15,22 @@ class DioSettings {
     receiveTimeout: const Duration(seconds: 33),
     followRedirects: false,
     headers: <String, dynamic>{
-      'Accept-Language': StorageRepository.getString(
-          StorageKeys.currentLanguage,
-          defValue: 'uz'),
-      'Accept-Currency': StorageRepository.getString(
-          StorageKeys.currentCurrency,
-          defValue: 'UZS'),
+      'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+      'Accept-Currency': StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS'),
     },
     validateStatus: (status) => status != null && status <= 500,
   );
 
-  BaseOptions _reviewDioOption = BaseOptions(
-    baseUrl: AppConstants.BASE_URL_PROD_REVIEW,
-    connectTimeout: const Duration(seconds: 35),
-    receiveTimeout: const Duration(seconds: 33),
-    followRedirects: false,
-    headers: <String, dynamic>{
-      'Accept-Language': StorageRepository.getString(
-          StorageKeys.currentLanguage,
-          defValue: 'uz'),
-      'Accept-Currency': StorageRepository.getString(
-          StorageKeys.currentCurrency,
-          defValue: 'UZS'),
-    },
-    validateStatus: (status) => status != null && status <= 500,
-  );
+  BaseOptions _reviewDioOption({String? baseUrl}) => BaseOptions(
+        baseUrl: baseUrl ?? AppConstants.commetaBaseUrlProd,
+        connectTimeout: const Duration(seconds: 35),
+        receiveTimeout: const Duration(seconds: 33),
+        followRedirects: false,
+        headers: <String, dynamic>{
+          'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+        },
+        validateStatus: (status) => status != null && status <= 500,
+      );
 
   void setBaseOptions({String? lang}) {
     _dioBaseOptions = BaseOptions(
@@ -54,9 +45,9 @@ class DioSettings {
 
   BaseOptions get dioBaseOptions => _dioBaseOptions;
 
-  Dio get reviewDio {
+  Dio reviewDio({String? baseUrl}) {
     final dio = Dio(
-      _reviewDioOption,
+      _reviewDioOption(baseUrl: baseUrl),
     );
     dio.interceptors.addAll(
       [
@@ -71,7 +62,6 @@ class DioSettings {
             }
           },
         ),
-        TokenRefreshInterceptor(dio: dio),
       ],
     );
 

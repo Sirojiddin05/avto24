@@ -120,10 +120,14 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                 ],
               ),
               BlocConsumer<FilterBloc, FilterState>(
-                buildWhen: (previous, current) => previous.page != current.page,
+                buildWhen: (previous, current) {
+                  final pageChanged = previous.page != current.page;
+                  final secondPageTypeChanged = previous.secondPageType != current.secondPageType;
+                  return pageChanged || secondPageTypeChanged;
+                },
                 listenWhen: (previous, current) => previous.page != current.page,
                 listener: (context, state) {
-                  if (state.page == 1) {
+                  if (state.page == 1 || state.page == 2) {
                     _controller.forward();
                   } else {
                     _controller.reverse();
@@ -147,10 +151,10 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                       },
                       behavior: HitTestBehavior.opaque,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 6, left: page == 1 ? 48 : 0),
+                        padding: EdgeInsets.only(bottom: 6, left: page == 0 ? 0 : 48),
                         child: Align(
                           child: Text(
-                            page == 0 ? LocaleKeys.filter.tr() : LocaleKeys.select_company.tr(),
+                            getTitle(page, state.secondPageType),
                             key: ValueKey(page),
                             style: context.textTheme.displayMedium,
                           ),
@@ -162,24 +166,19 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
               ),
             ],
           ),
-          BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) => previous.page != current.page,
-            builder: (context, state) {
-              final page = state.page;
-              return AnimatedSwitcher(
-                duration: AppConstants.animationDuration,
-                child: page == 0
-                    ? Divider(
-                        height: 0,
-                        thickness: 1,
-                        color: context.theme.dividerColor,
-                      )
-                    : const SizedBox.shrink(),
-              );
-            },
-          ),
+          Divider(height: 0, thickness: 1, color: context.theme.dividerColor),
         ],
       ),
     );
+  }
+
+  String getTitle(int page, int secondPageType) {
+    if (page == 0) {
+      return LocaleKeys.filter.tr();
+    }
+    if (secondPageType == 0) {
+      return LocaleKeys.electric_station_types.tr();
+    }
+    return LocaleKeys.gasoline_types.tr();
   }
 }

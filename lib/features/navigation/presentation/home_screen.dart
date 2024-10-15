@@ -137,13 +137,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
 
   void checkIfUserDataSynchronized() async {
     final profileState = context.read<ProfileBloc>().state;
-    final isCurrencySet = StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false);
-    final currentCurrency = StorageRepository.getString(StorageKeys.currentCurrency);
-    if (isCurrencySet && currentCurrency.isNotEmpty && profileState.user.currency.code != currentCurrency) {
-      await runWithDelay(() {
-        context.read<CurrencyBloc>().add(SetCurrencyEvent(currentCurrency));
-      });
-    }
     final notificationPermissionIsGranted = await Permission.notification.status;
     if (profileState.user.isNotificationEnabled != notificationPermissionIsGranted.isGranted) {
       await runWithDelay(() {

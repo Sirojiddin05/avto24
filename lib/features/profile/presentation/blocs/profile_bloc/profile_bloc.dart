@@ -69,7 +69,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         user: newUser,
       ));
       final result = await updateProfileDataUseCase.call(UserModel(
-        fullName: newUser.fullName,
+        firstName: newUser.firstName,
         phone: newUser.phone,
         photo: newUser.photo,
         gender: newUser.gender,

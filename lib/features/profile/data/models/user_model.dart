@@ -8,7 +8,9 @@ part 'user_model.g.dart';
 class UserModel extends UserEntity {
   const UserModel({
     super.id,
-    super.fullName,
+    super.firstName,
+    super.lastName,
+    super.middleName,
     super.phone,
     super.photo,
     super.dateOfBirth,

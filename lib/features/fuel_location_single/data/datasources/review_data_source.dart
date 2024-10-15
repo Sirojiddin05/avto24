@@ -1,29 +1,37 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/network/dio_settings.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/add_review_success_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/review_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/static_page_detail_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/upload_file_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
+import 'package:dio/dio.dart' as dio;
 import 'package:i_watt_app/service_locator.dart';
 
 abstract class ReviewDataSource {
-  Future<GenericPagination<ReviewModel>> getReviewList(
-      {required ReviewParams params});
+  Future<GenericPagination<ReviewModel>> getReviewList({required ReviewParams params});
+  Future<StaticPageDetailModel> getStaticPageDetail({required String type});
+  Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params});
+  Future<UploadFileModel> uploadMedia({required String filePath});
+
+  Future<bool> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked});
 }
 
 class ReviewDataSourceImpl extends ReviewDataSource {
-  // final Dio _dio = serviceLocator<DioSettings>()
-  //     .dio(baseUrl: AppConstants.BASE_URL_PROD_REVIEW);
+  final dio.Dio reviewDio;
+  final dio.Dio _dioMediaImport;
+  final dio.Dio _dioCommon;
 
-  final Dio reviewDio;
-
-  ReviewDataSourceImpl(this.reviewDio);
+  ReviewDataSourceImpl(this.reviewDio, this._dioMediaImport, this._dioCommon);
 
   @override
-  Future<GenericPagination<ReviewModel>> getReviewList(
-      {ReviewParams? params, String? next}) async {
+  Future<GenericPagination<ReviewModel>> getReviewList({ReviewParams? params, String? next}) async {
     Map<String, dynamic> qp = {};
     if (params != null) {
       if (params.id != null) {
@@ -63,8 +71,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.categories != null && params.categories!.isNotEmpty) {
         qp.addAll({'categories': params.categories});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none &&
-          !params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none && !params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
       }
       if (params.company != null && params.company!.isNotEmpty) {
@@ -76,13 +83,11 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.shareReview != null && params.shareReview!.isNotEmpty) {
         qp.addAll({'share_review': params.shareReview});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none &&
-          params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none && params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
         qp.addAll({"user": params.user});
       }
-      if (params.startFromMyReview != null &&
-          params.startFromMyReview! == true) {
+      if (params.startFromMyReview != null && params.startFromMyReview! == true) {
         qp.addAll({'start_my_review': params.startFromMyReview});
       }
     }
@@ -92,33 +97,152 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params?.next != null) {
         response = await reviewDio.get(
           params?.next ?? '/front_office/ReviewList/',
-          // options: Options(
-          //     headers: {'Authorization': serviceLocator<TokenUtil>().token}),
         );
       } else {
         response = await reviewDio.get(
-          // options: Options(
-          //     headers: {'Authorization': serviceLocator<TokenUtil>().token}),
           params?.next ?? '/front_office/ReviewList/',
           queryParameters: qp,
         );
       }
 
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+      } else {
+        if (response.data != null) {
+          return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+        } else {
+          throw ServerException(statusCode: response.statusCode!, errorMessage: response.data.toString(), error: '');
+        }
+      }
+    } on DioException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params}) async {
+    Map<String, dynamic> data = {};
+    try {
+      if (params.isCompany) {
+        data.addAll({"company": params.id});
+      }
+      if (params.isProduct) {
+        data.addAll({"product": params.id});
+      }
+      data.addAll({'comment': params.comment});
+      data.addAll({'is_anonymous': params.isAnonymous});
+      data.addAll({'rating': params.rating});
+      if (params.mediaIdList.isNotEmpty) {
+        data.addAll({'medias': params.mediaIdList});
+      }
+
+      final accessToken = 'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+      final response = await reviewDio.post(
+        '/front_office/ReviewCreate/',
+        data: data,
+        options: dio.Options(
+          headers: {
+            'Authorization': accessToken,
+          },
+        ),
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return AddReviewSuccessModel.fromJson(response.data as Map<String, dynamic>);
+      } else {
+        throw ServerException(
+            statusCode: response.statusCode!,
+            errorMessage: (response.data['errors'] as List).first['error'],
+            error: '');
+      }
+    } on DioException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<UploadFileModel> uploadMedia({required String filePath}) async {
+    try {
+      var fileBody = await dio.MultipartFile.fromFile(filePath);
+      final formData = dio.FormData.fromMap({"file": fileBody});
+      final accessToken = 'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+      final response = await _dioMediaImport.post(
+        '/UploadFile/',
+        data: formData,
+        options: dio.Options(
+          headers: {
+            'Authorization': accessToken,
+          },
+        ),
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return UploadFileModel.fromJson(response.data);
+      } else {
+        throw ServerException(
+          statusCode: response.statusCode ?? 400,
+          // errorMessage: MyFunctions.getErrorMessage(response: response.data),
+          error: '',
+        );
+      }
+    } on dio.DioException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<StaticPageDetailModel> getStaticPageDetail({required String type}) async {
+    try {
+      final response = await _dioCommon.get(
+        '/StaticPageDetail/$type/',
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return StaticPageDetailModel.fromJson(response.data as Map<String, dynamic>);
+      } else {
+        throw ServerException(
+          statusCode: response.statusCode ?? 400,
+          errorMessage: "server exception",
+          error: '',
+        );
+      }
+    } on DioException {
+      rethrow;
+    } on ServerException {
+      rethrow;
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<bool> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked}) async {
+    try {
+      final response = await reviewDio.post(
+        '/front_office/AddRemoveUserReviewReaction/',
+        data: {"review": reviewId, "is_like": isLiked},
+        options: Options(headers: {
+          'Authorization':
+              "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzMxMzA2MTkwLCJpYXQiOjE3Mjg3MTQxOTAsImp0aSI6IjJhNmYxNTFiZjY1MjQwNmQ4YjdlY2JkNWNhOThiYWI1IiwidXNlcl9pZCI6IjlmZTllYjgxLWZhYzMtNDU5Zi05ZDM2LWJjOGI3NjQxMzY4ZCIsImRldmljZV9pZCI6IkI1NTc1NDBBLTE0N0YtNEVGOS1CNTE2LTgzRUZFQzhCM0ZCNSJ9.mBbJvBpXLuhB_ICk6bdHzFP-uW9Z4HCgXGlpYjibCNs"
+        }),
+      );
       if (response.statusCode != null &&
           response.statusCode! >= 200 &&
           response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data,
-            (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+        return response.data['is_like'];
       } else {
-        if (response.data != null) {
-          return GenericPagination.fromJson(response.data,
-              (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
-        } else {
-          throw ServerException(
-              statusCode: response.statusCode!,
-              errorMessage: response.data.toString(),
-              error: '');
-        }
+        throw ServerException(
+            statusCode: response.statusCode!,
+            errorMessage: response.data.toString(),
+            error: '');
       }
     } on DioException {
       rethrow;

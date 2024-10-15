@@ -11,7 +11,7 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class NoAuthSheet extends StatelessWidget {
   final Function() onConfirm;
-  const NoAuthSheet({super.key, required this.onConfirm});
+  const NoAuthSheet(BuildContext ctx, {super.key, required this.onConfirm});
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +65,7 @@ class NoAuthSheet extends StatelessWidget {
                       margin: EdgeInsets.fromLTRB(0, 12, 5.5, context.padding.bottom + 10),
                       text: LocaleKeys.cancel.tr(),
                       textColor: AppColors.cyprus,
+                      rippleColor: AppColors.cyprus.withAlpha(30),
                     ),
                   ),
                   Expanded(

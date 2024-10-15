@@ -50,7 +50,7 @@ Future showLoginDialog(
     isScrollControlled: true,
     useRootNavigator: true,
     backgroundColor: Colors.transparent,
-    builder: (context) => NoAuthSheet(onConfirm: onConfirm),
+    builder: (context) => NoAuthSheet(context, onConfirm: onConfirm),
   );
   // return await showCustomAdaptiveDialog(
   //   context,
@@ -190,7 +190,8 @@ class CustomAdaptiveDialog extends StatelessWidget {
             children: [
               if (hasCancel) ...{
                 MaterialButton(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8)),
                   onPressed: onCancel ?? () => Navigator.pop(context),
                   child: Text(
                     cancelText ?? LocaleKeys.cancel.tr(),
@@ -203,7 +204,8 @@ class CustomAdaptiveDialog extends StatelessWidget {
                 const SizedBox(width: 8),
               },
               MaterialButton(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
                 onPressed: () {
                   Navigator.pop(context);
                   onConfirm();

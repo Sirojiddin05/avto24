@@ -46,10 +46,6 @@ class SetLocationSingleOpened extends MapEvent {
   final bool isOpened;
 }
 
-class GetMapBoxApiKeyEvent extends MapEvent {
-  const GetMapBoxApiKeyEvent();
-}
-
 class MapCameraMovedEvent extends MapEvent {
   const MapCameraMovedEvent(this.lat, this.long, this.zoom);
   final double lat;

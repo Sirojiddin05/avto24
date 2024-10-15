@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
+import 'package:i_watt_app/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
+import 'package:i_watt_app/features/authorization/domain/usecases/register_usecase.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/registration_bloc/registration_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/date_picker_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/gender_selector_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:i_watt_app/service_locator.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -22,14 +25,22 @@ class RegistrationPage extends StatefulWidget {
 }
 
 class _RegistrationPageState extends State<RegistrationPage> {
-  late final TextEditingController fullNameController;
+  late final TextEditingController firstNameController;
+  late final TextEditingController lastNameController;
+  late final TextEditingController middleNameController;
   late final RegistrationBloc registrationBloc;
 
   @override
   void initState() {
     super.initState();
-    registrationBloc = RegistrationBloc();
-    fullNameController = TextEditingController();
+    registrationBloc = RegistrationBloc(
+      registerUseCase: RegisterUseCase(
+        serviceLocator<SignInRepositoryImpl>(),
+      ),
+    );
+    firstNameController = TextEditingController();
+    lastNameController = TextEditingController();
+    middleNameController = TextEditingController();
   }
 
   @override
@@ -43,25 +54,33 @@ class _RegistrationPageState extends State<RegistrationPage> {
         bodyWidgets: [
           const SizedBox(height: 32),
           DefaultTextField(
-            title: '${LocaleKeys.full_name.tr()} *',
-            controller: fullNameController,
+            title: '${LocaleKeys.first_name.tr()} *',
+            controller: firstNameController,
             inputFormatters: [
               Formatters.onlyLetters,
             ],
             keyboardType: TextInputType.name,
-            onChanged: (val) => registrationBloc.add(ChangeFullName(val)),
+            onChanged: (val) => registrationBloc.add(ChangeFirstName(val)),
           ),
-          const SizedBox(height: 32),
-          DatePickerWidget(
-            onChanged: (DateTime date) => registrationBloc.add(
-              ChangeBirthDate(date),
-            ),
+          const SizedBox(height: 20),
+          DefaultTextField(
+            title: '${LocaleKeys.last_name.tr()} *',
+            controller: lastNameController,
+            inputFormatters: [
+              Formatters.onlyLetters,
+            ],
+            keyboardType: TextInputType.name,
+            onChanged: (val) => registrationBloc.add(ChangeLastName(val)),
           ),
-          const SizedBox(height: 32),
-          GenderSelectorWidget(
-            onChanged: (gender) => registrationBloc.add(
-              ChangeGender(gender),
-            ),
+          const SizedBox(height: 20),
+          DefaultTextField(
+            title: '${LocaleKeys.middle_name.tr()} *',
+            controller: middleNameController,
+            inputFormatters: [
+              Formatters.onlyLetters,
+            ],
+            keyboardType: TextInputType.name,
+            onChanged: (val) => registrationBloc.add(ChangeMiddleName(val)),
           ),
         ],
         bottomWidgets: [
@@ -69,7 +88,12 @@ class _RegistrationPageState extends State<RegistrationPage> {
             listenWhen: (o, n) => o.registerStatus != n.registerStatus,
             listener: (BuildContext context, RegistrationState state) {
               if (state.registerStatus.isSuccess) {
-                Navigator.popUntil(context, (route) => route.isFirst);
+                context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
+                    authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+                Navigator.of(context)
+                  ..pop()
+                  ..pop()
+                  ..pop();
               }
               if (state.registerStatus.isFailure) {
                 context.showPopUp(
@@ -85,7 +109,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                 text: LocaleKeys.resume.tr(),
                 isLoading: state.registerStatus.isInProgress,
                 isDisabled: state.isButtonDisabled(),
-                onTap: () => registrationBloc.add(const Register()),
+                onTap: () => registrationBloc.add(const RegisterEvent()),
               );
             },
           ),
