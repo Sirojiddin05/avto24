@@ -16,11 +16,13 @@ class AboutStationView extends StatefulWidget {
   final Function() onToggled;
   final Function(ScrollController, ScrollController) scrollControllerChanged;
   final ScrollController scrollController;
+  final FuelBloc fuelBloc;
   const AboutStationView({
     super.key,
     required this.onToggled,
     required this.scrollControllerChanged,
     required this.scrollController,
+    required this.fuelBloc,
   });
 
   @override
@@ -56,7 +58,10 @@ class _AboutStationViewState extends State<AboutStationView>
       return ListView(
         controller: _scrollController,
         children: [
-          FuelTypesCard(fuelDetail: fuelDetail),
+          FuelTypesCard(
+            fuelDetail: fuelDetail,
+            fuelBloc: widget.fuelBloc,
+          ),
           if (state.fuelDetailStatus.isSuccess) ...{
             if (facilities.isNotEmpty) ...{
               FuelFacilitiesCard(

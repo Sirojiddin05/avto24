@@ -293,6 +293,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet>
                                           children: [
                                             AboutStationView(
                                               onToggled: onToggled,
+                                              fuelBloc: fuelBloc,
                                               scrollControllerChanged:
                                                   scrollControllerChanged,
                                               scrollController: controller,

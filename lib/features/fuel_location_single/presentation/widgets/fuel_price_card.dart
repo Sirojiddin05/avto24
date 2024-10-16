@@ -6,37 +6,35 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_sheet_header.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelPriceCard extends StatefulWidget {
-  final String fuelMark;
-  const FuelPriceCard({super.key, required this.fuelMark});
+  final FuelsEntity fuelsEntity;
+  final TextEditingController fuelController;
+  final bool? isSelected;
+  final ValueChanged<bool?> onAvailabilityChanged;
+
+  const FuelPriceCard({
+    super.key,
+    required this.fuelsEntity,
+    required this.fuelController,
+    required this.isSelected,
+    required this.onAvailabilityChanged,
+  });
 
   @override
   State<FuelPriceCard> createState() => _FuelPriceCardState();
 }
 
 class _FuelPriceCardState extends State<FuelPriceCard> {
-  late final TextEditingController fuelController;
-  bool? isSelected;
-
-  @override
-  void initState() {
-    fuelController = TextEditingController();
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    fuelController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.fuelMark, style: context.textTheme.headlineLarge!.copyWith(color: AppColors.tangaroa)),
+          Text(widget.fuelsEntity.type,
+              style: context.textTheme.headlineLarge!
+                  .copyWith(color: AppColors.tangaroa)),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -48,14 +46,18 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                       context: context,
                       builder: (_) => SafeArea(
                         minimum: EdgeInsets.only(
-                            left: 0, right: 0, top: 0, bottom: MediaQuery.of(context).viewInsets.bottom + 16),
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            bottom: MediaQuery.of(context).viewInsets.bottom),
                         child: Column(
                           children: [
                             PresentSheetHeader(
                               isTitleCentered: false,
-                              title: "AI-80",
+                              title: widget.fuelsEntity.type,
                               titleFotSize: 18,
-                              paddingOfCloseIcon: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                              paddingOfCloseIcon: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 14),
                               onCloseTap: () {
                                 Navigator.pop(context);
                               },
@@ -63,15 +65,17 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                             Padding(
                               padding: const EdgeInsets.all(16),
                               child: DefaultTextField(
-                                  autoFocus: true,
-                                  keyboardType: TextInputType.number,
-                                  hintText: "Narxni kiriting",
-                                  controller: fuelController,
-                                  onChanged: (value) {}),
+                                autoFocus: true,
+                                keyboardType: TextInputType.number,
+                                hintText: "Narxni kiriting",
+                                controller: widget.fuelController,
+                                onChanged: (value) {},
+                              ),
                             ),
                             const SizedBox(height: 16),
                             WButton(
-                              margin: const EdgeInsets.symmetric(horizontal: 16),
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 16),
                               onTap: () {
                                 Navigator.pop(context);
                                 setState(() {});
@@ -91,8 +95,11 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                       border: Border.all(color: AppColors.fieldBorderZircon),
                     ),
                     child: Text(
-                      fuelController.text.isEmpty ? "Narxi yoq" : fuelController.text,
-                      style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w400),
+                      widget.fuelController.text.isEmpty
+                          ? "Narxi yoq"
+                          : widget.fuelController.text,
+                      style: context.textTheme.bodyMedium!
+                          .copyWith(fontWeight: FontWeight.w400),
                     ),
                   ),
                 ),
@@ -101,19 +108,23 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
               GestureDetector(
                 onTap: () {
                   setState(() {
-                    isSelected = true;
+                    widget.onAvailabilityChanged(true);
                   });
                 },
                 child: Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: isSelected == true ? AppColors.limeGreen : AppColors.limeGreen.withOpacity(0.12)),
+                        color: widget.isSelected == true
+                            ? AppColors.limeGreen
+                            : AppColors.limeGreen.withOpacity(0.12)),
                     padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                     child: Text(
                       "Bor",
-                      style: context.textTheme.bodySmall!
-                          .copyWith(color: isSelected == true ? AppColors.white : AppColors.black),
+                      style: context.textTheme.bodySmall!.copyWith(
+                          color: widget.isSelected == true
+                              ? AppColors.white
+                              : AppColors.black),
                     )),
               ),
               const SizedBox(width: 8),
@@ -126,9 +137,8 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     cancelText: LocaleKeys.cancel.tr(),
                     onConfirm: () {
                       setState(() {
-                        isSelected = false;
+                        widget.onAvailabilityChanged(false);
                       });
-                      Navigator.of(context).pop();
                     },
                   );
                 },
@@ -136,12 +146,16 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: isSelected == false ? AppColors.amaranth : AppColors.amaranth.withOpacity(0.12)),
+                      color: widget.isSelected == false
+                          ? AppColors.amaranth
+                          : AppColors.amaranth.withOpacity(0.12)),
                   padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                   child: Text(
                     "Yo‘q",
-                    style: context.textTheme.bodySmall!
-                        .copyWith(color: isSelected == false ? AppColors.white : AppColors.black),
+                    style: context.textTheme.bodySmall!.copyWith(
+                        color: widget.isSelected == false
+                            ? AppColors.white
+                            : AppColors.black),
                   ),
                 ),
               )

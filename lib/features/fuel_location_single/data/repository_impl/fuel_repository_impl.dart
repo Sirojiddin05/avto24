@@ -42,4 +42,21 @@ class FuelRepositoryImpl extends FuelRepository {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> sendFuelPrice({
+    required int id,
+    required List<Map<String, dynamic>> fuels,
+  }) async {
+    try {
+      final result = await dataSource.sendFuelPrice(id: id, fuels: fuels);
+      return Right('result');
+    } on DioException {
+      return Left(DioFailure(errorMessage: ''));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    }
+  }
 }
