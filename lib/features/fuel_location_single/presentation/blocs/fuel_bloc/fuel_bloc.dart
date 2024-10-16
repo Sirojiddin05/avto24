@@ -4,6 +4,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
 import 'package:i_watt_app/service_locator.dart';
 
@@ -14,9 +15,12 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
   final GetFuelDetailUseCase getFuelDetailUseCase =
       GetFuelDetailUseCase(repository: serviceLocator<FuelRepositoryImpl>());
   final SendSaveUseCase sendSaveUseCase = SendSaveUseCase();
+  final SendFuelPriceUseCase sendFuelPriceUseCase = SendFuelPriceUseCase();
+
   FuelBloc() : super(const FuelSingleState()) {
     on<GetFuelDetailsEvent>(_getCompanyDetails);
     on<SendSaveEvent>(sendSave);
+    on<SendFuelPriceEvent>(sendFuelPrice);
   }
 
   _getCompanyDetails(GetFuelDetailsEvent event, emit) async {
@@ -46,6 +50,22 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
       ));
     } else {
       emit(state.copyWith(sendSaveStatus: FormzSubmissionStatus.failure));
+    }
+  }
+
+  sendFuelPrice(SendFuelPriceEvent event, emit) async {
+    emit(state.copyWith(sendFuelStatus: FormzSubmissionStatus.inProgress));
+
+    final result = await sendFuelPriceUseCase
+        .call(SendFuelPriceParams(id: event.id, fuels: event.fuels));
+
+    if (result.isRight) {
+      emit(state.copyWith(
+        sendFuelStatus: FormzSubmissionStatus.success,
+      ));
+      event.onSuccess();
+    } else {
+      emit(state.copyWith(sendFuelStatus: FormzSubmissionStatus.failure));
     }
   }
 }

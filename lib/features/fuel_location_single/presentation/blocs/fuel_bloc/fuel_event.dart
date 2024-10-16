@@ -20,3 +20,16 @@ class SendSaveEvent extends FuelEvent {
 
   const SendSaveEvent({required this.isSaved, required this.id});
 }
+
+class SendFuelPriceEvent extends FuelEvent {
+  final int id;
+  final List<Map<String, dynamic>> fuels;
+
+  final Function() onSuccess;
+
+  const SendFuelPriceEvent({
+    required this.id,
+    required this.fuels,
+    required this.onSuccess,
+  });
+}

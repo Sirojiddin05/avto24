@@ -17,4 +17,7 @@ abstract class FuelRepository {
     required int id,
     required bool isSaved,
   });
+
+  Future<Either<Failure, void>> sendFuelPrice(
+      {required int id, required List<Map<String, dynamic>> fuels});
 }

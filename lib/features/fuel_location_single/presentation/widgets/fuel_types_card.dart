@@ -7,13 +7,16 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/fuel_type_item.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/send_fuel_price_bottomsheet.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelTypesCard extends StatelessWidget {
   final MapStationDetailEntity fuelDetail;
-  const FuelTypesCard({super.key, required this.fuelDetail});
+  final FuelBloc fuelBloc;
+  const FuelTypesCard(
+      {super.key, required this.fuelDetail, required this.fuelBloc});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +45,10 @@ class FuelTypesCard extends StatelessWidget {
                   backgroundColor: AppColors.white,
                   topRadius: Radius.circular(12),
                   context: context,
-                  builder: (_) => SendFuelPriceBottomSheet());
+                  builder: (_) => SendFuelPriceBottomSheet(
+                        fuelDetail: fuelDetail,
+                        fuelBloc: fuelBloc,
+                      ));
             },
             color: AppColors.solitude,
             borderRadius: 8,
