@@ -7,15 +7,20 @@ class FacilityTitleWidget extends StatelessWidget {
   final String icon;
   final String title;
 
-  const FacilityTitleWidget({super.key, required this.icon, required this.title});
+  const FacilityTitleWidget(
+      {super.key, required this.icon, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         // SvgPicture.asset(icon, color: context.theme.primaryColor),
-        if (icon.isNotEmpty && icon.contains("https") && icon.contains("svg")) ...{
-          SvgPicture.network(icon, width: 16, height: 16),
+        if (icon.isNotEmpty && icon.contains("https")) ...{
+          if (icon.contains("svg")) ...{
+            SvgPicture.network(icon, width: 16, height: 16),
+          } else ...{
+            Image.network(icon, width: 16, height: 16)
+          },
           const SizedBox(width: 4),
         } else ...{
           SvgPicture.asset(AppIcons.iconPlaceHolder, width: 16, height: 16),

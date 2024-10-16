@@ -1,0 +1,197 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/widgets/action_sheet.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/widgets/not_integrated_bottom_sheet.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/action_sheet.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/saved_icon_container.dart';
+import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+
+class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
+  final VoidCallback onChargeTap;
+  final String? distance;
+  final TabController? tabController;
+  final MapStationDetailEntity companyDetail;
+  final FuelBloc fuelBloc;
+  const FuelLocationSingleSheetBottomWidget({
+    super.key,
+    required this.onChargeTap,
+    this.distance,
+    this.tabController,
+    required this.fuelBloc,
+    required this.companyDetail,
+  });
+
+  @override
+  State<FuelLocationSingleSheetBottomWidget> createState() =>
+      _FuelLocationSingleSheetBottomWidgetState();
+}
+
+class _FuelLocationSingleSheetBottomWidgetState
+    extends State<FuelLocationSingleSheetBottomWidget> {
+  late ValueNotifier<int> buttonState;
+
+  @override
+  void initState() {
+    super.initState();
+    buttonState = ValueNotifier(0);
+    if (widget.tabController != null) {
+      widget.tabController!.addListener(() {
+        buttonState.value = widget.tabController!.index;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: BlocBuilder<FuelBloc, FuelSingleState>(
+        buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
+        builder: (context, state) {
+          // final isIntegrated = state.location.vendor.integrated;
+          return Container(
+            padding: EdgeInsets.only(bottom: context.padding.bottom),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  ...(List.generate(
+                      10, (index) => context.colorScheme.background)),
+                  context.colorScheme.background.withOpacity(.9),
+                  context.colorScheme.background.withOpacity(.7),
+                  context.colorScheme.background.withOpacity(.5),
+                  context.colorScheme.background.withOpacity(.3),
+                  context.colorScheme.background.withOpacity(.1),
+                  context.colorScheme.background.withOpacity(0),
+                ],
+              ),
+            ),
+            child: Row(
+              children: [
+                FuelSavedUnSaveButton(
+                  fuelDetail: widget.companyDetail,
+                  fuelBloc: widget.fuelBloc,
+                  size: 24,
+                ),
+                Expanded(
+                  child: ValueListenableBuilder(
+                      valueListenable: buttonState,
+                      builder: (context, value, child) {
+                        return WButton(
+                          height: 40,
+                          padding: const EdgeInsets.all(8),
+                          borderRadius: 20,
+                          color: AppColors.dodgerBlue,
+                          rippleColor: AppColors.white.withAlpha(30),
+                          onTap: () {
+                            value == 1
+                                ? showCupertinoModalBottomSheet(
+                                    enableDrag: false,
+                                    useRootNavigator: true,
+                                    context: context,
+                                    builder: (__) =>
+                                        AddReviewToCompanyProductPage(
+                                            companyDetail: widget.companyDetail,
+                                            parentContext: context,
+                                            isCompany: true,
+                                            whenAdded: (review) {}))
+                                : () {};
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Spacer(),
+                              SvgPicture.asset(
+                                value == 1 ? AppIcons.star : AppIcons.route,
+                                colorFilter: const ColorFilter.mode(
+                                    AppColors.white, BlendMode.srcIn),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                value == 1
+                                    ? "Sharh qoldirish"
+                                    : LocaleKeys.route.tr(),
+                                style: context.textTheme.bodySmall!
+                                    .copyWith(color: AppColors.white),
+                              ),
+                              const Spacer(),
+                              if (value == 0) ...{
+                                Container(
+                                  padding:
+                                      const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.white.withOpacity(.1),
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      SvgPicture.asset(
+                                        AppIcons.runner,
+                                        width: 16,
+                                        height: 16,
+                                        colorFilter: const ColorFilter.mode(
+                                            AppColors.white, BlendMode.srcIn),
+                                      ),
+                                      const SizedBox(width: 2),
+                                      Text(
+                                        widget.distance ?? '',
+                                        style: context.textTheme.titleMedium
+                                            ?.copyWith(
+                                                fontSize: 12,
+                                                color: AppColors.white),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              },
+                            ],
+                          ),
+                        );
+                      }),
+                ),
+                WScaleAnimation(
+                  onTap: () {
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      barrierColor: Colors.black.withOpacity(.52),
+                      builder: (context) {
+                        return FuelActionSheet(
+                          fuelDetail: state.fuelDetail,
+                        );
+                      },
+                    );
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 20, 16, 20),
+                    child: SvgPicture.asset(
+                      AppIcons.dotsHorizontal,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

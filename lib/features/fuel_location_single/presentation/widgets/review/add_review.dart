@@ -22,6 +22,7 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_check_box.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
@@ -45,7 +46,7 @@ class AddReviewToCompanyProductPage extends StatefulWidget {
     this.isPrivate,
     this.type,
     required this.parentContext,
-    // required this.companyDetail,
+    required this.companyDetail,
     required this.whenAdded,
   }) : super(key: key);
 
@@ -55,7 +56,7 @@ class AddReviewToCompanyProductPage extends StatefulWidget {
   final int? type;
   final int? rating;
   final BuildContext parentContext;
-  // final CompanyDetailEntity companyDetail;
+  final MapStationDetailEntity companyDetail;
   final Function(ReviewEntity review) whenAdded;
 
   @override
@@ -380,14 +381,8 @@ class _AddReviewToCompanyProductPageState
                                                         BorderRadius.circular(
                                                             4),
                                                     child: CachedNetworkImage(
-                                                      imageUrl:
-                                                          // widget.isCompany
-                                                          //     ?
-                                                          "https://cdn.commeta.uz/media/uploaded/2023/10/05/Screenshot_62_1.png",
-                                                      // widget.companyDetail
-                                                      //     .brandLogo.original,
-                                                      // : widget.product.image
-                                                      //     .original,
+                                                      imageUrl: widget
+                                                          .companyDetail.logo,
                                                       fit: BoxFit.cover,
                                                       errorWidget: (context,
                                                           url, error) {
@@ -429,10 +424,9 @@ class _AddReviewToCompanyProductPageState
                                                           children: [
                                                             Flexible(
                                                               child: Text(
-                                                                "Besh qozon",
-                                                                // widget
-                                                                //     .companyDetail
-                                                                //     .name,
+                                                                widget
+                                                                    .companyDetail
+                                                                    .name,
                                                                 maxLines: 1,
                                                                 overflow:
                                                                     TextOverflow
@@ -674,7 +668,7 @@ class _AddReviewToCompanyProductPageState
                                             id:
                                                 // widget.isCompany
                                                 //     ?
-                                                "e2274a61-216f-4faa-9fdd-7e8f8dfd337c",
+                                                widget.companyDetail.sharhId,
                                             // widget.companyDetail.id
                                             // : widget.product.id,
                                             comment: modifiedText,
@@ -683,14 +677,14 @@ class _AddReviewToCompanyProductPageState
                                             isProduct: !widget.isCompany,
                                             mediaList: state.mediaEntities,
                                             reviewCompany: ReviewCompanyEntity(
-                                              id: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c",
+                                              id: widget.companyDetail.sharhId,
+
                                               // widget.companyDetail.id,
-                                              name: "Besh qozon",
-                                              // widget.companyDetail.name,
-                                              slug: "besh-qozon",
+                                              name: widget.companyDetail.name,
+                                              // slug: "besh-qozon",
                                               // widget.companyDetail.slug,
                                               // brandLogo: widget
-                                              //     .companyDetail.brandLogo
+                                              //     .companyDetail.logo
                                             ),
 
                                             onSuccess: (ReviewEntity newReview,
