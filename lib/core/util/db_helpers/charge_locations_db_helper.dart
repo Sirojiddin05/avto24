@@ -1,11 +1,8 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:path/path.dart' show dirname, join;
 import 'package:sqflite/sqflite.dart';
@@ -19,7 +16,7 @@ class ChargeLocationsDbHelper {
 
   Future<void> init() async {
     var databasesPath = await getDatabasesPath();
-    var path = join(databasesPath, AppConstants.chargeLocationDb);
+    var path = join(databasesPath, StorageKeys.chargeLocationDb);
     var exists = await databaseExists(path);
     if (!exists) {
       try {
@@ -33,7 +30,7 @@ class ChargeLocationsDbHelper {
   }
 
   Future<void> _createTable() async {
-    await database.execute('''CREATE TABLE IF NOT EXISTS ${AppConstants.chargeLocationsTable}(
+    await database.execute('''CREATE TABLE IF NOT EXISTS ${StorageKeys.chargeLocationsTable}(
             id INTEGER PRIMARY KEY,
             latitude TEXT NOT NULL,
             longitude TEXT NOT NULL,
@@ -62,13 +59,13 @@ class ChargeLocationsDbHelper {
         final location = locations.first;
         final json = location.toJson();
         for (final key in json.keys) {
-          await checkAndAddColumn(AppConstants.chargeLocationsTable, key, getTypes(json[key]));
+          await checkAndAddColumn(StorageKeys.chargeLocationsTable, key, getTypes(json[key]));
         }
         for (var element in locations) {
           var values = element.toJson();
           try {
             await database.insert(
-              AppConstants.chargeLocationsTable,
+              StorageKeys.chargeLocationsTable,
               values,
               conflictAlgorithm: ConflictAlgorithm.replace,
             );
@@ -88,7 +85,7 @@ class ChargeLocationsDbHelper {
   }) async {
     try {
       final results = await database.rawQuery(
-        'SELECT * FROM ${AppConstants.chargeLocationsTable} $where',
+        'SELECT * FROM ${StorageKeys.chargeLocationsTable} $where',
         whereArgs,
       );
       final locations = List.generate(
@@ -136,7 +133,7 @@ class ChargeLocationsDbHelper {
     try {
       final idsString = ids.join(',');
       await database.delete(
-        AppConstants.chargeLocationsTable,
+        StorageKeys.chargeLocationsTable,
         where: 'id IN ($idsString)',
       );
     } catch (e) {

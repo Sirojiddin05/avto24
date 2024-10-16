@@ -12,6 +12,7 @@ import 'package:i_watt_app/core/config/app_theme/light.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
+import 'package:i_watt_app/core/util/db_helpers/fuel_locations_db_helper.dart';
 import 'package:i_watt_app/core/util/enums/instructions_type.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
@@ -66,12 +67,11 @@ import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_blo
 import 'package:i_watt_app/features/common/presentation/blocs/vendors_bloc/vendors_bloc.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
 import 'package:i_watt_app/features/map/domain/usecases/check_if_locations_db_updated.dart';
-import 'package:i_watt_app/features/map/domain/usecases/delete_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_created_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_deleted_locations.dart';
+import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
+import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_updated_locations.dart';
+import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
@@ -110,6 +110,7 @@ void main() async {
     await EasyLocalization.ensureInitialized();
     await setupLocator();
     serviceLocator<ChargeLocationsDbHelper>().init();
+    serviceLocator<FuelLocationsDbHelper>().init();
     // await SentryFlutter.init((options) {
     //   options.dsn = 'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
     //   options.tracesSampleRate = 1.0;
@@ -119,7 +120,7 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
-    // print('Caught error: $error, stack: $stack');
+    print('Caught error: $error, stack: $stack');
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
@@ -157,17 +158,17 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(create: (context) => LocationTappedBloc()),
         BlocProvider(
           create: (context) => MapLocationsBloc(
-            GetLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetMapLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            SaveLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetCreatedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetUpdatedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetDeletedLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            DeleteLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetMapChargeLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetFuelLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
+            GetFuelLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
+            SaveChargeLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
+            SaveFuelLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
             GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
             CheckIfLocationsDbUpdatedUseCase(serviceLocator<MapRepositoryImpl>()),
             context,
           ),
+          lazy: false,
         ),
         BlocProvider(create: (context) => PresentBottomSheetBloc()),
         BlocProvider(create: (context) => ThemeSwitcherBloc()),

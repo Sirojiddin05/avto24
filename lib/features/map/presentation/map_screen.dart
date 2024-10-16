@@ -35,6 +35,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final AnimationController headerSizeController;
   late final ChargeLocationsBloc chargeLocationsBloc;
   late final MapBloc mapBloc;
+  late final MapLocationsBloc mapLocationsBloc;
+  late final MapLibreMapController mapController;
   late final UserLocationBloc userLocationBloc;
   late final CurrencyBloc currencyBloc;
 
@@ -42,6 +44,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
     mapBloc = BlocProvider.of<MapBloc>(context);
     currencyBloc = BlocProvider.of<CurrencyBloc>(context);
     userLocationBloc = UserLocationBloc();
@@ -81,8 +84,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated =
-                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
@@ -91,7 +93,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 BlocListener<MapLocationsBloc, MapLocationsState>(
                   listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
                   listener: (ctx, state) {
-                    mapBloc.add(SetPresentPlaceMarks(state.chargeLocations));
+                    mapBloc.add(
+                      SetPresentPlaceMarks(
+                        state.chargeLocations,
+                        state.fuelLocations,
+                      ),
+                    );
                   },
                 ),
                 BlocListener<CarOnMapBloc, CarOnMapState>(
@@ -149,6 +156,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   }
 
   void _onMapCreated(MapLibreMapController controller) async {
+    mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();

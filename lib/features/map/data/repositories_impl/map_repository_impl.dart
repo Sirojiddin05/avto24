@@ -6,7 +6,10 @@ import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/data/datasource/map_local_data_source.dart';
 import 'package:i_watt_app/features/map/data/datasource/map_remote_data_source.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
+import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
 import 'package:i_watt_app/features/map/domain/repositories/map_repository.dart';
 
 class MapRepositoryImpl implements MapRepository {
@@ -15,8 +18,7 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(
-      GetChargeLocationParamEntity params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetChargeLocationParamEntity params) async {
     try {
       final result = await _remoteDataSource.getChargeLocationsList(params);
       return Right(result);
@@ -33,7 +35,7 @@ class MapRepositoryImpl implements MapRepository {
   @override
   Future<Either<Failure, void>> saveChargeLocations(List<ChargeLocationEntity> locations) async {
     try {
-      final result = await _localDataSource.saveLocationList(locations);
+      final result = await _localDataSource.saveChargeLocationList(locations);
       return Right(result);
     } catch (e) {
       return Left(CacheFailure(errorMessage: e.toString()));
@@ -41,8 +43,7 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(
-      GetLocationsFromLocalParams params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(GetChargeLocationsFromLocalSourceParams params) async {
     try {
       final result = await _localDataSource.getMapChargeLocations(params);
       return Right(result);
@@ -99,7 +100,7 @@ class MapRepositoryImpl implements MapRepository {
   @override
   Future<Either<Failure, void>> deleteChargeLocations(List<int> locationIds) async {
     try {
-      final result = await _localDataSource.deleteLocations(locationIds: locationIds);
+      final result = await _localDataSource.deleteChargeLocations(locationIds: locationIds);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -115,6 +116,51 @@ class MapRepositoryImpl implements MapRepository {
   Future<Either<Failure, bool>> checkIfLocationsDbUpdated(String lastUpdate) async {
     try {
       final result = await _remoteDataSource.checkIfChargeLocationDbUpdated(lastUpdate);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<FuelLocationEntity>>> getFuelLocationsFromRemote(GetFuelLocationsParams params) async {
+    try {
+      final result = await _remoteDataSource.getFuelLocationsList(params);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<FuelLocationEntity>>> getFuelLocationsFromLocal(GetFuelLocationsFromLocalParams params) async {
+    try {
+      final result = await _localDataSource.getMapFuelLocations(params);
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(errorMessage: e.errorMessage));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveFuelLocations(List<FuelLocationEntity> locations) async {
+    try {
+      final result = await _localDataSource.saveFuelLocationList(locations);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));

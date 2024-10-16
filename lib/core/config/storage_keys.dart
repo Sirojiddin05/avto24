@@ -31,4 +31,8 @@ class StorageKeys {
   static const lastTokenRefreshTime = 'last_token_refresh_time';
   static const vendorScanned = 'vendor_scanned';
   static const locationScanned = 'location_scanned';
+  static const chargeLocationDb = 'charge_locations.db';
+  static const chargeLocationsTable = 'charge_locations';
+  static const fuelLocationsDb = 'fuel_locations.db';
+  static const fuelLocationsTable = 'fuel_locations';
 }

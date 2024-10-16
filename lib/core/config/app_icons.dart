@@ -37,6 +37,7 @@ class AppIcons {
   static const runner = 'assets/icons/ic_runner.svg';
   static const runnerDark = 'assets/icons/ic_runner_dark.svg';
   static const union = 'assets/icons/ic_union.svg';
+  static const twoUnions = 'assets/icons/ic_two_unions.svg';
   static const chevronLeftGrey = 'assets/icons/ic_chevron_left.svg';
   static const chevronLeftBlack = 'assets/icons/ic_chevron_left_black.svg';
   static const chevronRightGrey = 'assets/icons/ic_chevron_right_grey.svg';
@@ -71,6 +72,7 @@ class AppIcons {
   static const logOutIcon = 'assets/icons/ic_log_out_icon.svg';
   static const language = 'assets/icons/ic_language.svg';
   static const currency = 'assets/icons/ic_currency.svg';
+  static const locationPinBottom = 'assets/icons/ic_bottom_location.svg';
   static const avo24Small = 'assets/icons/ic_avto_24.svg';
   static const mapStyle = 'assets/icons/ic_map_style.svg';
   static const unit = 'assets/icons/ic_unit.svg';
@@ -218,4 +220,9 @@ class AppIcons {
   static const send = 'assets/icons/ic_send.svg';
   static const checkCircle = 'assets/icons/ic_check_circle.svg';
   static const minusCircle = 'assets/icons/ic_minus_circle.svg';
+  static const cheapest = 'assets/icons/ic_cheapest.svg';
+  static const discount = 'assets/icons/ic_discount.svg';
+  static const petrolLocation = 'assets/icons/ic_location_petrol.svg';
+  static const gasLocation = 'assets/icons/ic_location_gas.svg';
+  static const dieselLocation = 'assets/icons/ic_location_diesel.svg';
 }

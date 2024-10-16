@@ -56,8 +56,4 @@ class AppConstants {
     RegExp("^[0-9]{2}M[0-9]{5,6}\$"), //01M123456 //green
     RegExp("^[0-9]{2}H[0-9]{5,6}\$"), //01H123456 //orange
   ];
-  static const chargeLocationDb = 'charge_locations.db';
-  static const chargeLocationsTable = 'charge_locations';
-  static const fuelLocationsDb = 'fuel_locations.db';
-  static const fuelLocationsTable = 'fuel_locations';
 }

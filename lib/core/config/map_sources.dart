@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 
 class MapSources {
   const MapSources._();
@@ -23,7 +23,7 @@ class MapSources {
     "minzoom": 0,
     "maxzoom": 22,
   };
-  static Map<String, dynamic> clusterSource(List<ChargeLocationEntity> locations) {
+  static Map<String, dynamic> clusterSource(List<LocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
@@ -41,24 +41,39 @@ class MapSources {
     });
     final features = <Map<String, dynamic>>[];
     for (final location in locations) {
-      final lat = double.tryParse(location.latitude) ?? 0;
-      final long = double.tryParse(location.longitude) ?? 0;
+      late final double lat;
+      late final double long;
+      late final int id;
+      if (location.type.isChargeLocation) {
+        lat = double.tryParse(location.chargeLocation.latitude) ?? 0;
+        long = double.tryParse(location.chargeLocation.longitude) ?? 0;
+        id = location.chargeLocation.id;
+      } else {
+        print('location.fuelLocation.latitude ${location.fuelLocation.latitude}');
+        print('location.fuelLocation.longitude ${location.fuelLocation.longitude}');
+
+        lat = location.fuelLocation.latitude;
+        long = location.fuelLocation.longitude;
+        id = location.fuelLocation.id;
+      }
       final newFeature = {
         "type": "Feature",
         "properties": {
           "id": location.id,
+          "location_id": id,
           "mag": 2.3,
           "felt": null,
           "tsunami": 0,
           "icon": "unclustered-point-${location.id}",
-          "anchor": location.vendor.integrated ? "bottom" : "center",
-          "cluster_id": ['get', 'cluster_id']
+          "anchor": "center",
+          "type": location.type.name,
         },
         "geometry": {
           "type": "Point",
           "coordinates": [long, lat, 0.0]
         }
       };
+      print('added new feature to cluster source: unclustered-point-${location.id}');
       features.add(newFeature);
     }
     (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);

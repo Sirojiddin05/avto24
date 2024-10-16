@@ -2,28 +2,33 @@ import 'dart:async';
 
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
+import 'package:i_watt_app/core/util/db_helpers/fuel_locations_db_helper.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 
 abstract class MapLocalDataSource {
-  Future<List<ChargeLocationModel>> getMapChargeLocations(GetLocationsFromLocalParams params);
-  Future<List<FuelLocationModel>> getMapFuelLocations();
-  Future<void> saveLocationList(List<ChargeLocationEntity> locations);
-  Future<void> deleteLocations({required List<int> locationIds});
+  Future<List<ChargeLocationModel>> getMapChargeLocations(GetChargeLocationsFromLocalSourceParams params);
+  Future<List<FuelLocationModel>> getMapFuelLocations(GetFuelLocationsFromLocalParams params);
+  Future<void> saveChargeLocationList(List<ChargeLocationEntity> locations);
+  Future<void> saveFuelLocationList(List<FuelLocationEntity> locations);
+  Future<void> deleteChargeLocations({required List<int> locationIds});
 }
 
 class MapLocalDataSourceImpl implements MapLocalDataSource {
-  final ChargeLocationsDbHelper dbHelper;
-  const MapLocalDataSourceImpl(this.dbHelper);
+  final ChargeLocationsDbHelper chargeDbHelper;
+  final FuelLocationsDbHelper fuelDbHelper;
+  const MapLocalDataSourceImpl(this.chargeDbHelper, this.fuelDbHelper);
   @override
-  Future<List<ChargeLocationModel>> getMapChargeLocations(GetLocationsFromLocalParams params) async {
+  Future<List<ChargeLocationModel>> getMapChargeLocations(GetChargeLocationsFromLocalSourceParams params) async {
     try {
       final query = params.generateQuery();
       final where = query.conditions;
       final args = query.args;
-      final result = await dbHelper.fetchLocations(
+      final result = await chargeDbHelper.fetchLocations(
         where: where,
         whereArgs: args,
       );
@@ -34,25 +39,45 @@ class MapLocalDataSourceImpl implements MapLocalDataSource {
   }
 
   @override
-  Future<void> saveLocationList(List<ChargeLocationEntity> locations) async {
+  Future<void> saveChargeLocationList(List<ChargeLocationEntity> locations) async {
     try {
-      await dbHelper.saveLocationsList(locations);
+      await chargeDbHelper.saveLocationsList(locations);
     } catch (e) {
       throw CacheException(errorMessage: e.toString());
     }
   }
 
   @override
-  Future<void> deleteLocations({required List<int> locationIds}) async {
+  Future<void> deleteChargeLocations({required List<int> locationIds}) async {
     try {
-      dbHelper.deleteItems(locationIds);
+      chargeDbHelper.deleteItems(locationIds);
     } catch (e) {
       throw CacheException(errorMessage: e.toString());
     }
   }
 
   @override
-  Future<List<FuelLocationModel>> getMapFuelLocations() async {
-    return <FuelLocationModel>[];
+  Future<List<FuelLocationModel>> getMapFuelLocations(GetFuelLocationsFromLocalParams params) async {
+    try {
+      final query = params.generateQuery();
+      final where = query.conditions;
+      final args = query.args;
+      final result = await fuelDbHelper.fetchLocations(
+        where: where,
+        whereArgs: args,
+      );
+      return List<FuelLocationModel>.generate(result.length, (index) => FuelLocationModel.fromJson(result[index]));
+    } catch (e) {
+      throw CacheException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> saveFuelLocationList(List<FuelLocationEntity> locations) async {
+    try {
+      await fuelDbHelper.saveLocationsList(locations);
+    } catch (e) {
+      throw CacheException(errorMessage: e.toString());
+    }
   }
 }

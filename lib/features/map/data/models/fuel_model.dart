@@ -7,8 +7,8 @@ part 'fuel_model.g.dart';
 class FuelModel extends FuelEntity {
   const FuelModel({
     super.price,
-    super.typeFuel,
-    super.typePrice,
+    super.cheapest,
+    super.discount,
   });
   factory FuelModel.fromJson(Map<String, dynamic> json) => _$FuelModelFromJson(json);
 }

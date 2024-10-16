@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
 import 'package:path/path.dart';
@@ -16,7 +16,7 @@ class FuelLocationsDbHelper {
 
   Future<void> init() async {
     var databasesPath = await getDatabasesPath();
-    var path = join(databasesPath, AppConstants.fuelLocationsDb);
+    var path = join(databasesPath, StorageKeys.fuelLocationsDb);
     var exists = await databaseExists(path);
     if (!exists) {
       try {
@@ -30,7 +30,7 @@ class FuelLocationsDbHelper {
   }
 
   Future<void> _createTable() async {
-    await database.execute('''CREATE TABLE IF NOT EXISTS ${AppConstants.fuelLocationsDb}(
+    await database.execute('''CREATE TABLE IF NOT EXISTS ${StorageKeys.fuelLocationsTable}(
             id INTEGER PRIMARY KEY,
             name TEXT NOT NULL,
             legal_name TEXT NOT NULL,
@@ -39,7 +39,7 @@ class FuelLocationsDbHelper {
             is_open_now INTEGER NOT NULL,
             is_open_24_7 INTEGER NOT NULL,
             latitude TEXT NOT NULL,
-            longitude TEXT NOT NULL,
+            longitude TEXT NOT NULL
         )''');
   }
 
@@ -52,13 +52,13 @@ class FuelLocationsDbHelper {
         final location = locations.first;
         final json = location.toJson();
         for (final key in json.keys) {
-          await checkAndAddColumn(AppConstants.fuelLocationsTable, key, getTypes(json[key]));
+          await checkAndAddColumn(StorageKeys.fuelLocationsTable, key, getTypes(json[key]));
         }
         for (var element in locations) {
           var values = element.toJson();
           try {
             await database.insert(
-              AppConstants.fuelLocationsTable,
+              StorageKeys.fuelLocationsTable,
               values,
               conflictAlgorithm: ConflictAlgorithm.replace,
             );
@@ -78,7 +78,7 @@ class FuelLocationsDbHelper {
   }) async {
     try {
       final results = await database.rawQuery(
-        'SELECT * FROM ${AppConstants.fuelLocationsTable} $where',
+        'SELECT * FROM ${StorageKeys.fuelLocationsTable} $where',
         whereArgs,
       );
       final locations = List.generate(
@@ -92,8 +92,8 @@ class FuelLocationsDbHelper {
             "address": results[index]['address'],
             "is_open_now": results[index]['is_open_now'] == 1,
             "is_open_24_7": results[index]['is_open_24_7'] == 1,
-            "latitude": results[index]['latitude'],
-            "longitude": results[index]['longitude'],
+            "latitude": double.tryParse(results[index]['latitude'] as String) ?? 0,
+            "longitude": double.tryParse(results[index]['longitude'] as String) ?? 0,
           };
         },
       );
@@ -116,7 +116,7 @@ class FuelLocationsDbHelper {
     try {
       final idsString = ids.join(',');
       await database.delete(
-        AppConstants.fuelLocationsTable,
+        StorageKeys.fuelLocationsTable,
         where: 'id IN ($idsString)',
       );
     } catch (e) {

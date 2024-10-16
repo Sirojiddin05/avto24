@@ -11,14 +11,14 @@ class GeAllLocationsFromRemoteEvent extends MapLocationsEvent {
 
 class GetLocationsFromLocal extends MapLocationsEvent {}
 
-class SetFilterForMapLocationsEvent extends MapLocationsEvent {
+class ChargeLocationsFilteredEvent extends MapLocationsEvent {
   final List<int> connectorTypes;
   final List<int> powerTypes;
   final List<IdNameEntity> vendors;
   final List<String> locationStatuses;
   final bool integrated;
 
-  const SetFilterForMapLocationsEvent({
+  const ChargeLocationsFilteredEvent({
     required this.connectorTypes,
     required this.powerTypes,
     required this.vendors,
@@ -35,6 +35,13 @@ class SetVendorForMapLocationsEvent extends MapLocationsEvent {
   });
 }
 
-class GetFilteredLocations extends MapLocationsEvent {
-  const GetFilteredLocations();
+class GetFilteredChargeLocations extends MapLocationsEvent {
+  const GetFilteredChargeLocations();
+}
+
+class VisibleRegionsChangedEvent extends MapLocationsEvent {
+  final LatLngBounds visibleRegion;
+  const VisibleRegionsChangedEvent({
+    required this.visibleRegion,
+  });
 }

@@ -11,10 +11,10 @@ import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -24,8 +24,8 @@ part 'map_state.dart';
 class MapBloc extends Bloc<MapEvent, MapState> {
   late final MapLibreMapController mapController;
   late final BuildContext context;
-  List<ChargeLocationEntity> locations = [];
-  Map<int, ChargeLocationEntity> locationMap = {};
+  List<LocationEntity> locations = [];
+  Map<int, LocationEntity> locationMap = {};
 
   MapBloc() : super(const MapState()) {
     on<InitializeMapControllerEvent>(_initializeController);
@@ -84,7 +84,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
-    locations = event.locations;
+    final chargers = List.generate(event.chargeLocations.length, (index) {
+      return LocationEntity(
+        type: LocationType.charger,
+        id: index,
+        chargeLocation: event.chargeLocations[index],
+      );
+    });
+    final fuels = List.generate(event.fuelLocations.length, (index) {
+      return LocationEntity(
+        type: LocationType.fuel,
+        id: chargers.length + index,
+        fuelLocation: event.fuelLocations[index],
+      );
+    });
+    locations = chargers + fuels;
     _setLocations();
   }
 
@@ -224,8 +238,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     print('_handlePointTap');
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
-    await showFuelLocationSingle(context, locationMap[id]!);
-    add(const SetLocationSingleOpened(isOpened: false));
+    // await showFuelLocationSingle(context, locationMap[id]!);
+    // add(const SetLocationSingleOpened(isOpened: false));
   }
 
   // void _handleUserLocationTap() async {
@@ -240,18 +254,19 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _addImagesToMap() async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
-    final parsedCluster = await decodeImageFromList(imageData);
+
     _addSingleImageToMap('cluster-icon', imageData);
     for (var location in locations) {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
-      final parsedImage = await decodeImageFromList(imageData);
       _addSingleImageToMap(id, imageData);
       locationMap.putIfAbsent(location.id, () => location);
     }
   }
 
   void _addSingleImageToMap(String id, Uint8List image) async {
+    print('_addSingleImageToMap: $id');
+
     mapController.addImage(id, image);
   }
 

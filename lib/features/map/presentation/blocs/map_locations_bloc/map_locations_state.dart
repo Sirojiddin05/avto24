@@ -3,36 +3,35 @@ part of 'map_locations_bloc.dart';
 class MapLocationsState extends Equatable {
   const MapLocationsState({
     this.chargeLocations = const [],
+    this.fuelLocations = const [],
     this.getChargeLocationsStatus = FormzSubmissionStatus.initial,
     this.getLocationsFromRemoteStatus = FormzSubmissionStatus.initial,
     this.selectedPowerTypes = const [],
     this.selectedConnectorTypes = const [],
     this.selectedVendors = const [],
     this.selectedStatuses = const [],
+    this.visibleBounds,
     this.integrated = false,
-    this.northEastLatitude = -1,
-    this.northEastLongitude = -1,
-    this.southWestLatitude = -1,
-    this.southWestLongitude = -1,
-    this.filteredLocationIds = const [],
+    this.filteredChargeLocationIds = const [],
+    this.filteredFuelLocationIds = const [],
   });
 
   final List<ChargeLocationEntity> chargeLocations;
+  final List<FuelLocationEntity> fuelLocations;
   final FormzSubmissionStatus getChargeLocationsStatus;
   final FormzSubmissionStatus getLocationsFromRemoteStatus;
   final List<int> selectedPowerTypes;
   final List<int> selectedConnectorTypes;
+  final LatLngBounds? visibleBounds;
   final List<IdNameEntity> selectedVendors;
   final List<String> selectedStatuses;
   final bool integrated;
-  final double northEastLatitude;
-  final double northEastLongitude;
-  final double southWestLatitude;
-  final double southWestLongitude;
-  final List<int> filteredLocationIds;
+  final List<int> filteredChargeLocationIds;
+  final List<int> filteredFuelLocationIds;
 
   MapLocationsState copyWith({
     List<ChargeLocationEntity>? chargeLocations,
+    List<FuelLocationEntity>? fuelLocations,
     FormzSubmissionStatus? getChargeLocationsStatus,
     FormzSubmissionStatus? getLocationsFromRemoteStatus,
     List<int>? selectedPowerTypes,
@@ -44,40 +43,39 @@ class MapLocationsState extends Equatable {
     double? northEastLongitude,
     double? southWestLatitude,
     double? southWestLongitude,
-    List<int>? filteredLocationIds,
+    List<int>? filteredChargeLocationIds,
+    List<int>? filteredFuelLocationIds,
+    LatLngBounds? visibleBounds,
   }) {
     return MapLocationsState(
       chargeLocations: chargeLocations ?? this.chargeLocations,
+      fuelLocations: fuelLocations ?? this.fuelLocations,
       getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
       getLocationsFromRemoteStatus: getLocationsFromRemoteStatus ?? this.getLocationsFromRemoteStatus,
       selectedPowerTypes: selectedPowerTypes ?? this.selectedPowerTypes,
       selectedConnectorTypes: selectedConnectorTypes ?? this.selectedConnectorTypes,
       integrated: integrated ?? this.integrated,
-      northEastLatitude: northEastLatitude ?? this.northEastLatitude,
-      northEastLongitude: northEastLongitude ?? this.northEastLongitude,
-      southWestLatitude: southWestLatitude ?? this.southWestLatitude,
-      southWestLongitude: southWestLongitude ?? this.southWestLongitude,
       selectedStatuses: selectedStatuses ?? this.selectedStatuses,
       selectedVendors: selectedVendors ?? this.selectedVendors,
-      filteredLocationIds: filteredLocationIds ?? this.filteredLocationIds,
+      filteredChargeLocationIds: filteredChargeLocationIds ?? this.filteredChargeLocationIds,
+      filteredFuelLocationIds: filteredFuelLocationIds ?? this.filteredFuelLocationIds,
+      visibleBounds: visibleBounds ?? this.visibleBounds,
     );
   }
 
   @override
   List<Object> get props => [
         chargeLocations,
+        fuelLocations,
         getChargeLocationsStatus,
         selectedPowerTypes,
         selectedConnectorTypes,
         selectedVendors,
         selectedStatuses,
         integrated,
-        northEastLatitude,
-        northEastLongitude,
-        southWestLatitude,
-        southWestLongitude,
         getChargeLocationsStatus,
         getLocationsFromRemoteStatus,
-        filteredLocationIds
+        filteredChargeLocationIds,
+        filteredFuelLocationIds,
       ];
 }
