@@ -52,7 +52,7 @@ class FuelTypeItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool cheapestOne = fuelsEntity.typePrice == "cheapest";
+    bool cheapestOne = fuelsEntity.cheapest;
     bool notAvailable = !fuelsEntity.available;
     return Padding(
       padding: const EdgeInsets.fromLTRB(0, 8, 16, 8),

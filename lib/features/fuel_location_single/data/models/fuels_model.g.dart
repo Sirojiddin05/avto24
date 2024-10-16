@@ -12,7 +12,7 @@ FuelsModel _$FuelsModelFromJson(Map<String, dynamic> json) => FuelsModel(
       lastConfirmedAt: json['last_confirmed_at'] as String? ?? '',
       price: (json['price'] as num?)?.toInt() ?? -1,
       type: json['type'] as String? ?? '',
-      typePrice: json['type_price'] as String? ?? '',
+      cheapest: json['cheapest'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$FuelsModelToJson(FuelsModel instance) =>
@@ -20,7 +20,7 @@ Map<String, dynamic> _$FuelsModelToJson(FuelsModel instance) =>
       'id': instance.id,
       'type': instance.type,
       'price': instance.price,
-      'type_price': instance.typePrice,
+      'cheapest': instance.cheapest,
       'available': instance.available,
       'last_confirmed_at': instance.lastConfirmedAt,
     };

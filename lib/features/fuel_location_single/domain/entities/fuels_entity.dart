@@ -7,16 +7,16 @@ class FuelsEntity extends Equatable {
       this.available = false,
       this.lastConfirmedAt = '',
       this.price = -1,
-      this.typePrice = ''});
+      this.cheapest = false});
 
   final int id;
   final String type;
   final int price;
-  final String typePrice;
+  final bool cheapest;
   final bool available;
   final String lastConfirmedAt;
 
   @override
   List<Object?> get props =>
-      [id, type, price, typePrice, available, lastConfirmedAt];
+      [id, type, price, cheapest, available, lastConfirmedAt];
 }

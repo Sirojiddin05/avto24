@@ -13,7 +13,7 @@ class FuelsModel extends FuelsEntity {
       super.lastConfirmedAt,
       super.price,
       super.type,
-      super.typePrice});
+      super.cheapest});
 
   factory FuelsModel.fromJson(Map<String, dynamic> json) =>
       _$FuelsModelFromJson(json);
