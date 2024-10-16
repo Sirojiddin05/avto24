@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
 
 class FuelLocationEntity {
   final int id;
@@ -10,8 +10,8 @@ class FuelLocationEntity {
   final bool isOpen_24_7;
   final String longitude;
   final String latitude;
-  @FuelConverter()
-  final List<FuelEntity> fuels;
+  @FuelListConverter()
+  final List<FuelListEntity> fuels;
   final String locationAppearance;
 
   const FuelLocationEntity({

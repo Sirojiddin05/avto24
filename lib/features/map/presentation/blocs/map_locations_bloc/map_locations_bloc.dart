@@ -30,17 +30,17 @@ part 'map_locations_event.dart';
 part 'map_locations_state.dart';
 
 class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
-  final GetLocationsFromLocalSourceUseCase getLocationsFromLocalSourceUseCase;
-  final GetMapLocationsUseCase getLocationsUseCase;
-  final SaveLocationListUseCase saveLocationListUseCase;
-  final GetCreatedLocationsUseCase getCreatedLocationsUseCase;
-  final GetUpdatedLocationsUseCase getUpdatedLocationsUseCase;
-  final GetDeletedLocationsUseCase getDeletedLocationsUseCase;
-  final DeleteLocationsUseCase deleteLocationsUseCase;
+  final GetChargeLocationsFromLocalSourceUseCase getLocationsFromLocalSourceUseCase;
+  final GetMapChargeLocationsUseCase getLocationsUseCase;
+  final SaveChargeLocationListUseCase saveLocationListUseCase;
+  final GetCreatedChargeLocationsUseCase getCreatedLocationsUseCase;
+  final GetUpdatedChargeLocationsUseCase getUpdatedLocationsUseCase;
+  final GetDeletedChargeLocationsUseCase getDeletedLocationsUseCase;
+  final DeleteChargeLocationsUseCase deleteLocationsUseCase;
   final GetVendorSingleUseCase getVendorSingleUseCase;
   final CheckIfLocationsDbUpdatedUseCase checkIfLocationsDbUpdatedUseCase;
   final BuildContext context;
-  late final notIntegratedLocationAppearence;
+  late final Uint8List notIntegratedLocationAppearence;
 
   MapLocationsBloc(
     this.getLocationsFromLocalSourceUseCase,
@@ -57,26 +57,19 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
     on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote);
     on<SetFilterForMapLocationsEvent>(_setFilterForMapLocations);
-    on<GetFilteredLocations>(_getFilteredLocations);
+    on<GetFilteredChargeLocations>(_getFilteredChargeLocations);
     on<SetVendorForMapLocationsEvent>(_setVendorForMapLocations);
-
     setLocations();
   }
 
   void setLocations() async {
-    final areLocationsFetchedBefore = StorageRepository.getBool(StorageKeys.areLocationsFetched, defValue: false);
-    final locationsDbUpdated = await checkIfLocationsDbUpdated();
     notIntegratedLocationAppearence = await _getLocationAppearance(
       isIntegrated: false,
       logo: '',
       stationStatuses: [],
       dark: false,
     );
-    if (!areLocationsFetchedBefore || true) {
-      add(const GeAllLocationsFromRemoteEvent());
-    } else {
-      updateLocalSource();
-    }
+    add(const GeAllLocationsFromRemoteEvent());
   }
 
   Future<bool> checkIfLocationsDbUpdated() async {
@@ -91,7 +84,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
 
   void _getLocationsFromLocal(GetLocationsFromLocal event, Emitter<MapLocationsState> emit) async {
     final result = await getLocationsFromLocalSourceUseCase.call(
-      GetLocationsFromLocalParams(
+      GetFromLocationsFromLocalSourceParams(
         southWestLongitude: state.southWestLongitude,
         southWestLatitude: state.southWestLatitude,
         northEastLongitude: state.northEastLongitude,
@@ -141,10 +134,10 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
       selectedStatuses: event.locationStatuses,
       integrated: event.integrated,
     ));
-    add(const GetFilteredLocations());
+    add(const GetFilteredChargeLocations());
   }
 
-  void _getFilteredLocations(GetFilteredLocations event, Emitter<MapLocationsState> emit) async {
+  void _getFilteredChargeLocations(GetFilteredChargeLocations event, Emitter<MapLocationsState> emit) async {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
     final result = await getLocationsUseCase.call(GetChargeLocationParamEntity(
       integrated: state.integrated,
@@ -179,7 +172,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
         selectedVendors: [result.right],
       ));
     }
-    add(const GetFilteredLocations());
+    add(const GetFilteredChargeLocations());
   }
 
   void updateLocalSource() async {
@@ -264,12 +257,10 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
       await precacheImage(CachedNetworkImageProvider(logo), context);
     }
     final image = await MyFunctions.createImageFromWidget(
-      LocationPinWidget(
+      ChargeLocationPinWidget(
         logo: logo,
         statuses: stationStatuses,
         adjustSaturation: withLuminosity,
-        isSelected: isSelected,
-        isIntegrated: isIntegrated,
       ),
     );
     return image!;

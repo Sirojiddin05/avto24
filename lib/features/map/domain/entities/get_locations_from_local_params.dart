@@ -1,5 +1,5 @@
-class GetLocationsFromLocalParams {
-  const GetLocationsFromLocalParams({
+class GetFromLocationsFromLocalSourceParams {
+  const GetFromLocationsFromLocalSourceParams({
     this.locationIds = const [],
     this.northEastLatitude = -1,
     this.northEastLongitude = -1,

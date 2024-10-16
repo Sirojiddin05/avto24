@@ -18,8 +18,8 @@ FuelLocationModel _$FuelLocationModelFromJson(Map<String, dynamic> json) =>
       longitude: json['longitude'] as String? ?? '',
       latitude: json['latitude'] as String? ?? '',
       fuels: (json['fuels'] as List<dynamic>?)
-              ?.map((e) =>
-                  const FuelConverter().fromJson(e as Map<String, dynamic>?))
+              ?.map((e) => const FuelListConverter()
+                  .fromJson(e as Map<String, dynamic>?))
               .toList() ??
           const [],
     );
@@ -35,5 +35,5 @@ Map<String, dynamic> _$FuelLocationModelToJson(FuelLocationModel instance) =>
       'is_open_24_7': instance.isOpen_24_7,
       'longitude': instance.longitude,
       'latitude': instance.latitude,
-      'fuels': instance.fuels.map(const FuelConverter().toJson).toList(),
+      'fuels': instance.fuels.map(const FuelListConverter().toJson).toList(),
     };

@@ -8,7 +8,7 @@ import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 
 abstract class MapLocalDataSource {
-  Future<List<ChargeLocationModel>> getMapChargeLocations(GetLocationsFromLocalParams params);
+  Future<List<ChargeLocationModel>> getMapChargeLocations(GetFromLocationsFromLocalSourceParams params);
   Future<List<FuelLocationModel>> getMapFuelLocations();
   Future<void> saveLocationList(List<ChargeLocationEntity> locations);
   Future<void> deleteLocations({required List<int> locationIds});
@@ -18,7 +18,7 @@ class MapLocalDataSourceImpl implements MapLocalDataSource {
   final ChargeLocationsDbHelper dbHelper;
   const MapLocalDataSourceImpl(this.dbHelper);
   @override
-  Future<List<ChargeLocationModel>> getMapChargeLocations(GetLocationsFromLocalParams params) async {
+  Future<List<ChargeLocationModel>> getMapChargeLocations(GetFromLocationsFromLocalSourceParams params) async {
     try {
       final query = params.generateQuery();
       final where = query.conditions;

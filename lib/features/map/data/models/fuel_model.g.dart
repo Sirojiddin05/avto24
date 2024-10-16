@@ -7,13 +7,13 @@ part of 'fuel_model.dart';
 // **************************************************************************
 
 FuelModel _$FuelModelFromJson(Map<String, dynamic> json) => FuelModel(
-      price: json['price'] as String? ?? '',
-      typeFuel: json['type_fuel'] as String? ?? '',
-      typePrice: json['type_price'] as String? ?? '',
+      price: json['price'] as num? ?? -1,
+      cheapest: json['cheapest'] as bool? ?? false,
+      discount: json['discount'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$FuelModelToJson(FuelModel instance) => <String, dynamic>{
-      'type_fuel': instance.typeFuel,
       'price': instance.price,
-      'type_price': instance.typePrice,
+      'cheapest': instance.cheapest,
+      'discount': instance.discount,
     };

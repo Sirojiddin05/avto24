@@ -8,6 +8,7 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
+import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
 
 abstract class MapRemoteDataSource {
   Future<List<ChargeLocationModel>> getChargeLocationsList(GetChargeLocationParamEntity params);
@@ -15,7 +16,7 @@ abstract class MapRemoteDataSource {
   Future<List<ChargeLocationModel>> getChargeLocations();
   Future<List<int>> getDeletedChargeLocations();
   Future<bool> checkIfChargeLocationDbUpdated(String lastUpdate);
-  Future<List<FuelLocationModel>> getFuelLocationsList();
+  Future<List<FuelLocationModel>> getFuelLocationsList(GetFuelLocationsParams params);
 }
 
 class MapRemoteDataSourceImpl implements MapRemoteDataSource {
@@ -184,12 +185,15 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   }
 
   @override
-  Future<List<FuelLocationModel>> getFuelLocationsList() async {
+  Future<List<FuelLocationModel>> getFuelLocationsList(GetFuelLocationsParams params) async {
     try {
       final response = await _dio.get(
-        '',
+        'zapravka/MapStationList/',
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        final data = GenericPagination<FuelLocationModel>.fromJson(
+            {'results': response.data}, (p0) => FuelLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
+        return data;
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

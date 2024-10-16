@@ -2,14 +2,13 @@ import 'package:i_watt_app/features/map/data/models/fuel_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class FuelEntity {
-  final String typeFuel;
-  final String price;
-  final String typePrice;
-
+  final num price;
+  final bool cheapest;
+  final bool discount;
   const FuelEntity({
-    this.typeFuel = '',
-    this.price = '',
-    this.typePrice = '',
+    this.price = -1,
+    this.cheapest = false,
+    this.discount = false,
   });
 }
 

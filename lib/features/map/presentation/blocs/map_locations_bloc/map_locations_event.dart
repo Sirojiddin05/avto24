@@ -35,6 +35,6 @@ class SetVendorForMapLocationsEvent extends MapLocationsEvent {
   });
 }
 
-class GetFilteredLocations extends MapLocationsEvent {
-  const GetFilteredLocations();
+class GetFilteredChargeLocations extends MapLocationsEvent {
+  const GetFilteredChargeLocations();
 }

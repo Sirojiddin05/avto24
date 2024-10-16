@@ -5,12 +5,13 @@ import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/repositories/map_repository.dart';
 
-class GetLocationsFromLocalSourceUseCase implements UseCase<List<ChargeLocationEntity>, GetLocationsFromLocalParams> {
+class GetChargeLocationsFromLocalSourceUseCase
+    implements UseCase<List<ChargeLocationEntity>, GetFromLocationsFromLocalSourceParams> {
   final MapRepository repo;
-  const GetLocationsFromLocalSourceUseCase(this.repo);
+  const GetChargeLocationsFromLocalSourceUseCase(this.repo);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> call(GetLocationsFromLocalParams params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> call(GetFromLocationsFromLocalSourceParams params) async {
     return await repo.getChargeLocationsFromLocal(params);
   }
 }
