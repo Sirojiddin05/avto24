@@ -34,19 +34,17 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: widget.fuelDetail.galleries.asMap().entries.map((entry) {
           int index = entry.key;
-          return GestureDetector(
-            onTap: () {
-              // Move to the tapped indicator
-              // CarouselSlider.of(context)?.animateToPage(index);
-            },
-            child: Container(
-              width: 32.0,
-              height: 2.0,
-              margin: const EdgeInsets.symmetric(horizontal: 4.0),
-              decoration: BoxDecoration(
-                color: currentIndex == index
-                    ? Colors.white
-                    : Colors.white.withOpacity(0.20),
+          return Expanded(
+            child: GestureDetector(
+              onTap: () {},
+              child: Container(
+                height: 2.0,
+                margin: const EdgeInsets.symmetric(horizontal: 6.0),
+                decoration: BoxDecoration(
+                  color: currentIndex == index
+                      ? Colors.white
+                      : Colors.white.withOpacity(0.20),
+                ),
               ),
             ),
           );
@@ -115,7 +113,9 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                   alignment: Alignment.bottomCenter,
                   child: Container(
                     margin: EdgeInsets.only(
-                        bottom: (height - viewInsets.padding.top) * 0.83),
+                        left: 16,
+                        right: 16,
+                        bottom: (height - viewInsets.padding.top) * 0.82),
                     child: indicator,
                   ),
                 ),

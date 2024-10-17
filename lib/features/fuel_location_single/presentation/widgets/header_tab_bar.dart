@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/custom_tab_indicator.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
@@ -75,7 +77,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         indicator: CustomTabIndicator(),
         tabs: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 0),
             child: Text(
               LocaleKeys.about_station.tr(),
               style: context.textTheme.bodyLarge?.copyWith(
@@ -92,6 +94,17 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                           ? null
                           : AppColors.eastBay)),
               const SizedBox(width: 4),
+              SvgPicture.asset(AppIcons.reviewStar),
+              const SizedBox(width: 4),
+              Text(
+                widget.fuelDetail.rating,
+                style: context.textTheme.titleMedium!.copyWith(
+                  color: AppColors.eastBay,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 4),
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                 decoration: BoxDecoration(
@@ -99,7 +112,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  widget.fuelDetail.reviewCount.toString(),
+                  "(${widget.fuelDetail.reviewCount.toString()})",
                   style: context.textTheme.titleMedium!.copyWith(
                     color: AppColors.eastBay,
                     fontSize: 10,
