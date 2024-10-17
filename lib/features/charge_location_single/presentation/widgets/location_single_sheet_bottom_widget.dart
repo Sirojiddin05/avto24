@@ -27,10 +27,12 @@ class LocationSingleSheetBottomWidget extends StatefulWidget {
   });
 
   @override
-  State<LocationSingleSheetBottomWidget> createState() => _LocationSingleSheetBottomWidgetState();
+  State<LocationSingleSheetBottomWidget> createState() =>
+      _LocationSingleSheetBottomWidgetState();
 }
 
-class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBottomWidget> {
+class _LocationSingleSheetBottomWidgetState
+    extends State<LocationSingleSheetBottomWidget> {
   late ValueNotifier<int> buttonState;
 
   @override
@@ -61,7 +63,8 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  ...(List.generate(10, (index) => context.colorScheme.background)),
+                  ...(List.generate(
+                      10, (index) => context.colorScheme.background)),
                   context.colorScheme.background.withOpacity(.9),
                   context.colorScheme.background.withOpacity(.7),
                   context.colorScheme.background.withOpacity(.5),
@@ -103,15 +106,19 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                                 useRootNavigator: true,
                                 isScrollControlled: true,
                                 backgroundColor: Colors.transparent,
-                                builder: (BuildContext context) => NotIntegratedBottomSheet(
+                                builder: (BuildContext context) =>
+                                    NotIntegratedBottomSheet(
                                   locationName: state.location.name,
                                   locationAddress: state.location.address,
                                   distance: state.location.distance.toString(),
                                   vendorLogo: state.location.vendor.logo,
                                   vendorName: state.location.vendor.name,
-                                  organizationName: state.location.vendor.organizationName,
-                                  appStoreUrl: state.location.vendor.appStoreUrl,
-                                  playMarketUrl: state.location.vendor.playMarketUrl,
+                                  organizationName:
+                                      state.location.vendor.organizationName,
+                                  appStoreUrl:
+                                      state.location.vendor.appStoreUrl,
+                                  playMarketUrl:
+                                      state.location.vendor.playMarketUrl,
                                   appName: state.location.vendor.appName,
                                 ),
                               );
@@ -123,17 +130,22 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                               const Spacer(),
                               SvgPicture.asset(
                                 value == 1 ? AppIcons.star : AppIcons.route,
-                                colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                colorFilter: const ColorFilter.mode(
+                                    AppColors.white, BlendMode.srcIn),
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                value == 1 ? "Sharh qoldirish" : LocaleKeys.route.tr(),
-                                style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
+                                value == 1
+                                    ? "Sharh qoldirish"
+                                    : LocaleKeys.route.tr(),
+                                style: context.textTheme.bodySmall!
+                                    .copyWith(color: AppColors.white),
                               ),
                               const Spacer(),
                               if (value == 0) ...{
                                 Container(
-                                  padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                  padding:
+                                      const EdgeInsets.fromLTRB(6, 4, 8, 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.white.withOpacity(.1),
                                     borderRadius: BorderRadius.circular(16),
@@ -144,13 +156,16 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                                         AppIcons.runner,
                                         width: 16,
                                         height: 16,
-                                        colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                        colorFilter: const ColorFilter.mode(
+                                            AppColors.white, BlendMode.srcIn),
                                       ),
                                       const SizedBox(width: 2),
                                       Text(
                                         widget.distance ?? '',
                                         style: context.textTheme.titleMedium
-                                            ?.copyWith(fontSize: 12, color: AppColors.white),
+                                            ?.copyWith(
+                                                fontSize: 12,
+                                                color: AppColors.white),
                                       ),
                                     ],
                                   ),
