@@ -230,4 +230,5 @@ class AppIcons {
   static const propan = 'assets/icons/propan.svg';
   static const diesell = 'assets/icons/diesel.svg';
   static const metan = 'assets/icons/instagram_icon.svg';
+  static const arrowDown = 'assets/icons/arrow_down.svg';
 }

@@ -279,12 +279,14 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet>
                                         delegate:
                                             FuelLocationSingleHeaderAddress(
                                                 locationAddress:
-                                                    fuelDetail.address),
+                                                    fuelDetail.address,
+                                                fuelDetail: fuelDetail),
                                       ),
                                       SliverPersistentHeader(
                                         pinned: true,
                                         delegate:
                                             FuelLocationSingleHeaderTabBar(
+                                                fuelDetail: fuelDetail,
                                                 tabController: tabController),
                                       ),
                                       SliverFillRemaining(
@@ -302,6 +304,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet>
                                               scrollControllerChanged:
                                                   scrollControllerChanged,
                                               scrollController: controller,
+                                              fuelDetail: fuelDetail,
                                             ),
                                           ],
                                         ),

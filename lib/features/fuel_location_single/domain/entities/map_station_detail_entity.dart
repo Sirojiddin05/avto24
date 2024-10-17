@@ -31,7 +31,10 @@ class MapStationDetailEntity extends Equatable {
       this.distance = -1,
       this.galleries = const [],
       this.workTimes = const [],
+      this.rating = '',
       this.facilities = const [],
+      this.workType = 1,
+      this.reviewCount = -1,
       this.fuels = const []});
 
   final int id;
@@ -60,6 +63,9 @@ class MapStationDetailEntity extends Equatable {
   final List<WorkTimesEntity> workTimes;
   @FacilitiesConverter()
   final List<FacilitiesEntity> facilities;
+  final int reviewCount;
+  final String rating;
+  final int workType;
   @override
   List<Object?> get props => [
         id,
@@ -84,6 +90,9 @@ class MapStationDetailEntity extends Equatable {
         fuels,
         galleries,
         workTimes,
-        facilities
+        reviewCount,
+        facilities,
+        rating,
+        workType
       ];
 }

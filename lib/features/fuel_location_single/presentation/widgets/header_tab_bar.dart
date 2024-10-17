@@ -3,16 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/custom_tab_indicator.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   final TabController tabController;
-  const FuelLocationSingleHeaderTabBar({required this.tabController});
+  final MapStationDetailEntity fuelDetail;
+  const FuelLocationSingleHeaderTabBar({
+    required this.tabController,
+    required this.fuelDetail,
+  });
 
   @override
   Widget build(
       BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return _HeaderTabBar(tabController: tabController);
+    return _HeaderTabBar(tabController: tabController, fuelDetail: fuelDetail);
   }
 
   @override
@@ -28,7 +33,9 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
 
 class _HeaderTabBar extends StatefulWidget {
   final TabController tabController;
-  const _HeaderTabBar({super.key, required this.tabController});
+  final MapStationDetailEntity fuelDetail;
+  const _HeaderTabBar(
+      {super.key, required this.tabController, required this.fuelDetail});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
@@ -92,7 +99,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  "325",
+                  widget.fuelDetail.reviewCount.toString(),
                   style: context.textTheme.titleMedium!.copyWith(
                     color: AppColors.eastBay,
                     fontSize: 10,

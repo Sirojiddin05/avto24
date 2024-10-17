@@ -63,10 +63,10 @@ class _ListScreenState extends State<ListScreen> {
     return BlocProvider.value(
       value: chargeLocationsBloc,
       child: Scaffold(
-        // floatingActionButtonLocation: FloatingActionButtonLocation.centerTop,
-        // floatingActionButton: FloatingActionButton(onPressed: () {
-        //   showFuelLocationSingle(context, 3762);
-        // }),
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerTop,
+        floatingActionButton: FloatingActionButton(onPressed: () {
+          showFuelLocationSingle(context, 3762);
+        }),
         appBar: PreferredSize(
           preferredSize: Size(double.infinity, 84),
           child: SearchFilterList(),

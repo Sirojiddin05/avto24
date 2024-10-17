@@ -5,6 +5,7 @@ import 'package:i_watt_app/core/util/activity_indicator.dart';
 import 'package:i_watt_app/core/util/paginator_new.dart';
 import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
 import 'package:i_watt_app/core/util/sliver_paginator.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/empty_page.dart';
@@ -14,10 +15,13 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 class ReviewScreen extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
   final ScrollController scrollController;
+  final MapStationDetailEntity fuelDetail;
+
   const ReviewScreen({
     super.key,
     required this.scrollControllerChanged,
     required this.scrollController,
+    required this.fuelDetail,
   });
 
   @override
@@ -33,9 +37,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        if (mounted) widget.scrollControllerChanged(_scrollController, widget.scrollController);
+        if (mounted)
+          widget.scrollControllerChanged(
+              _scrollController, widget.scrollController);
       });
-    _reviewBloc = ReviewBloc()..add(GetReviewListEvent(companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
+    _reviewBloc = ReviewBloc()
+      ..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
     // addFunctionToRefreshObserver(context, getReviewList);
   }
 
@@ -48,7 +55,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   /// --- Methods ---
 
-  void getReviewList() => _reviewBloc.add(const GetReviewListEvent(companyId: "e2274a61-216f-4faa-9fdd-7e8f8dfd337c"));
+  void getReviewList() =>
+      _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
 
   /// --- Widgets ---
   Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
@@ -58,14 +66,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
         _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
       });
 
-  Widget reviewList(ReviewState state) => ReviewPaginator(
-        scrollController: _scrollController,
-        fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
-        itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
-        hasMoreToFetch: state.reviewsFetchMore,
-        length: state.reviewsList.length,
-        fetchMoreListStatus: state.reviewFetchMoreListStatus,
-      );
+  // Widget reviewList(ReviewState state) => ReviewPaginator(
+  //       scrollController: _scrollController,
+  //       fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
+  //       itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
+  //       hasMoreToFetch: state.reviewsFetchMore,
+  //       length: state.reviewsList.length,
+  //       fetchMoreListStatus: state.reviewFetchMoreListStatus,
+  //     );
 
   Widget paginatedReviewList(ReviewState state) => PaginatorNew(
       scrollController: _scrollController,
