@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,7 +11,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/blocs/ch
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/logo_container.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 
-class FuelBackgroundImage extends StatelessWidget {
+class FuelBackgroundImage extends StatefulWidget {
   final ValueNotifier<double> headerOpacity;
   final String logo;
   final MapStationDetailEntity fuelDetail;
@@ -23,6 +24,36 @@ class FuelBackgroundImage extends StatelessWidget {
   });
 
   @override
+  State<FuelBackgroundImage> createState() => _FuelBackgroundImageState();
+}
+
+class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
+  int currentIndex = 0;
+
+  Widget get indicator => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: widget.fuelDetail.galleries.asMap().entries.map((entry) {
+          int index = entry.key;
+          return GestureDetector(
+            onTap: () {
+              // Move to the tapped indicator
+              // CarouselSlider.of(context)?.animateToPage(index);
+            },
+            child: Container(
+              width: 32.0,
+              height: 2.0,
+              margin: const EdgeInsets.symmetric(horizontal: 4.0),
+              decoration: BoxDecoration(
+                color: currentIndex == index
+                    ? Colors.white
+                    : Colors.white.withOpacity(0.20),
+              ),
+            ),
+          );
+        }).toList(),
+      );
+
+  @override
   Widget build(BuildContext context) {
     final viewInsets = MediaQueryData.fromView(View.of(context));
     final height = context.sizeOf.height;
@@ -32,7 +63,7 @@ class FuelBackgroundImage extends StatelessWidget {
       left: 0,
       bottom: 0,
       child: ValueListenableBuilder(
-        valueListenable: headerOpacity,
+        valueListenable: widget.headerOpacity,
         builder: (context, value, child) {
           return Opacity(
             opacity: value,
@@ -41,15 +72,33 @@ class FuelBackgroundImage extends StatelessWidget {
                 Column(
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    Container(
-                      width: double.infinity,
-                      height: context.sizeOf.height * 0.3,
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: CachedNetworkImageProvider(
-                              fuelDetail.galleries.first),
-                          fit: BoxFit.cover,
-                        ),
+                    CarouselSlider.builder(
+                      itemCount: widget.fuelDetail.galleries.length,
+                      itemBuilder: (context, index, realIndex) {
+                        if (index < widget.fuelDetail.galleries.length) {
+                          return Container(
+                            width: double.infinity,
+                            height: context.sizeOf.height * 0.3,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                  widget.fuelDetail.galleries[index],
+                                ),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          );
+                        } else {
+                          return Container();
+                        }
+                      },
+                      options: CarouselOptions(
+                        viewportFraction: 1,
+                        onPageChanged: (index, reason) {
+                          setState(() {
+                            currentIndex = index;
+                          });
+                        },
                       ),
                     ),
                     const Spacer()
@@ -57,11 +106,19 @@ class FuelBackgroundImage extends StatelessWidget {
                 ),
                 Positioned(
                   left: 16,
-                  bottom: (height - viewInsets.padding.top) * 0.82,
+                  bottom: (height - viewInsets.padding.top) * 0.84,
                   child: LogoContainer(
-                    logo: logo,
+                    logo: widget.logo,
                   ),
-                )
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    margin: EdgeInsets.only(
+                        bottom: (height - viewInsets.padding.top) * 0.83),
+                    child: indicator,
+                  ),
+                ),
               ],
             ),
           );
