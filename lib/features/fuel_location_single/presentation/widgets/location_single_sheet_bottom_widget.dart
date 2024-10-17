@@ -7,6 +7,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/action_sheet.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/not_integrated_bottom_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
@@ -18,6 +19,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
@@ -100,7 +102,12 @@ class _FuelLocationSingleSheetBottomWidgetState
                           borderRadius: 20,
                           color: AppColors.dodgerBlue,
                           rippleColor: AppColors.white.withAlpha(30),
-                          onTap: () {
+                          onTap: () async {
+                            final maps = await MapLauncher.installedMaps;
+                            final destinationLat =
+                                widget.companyDetail.latitude;
+                            final destinationLong =
+                                widget.companyDetail.longitude;
                             value == 1
                                 ? showCupertinoModalBottomSheet(
                                     enableDrag: false,
@@ -112,7 +119,24 @@ class _FuelLocationSingleSheetBottomWidgetState
                                             parentContext: context,
                                             isCompany: true,
                                             whenAdded: (review) {}))
-                                : () {};
+                                : showModalBottomSheet(
+                                    context: context,
+                                    backgroundColor: Colors.transparent,
+                                    isScrollControlled: true,
+                                    useRootNavigator: true,
+                                    builder: (ctx) {
+                                      return AvailableMapsSheet(
+                                        availableMaps: maps,
+                                        coordinates: Coords(
+                                          double.tryParse(destinationLat) ?? 0,
+                                          double.tryParse(destinationLong) ?? 0,
+                                        ),
+                                        title: widget.companyDetail.name,
+                                        description:
+                                            widget.companyDetail.address,
+                                      );
+                                    },
+                                  );
                           },
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
