@@ -29,8 +29,7 @@ class AboutStationView extends StatefulWidget {
   State<AboutStationView> createState() => _AboutStationViewState();
 }
 
-class _AboutStationViewState extends State<AboutStationView>
-    with ChangeNotifier {
+class _AboutStationViewState extends State<AboutStationView> {
   late final ScrollController _scrollController;
 
   @override
