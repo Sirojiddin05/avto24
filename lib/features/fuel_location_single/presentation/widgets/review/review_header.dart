@@ -35,9 +35,7 @@ class ReviewHeader extends StatefulWidget {
 
 class _ReviewHeaderState extends State<ReviewHeader> {
   onShare() async {
-    await Share.share("https://sharh.commeta.uz/"
-        // review.shortUrl
-        );
+    await Share.share(widget.review.shortUrl);
   }
 
   /// --- Widgets ---

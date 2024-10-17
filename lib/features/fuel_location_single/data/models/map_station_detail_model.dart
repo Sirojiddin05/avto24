@@ -32,6 +32,9 @@ class MapStationDetailModel extends MapStationDetailEntity {
       super.galleries,
       super.workTimes,
       super.facilities,
+      super.rating,
+      super.reviewCount,
+      super.workType,
       super.youtube});
 
   factory MapStationDetailModel.fromJson(Map<String, dynamic> json) =>

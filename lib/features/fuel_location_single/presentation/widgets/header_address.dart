@@ -2,14 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/work_time_dialog.dart';
 
 class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String locationAddress;
   final String distance;
+  final MapStationDetailEntity fuelDetail;
 
   const FuelLocationSingleHeaderAddress(
-      {required this.locationAddress, this.distance = ''});
+      {required this.locationAddress,
+      this.distance = '',
+      required this.fuelDetail});
 
   @override
   Widget build(
@@ -27,31 +36,329 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         ),
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  locationAddress,
-                  maxLines: 2,
-                  style: context.textTheme.titleMedium!.copyWith(
-                    fontSize: 12,
-                  ),
+          Text(
+            locationAddress,
+            maxLines: 2,
+            style: context.textTheme.titleMedium!.copyWith(
+              fontSize: 12,
+            ),
+          ),
+          WScaleAnimation(
+            onTap: () {
+              if (fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty) {
+                showModalBottomSheet(
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(24),
+                        topLeft: Radius.circular(24),
+                      ),
+                    ),
+                    context: context,
+                    builder: (_) {
+                      return WorkTimeDialog(workingDays: fuelDetail.workTimes);
+                    });
+              }
+            },
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.only(
+                      left: 4, right: 4, bottom: 2, top: 2),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: fuelDetail.isOpenNow
+                          ? AppColors.moderationApproved
+                          : AppColors.errorText),
+                  child: Text(fuelDetail.isOpenNow ? 'Open' : 'Close',
+                      // context.watch<LocaleBloc>().state.localeEntity.open,
+                      style: context.textTheme.bodySmall!.copyWith(
+                          color: AppColors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          fontFamily: 'Roboto')),
                 ),
-              ),
-            ],
+                SizedBox(width: 4),
+                workingNow(context,
+                    workDays: fuelDetail.workTimes,
+                    workType: (fuelDetail.workType as int)),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  @override
-  double get maxExtent => 36;
+  Text workingNow(
+    BuildContext context, {
+    required List<WorkTimesEntity> workDays,
+    required int workType,
+  }) {
+    bool languageRuOrEn =
+        StorageRepository.getString(StorageKeys.currentLanguage) == 'ru' ||
+            StorageRepository.getString(StorageKeys.currentLanguage) == 'en';
+
+    /// If company work_type is equal to 1, this company works 24/7
+    if (workType == 1) {
+      if (languageRuOrEn) {
+        return Text.rich(
+          TextSpan(
+              text: 'Works',
+              // context.watch<LocaleBloc>().state.localeEntity.works,
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: "24/7",
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue,
+                      fontFamily: 'Roboto'),
+                ),
+              ]),
+        );
+      } else {
+        return Text.rich(
+          TextSpan(
+              text: "24/7",
+              style: context.textTheme.labelLarge!.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: 'Roboto',
+                  color: AppColors.dodgerBlue),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: 'Works',
+                  // context.watch<LocaleBloc>().state.localeEntity.works,
+                  style: context.textTheme.bodySmall!.copyWith(
+                      color: AppColors.tangaroa,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Roboto'),
+                ),
+              ]),
+        );
+      }
+    }
+
+    /// In other cases, we will check working time
+    bool isWorkingNow = false;
+    bool isWorkingDayToday = false;
+    var now = DateTime.now();
+    List<String> weekDays = [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+
+      // context.read<LocaleBloc>().state.localeEntity.monday,
+      // context.read<LocaleBloc>().state.localeEntity.tuesday,
+      // context.read<LocaleBloc>().state.localeEntity.wednesday,
+      // context.read<LocaleBloc>().state.localeEntity.thursday,
+      // context.read<LocaleBloc>().state.localeEntity.friday,
+      // context.read<LocaleBloc>().state.localeEntity.saturday,
+      // context.read<LocaleBloc>().state.localeEntity.sunday,
+    ];
+
+    WorkTimesEntity today = const WorkTimesEntity();
+    for (var item in workDays) {
+      if (item.day == now.weekday - 1) {
+        today = item;
+        final startTime = DateTime(
+            now.year,
+            now.month,
+            now.day,
+            int.parse(today.start.substring(0, 2)),
+            int.parse(today.start.substring(3, 5)));
+        final endTime = DateTime(
+            now.year,
+            now.month,
+            now.day,
+            int.parse(today.end.substring(0, 2)),
+            int.parse(today.end.substring(3, 5)));
+        isWorkingNow = now.isAfter(startTime) && now.isBefore(endTime);
+        isWorkingDayToday = now.isBefore(startTime);
+        break;
+      }
+    }
+
+    if (isWorkingNow) {
+      String endTime = today.end.substring(0, 5);
+      if (languageRuOrEn) {
+        return Text.rich(
+          TextSpan(
+              text: "Open until",
+              // context.watch<LocaleBloc>().state.localeEntity.openUntil,
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: endTime,
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue,
+                      fontFamily: 'Roboto'),
+                ),
+                WidgetSpan(
+                    child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: SvgPicture.asset(AppIcons.arrowDown),
+                )),
+              ]),
+        );
+      } else {
+        return Text.rich(
+          TextSpan(
+              text: endTime,
+              style: context.textTheme.labelLarge!.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.dodgerBlue,
+                  fontFamily: 'Roboto'),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 8)),
+                TextSpan(
+                  text: "Open until",
+                  // context.watch<LocaleBloc>().state.localeEntity.openUntil,
+                  style: context.textTheme.bodySmall!.copyWith(
+                      color: AppColors.tangaroa,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Roboto'),
+                ),
+                const WidgetSpan(child: SizedBox(width: 4)),
+                WidgetSpan(
+                    child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: SvgPicture.asset(AppIcons.arrowDown),
+                )),
+              ]),
+        );
+      }
+    } else {
+      String openWeekDay = '';
+      String openTime = '00:00';
+      if (isWorkingDayToday) {
+        openWeekDay = weekDays[today.day];
+        openTime = today.start.substring(0, 5);
+      } else {
+        bool hasNextWorkDay = false;
+        WorkTimesEntity nextWorkDay = const WorkTimesEntity();
+        if (workDays.isNotEmpty) {
+          for (var workDay in workDays) {
+            if (!hasNextWorkDay) {
+              nextWorkDay = workDay;
+            }
+            if (workDay.day > now.weekday - 1) {
+              hasNextWorkDay = true;
+            }
+          }
+          if (hasNextWorkDay) {
+            openWeekDay = weekDays[nextWorkDay.day];
+            openTime = nextWorkDay.start.substring(0, 5);
+          } else {
+            openWeekDay = weekDays[workDays.first.day];
+            openTime = workDays.first.start.substring(0, 5);
+          }
+        }
+      }
+      if (languageRuOrEn && workDays.isNotEmpty) {
+        return Text.rich(
+          TextSpan(
+              text:
+                  // "${context.watch<LocaleBloc>().state.localeEntity.closeUntil} $openWeekDay",
+                  "Close until $openWeekDay",
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 4)),
+                TextSpan(
+                  text: openTime,
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue1,
+                      fontFamily: 'Roboto'),
+                ),
+                WidgetSpan(child: SvgPicture.asset(AppIcons.arrowDown)),
+              ]),
+        );
+      } else if (workDays.isNotEmpty) {
+        return Text.rich(
+          TextSpan(
+            text: openWeekDay,
+            style: context.textTheme.bodySmall!.copyWith(
+                color: AppColors.tangaroa,
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                fontFamily: 'Roboto'),
+            children: [
+              const WidgetSpan(child: SizedBox(width: 4)),
+              TextSpan(
+                text: openTime,
+                style: context.textTheme.labelLarge!.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: 'Roboto',
+                    color: AppColors.dodgerBlue1),
+              ),
+              TextSpan(
+                text: " Close until",
+
+                // " ${context.watch<LocaleBloc>().state.localeEntity.closeUntil}",
+                style: context.textTheme.bodySmall!.copyWith(
+                    color: AppColors.tangaroa,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Roboto'),
+              ),
+              WidgetSpan(
+                  child: Padding(
+                padding: const EdgeInsets.only(left: 4.0),
+                child: SvgPicture.asset(AppIcons.arrowDown),
+              )),
+            ],
+          ),
+        );
+      } else {
+        return Text(
+          "No schedule time",
+          // context.watch<LocaleBloc>().state.localeEntity.noScheduleTime,
+          style: context.textTheme.bodySmall!.copyWith(
+              color: AppColors.secondaryText,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              fontFamily: 'Roboto'),
+        );
+      }
+    }
+  }
 
   @override
-  double get minExtent => 36;
+  double get maxExtent => 56;
+
+  @override
+  double get minExtent => 56;
 
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>

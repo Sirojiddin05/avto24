@@ -46,6 +46,9 @@ MapStationDetailModel _$MapStationDetailModelFromJson(
                   .fromJson(e as Map<String, dynamic>?))
               .toList() ??
           const [],
+      rating: json['rating'] as String? ?? '',
+      reviewCount: (json['review_count'] as num?)?.toInt() ?? -1,
+      workType: (json['work_type'] as num?)?.toInt() ?? 1,
       youtube: json['youtube'] as String? ?? '',
     );
 
@@ -77,4 +80,7 @@ Map<String, dynamic> _$MapStationDetailModelToJson(
           instance.workTimes.map(const WorkTimesConverter().toJson).toList(),
       'facilities':
           instance.facilities.map(const FacilitiesConverter().toJson).toList(),
+      'review_count': instance.reviewCount,
+      'rating': instance.rating,
+      'work_type': instance.workType,
     };

@@ -1,8 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class WorkTimesEntity extends Equatable {
-  const WorkTimesEntity(
-      {required this.start, required this.day, required this.end});
+  const WorkTimesEntity({this.start = '', this.day = -1, this.end = ''});
 
   final int day;
   final String start;

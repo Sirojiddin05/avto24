@@ -77,6 +77,8 @@ class AppColors {
   static const disableButton = Color(0xFFE0E5E9);
   static const mediaBack = Color(0xFF0F171F);
   static const negativeButton = Color(0xFFFDEAEA);
+  static const greenIcon = Color(0xFF16CC53);
+  static const errorText = Color(0xFFE52E30);
 
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);
