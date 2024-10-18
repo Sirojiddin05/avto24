@@ -7,11 +7,10 @@ part 'search_history_model.g.dart';
 class SearchHistoryModel extends SearchHistoryEntity {
   const SearchHistoryModel({
     super.id,
-    super.location,
-    super.locationId,
-    super.locationName,
-    super.vendorName,
-    super.address,
+    super.chargeStationId,
+    super.fuelStationId,
+    super.stationName,
+    super.stationType,
   });
 
   factory SearchHistoryModel.fromJson(Map<String, dynamic> json) => _$SearchHistoryModelFromJson(json);

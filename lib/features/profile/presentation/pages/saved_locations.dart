@@ -59,12 +59,12 @@ class _SavedLocationsState extends State<SavedLocations> {
               title: LocaleKeys.saved_stations.tr(),
             ),
             body: BlocBuilder<LocationsBloc, LocationsState>(
-              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
               builder: (context, state) {
                 if (state.getChargeLocationsStatus.isInProgress) {
                   return const ChargeLocationCardsLoader();
                 } else if (state.getChargeLocationsStatus.isSuccess) {
-                  if (state.chargeLocations.isEmpty) {
+                  if (state.locations.isEmpty) {
                     return RefreshIndicator.adaptive(
                       backgroundColor: context.colorScheme.primaryContainer,
                       onRefresh: () async {
@@ -90,7 +90,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                       ),
                     );
                   }
-                  final itemNumber = state.chargeLocations.length;
+                  final itemNumber = state.locations.length;
                   return RefreshIndicator.adaptive(
                     backgroundColor: context.colorScheme.primaryContainer,
                     onRefresh: () async {
@@ -111,7 +111,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                       },
                       hasMoreToFetch: state.fetchMore,
                       itemBuilder: (ctx, index) {
-                        final location = state.chargeLocations[index];
+                        final location = state.locations[index];
                         return ChargeLocationCard(
                           location: location,
                           highlightedTitle: state.searchPattern,

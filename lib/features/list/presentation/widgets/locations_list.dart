@@ -84,12 +84,12 @@ class LocationsList extends StatelessWidget {
         ),
         Expanded(
           child: BlocBuilder<LocationsBloc, LocationsState>(
-            buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+            buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
             builder: (context, state) {
               if (state.getChargeLocationsStatus.isInProgress) {
                 return const ChargeLocationCardsLoader();
               } else if (state.getChargeLocationsStatus.isSuccess) {
-                if (state.chargeLocations.isEmpty) {
+                if (state.locations.isEmpty) {
                   return Center(
                     child: EmptyStateWidget(
                       title: LocaleKeys.there_are_not_stations.tr(),
@@ -98,7 +98,7 @@ class LocationsList extends StatelessWidget {
                     ),
                   );
                 }
-                final itemNumber = state.chargeLocations.length;
+                final itemNumber = state.locations.length;
                 return RefreshIndicator.adaptive(
                   backgroundColor: context.colorScheme.primaryContainer,
                   onRefresh: () async {
@@ -119,7 +119,7 @@ class LocationsList extends StatelessWidget {
                     },
                     hasMoreToFetch: state.fetchMore,
                     itemBuilder: (ctx, index) {
-                      final location = state.chargeLocations[index];
+                      final location = state.locations[index];
                       if (location.type == LocationType.fuel.name) {
                         return FuelLocationCard(
                           location: location,
@@ -127,30 +127,15 @@ class LocationsList extends StatelessWidget {
                           onTap: () {
                             HomeTabControllerProvider.of(context).controller.animateTo(0);
                             context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
-                            // showModalBottomSheet(
-                            //   context: context,
-                            //   useRootNavigator: true,
-                            //   isScrollControlled: true,
-                            //   backgroundColor: Colors.transparent,
-                            //   barrierColor: AppColors.black.withOpacity(.52),
-                            //   builder: (ctx) {
-                            //     return LocationSingleSheet(
-                            //       title: '${location.vendor.name} "${location.locationName}"',
-                            //       address: location.address,
-                            //       distance: location.distance,
-                            //       midSize: true,
-                            //       id: location.id,
-                            //       latitude: location.latitude,
-                            //       longitude: location.longitude,
-                            //     );
-                            //   },
-                            // );
                           },
                         );
                       }
                       return ChargeLocationCard(
                         location: location,
-                        onTap: () {},
+                        onTap: () {
+                          HomeTabControllerProvider.of(context).controller.animateTo(0);
+                          context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                        },
                       );
                     },
                     separatorBuilder: (ctx, index) => const SizedBox(height: 16),

@@ -2,7 +2,7 @@ part of 'charge_locations_bloc.dart';
 
 class LocationsState extends Equatable {
   const LocationsState({
-    this.chargeLocations = const [],
+    this.locations = const [],
     this.getChargeLocationsStatus = FormzSubmissionStatus.initial,
     this.singleChargeLocation = const ChargeLocationEntity(),
     this.getSingleChargeLocationStatus = FormzSubmissionStatus.initial,
@@ -21,7 +21,7 @@ class LocationsState extends Equatable {
     this.radius = -1,
   });
 
-  final List<LocationEntity> chargeLocations;
+  final List<LocationEntity> locations;
   final FormzSubmissionStatus getChargeLocationsStatus;
   final ChargeLocationEntity singleChargeLocation;
   final FormzSubmissionStatus getSingleChargeLocationStatus;
@@ -59,7 +59,7 @@ class LocationsState extends Equatable {
     int? radius,
   }) {
     return LocationsState(
-      chargeLocations: chargeLocations ?? this.chargeLocations,
+      locations: chargeLocations ?? this.locations,
       getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
       singleChargeLocation: singleChargeLocation ?? this.singleChargeLocation,
       getSingleChargeLocationStatus: getSingleChargeLocationStatus ?? this.getSingleChargeLocationStatus,
@@ -81,7 +81,7 @@ class LocationsState extends Equatable {
 
   @override
   List<Object?> get props => [
-        chargeLocations,
+        locations,
         getSingleChargeLocationStatus,
         getChargeLocationsStatus,
         fetchMore,

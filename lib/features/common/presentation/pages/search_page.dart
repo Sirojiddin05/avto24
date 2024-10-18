@@ -16,6 +16,8 @@ import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_us
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
+import 'package:i_watt_app/features/list/presentation/widgets/list_fuel_card.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/service_locator.dart';
 
@@ -63,9 +65,7 @@ class _SearchPageState extends State<SearchPage> {
               SearchAppBar(focusNode: focusNode, controller: _searchController),
               BlocBuilder<LocationsBloc, LocationsState>(
                   buildWhen: (o, n) =>
-                      o.searchPattern != n.searchPattern ||
-                      o.chargeLocations != n.chargeLocations ||
-                      o.getChargeLocationsStatus != n.getChargeLocationsStatus,
+                      o.searchPattern != n.searchPattern || o.locations != n.locations || o.getChargeLocationsStatus != n.getChargeLocationsStatus,
                   builder: (context, state) {
                     if (state.searchPattern.isEmpty) {
                       return SearchHistoryWidget(
@@ -76,7 +76,7 @@ class _SearchPageState extends State<SearchPage> {
                       );
                     } else {
                       if (state.getChargeLocationsStatus.isSuccess) {
-                        if (state.chargeLocations.isEmpty) {
+                        if (state.locations.isEmpty) {
                           return Expanded(child: SearchEmptyStateWidget(isForMap: widget.isForMap));
                         }
                         return Expanded(
@@ -84,40 +84,31 @@ class _SearchPageState extends State<SearchPage> {
                             padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.viewInsetsOf(context).bottom + 16),
                             paginatorStatus: FormzSubmissionStatus.success,
                             itemBuilder: (ctx, index) {
-                              final location = state.chargeLocations[index];
+                              final location = state.locations[index];
+                              if (location.type == LocationType.fuel.name) {
+                                return FuelLocationCard(
+                                  location: location,
+                                  highlightedTitle: state.searchPattern,
+                                  onTap: () {
+                                    context.read<SearchHistoryBloc>().add(PostSearchHistoryEvent(location.commonStationId));
+                                    HomeTabControllerProvider.of(context).controller.animateTo(0);
+                                    Navigator.pop(context);
+                                    context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                                  },
+                                );
+                              }
                               return ChargeLocationCard(
                                 location: location,
-                                highlightedTitle: state.searchPattern,
                                 onTap: () {
-                                  context.read<SearchHistoryBloc>().add(PostSearchHistoryEvent(location.id));
-                                  Navigator.popUntil(context, (route) => route.isFirst);
-                                  Future.delayed(const Duration(milliseconds: 200), () {
-                                    HomeTabControllerProvider.of(context).controller.animateTo(0);
-                                    context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
-                                  });
-                                  // showModalBottomSheet(
-                                  //   context: context,
-                                  //   useRootNavigator: true,
-                                  //   isScrollControlled: true,
-                                  //   backgroundColor: Colors.transparent,
-                                  //   barrierColor: AppColors.black.withOpacity(.52),
-                                  //   builder: (ctx) {
-                                  //     return LocationSingleSheet(
-                                  //       title: '${location.vendor.name} "${location.locationName}"',
-                                  //       address: location.address,
-                                  //       distance: location.distance,
-                                  //       midSize: true,
-                                  //       id: location.id,
-                                  //       latitude: location.latitude,
-                                  //       longitude: location.longitude,
-                                  //     );
-                                  //   },
-                                  // );
+                                  context.read<SearchHistoryBloc>().add(PostSearchHistoryEvent(location.commonStationId));
+                                  HomeTabControllerProvider.of(context).controller.animateTo(0);
+                                  Navigator.pop(context);
+                                  context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
                                 },
                               );
                             },
                             separatorBuilder: (ctx, index) => const SizedBox(height: 12),
-                            itemCount: state.chargeLocations.length,
+                            itemCount: state.locations.length,
                             fetchMoreFunction: () {
                               context.read<LocationsBloc>().add(const GetMoreLocationsEvent());
                             },

@@ -89,7 +89,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
       ),
     );
     if (result.isRight) {
-      final oldList = state.chargeLocations;
+      final oldList = state.locations;
       final newList = result.right.results;
       final next = result.right.next;
       emit(state.copyWith(
@@ -126,7 +126,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
   }
 
   void _setSavedState(ChangeSavedStateOfLocation event, Emitter<LocationsState> emit) {
-    final oldList = [...state.chargeLocations];
+    final oldList = [...state.locations];
     for (int i = 0; i < oldList.length; i++) {
       final location = oldList[i];
       if (location.id == event.location.id) {

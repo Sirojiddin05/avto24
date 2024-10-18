@@ -121,6 +121,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                   listener: (context, state) async {
                     Future.delayed(const Duration(milliseconds: 100), () async {
                       final location = state.location;
+                      print('location.latitude ${location.latitude}');
+                      print('location.longitude ${location.longitude}');
                       final lat = double.tryParse(location.latitude) ?? 0;
                       final long = double.tryParse(location.longitude) ?? 0;
                       mapBloc.add(MapCameraMovedEvent(lat, long, 18));
