@@ -1,25 +1,22 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:path/path.dart' show dirname, join;
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-class LocationsDbHelper {
-  LocationsDbHelper._internal();
-  static final LocationsDbHelper _instance = LocationsDbHelper._internal();
-  factory LocationsDbHelper() => _instance;
+class FuelLocationsDbHelper {
+  FuelLocationsDbHelper._internal();
+  static final FuelLocationsDbHelper _instance = FuelLocationsDbHelper._internal();
+  factory FuelLocationsDbHelper() => _instance;
 
   static late final Database database;
 
   Future<void> init() async {
     var databasesPath = await getDatabasesPath();
-    var path = join(databasesPath, AppConstants.locationDb);
+    var path = join(databasesPath, StorageKeys.fuelLocationsDb);
     var exists = await databaseExists(path);
     if (!exists) {
       try {
@@ -33,27 +30,20 @@ class LocationsDbHelper {
   }
 
   Future<void> _createTable() async {
-    await database.execute('''CREATE TABLE IF NOT EXISTS ${AppConstants.locationsTable}(
+    await database.execute('''CREATE TABLE IF NOT EXISTS ${StorageKeys.fuelLocationsTable}(
             id INTEGER PRIMARY KEY,
-            latitude TEXT NOT NULL,
-            longitude TEXT NOT NULL,
-            address TEXT NOT NULL,
-            connectors_count INTEGER NOT NULL,
-            vendor_name TEXT NOT NULL,
-            location_name TEXT NOT NULL,
-            logo TEXT NOT NULL,
-            connectors_status TEXT NOT NULL,
-            distance REAL NOT NULL,
-            is_favorite INTEGER NOT NULL,
-            max_electric_powers TEXT,
-            status TEXT,
+            name TEXT NOT NULL,
+            legal_name TEXT NOT NULL,
             location_appearance TEXT,
-            is_active INTEGER NOT NULL,
-            integrated INTEGER NOT NULL
+            address TEXT NOT NULL,
+            is_open_now INTEGER NOT NULL,
+            is_open_24_7 INTEGER NOT NULL,
+            latitude TEXT NOT NULL,
+            longitude TEXT NOT NULL
         )''');
   }
 
-  Future<void> saveLocationsList(List<ChargeLocationEntity> locations) async {
+  Future<void> saveLocationsList(List<FuelLocationEntity> locations) async {
     try {
       if (database.isOpen) {
         if (locations.isEmpty) {
@@ -62,13 +52,13 @@ class LocationsDbHelper {
         final location = locations.first;
         final json = location.toJson();
         for (final key in json.keys) {
-          await checkAndAddColumn(AppConstants.locationsTable, key, getTypes(json[key]));
+          await checkAndAddColumn(StorageKeys.fuelLocationsTable, key, getTypes(json[key]));
         }
         for (var element in locations) {
           var values = element.toJson();
           try {
             await database.insert(
-              AppConstants.locationsTable,
+              StorageKeys.fuelLocationsTable,
               values,
               conflictAlgorithm: ConflictAlgorithm.replace,
             );
@@ -88,32 +78,22 @@ class LocationsDbHelper {
   }) async {
     try {
       final results = await database.rawQuery(
-        'SELECT * FROM ${AppConstants.locationsTable} $where',
+        'SELECT * FROM ${StorageKeys.fuelLocationsTable} $where',
         whereArgs,
       );
       final locations = List.generate(
         results.length,
         (index) {
-          final connectorsStatus = (results[index]['connectors_status'] as String).split(',');
-          final statuses = (results[index]['status'] as String).split(',');
           return {
             "id": results[index]['id'],
-            "latitude": results[index]['latitude'],
-            "longitude": results[index]['longitude'],
-            "address": results[index]['address'],
-            "location_name": results[index]['location_name'],
-            "vendor": {
-              'name': results[index]['vendor_name'],
-              'is_active': results[index]['is_active'] == 1,
-              'integrated': results[index]['integrated'] == 1,
-            },
-            "logo": results[index]['logo'],
-            "distance": results[index]['distance'],
-            "is_favorite": results[index]['is_favorite'] == 1,
-            "connectors_count": results[index]['connectors_count'],
+            "name": results[index]['location_name'],
+            "legal_name": results[index]['legal_name'],
             "location_appearance": results[index]['location_appearance'],
-            "connectors_status": connectorsStatus,
-            "status": statuses,
+            "address": results[index]['address'],
+            "is_open_now": results[index]['is_open_now'] == 1,
+            "is_open_24_7": results[index]['is_open_24_7'] == 1,
+            "latitude": double.tryParse(results[index]['latitude'] as String) ?? 0,
+            "longitude": double.tryParse(results[index]['longitude'] as String) ?? 0,
           };
         },
       );
@@ -136,7 +116,7 @@ class LocationsDbHelper {
     try {
       final idsString = ids.join(',');
       await database.delete(
-        AppConstants.locationsTable,
+        StorageKeys.fuelLocationsTable,
         where: 'id IN ($idsString)',
       );
     } catch (e) {

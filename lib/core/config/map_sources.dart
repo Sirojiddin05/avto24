@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 
 class MapSources {
   const MapSources._();
@@ -23,12 +23,12 @@ class MapSources {
     "minzoom": 0,
     "maxzoom": 22,
   };
-  static Map<String, dynamic> clusterSource(List<ChargeLocationEntity> locations) {
+  static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
       "clusterMaxZoom": 23.0,
-      "clusterRadius": 20.0,
+      "clusterRadius": 50.0,
     };
     clusterSource.putIfAbsent('data', () {
       return {
@@ -41,18 +41,29 @@ class MapSources {
     });
     final features = <Map<String, dynamic>>[];
     for (final location in locations) {
-      final lat = double.tryParse(location.latitude) ?? 0;
-      final long = double.tryParse(location.longitude) ?? 0;
+      late final double lat;
+      late final double long;
+      late final int id;
+      if (location.type.isChargeLocation) {
+        lat = double.tryParse(location.chargeLocation.latitude) ?? 0;
+        long = double.tryParse(location.chargeLocation.longitude) ?? 0;
+        id = location.chargeLocation.id;
+      } else {
+        lat = location.fuelLocation.latitude;
+        long = location.fuelLocation.longitude;
+        id = location.fuelLocation.id;
+      }
       final newFeature = {
         "type": "Feature",
         "properties": {
           "id": location.id,
+          "location_id": id,
           "mag": 2.3,
           "felt": null,
           "tsunami": 0,
           "icon": "unclustered-point-${location.id}",
-          "anchor": location.vendor.integrated ? "bottom" : "center",
-          "cluster_id": ['get', 'cluster_id']
+          "anchor": "center",
+          "type": location.type.name,
         },
         "geometry": {
           "type": "Point",

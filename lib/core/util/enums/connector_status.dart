@@ -5,7 +5,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 enum ConnectorStatus {
-  free(LocaleKeys.free, AppColors.limeGreen, AppIcons.freeStatusIcon),
+  free(LocaleKeys.free, AppColors.deepSkyBlue, AppIcons.freeStatusIcon),
   busy(LocaleKeys.busy, AppColors.jungleMist, ''),
   booked(LocaleKeys.busy, AppColors.jungleMist, ''),
   notWorking(LocaleKeys.does_not_work, AppColors.amaranth, AppIcons.notWorkingStatusIcon);

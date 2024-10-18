@@ -1,8 +1,8 @@
 part of 'charge_locations_bloc.dart';
 
-class ChargeLocationsState extends Equatable {
-  const ChargeLocationsState({
-    this.chargeLocations = const [],
+class LocationsState extends Equatable {
+  const LocationsState({
+    this.locations = const [],
     this.getChargeLocationsStatus = FormzSubmissionStatus.initial,
     this.singleChargeLocation = const ChargeLocationEntity(),
     this.getSingleChargeLocationStatus = FormzSubmissionStatus.initial,
@@ -21,7 +21,7 @@ class ChargeLocationsState extends Equatable {
     this.radius = -1,
   });
 
-  final List<ChargeLocationEntity> chargeLocations;
+  final List<LocationEntity> locations;
   final FormzSubmissionStatus getChargeLocationsStatus;
   final ChargeLocationEntity singleChargeLocation;
   final FormzSubmissionStatus getSingleChargeLocationStatus;
@@ -39,8 +39,8 @@ class ChargeLocationsState extends Equatable {
   final double longitude;
   final bool isFavourite;
 
-  ChargeLocationsState copyWith({
-    List<ChargeLocationEntity>? chargeLocations,
+  LocationsState copyWith({
+    List<LocationEntity>? chargeLocations,
     FormzSubmissionStatus? getChargeLocationsStatus,
     ChargeLocationEntity? singleChargeLocation,
     FormzSubmissionStatus? getSingleChargeLocationStatus,
@@ -58,8 +58,8 @@ class ChargeLocationsState extends Equatable {
     bool? isFavourite,
     int? radius,
   }) {
-    return ChargeLocationsState(
-      chargeLocations: chargeLocations ?? this.chargeLocations,
+    return LocationsState(
+      locations: chargeLocations ?? this.locations,
       getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
       singleChargeLocation: singleChargeLocation ?? this.singleChargeLocation,
       getSingleChargeLocationStatus: getSingleChargeLocationStatus ?? this.getSingleChargeLocationStatus,
@@ -81,7 +81,7 @@ class ChargeLocationsState extends Equatable {
 
   @override
   List<Object?> get props => [
-        chargeLocations,
+        locations,
         getSingleChargeLocationStatus,
         getChargeLocationsStatus,
         fetchMore,

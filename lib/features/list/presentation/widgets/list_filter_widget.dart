@@ -11,7 +11,7 @@ class ListFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
+    return BlocBuilder<LocationsBloc, LocationsState>(
       buildWhen: (o, n) {
         final isConnectorTypesChanged = o.selectedConnectorTypes != n.selectedConnectorTypes;
         final isPowerTypesChanged = o.selectedPowerTypes != n.selectedPowerTypes;
@@ -44,7 +44,7 @@ class ListFilterWidget extends StatelessWidget {
                     List<String> locationStatuses,
                     bool integrated,
                   ) {
-                    context.read<ChargeLocationsBloc>().add(
+                    context.read<LocationsBloc>().add(
                           SetFilterEvent(
                             powerTypes: powerTypes,
                             connectorTypes: connectorType,

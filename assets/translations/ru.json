@@ -42,7 +42,7 @@
     "plural_genitive": "станций",
     "cpital": "Станция"
   },
-  "search_stations": "Поиск электростанции",
+  "search_stations": "Поиск станций",
   "input_for_search": "Введите для поиска",
   "recent_requests": "Недавние запросы",
   "find_station": "Найти станцию",
@@ -417,6 +417,6 @@
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
+  "middle_name": "Sharifingiz",
   "about_station": "Shoxobcha haqida"
 }

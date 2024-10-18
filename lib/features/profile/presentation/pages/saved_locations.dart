@@ -33,12 +33,12 @@ class SavedLocations extends StatefulWidget {
 }
 
 class _SavedLocationsState extends State<SavedLocations> {
-  late final ChargeLocationsBloc chargeLocationsBloc;
+  late final LocationsBloc chargeLocationsBloc;
 
   @override
   void initState() {
     super.initState();
-    chargeLocationsBloc = ChargeLocationsBloc(
+    chargeLocationsBloc = LocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
@@ -58,13 +58,13 @@ class _SavedLocationsState extends State<SavedLocations> {
               hasBackButton: true,
               title: LocaleKeys.saved_stations.tr(),
             ),
-            body: BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
-              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+            body: BlocBuilder<LocationsBloc, LocationsState>(
+              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
               builder: (context, state) {
                 if (state.getChargeLocationsStatus.isInProgress) {
                   return const ChargeLocationCardsLoader();
                 } else if (state.getChargeLocationsStatus.isSuccess) {
-                  if (state.chargeLocations.isEmpty) {
+                  if (state.locations.isEmpty) {
                     return RefreshIndicator.adaptive(
                       backgroundColor: context.colorScheme.primaryContainer,
                       onRefresh: () async {
@@ -73,7 +73,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                         } else if (Platform.isIOS) {
                           HapticFeedback.lightImpact();
                         }
-                        context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
+                        context.read<LocationsBloc>().add(const GetLocationsEvent());
                       },
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(),
@@ -90,7 +90,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                       ),
                     );
                   }
-                  final itemNumber = state.chargeLocations.length;
+                  final itemNumber = state.locations.length;
                   return RefreshIndicator.adaptive(
                     backgroundColor: context.colorScheme.primaryContainer,
                     onRefresh: () async {
@@ -99,7 +99,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                       } else if (Platform.isIOS) {
                         HapticFeedback.lightImpact();
                       }
-                      context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
+                      context.read<LocationsBloc>().add(const GetLocationsEvent());
                     },
                     child: Paginator(
                       physics: const BouncingScrollPhysics(),
@@ -107,11 +107,11 @@ class _SavedLocationsState extends State<SavedLocations> {
                       paginatorStatus: FormzSubmissionStatus.success,
                       itemCount: itemNumber,
                       fetchMoreFunction: () {
-                        context.read<ChargeLocationsBloc>().add(const GetMoreChargeLocationsEvent());
+                        context.read<LocationsBloc>().add(const GetMoreLocationsEvent());
                       },
                       hasMoreToFetch: state.fetchMore,
                       itemBuilder: (ctx, index) {
-                        final location = state.chargeLocations[index];
+                        final location = state.locations[index];
                         return ChargeLocationCard(
                           location: location,
                           highlightedTitle: state.searchPattern,

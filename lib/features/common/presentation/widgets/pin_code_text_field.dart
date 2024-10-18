@@ -34,8 +34,10 @@ class _WPinCodeTextFieldState extends State<WPinCodeTextField> with WidgetsBindi
     if (state == AppLifecycleState.resumed) {
       final text = await Clipboard.getData(Clipboard.kTextPlain);
       final cleanedText = text?.text?.replaceAll(RegExp(r'\D'), '');
-      widget.pinCodeController.text = '';
-      widget.pinCodeController.text = cleanedText ?? '';
+      if (cleanedText != null && cleanedText.length == 6 && cleanedText != widget.pinCodeController.text) {
+        widget.pinCodeController.text = '';
+        widget.pinCodeController.text = cleanedText ?? '';
+      }
     }
     super.didChangeAppLifecycleState(state);
   }

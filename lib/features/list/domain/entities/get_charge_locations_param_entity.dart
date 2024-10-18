@@ -1,5 +1,5 @@
-class GetChargeLocationParamEntity {
-  const GetChargeLocationParamEntity({
+class GetLocationParamEntity {
+  const GetLocationParamEntity({
     this.isFavourite = false,
     this.powerType = const [],
     this.connectorType = const [],
@@ -26,6 +26,7 @@ class GetChargeLocationParamEntity {
   Map<String, dynamic> toJson() {
     Map<String, dynamic> params = {};
     if (integrated) params.putIfAbsent('integrated', () => true);
+    if (isFavourite) params.putIfAbsent('is_favourite', () => isFavourite);
     if (locationStatuses.isNotEmpty) {
       for (var status in locationStatuses) {
         params.putIfAbsent(status, () => true);

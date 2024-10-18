@@ -10,4 +10,13 @@ enum PetrolTypes {
 
   final String title;
   final String key;
+
+  static String getTitleFromKey(String key) {
+    for (var item in PetrolTypes.values) {
+      if (item.key == key) {
+        return item.title;
+      }
+    }
+    return '';
+  }
 }

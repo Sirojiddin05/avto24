@@ -3,23 +3,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_highlighted_text.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class ListFuelCard extends StatelessWidget {
-  final ChargeLocationEntity location;
+class FuelLocationCard extends StatelessWidget {
+  final LocationEntity location;
   final String highlightedTitle;
   final VoidCallback onTap;
   final bool hasSavedIcon;
 
-  const ListFuelCard({
+  const FuelLocationCard({
     super.key,
     this.highlightedTitle = '',
     this.hasSavedIcon = false,
@@ -60,24 +60,24 @@ class ListFuelCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(14),
-          boxShadow: const [
+          boxShadow: [
             BoxShadow(
-              color: Color(0x0C000000),
+              offset: const Offset(0, 4),
               blurRadius: 6,
-              offset: Offset(0, 4),
               spreadRadius: 0,
+              color: AppColors.black.withOpacity(.05),
             ),
             BoxShadow(
-              color: Color(0x0C000000),
+              offset: const Offset(0, 1),
               blurRadius: 0,
-              offset: Offset(0, 1),
               spreadRadius: 1,
+              color: AppColors.black.withOpacity(.05),
             ),
             BoxShadow(
-              color: Color(0x0C000000),
+              offset: const Offset(0, 0),
               blurRadius: 0,
-              offset: Offset(0, 0),
               spreadRadius: 1,
+              color: AppColors.black.withOpacity(.05),
             ),
           ],
         ),
@@ -91,9 +91,9 @@ class ListFuelCard extends StatelessWidget {
                   padding: const EdgeInsets.all(6),
                   margin: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
                   alignment: Alignment.center,
-                  decoration: const ShapeDecoration(
-                    color: AppColors.dodgerBlue,
-                    shape: OvalBorder(
+                  decoration: ShapeDecoration(
+                    color: location.isOpenNow ? AppColors.dodgerBlue : AppColors.jungleMist,
+                    shape: const OvalBorder(
                       side: BorderSide(
                         color: AppColors.white, // AppColors.jungleMist
                         width: 4,
@@ -101,17 +101,26 @@ class ListFuelCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  child: SvgPicture.asset(AppIcons.fuelStation, height: 24, width: 24),
+                  child: SvgPicture.asset(
+                    AppIcons.fuelStation,
+                    height: 24,
+                    width: 24,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
-                    child: HighlightedText(
-                      allText: "${location.locationName} ${location.vendor.name}",
-                      highlightedText: highlightedTitle,
-                      textAlign: TextAlign.left,
-                      maxLines: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        HighlightedText(
+                          allText: "${location.name} ${location.legalName}",
+                          highlightedText: highlightedTitle,
+                          textAlign: TextAlign.left,
+                          maxLines: 2,
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -130,23 +139,22 @@ class ListFuelCard extends StatelessWidget {
             ),
             Row(
               children: [
-                if (powerTypes.isNotEmpty) ...{
+                if (fuelTypes.isNotEmpty) ...{
                   LocationCardDataRow(
                     icon: AppIcons.fuelPump,
-                    value: ["AI-90", "AI-100"].join(', '),
+                    value: fuelTypes,
                   ),
                 },
-                if (powerTypes.isNotEmpty && location.chargersCount > 0) ...{
+                if (fuelTypes.isNotEmpty && location.spotsCount > 0) ...{
                   const LocationDataDividerCircle(),
                 },
-                if (location.chargersCount > 0) ...{
+                if (location.spotsCount > 0) ...{
                   LocationCardDataRow(
                     icon: AppIcons.fuelStation,
-                    value:
-                        "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
+                    value: "${location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(location.spotsCount).tr()}",
                   ),
                 },
-                if ((location.chargersCount > 0 || powerTypes.isNotEmpty) && location.distance != -1) ...{
+                if ((location.spotsCount > 0 || fuelTypes.isNotEmpty) && location.distance != -1) ...{
                   const LocationDataDividerCircle(),
                 },
                 if (location.distance != -1) ...{
@@ -163,8 +171,13 @@ class ListFuelCard extends StatelessWidget {
     );
   }
 
-  String get powerTypes {
-    final powerTypes = location.maxElectricPowers.map((e) => '$e ${LocaleKeys.kW.tr()}').toList();
+  String get fuelTypes {
+    final powerTypes = location.fuels.map((e) {
+      if (e.contains('PETROL')) {
+        return PetrolTypes.getTitleFromKey(e);
+      }
+    }).toList();
+
     return powerTypes.join(', ');
   }
 }

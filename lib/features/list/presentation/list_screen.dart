@@ -22,22 +22,18 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  late final ChargeLocationsBloc chargeLocationsBloc;
+  late final LocationsBloc chargeLocationsBloc;
 
   @override
   void initState() {
     super.initState();
-    chargeLocationsBloc = ChargeLocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(
-          serviceLocator<ChargeLocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(
-          serviceLocator<ChargeLocationsRepositoryImpl>()),
-      getVendorSingleUseCase:
-          GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
+    chargeLocationsBloc = LocationsBloc(
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
+      getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
     final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
-    final locationScanned =
-        StorageRepository.getInt(StorageKeys.locationScanned);
+    final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);
     if (vendorScanned != 0 && locationScanned != 0) {
       chargeLocationsBloc.add(SetSingleVendorEvent(vendor: vendorScanned));
     } else {
@@ -47,13 +43,11 @@ class _ListScreenState extends State<ListScreen> {
 
   @override
   Future<void> didChangeDependencies() async {
-    final previousLocale =
-        StorageRepository.getString(StorageKeys.previousLanguage);
+    final previousLocale = StorageRepository.getString(StorageKeys.previousLanguage);
     final currentLocale = context.locale.languageCode;
     if (previousLocale != currentLocale) {
       chargeLocationsBloc.add(const GetChargeLocationsEvent());
-      await StorageRepository.putString(
-          StorageKeys.previousLanguage, currentLocale);
+      await StorageRepository.putString(StorageKeys.previousLanguage, currentLocale);
     }
     super.didChangeDependencies();
   }

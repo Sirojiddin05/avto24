@@ -13,14 +13,14 @@ import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dar
 import 'package:i_watt_app/features/common/presentation/blocs/save_unsave_bloc/save_un_save_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unave_location_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:vibration/vibration.dart';
 
 class SavedUnSaveButton extends StatelessWidget {
   final double size;
-  final ChargeLocationEntity location;
+  final LocationEntity location;
 
   const SavedUnSaveButton({super.key, required this.location, this.size = 20});
 

@@ -26,7 +26,6 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
   }) : super(const SearchHistoryState()) {
     on<GetSearchHistoryEvent>((event, emit) async {
       emit(state.copyWith(getSearchHistoryStatus: FormzSubmissionStatus.inProgress));
-
       final result = await getSearchHistoryUseCase.call(NoParams());
       if (result.isRight) {
         emit(
@@ -62,8 +61,7 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
     });
     on<DeleteSingleSearchHistoryEvent>((event, emit) async {
       final searchHistory = state.searchHistory.where((element) => element.id != event.id).toList();
-      emit(state.copyWith(
-          deleteSingleSearchHistoryStatus: FormzSubmissionStatus.inProgress, searchHistory: [...searchHistory]));
+      emit(state.copyWith(deleteSingleSearchHistoryStatus: FormzSubmissionStatus.inProgress, searchHistory: [...searchHistory]));
       final result = await deleteSingleSearchHistoryUseCase.call(event.id);
       if (result.isRight) {
         emit(state.copyWith(deleteAllSearchHistoryStatus: FormzSubmissionStatus.success));

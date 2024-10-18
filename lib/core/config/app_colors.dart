@@ -79,6 +79,8 @@ class AppColors {
   static const negativeButton = Color(0xFFFDEAEA);
   static const greenIcon = Color(0xFF16CC53);
   static const errorText = Color(0xFFE52E30);
+  static const deepSkyBlue = Color(0xFF00C2FF);
+  static const solitude1 = Color(0xFFDFE3E8);
 
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);

@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_Icon_card.dart';
@@ -21,11 +18,7 @@ class MapFilterWidget extends StatelessWidget {
         final isVendorsChanged = o.selectedVendors != n.selectedVendors;
         final isStatusesChanged = o.selectedStatuses != n.selectedStatuses;
         final isIntegratedChanged = o.integrated != n.integrated;
-        return isConnectorTypesChanged ||
-            isPowerTypesChanged ||
-            isVendorsChanged ||
-            isStatusesChanged ||
-            isIntegratedChanged;
+        return isConnectorTypesChanged || isPowerTypesChanged || isVendorsChanged || isStatusesChanged || isIntegratedChanged;
       },
       builder: (context, state) {
         final isActive = state.selectedPowerTypes.isNotEmpty ||
@@ -52,7 +45,7 @@ class MapFilterWidget extends StatelessWidget {
                     bool integrated,
                   ) {
                     context.read<MapLocationsBloc>().add(
-                          SetFilterForMapLocationsEvent(
+                          ChargeLocationsFilteredEvent(
                             powerTypes: powerTypes,
                             connectorTypes: connectorType,
                             vendors: vendors,

@@ -89,6 +89,7 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
                     pinCodeError.value = false;
                   }
                   context.read<SignInWithTelegramBloc>().add(ChangeCodeEvent(code: pinCodeController.text));
+                  print('length is ${val.length}');
                   if (val.length == 6) {
                     context.read<SignInWithTelegramBloc>().add(const VerifyTelegramUserEvent());
                   }
@@ -136,9 +137,7 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
                   ),
                 );
               } else {
-                context
-                    .read<AuthenticationBloc>()
-                    .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated));
+                context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated));
                 Navigator.of(context)
                   ..pop()
                   ..pop();

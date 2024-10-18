@@ -74,7 +74,6 @@ class _SignInPageState extends State<SignInPage> {
     phoneFieldHasError = ValueNotifier<bool>(false);
     focusNodeNotifier = ValueNotifier<bool>(false);
     focusNode = FocusNode()
-      ..requestFocus()
       ..addListener(() {
         focusNodeNotifier.value = focusNode.hasFocus;
       });

@@ -16,7 +16,9 @@ import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_cards_loader.dart';
+import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/list_fuel_card.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:vibration/vibration.dart';
@@ -28,7 +30,7 @@ class LocationsList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
+        BlocBuilder<LocationsBloc, LocationsState>(
           buildWhen: (o, n) {
             final oldPowerTypes = o.selectedPowerTypes;
             final oldConnectorTypes = o.selectedConnectorTypes;
@@ -58,7 +60,7 @@ class LocationsList extends StatelessWidget {
                   textStyle: context.textTheme.bodySmall!.copyWith(fontSize: 12),
                   color: context.colorScheme.primaryContainer,
                   onTap: () {
-                    context.read<ChargeLocationsBloc>().add(const SetFilterEvent(
+                    context.read<LocationsBloc>().add(const SetFilterEvent(
                           powerTypes: [],
                           connectorTypes: [],
                           vendors: [],
@@ -81,14 +83,13 @@ class LocationsList extends StatelessWidget {
           },
         ),
         Expanded(
-          child: BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
-            buildWhen: (o, n) =>
-                o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.chargeLocations != n.chargeLocations,
+          child: BlocBuilder<LocationsBloc, LocationsState>(
+            buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
             builder: (context, state) {
               if (state.getChargeLocationsStatus.isInProgress) {
                 return const ChargeLocationCardsLoader();
               } else if (state.getChargeLocationsStatus.isSuccess) {
-                if (state.chargeLocations.isEmpty) {
+                if (state.locations.isEmpty) {
                   return Center(
                     child: EmptyStateWidget(
                       title: LocaleKeys.there_are_not_stations.tr(),
@@ -97,7 +98,7 @@ class LocationsList extends StatelessWidget {
                     ),
                   );
                 }
-                final itemNumber = state.chargeLocations.length;
+                final itemNumber = state.locations.length;
                 return RefreshIndicator.adaptive(
                   backgroundColor: context.colorScheme.primaryContainer,
                   onRefresh: () async {
@@ -106,7 +107,7 @@ class LocationsList extends StatelessWidget {
                     } else if (Platform.isIOS) {
                       HapticFeedback.lightImpact();
                     }
-                    context.read<ChargeLocationsBloc>().add(const GetChargeLocationsEvent());
+                    context.read<LocationsBloc>().add(const GetLocationsEvent());
                   },
                   child: Paginator(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -114,35 +115,26 @@ class LocationsList extends StatelessWidget {
                     paginatorStatus: FormzSubmissionStatus.success,
                     itemCount: itemNumber,
                     fetchMoreFunction: () {
-                      context.read<ChargeLocationsBloc>().add(const GetMoreChargeLocationsEvent());
+                      context.read<LocationsBloc>().add(const GetMoreLocationsEvent());
                     },
                     hasMoreToFetch: state.fetchMore,
                     itemBuilder: (ctx, index) {
-                      final location = state.chargeLocations[index];
-                      return ListFuelCard(
+                      final location = state.locations[index];
+                      if (location.type == LocationType.fuel.name) {
+                        return FuelLocationCard(
+                          location: location,
+                          highlightedTitle: state.searchPattern,
+                          onTap: () {
+                            HomeTabControllerProvider.of(context).controller.animateTo(0);
+                            context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                          },
+                        );
+                      }
+                      return ChargeLocationCard(
                         location: location,
-                        highlightedTitle: state.searchPattern,
                         onTap: () {
                           HomeTabControllerProvider.of(context).controller.animateTo(0);
                           context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
-                          // showModalBottomSheet(
-                          //   context: context,
-                          //   useRootNavigator: true,
-                          //   isScrollControlled: true,
-                          //   backgroundColor: Colors.transparent,
-                          //   barrierColor: AppColors.black.withOpacity(.52),
-                          //   builder: (ctx) {
-                          //     return LocationSingleSheet(
-                          //       title: '${location.vendor.name} "${location.locationName}"',
-                          //       address: location.address,
-                          //       distance: location.distance,
-                          //       midSize: true,
-                          //       id: location.id,
-                          //       latitude: location.latitude,
-                          //       longitude: location.longitude,
-                          //     );
-                          //   },
-                          // );
                         },
                       );
                     },

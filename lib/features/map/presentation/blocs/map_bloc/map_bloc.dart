@@ -11,11 +11,11 @@ import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -23,13 +23,12 @@ part 'map_event.dart';
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
-  final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
   late final MapLibreMapController mapController;
   late final BuildContext context;
-  List<ChargeLocationEntity> locations = [];
-  Map<int, ChargeLocationEntity> locationMap = {};
+  List<MapLocationEntity> locations = [];
+  Map<int, MapLocationEntity> locationMap = {};
 
-  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
+  MapBloc() : super(const MapState()) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -70,9 +69,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       _handleClusterTap(coordinates, pointCount);
     } else {
       final pointId = res.first['properties']['id'];
+      final type = res.first['properties']['type'];
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
-      _handlePointTap(pointId, lat, long);
+      _handlePointTap(pointId, lat, long, type);
     }
   }
 
@@ -86,7 +86,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
-    locations = event.locations;
+    final chargers = List.generate(event.chargeLocations.length, (index) {
+      return MapLocationEntity(
+        type: LocationType.charge,
+        id: index,
+        chargeLocation: event.chargeLocations[index],
+      );
+    });
+    final fuels = List.generate(event.fuelLocations.length, (index) {
+      return MapLocationEntity(
+        type: LocationType.fuel,
+        id: chargers.length + index,
+        fuelLocation: event.fuelLocations[index],
+      );
+    });
+    locations = chargers + fuels;
     _setLocations();
   }
 
@@ -222,12 +236,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(MapCameraMovedEvent(coors.latitude, coors.longitude, zoom));
   }
 
-  void _handlePointTap(int id, double lat, double lng) async {
-    print('_handlePointTap');
+  void _handlePointTap(int id, double lat, double lng, String type) async {
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
-    await showFuelLocationSingle(context, 3762);
-    //todo fueldetail id
+    if (type == LocationType.fuel.name) {
+      // await showFuelLocationSingle(context, locationMap[id]!);
+    } else {
+      await showLocationSingle(context, locationMap[id]!.chargeLocation);
+    }
     add(const SetLocationSingleOpened(isOpened: false));
   }
 
@@ -243,12 +259,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _addImagesToMap() async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
-    final parsedCluster = await decodeImageFromList(imageData);
+
     _addSingleImageToMap('cluster-icon', imageData);
     for (var location in locations) {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
-      final parsedImage = await decodeImageFromList(imageData);
       _addSingleImageToMap(id, imageData);
       locationMap.putIfAbsent(location.id, () => location);
     }

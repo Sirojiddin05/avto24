@@ -4,12 +4,12 @@ import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/repositories/map_repository.dart';
 
-class GetCreatedLocationsUseCase implements UseCase<List<ChargeLocationEntity>, NoParams> {
+class GetCreatedChargeLocationsUseCase implements UseCase<List<ChargeLocationEntity>, NoParams> {
   final MapRepository repo;
-  const GetCreatedLocationsUseCase(this.repo);
+  const GetCreatedChargeLocationsUseCase(this.repo);
 
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> call(NoParams params) async {
-    return await repo.getCreatedLocations();
+    return await repo.getCreatedChargeLocations();
   }
 }
