@@ -69,14 +69,20 @@ class TokenRefreshInterceptor implements Interceptor {
       return;
     }
     final refreshToken = StorageRepository.getString(StorageKeys.refreshToken);
+    final commetaRefresh = StorageRepository.getString(StorageKeys.commetaRefreshToken);
     final response = await dio.post(
       '${baseUrl}users/token/refresh/',
-      data: {"refresh": refreshToken},
+      data: {
+        "refresh": refreshToken,
+        "commeta_refresh": commetaRefresh,
+      },
     );
     if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
       await StorageRepository.putString(StorageKeys.lastTokenRefreshTime, DateTime.now().toLocal().toString());
       await StorageRepository.putString(StorageKeys.accessToken, 'Bearer ${response.data["access"]}');
       await StorageRepository.putString(StorageKeys.refreshToken, '${response.data["refresh"]}');
+      await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data["commeta_access"]}');
+      await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data["commeta_refresh"]}');
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
       if (response.statusCode == 401) {
@@ -135,5 +141,3 @@ class TokenRefreshInterceptor implements Interceptor {
     );
   }
 }
-
-class Generic<T> {}

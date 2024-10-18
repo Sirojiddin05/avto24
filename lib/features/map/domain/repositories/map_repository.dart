@@ -9,7 +9,7 @@ import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_p
 
 abstract class MapRepository {
   Future<Either<Failure, bool>> checkIfLocationsDbUpdated(String lastUpdate);
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetChargeLocationParamEntity params);
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetLocationParamEntity params);
   Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(GetChargeLocationsFromLocalSourceParams params);
   Future<Either<Failure, List<ChargeLocationEntity>>> getCreatedChargeLocations();
   Future<Either<Failure, List<ChargeLocationEntity>>> getUpdatedChargeLocations();

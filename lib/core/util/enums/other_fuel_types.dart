@@ -5,13 +5,34 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 enum OtherFuelTypes {
-  metan(LocaleKeys.gas_metan, AppIcons.selectedPropan, AppIcons.unSelectedPropan, AppColors.limeGreen1, 'METHANE'),
-  propan(
-      LocaleKeys.gas_propan, AppIcons.selectedMetan, AppIcons.unSelectedMetan, AppColors.internationOrange, 'PROPANE'),
-  diesel(LocaleKeys.diesel, AppIcons.diesel, AppIcons.unSelectedDiesel, AppColors.dodgerBlue, 'DIESEL'),
-  diesel_winter(
-      LocaleKeys.diesel_winter, AppIcons.diesel, AppIcons.unSelectedDiesel, AppColors.dodgerBlue, 'DIESEL_COOL'),
-  ;
+  methane(
+    LocaleKeys.gas_metan,
+    AppIcons.selectedPropan,
+    AppIcons.unSelectedPropan,
+    AppColors.limeGreen1,
+    'METHANE',
+  ),
+  propane(
+    LocaleKeys.gas_propan,
+    AppIcons.selectedMetan,
+    AppIcons.unSelectedMetan,
+    AppColors.internationOrange,
+    'PROPANE',
+  ),
+  diesel(
+    LocaleKeys.diesel,
+    AppIcons.diesel,
+    AppIcons.unSelectedDiesel,
+    AppColors.dodgerBlue,
+    'DIESEL',
+  ),
+  dieselWinter(
+    LocaleKeys.diesel_winter,
+    AppIcons.diesel,
+    AppIcons.unSelectedDiesel,
+    AppColors.dodgerBlue,
+    'DIESEL_WINTER',
+  );
 
   final String title;
   final String selectedIcon;
@@ -19,5 +40,11 @@ enum OtherFuelTypes {
   final Color selectedColor;
   final String key;
 
-  const OtherFuelTypes(this.title, this.selectedIcon, this.unselectedIcon, this.selectedColor, this.key);
+  const OtherFuelTypes(
+    this.title,
+    this.selectedIcon,
+    this.unselectedIcon,
+    this.selectedColor,
+    this.key,
+  );
 }

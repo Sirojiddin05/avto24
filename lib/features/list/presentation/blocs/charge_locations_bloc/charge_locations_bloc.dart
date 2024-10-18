@@ -11,6 +11,7 @@ import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:rxdart/transformers.dart';
@@ -18,25 +19,25 @@ import 'package:rxdart/transformers.dart';
 part 'charge_locations_event.dart';
 part 'charge_locations_state.dart';
 
-class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsState> {
+class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
   final GetChargeLocationsUseCase getChargeLocationsUseCase;
   final SaveUnSaveStreamUseCase saveStreamUseCase;
   final GetVendorSingleUseCase getVendorSingleUseCase;
 
-  late final StreamSubscription<ChargeLocationEntity> chargeLocationSaveSubscription;
+  late final StreamSubscription<LocationEntity> chargeLocationSaveSubscription;
 
-  ChargeLocationsBloc({
+  LocationsBloc({
     required this.getChargeLocationsUseCase,
     required this.saveStreamUseCase,
     required this.getVendorSingleUseCase,
-  }) : super(const ChargeLocationsState()) {
+  }) : super(const LocationsState()) {
     chargeLocationSaveSubscription = saveStreamUseCase.call(NoParams()).listen((location) {
       if (!isClosed) {
         add(ChangeSavedStateOfLocation(location: location));
       }
     });
-    on<GetChargeLocationsEvent>(_getLocations, transformer: debounce(const Duration(milliseconds: 300)));
-    on<GetMoreChargeLocationsEvent>(_getMoreLocations);
+    on<GetLocationsEvent>(_getLocations, transformer: debounce(const Duration(milliseconds: 300)));
+    on<GetMoreLocationsEvent>(_getMoreLocations);
     on<SetSearchPatternEvent>(_setSearchPattern);
     on<SetFilterEvent>(_setFilter);
     on<SetFavouriteEvent>(_setFavouriteEvent);
@@ -44,7 +45,7 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     on<ChangeSavedStateOfLocation>(_setSavedState, transformer: droppable());
   }
 
-  void _getLocations(GetChargeLocationsEvent event, Emitter<ChargeLocationsState> emit) async {
+  void _getLocations(GetLocationsEvent event, Emitter<LocationsState> emit) async {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
     final longitude = state.longitude == -1 ? StorageRepository.getDouble(StorageKeys.longitude) : state.longitude;
     final latitude = state.longitude == -1 ? StorageRepository.getDouble(StorageKeys.latitude) : state.latitude;
@@ -53,7 +54,7 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
       (index) => state.selectedVendors[index].id,
     );
     final result = await getChargeLocationsUseCase.call(
-      GetChargeLocationParamEntity(
+      GetLocationParamEntity(
         powerType: state.selectedPowerTypes,
         connectorType: state.selectedConnectorTypes,
         vendors: vendors.contains(0) ? [] : vendors,
@@ -77,9 +78,9 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     }
   }
 
-  void _getMoreLocations(GetMoreChargeLocationsEvent event, Emitter<ChargeLocationsState> emit) async {
+  void _getMoreLocations(GetMoreLocationsEvent event, Emitter<LocationsState> emit) async {
     final result = await getChargeLocationsUseCase.call(
-      GetChargeLocationParamEntity(
+      GetLocationParamEntity(
         powerType: state.selectedPowerTypes,
         connectorType: state.selectedConnectorTypes,
         searchPattern: state.searchPattern,
@@ -101,14 +102,14 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     }
   }
 
-  void _setSearchPattern(SetSearchPatternEvent event, Emitter<ChargeLocationsState> emit) {
+  void _setSearchPattern(SetSearchPatternEvent event, Emitter<LocationsState> emit) {
     emit(state.copyWith(searchPattern: event.pattern));
     if (event.pattern.isNotEmpty) {
-      add(const GetChargeLocationsEvent());
+      add(const GetLocationsEvent());
     }
   }
 
-  void _setFilter(SetFilterEvent event, Emitter<ChargeLocationsState> emit) {
+  void _setFilter(SetFilterEvent event, Emitter<LocationsState> emit) {
     emit(state.copyWith(
       selectedConnectorTypes: event.connectorTypes,
       selectedPowerTypes: event.powerTypes,
@@ -116,15 +117,15 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
       selectedStatuses: event.locationStatuses,
       integrated: event.integrated,
     ));
-    add(const GetChargeLocationsEvent());
+    add(const GetLocationsEvent());
   }
 
-  void _setFavouriteEvent(SetFavouriteEvent event, Emitter<ChargeLocationsState> emit) {
+  void _setFavouriteEvent(SetFavouriteEvent event, Emitter<LocationsState> emit) {
     emit(state.copyWith(isFavourite: event.isFavourite));
-    add(const GetChargeLocationsEvent());
+    add(const GetLocationsEvent());
   }
 
-  void _setSavedState(ChangeSavedStateOfLocation event, Emitter<ChargeLocationsState> emit) {
+  void _setSavedState(ChangeSavedStateOfLocation event, Emitter<LocationsState> emit) {
     final oldList = [...state.chargeLocations];
     for (int i = 0; i < oldList.length; i++) {
       final location = oldList[i];
@@ -141,15 +142,14 @@ class ChargeLocationsBloc extends Bloc<ChargeLocationsEvent, ChargeLocationsStat
     }
   }
 
-  void _setVendorEvent(SetSingleVendorEvent event, Emitter<ChargeLocationsState> emit) async {
+  void _setVendorEvent(SetSingleVendorEvent event, Emitter<LocationsState> emit) async {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
     final vendor = await getVendorSingleUseCase.call(event.vendor);
     if (vendor.isRight) {
       emit(state.copyWith(selectedVendors: [vendor.right]));
     }
-    add(const GetChargeLocationsEvent());
+    add(const GetLocationsEvent());
   }
 
-  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) =>
-      (events, mapper) => events.debounceTime(duration).flatMap(mapper);
+  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) => (events, mapper) => events.debounceTime(duration).flatMap(mapper);
 }

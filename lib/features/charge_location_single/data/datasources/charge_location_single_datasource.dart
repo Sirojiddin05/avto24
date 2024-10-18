@@ -14,8 +14,8 @@ class ChargeLocationSingleDataSourceImpl implements ChargeLocationSingleDataSour
   @override
   Future<ChargeLocationSingleModel> getLocationSingle(int id) async {
     try {
-      final response = await _dio.get(
-        'chargers/LocationDetail/$id/',
+      final response = await _dio.getUri(
+        Uri.parse('https://app.i-watt.uz/api/v1/chargers/LocationDetail/$id/'),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return ChargeLocationSingleModel.fromJson(response.data);

@@ -18,7 +18,7 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetChargeLocationParamEntity params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetLocationParamEntity params) async {
     try {
       final result = await _remoteDataSource.getChargeLocationsList(params);
       return Right(result);

@@ -30,7 +30,7 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   late FocusNode focusNode;
-  late ChargeLocationsBloc chargeLocationsBloc;
+  late LocationsBloc chargeLocationsBloc;
   late TextEditingController _searchController;
 
   @override
@@ -38,7 +38,7 @@ class _SearchPageState extends State<SearchPage> {
     super.initState();
     _searchController = TextEditingController();
     focusNode = FocusNode()..requestFocus();
-    chargeLocationsBloc = ChargeLocationsBloc(
+    chargeLocationsBloc = LocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
@@ -54,14 +54,14 @@ class _SearchPageState extends State<SearchPage> {
   @override
   Widget build(BuildContext context) {
     return WKeyboardDismisser(
-      child: BlocProvider<ChargeLocationsBloc>.value(
+      child: BlocProvider<LocationsBloc>.value(
         value: chargeLocationsBloc,
         child: Scaffold(
           resizeToAvoidBottomInset: false,
           body: Column(
             children: [
               SearchAppBar(focusNode: focusNode, controller: _searchController),
-              BlocBuilder<ChargeLocationsBloc, ChargeLocationsState>(
+              BlocBuilder<LocationsBloc, LocationsState>(
                   buildWhen: (o, n) =>
                       o.searchPattern != n.searchPattern ||
                       o.chargeLocations != n.chargeLocations ||
@@ -71,7 +71,7 @@ class _SearchPageState extends State<SearchPage> {
                       return SearchHistoryWidget(
                         onTap: (String value) {
                           _searchController.text = value;
-                          context.read<ChargeLocationsBloc>().add(SetSearchPatternEvent(value));
+                          context.read<LocationsBloc>().add(SetSearchPatternEvent(value));
                         },
                       );
                     } else {
@@ -119,7 +119,7 @@ class _SearchPageState extends State<SearchPage> {
                             separatorBuilder: (ctx, index) => const SizedBox(height: 12),
                             itemCount: state.chargeLocations.length,
                             fetchMoreFunction: () {
-                              context.read<ChargeLocationsBloc>().add(const GetMoreChargeLocationsEvent());
+                              context.read<LocationsBloc>().add(const GetMoreLocationsEvent());
                             },
                             hasMoreToFetch: state.fetchMore,
                           ),

@@ -11,7 +11,7 @@ import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
 
 abstract class MapRemoteDataSource {
-  Future<List<ChargeLocationModel>> getChargeLocationsList(GetChargeLocationParamEntity params);
+  Future<List<ChargeLocationModel>> getChargeLocationsList(GetLocationParamEntity params);
   Future<List<ChargeLocationModel>> getCreatedChargeLocations();
   Future<List<ChargeLocationModel>> getChargeLocations();
   Future<List<int>> getDeletedChargeLocations();
@@ -24,7 +24,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   const MapRemoteDataSourceImpl(this._dio);
 
   @override
-  Future<List<ChargeLocationModel>> getChargeLocationsList(GetChargeLocationParamEntity params) async {
+  Future<List<ChargeLocationModel>> getChargeLocationsList(GetLocationParamEntity params) async {
     try {
       final response = await _dio.getUri(
         Uri.parse('https://app.i-watt.uz/api/v1/chargers/MapLocationList/'),

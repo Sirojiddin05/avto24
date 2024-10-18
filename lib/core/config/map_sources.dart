@@ -23,12 +23,12 @@ class MapSources {
     "minzoom": 0,
     "maxzoom": 22,
   };
-  static Map<String, dynamic> clusterSource(List<LocationEntity> locations) {
+  static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
       "clusterMaxZoom": 23.0,
-      "clusterRadius": 20.0,
+      "clusterRadius": 50.0,
     };
     clusterSource.putIfAbsent('data', () {
       return {
@@ -49,9 +49,6 @@ class MapSources {
         long = double.tryParse(location.chargeLocation.longitude) ?? 0;
         id = location.chargeLocation.id;
       } else {
-        print('location.fuelLocation.latitude ${location.fuelLocation.latitude}');
-        print('location.fuelLocation.longitude ${location.fuelLocation.longitude}');
-
         lat = location.fuelLocation.latitude;
         long = location.fuelLocation.longitude;
         id = location.fuelLocation.id;
@@ -73,7 +70,6 @@ class MapSources {
           "coordinates": [long, lat, 0.0]
         }
       };
-      print('added new feature to cluster source: unclustered-point-${location.id}');
       features.add(newFeature);
     }
     (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);

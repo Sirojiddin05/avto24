@@ -13,6 +13,8 @@ import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
@@ -64,40 +66,37 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
 
   void _getAllLocationsFromRemote(GeAllLocationsFromRemoteEvent event, Emitter<MapLocationsState> emit) async {
     emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
-    final chargersResult = getChargeLocations.call(const GetChargeLocationParamEntity());
+    final chargersResult = getChargeLocations.call(const GetLocationParamEntity());
     final fuelsResult = getFuelLocations.call(const GetFuelLocationsParams());
     final before = DateTime.now();
-    print('before $before');
     final results = await Future.wait([chargersResult, fuelsResult]);
-    print('afer ${DateTime.now().difference(before)}');
     if (results[0].isRight && results[1].isRight) {
-      print('success');
       final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
-      print('chargers');
       final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
-      print('fuels');
       final count = chargers.length > fuels.length ? chargers.length : fuels.length;
-      print('count $count');
       final before = DateTime.now();
-
       for (int i = 0; i < count; i++) {
         if (i < chargers.length) {
           final appearance = await _getChargerAppearance(chargers[i]);
           chargers[i] = chargers[i].copyWith(locationAppearance: base64Encode(appearance));
         }
         if (i < fuels.length) {
-          final appearance = await _getFuelAppearance(fuels[i]);
+          final fuelList = getFuelList(fuels[i].fuels);
+          if (fuelList.isEmpty) {
+            continue;
+          }
+          final appearance = await _getFuelAppearance(
+            fuels[i].isOpenNow,
+            fuelList,
+          );
           fuels[i] = fuels[i].copyWith(locationAppearance: base64Encode(appearance));
         }
       }
       final after = DateTime.now();
-      print('loop ${after.difference(before)}');
+      print('after ${after.difference(before)}');
       final chargerSave = _saveChargeLocations(chargers);
-      print('chargerSave');
       final fuelSave = _saveFuelLocations(fuels);
-      print('fuelSave ');
       final saved = await Future.wait([chargerSave, fuelSave]);
-      print('saved ');
       if (saved[0] && saved[1]) {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
         emit(
@@ -105,7 +104,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
             getLocationsFromRemoteStatus: FormzSubmissionStatus.success,
           ),
         );
-        print('getLocationsFromRemoteStatus success');
       } else {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
       }
@@ -163,7 +161,7 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
 
   void _getFilteredChargeLocations(GetFilteredChargeLocations event, Emitter<MapLocationsState> emit) async {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
-    final result = await getChargeLocations.call(GetChargeLocationParamEntity(
+    final result = await getChargeLocations.call(GetLocationParamEntity(
       integrated: state.integrated,
       connectorType: state.selectedConnectorTypes,
       powerType: state.selectedPowerTypes,
@@ -223,14 +221,31 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     return appearance!;
   }
 
-  Future<Uint8List> _getFuelAppearance(FuelLocationEntity location) async {
+  Future<Uint8List> _getFuelAppearance(bool isOpen, List<Map<String, FuelEntity>> fuelList) async {
     final appearance = await MyFunctions.createImageFromWidget(
       FuelLocationCollectionPin(
-        isOpen: location.isOpenNow,
-        fuelList: location.fuels,
+        isOpen: isOpen,
+        fuelList: fuelList,
       ),
     );
 
     return appearance!;
+  }
+
+  List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {
+    final list = <Map<String, FuelEntity>>[];
+    if (fuelList.petrol.price != -1) {
+      list.add({'petrol': fuelList.petrol});
+    }
+    if (fuelList.methane.price != -1) {
+      list.add({'methane': fuelList.methane});
+    }
+    if (fuelList.propane.price != -1) {
+      list.add({'propane': fuelList.propane});
+    }
+    if (fuelList.diesel.price != -1) {
+      list.add({'diesel': fuelList.diesel});
+    }
+    return list;
   }
 }

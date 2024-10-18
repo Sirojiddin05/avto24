@@ -11,7 +11,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class LocationSingleSheetBottomWidget extends StatelessWidget {
@@ -55,7 +55,7 @@ class LocationSingleSheetBottomWidget extends StatelessWidget {
               children: [
                 SavedUnSaveButton(
                   size: 24,
-                  location: ChargeLocationEntity(
+                  location: LocationEntity(
                     id: state.location.id,
                     address: state.location.address,
                     distance: state.location.distance,

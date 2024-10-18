@@ -11,7 +11,7 @@ import 'package:i_watt_app/features/charge_location_single/domain/entities/conne
 import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
 import 'package:i_watt_app/features/common/domain/entities/connector_status_message.dart';
 import 'package:i_watt_app/features/common/domain/usecases/connector_status_stream_usecase.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 
 part 'charge_location_single_event.dart';
@@ -21,7 +21,7 @@ class ChargeLocationSingleBloc extends Bloc<ChargeLocationSingleEvent, ChargeLoc
   final GetChargeLocationSingleUseCase getChargeLocationSingleUseCase;
   final ConnectorStatusStreamUseCase connectorStatusStreamUseCase;
   late final StreamSubscription<ConnectorStatusMessageEntity> connectorStatusStreamSubscription;
-  late final StreamSubscription<ChargeLocationEntity> chargeLocationSaveSubscription;
+  late final StreamSubscription<LocationEntity> chargeLocationSaveSubscription;
 
   final SaveUnSaveStreamUseCase saveStreamUseCase;
   final double latitude;

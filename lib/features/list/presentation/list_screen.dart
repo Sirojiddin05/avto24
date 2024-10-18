@@ -21,12 +21,12 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  late final ChargeLocationsBloc chargeLocationsBloc;
+  late final LocationsBloc chargeLocationsBloc;
 
   @override
   void initState() {
     super.initState();
-    chargeLocationsBloc = ChargeLocationsBloc(
+    chargeLocationsBloc = LocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
@@ -36,7 +36,7 @@ class _ListScreenState extends State<ListScreen> {
     if (vendorScanned != 0 && locationScanned != 0) {
       chargeLocationsBloc.add(SetSingleVendorEvent(vendor: vendorScanned));
     } else {
-      chargeLocationsBloc.add(const GetChargeLocationsEvent());
+      chargeLocationsBloc.add(const GetLocationsEvent());
     }
   }
 
@@ -45,7 +45,7 @@ class _ListScreenState extends State<ListScreen> {
     final previousLocale = StorageRepository.getString(StorageKeys.previousLanguage);
     final currentLocale = context.locale.languageCode;
     if (previousLocale != currentLocale) {
-      chargeLocationsBloc.add(const GetChargeLocationsEvent());
+      chargeLocationsBloc.add(const GetLocationsEvent());
       await StorageRepository.putString(StorageKeys.previousLanguage, currentLocale);
     }
     super.didChangeDependencies();
