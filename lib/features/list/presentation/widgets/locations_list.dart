@@ -121,7 +121,7 @@ class LocationsList extends StatelessWidget {
                     itemBuilder: (ctx, index) {
                       final location = state.chargeLocations[index];
                       if (location.type == LocationType.fuel.name) {
-                        return ListFuelCard(
+                        return FuelLocationCard(
                           location: location,
                           highlightedTitle: state.searchPattern,
                           onTap: () {

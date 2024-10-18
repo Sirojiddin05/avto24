@@ -85,8 +85,10 @@ class TokenRefreshInterceptor implements Interceptor {
       await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data["commeta_refresh"]}');
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
+      await StorageRepository.deleteString(StorageKeys.commetaAccessToken);
       if (response.statusCode == 401) {
         await StorageRepository.deleteString(StorageKeys.refreshToken);
+        await StorageRepository.deleteString(StorageKeys.commetaRefreshToken);
       }
     }
   }

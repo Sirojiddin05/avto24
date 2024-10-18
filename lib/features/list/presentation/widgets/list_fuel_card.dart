@@ -13,13 +13,13 @@ import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
 
-class ListFuelCard extends StatelessWidget {
+class FuelLocationCard extends StatelessWidget {
   final LocationEntity location;
   final String highlightedTitle;
   final VoidCallback onTap;
   final bool hasSavedIcon;
 
-  const ListFuelCard({
+  const FuelLocationCard({
     super.key,
     this.highlightedTitle = '',
     this.hasSavedIcon = false,
@@ -112,6 +112,7 @@ class ListFuelCard extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         HighlightedText(
                           allText: "${location.name} ${location.legalName}",
