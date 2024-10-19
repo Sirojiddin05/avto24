@@ -13,11 +13,11 @@ class FuelRepositoryImpl extends FuelRepository {
   FuelRepositoryImpl(FuelDataSourceImpl fuelDataSourceImpl);
 
   @override
-  Future<Either<Failure, MapStationDetailEntity>> getFuelSingle({
-    required int id,
-  }) async {
+  Future<Either<Failure, MapStationDetailEntity>> getFuelSingle(
+      {required int id, required double long, required double lat}) async {
     try {
-      final result = await dataSource.getFuelSingle(id: id);
+      final result =
+          await dataSource.getFuelSingle(id: id, lat: lat, long: long);
       return Right(result);
     } on DioException {
       return Left(const DioFailure(errorMessage: ''));

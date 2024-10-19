@@ -231,6 +231,6 @@ class AppIcons {
   static const diesell = 'assets/icons/diesel.svg';
   static const metan = 'assets/icons/instagram_icon.svg';
   static const arrowDown = 'assets/icons/arrow_down.svg';
-    static const reviewStar = 'assets/icons/review_star.svg';
-
+  static const reviewStar = 'assets/icons/review_star.svg';
+  static const emptyAvtoIcon = 'assets/icons/empty_avto_icon.svg';
 }

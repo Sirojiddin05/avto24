@@ -25,7 +25,7 @@ class FuelTypesCard extends StatelessWidget {
       child: Column(
         children: [
           ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+            padding: const EdgeInsets.fromLTRB(16, 6, 0, 0),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             separatorBuilder: (context, index) =>

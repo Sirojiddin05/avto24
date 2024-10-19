@@ -12,12 +12,15 @@ class GetFuelDetailUseCase
 
   @override
   Future<Either<Failure, MapStationDetailEntity>> call(params) async {
-    return await repository.getFuelSingle(id: params.id);
+    return await repository.getFuelSingle(
+        id: params.id, long: params.long, lat: params.lat);
   }
 }
 
 class FuelDetailParams {
   final int id;
+  final double lat;
+  final double long;
 
-  FuelDetailParams({required this.id});
+  FuelDetailParams({required this.id, required this.lat, required this.long});
 }

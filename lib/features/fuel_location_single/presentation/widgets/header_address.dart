@@ -47,6 +47,8 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
             ),
           ),
           WScaleAnimation(
+            isDisabled:
+                fuelDetail.workType == 1 && fuelDetail.workTimes.isEmpty,
             onTap: () {
               if (fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty) {
                 showModalBottomSheet(

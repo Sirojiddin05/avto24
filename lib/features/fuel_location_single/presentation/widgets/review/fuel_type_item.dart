@@ -135,6 +135,7 @@ class FuelTypeItem extends StatelessWidget {
           ),
           const Spacer(),
           Container(
+            padding: EdgeInsets.only(right: 16),
             foregroundDecoration: BoxDecoration(
               color: notAvailable
                   ? AppColors.white.withOpacity(.8)
