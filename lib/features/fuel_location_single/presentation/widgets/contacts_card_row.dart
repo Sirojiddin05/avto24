@@ -2,20 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/send_contact_detail_bloc/send_contact_detail_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 
 class FuelContactsCardRow extends StatefulWidget {
   final String icon;
   final String value;
   final String hint;
   final VoidCallback onTap;
+  final bool isColor;
+  final MapStationDetailEntity fuelDetail;
+  final SendContactDetailBloc sendContactDetailBloc;
+  final String type;
 
-  const FuelContactsCardRow({
-    super.key,
-    required this.icon,
-    required this.value,
-    required this.hint,
-    required this.onTap,
-  });
+  const FuelContactsCardRow(
+      {super.key,
+      required this.icon,
+      required this.value,
+      required this.hint,
+      required this.onTap,
+      this.isColor = false,
+      required this.type,
+      required this.fuelDetail,
+      required this.sendContactDetailBloc});
 
   @override
   State<FuelContactsCardRow> createState() => _FuelContactsCardRowState();
@@ -24,22 +33,32 @@ class FuelContactsCardRow extends StatefulWidget {
 class _FuelContactsCardRowState extends State<FuelContactsCardRow> {
   bool show = false;
 
+  void seeContact() {
+    widget.sendContactDetailBloc.add(SendContactEvent(
+        id: widget.fuelDetail.commonStationId,
+        action: 'SEE',
+        onSuccess: () {},
+        contactType: widget.type));
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
         if (!show) setState(() => show = true);
+        seeContact();
       },
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8), color: context.themedColors.solitudeToAliceBlueO4),
-            child: SvgPicture.asset(
-              widget.icon,
-              color: context.themedColors.blueBayouxToWhite,
-            ),
+                borderRadius: BorderRadius.circular(8),
+                color: context.themedColors.solitudeToAliceBlueO4),
+            child: SvgPicture.asset(widget.icon,
+                color: widget.isColor
+                    ? null
+                    : context.themedColors.blueBayouxToWhite),
           ),
           const SizedBox(width: 12),
           Builder(builder: (ctx) {
@@ -48,7 +67,8 @@ class _FuelContactsCardRowState extends State<FuelContactsCardRow> {
                 padding: const EdgeInsets.symmetric(vertical: 5.5),
                 child: SelectableText(
                   widget.value,
-                  style: context.textTheme.headlineMedium!.copyWith(color: context.themedColors.cyprusToWhite),
+                  style: context.textTheme.headlineMedium!
+                      .copyWith(color: context.themedColors.cyprusToWhite),
                   onTap: widget.onTap,
                 ),
               );

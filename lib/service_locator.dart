@@ -25,6 +25,7 @@ import 'package:i_watt_app/features/common/data/datasources/location_filter_key_
 import 'package:i_watt_app/features/common/data/datasources/notifications_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/power_groups_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/search_history_datasource.dart';
+import 'package:i_watt_app/features/common/data/datasources/send_contact_detail_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/socket_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/vendors_datasource.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/about_us_repository_impl.dart';
@@ -33,6 +34,7 @@ import 'package:i_watt_app/features/common/data/repositories_impl/location_filte
 import 'package:i_watt_app/features/common/data/repositories_impl/notifications_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/power_groups_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/search_history_repository_impl.dart';
+import 'package:i_watt_app/features/common/data/repositories_impl/send_contact_detail_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/socket_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/datasources/data_source.dart';
@@ -214,6 +216,11 @@ Future<void> setupLocator() async {
       () => FuelDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(
       () => FuelRepositoryImpl(serviceLocator<FuelDataSourceImpl>()));
+
+  serviceLocator.registerLazySingleton(
+      () => SendContactSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+      () => SendContactRepositoryImpl(serviceLocator<SendContactSourceImpl>()));
 }
 
 Future resetLocator() async {
