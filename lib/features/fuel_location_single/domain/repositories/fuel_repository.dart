@@ -11,7 +11,7 @@ import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_rev
 
 abstract class FuelRepository {
   Future<Either<Failure, MapStationDetailEntity>> getFuelSingle(
-      {required int id});
+      {required int id, required double long, required double lat});
 
   Future<Either<Failure, void>> sendSave({
     required int id,

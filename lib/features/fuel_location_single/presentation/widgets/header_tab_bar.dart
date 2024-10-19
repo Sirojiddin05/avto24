@@ -94,31 +94,34 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                           ? null
                           : AppColors.eastBay)),
               const SizedBox(width: 4),
-              SvgPicture.asset(AppIcons.reviewStar),
-              const SizedBox(width: 4),
-              Text(
-                widget.fuelDetail.rating,
-                style: context.textTheme.titleMedium!.copyWith(
-                  color: AppColors.eastBay,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(width: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.whiteSmoke,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  "(${widget.fuelDetail.reviewCount.toString()})",
+              if (widget.fuelDetail.reviewCount != 0) ...{
+                SvgPicture.asset(AppIcons.reviewStar),
+                const SizedBox(width: 4),
+                Text(
+                  widget.fuelDetail.rating,
                   style: context.textTheme.titleMedium!.copyWith(
                     color: AppColors.eastBay,
-                    fontSize: 10,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-              ),
+                const SizedBox(width: 4),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                  decoration: BoxDecoration(
+                    color: AppColors.whiteSmoke,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    "(${widget.fuelDetail.reviewCount.toString()})",
+                    style: context.textTheme.titleMedium!.copyWith(
+                      color: AppColors.eastBay,
+                      fontSize: 10,
+                    ),
+                  ),
+                ),
+              }
             ],
           ),
         ],
