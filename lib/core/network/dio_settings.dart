@@ -81,7 +81,7 @@ class DioSettings {
     return dio;
   }
 
-  Dio iWattDio({String? baseUrl}) {
+  Dio iWattDio() {
     final dio = Dio(
       _iWattDioOption(),
     );
