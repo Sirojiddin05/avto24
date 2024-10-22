@@ -37,26 +37,13 @@ class LocationStatusesWidget extends StatelessWidget {
             ),
           ),
           child: Container(
-            // padding: const EdgeInsets.symmetric(vertical: 3),
+            padding: const EdgeInsets.symmetric(vertical: 3),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.deepSkyBlue,
             ),
             alignment: Alignment.center,
-            child: DecoratedBox(
-              decoration: BoxDecoration(boxShadow: [
-                BoxShadow(
-                  blurRadius: 4.5,
-                  color: AppColors.black.withOpacity(.05),
-                  offset: const Offset(0, 3),
-                ),
-              ]),
-              child: WImage(
-                imageUrl: logo,
-                borderRadius: BorderRadius.circular(15),
-                errorWidget: SvgPicture.asset(AppIcons.union),
-              ),
-            ),
+            child: SvgPicture.asset(AppIcons.union),
           ),
         ),
       ),

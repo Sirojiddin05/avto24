@@ -70,13 +70,13 @@ class TokenRefreshInterceptor implements Interceptor {
     }
     final refreshToken = StorageRepository.getString(StorageKeys.refreshToken);
     final commetaRefresh = StorageRepository.getString(StorageKeys.commetaRefreshToken);
-    // final iWattRefresh = StorageRepository.getString(StorageKeys.iWattRefreshToken);
+    final iWattRefresh = StorageRepository.getString(StorageKeys.iWattRefreshToken);
     final response = await dio.post(
       '${baseUrl}users/token/refresh/',
       data: {
         "refresh": refreshToken,
         "commeta_refresh": commetaRefresh,
-        // "iwatt_refresh": iWattRefresh,
+        "iwatt_refresh": iWattRefresh,
       },
     );
     if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
@@ -85,8 +85,8 @@ class TokenRefreshInterceptor implements Interceptor {
       await StorageRepository.putString(StorageKeys.refreshToken, '${response.data["refresh"]}');
       await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data["commeta_access"]}');
       await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data["commeta_refresh"]}');
-      // await StorageRepository.putString(StorageKeys.iWattAccessToken, 'Bearer ${response.data["iwatt_access"]}');
-      // await StorageRepository.putString(StorageKeys.iWattRefreshToken, '${response.data["iwatt_refresh"]}');
+      await StorageRepository.putString(StorageKeys.iWattAccessToken, 'Bearer ${response.data["iwatt_access"]}');
+      await StorageRepository.putString(StorageKeys.iWattRefreshToken, '${response.data["iwatt_refresh"]}');
     } else {
       await StorageRepository.deleteString(StorageKeys.accessToken);
       await StorageRepository.deleteString(StorageKeys.commetaAccessToken);
@@ -94,7 +94,7 @@ class TokenRefreshInterceptor implements Interceptor {
       if (response.statusCode == 401) {
         await StorageRepository.deleteString(StorageKeys.refreshToken);
         await StorageRepository.deleteString(StorageKeys.commetaRefreshToken);
-        // await StorageRepository.deleteString(StorageKeys.iWattRefreshToken);
+        await StorageRepository.deleteString(StorageKeys.iWattRefreshToken);
       }
     }
   }
@@ -114,7 +114,7 @@ class TokenRefreshInterceptor implements Interceptor {
   }
 
   Future<Response<dynamic>> _resolveResponse(RequestOptions options) async {
-    final path = options.path.replaceAll(AppConstants.baseUrl, '');
+    final path = options.path.replaceAll(options.baseUrl, '');
     if (options.data is FormData) {
       FormData formData = FormData();
       final fields = options.data.fields as List<MapEntry<String, String>>;
@@ -139,7 +139,7 @@ class TokenRefreshInterceptor implements Interceptor {
       options.data = formData;
     }
     return await dio.request(
-      AppConstants.baseUrl + path,
+      options.baseUrl + path,
       data: options.data,
       queryParameters: options.queryParameters,
       options: Options(

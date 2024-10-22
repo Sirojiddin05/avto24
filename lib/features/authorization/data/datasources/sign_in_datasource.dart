@@ -9,7 +9,8 @@ import 'package:i_watt_app/features/common/data/models/error_model.dart';
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});
-  Future<bool> verifyPhoneNumber({required String code, required String phone, required String session, required String type});
+  Future<bool> verifyPhoneNumber(
+      {required String code, required String phone, required String session, required String type});
   Future<void> loginWithQr({required String token});
   Future<Map<String, String>> getTelegramBotLink();
   Future<bool> loginWithTelegram({required Map<String, String> code});
@@ -74,6 +75,7 @@ class SignInDataSourceImpl extends SignInDataSource {
         refreshToken = '${response.data[StorageKeys.refreshToken]}';
         if (!isNew) {
           await _getCommetaToken();
+          await _getIWattToken();
           return isNew;
         }
         return isNew;
@@ -107,6 +109,7 @@ class SignInDataSourceImpl extends SignInDataSource {
         accessToken = 'Bearer ${response.data['access']}';
         refreshToken = '${response.data['refresh']}';
         await _getCommetaToken();
+        await _getIWattToken();
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -177,6 +180,7 @@ class SignInDataSourceImpl extends SignInDataSource {
       refreshToken = '${response.data[StorageKeys.refreshToken]}';
       if (!isNew) {
         await _getCommetaToken();
+        await _getIWattToken();
         return isNew;
       }
       return isNew;
@@ -216,6 +220,7 @@ class SignInDataSourceImpl extends SignInDataSource {
         );
       }
       await _getCommetaToken();
+      await _getIWattToken();
       return;
     } on ServerException {
       rethrow;
@@ -262,11 +267,11 @@ class SignInDataSourceImpl extends SignInDataSource {
     }
   }
 
-  Future<void> _getIwattToken() async {
+  Future<void> _getIWattToken() async {
     final data = await getDeviceInfo();
     try {
       final response = await _dio.post(
-        'users/token/obtain-iwatt-token/ ',
+        'users/token/obtain-iwatt-token/',
         options: Options(
           headers: {
             'Authorization': accessToken,

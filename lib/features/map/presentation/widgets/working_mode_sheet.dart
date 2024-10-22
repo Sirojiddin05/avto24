@@ -70,13 +70,20 @@ class _WorkingModeSheetState extends State<WorkingModeSheet> {
                           if (selectedWorkingModes.contains(WorkingModeEnum.all.key)) {
                             selectedWorkingModes = [];
                           } else {
-                            selectedWorkingModes = List.generate(WorkingModeEnum.values.length, (i) => WorkingModeEnum.values[i].key);
+                            selectedWorkingModes =
+                                List.generate(WorkingModeEnum.values.length, (i) => WorkingModeEnum.values[i].key);
                           }
                         } else {
                           if (val) {
                             selectedWorkingModes = [...selectedWorkingModes, mode.key];
+                            if (selectedWorkingModes.length == WorkingModeEnum.values.length - 1) {
+                              selectedWorkingModes = [...selectedWorkingModes, WorkingModeEnum.all.key];
+                            }
                           } else {
                             selectedWorkingModes.remove(mode.key);
+                            if (selectedWorkingModes.contains(WorkingModeEnum.all.key)) {
+                              selectedWorkingModes.remove(WorkingModeEnum.all.key);
+                            }
                             selectedWorkingModes = [...selectedWorkingModes];
                           }
                         }
