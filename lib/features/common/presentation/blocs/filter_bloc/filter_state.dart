@@ -2,14 +2,14 @@ part of 'filter_bloc.dart';
 
 class FilterState extends Equatable {
   const FilterState({
-    this.temporaryConnectorTypes = const [],
-    this.connectorTypes = const [],
-    this.temporaryPowerTypes = const [],
-    this.powerTypes = const [],
-    this.statuses = const [],
     this.otherFuelTypes = const [],
     this.petrolTypes = const [],
-    this.temporaryGasolineTypes = const [],
+    this.temporaryPetrolTypes = const [],
+    this.connectorTypes = const [],
+    this.temporaryConnectorTypes = const [],
+    this.powerTypes = const [],
+    this.temporaryPowerTypes = const [],
+    this.statuses = const [],
     this.page = 0,
     this.secondPageType = 0,
   });
@@ -19,7 +19,7 @@ class FilterState extends Equatable {
   final List<int> temporaryPowerTypes;
   final List<int> powerTypes;
   final List<String> statuses;
-  final List<String> temporaryGasolineTypes;
+  final List<String> temporaryPetrolTypes;
   final List<String> petrolTypes;
   final List<String> otherFuelTypes;
   final int page;
@@ -31,8 +31,8 @@ class FilterState extends Equatable {
     List<int>? temporaryPowerTypes,
     List<int>? powerTypes,
     List<String>? statuses,
-    List<String>? temporaryGasolineTypes,
-    List<String>? gasolineTypes,
+    List<String>? temporaryPetrolTypes,
+    List<String>? petrolTypes,
     List<String>? otherFuelTypes,
     int? page,
     int? secondPageType,
@@ -43,8 +43,8 @@ class FilterState extends Equatable {
       temporaryPowerTypes: temporaryPowerTypes ?? this.temporaryPowerTypes,
       powerTypes: powerTypes ?? this.powerTypes,
       statuses: statuses ?? this.statuses,
-      temporaryGasolineTypes: temporaryGasolineTypes ?? this.temporaryGasolineTypes,
-      petrolTypes: gasolineTypes ?? this.petrolTypes,
+      temporaryPetrolTypes: temporaryPetrolTypes ?? this.temporaryPetrolTypes,
+      petrolTypes: petrolTypes ?? this.petrolTypes,
       otherFuelTypes: otherFuelTypes ?? this.otherFuelTypes,
       page: page ?? this.page,
       secondPageType: secondPageType ?? this.secondPageType,
@@ -58,7 +58,7 @@ class FilterState extends Equatable {
         temporaryPowerTypes,
         powerTypes,
         statuses,
-        temporaryGasolineTypes,
+        temporaryPetrolTypes,
         petrolTypes,
         otherFuelTypes,
         page,

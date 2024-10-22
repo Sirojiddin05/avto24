@@ -37,7 +37,10 @@ class FuelLocationSingleDataSourceImpl extends FuelDataSource {
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return MapStationDetailModel.fromJson(response.data);
       } else {
-        throw ServerException(statusCode: response.statusCode!, errorMessage: (response.data['errors'] as List).first['error'], error: '');
+        throw ServerException(
+            statusCode: response.statusCode!,
+            errorMessage: (response.data['errors'] as List).first['error'],
+            error: '');
       }
     } on ServerException {
       rethrow;

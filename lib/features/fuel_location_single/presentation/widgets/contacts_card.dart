@@ -16,7 +16,7 @@ class FuelContactsCard extends StatefulWidget {
   final String email;
   final String phone;
   final String website;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
   const FuelContactsCard({
     super.key,
     required this.email,
@@ -38,11 +38,8 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
   }
 
   void sendContact(String type) {
-    sendContactDetailBloc.add(SendContactEvent(
-        id: widget.fuelDetail.commonStationId,
-        action: 'VISIT',
-        onSuccess: () {},
-        contactType: type));
+    sendContactDetailBloc.add(
+        SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
   }
 
   @override

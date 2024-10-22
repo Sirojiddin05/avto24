@@ -1,12 +1,9 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
@@ -43,7 +40,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
 
   _getCompanyDetails(GetFuelDetailsEvent event, emit) async {
     emit(state.copyWith(fuelDetailStatus: FormzSubmissionStatus.inProgress));
-    final result = await getFuelDetailUseCase.call(FuelDetailParams(id: event.id));
+    final result = await getFuelDetailUseCase.call(event.id);
     if (result.isRight) {
       emit(state.copyWith(
         fuelDetail: result.right,

@@ -467,7 +467,8 @@ class MyFunctions {
       canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
     }
     final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
+    canvas.drawImage(
+        await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
 
     if (shouldAddText) {
       TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
@@ -538,7 +539,8 @@ class MyFunctions {
 
   static Future<Position?> getCurrentLocation() async {
     try {
-      return await Geolocator.getCurrentPosition();
+      final position = Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      return position;
     } on Exception {
       return null;
     }

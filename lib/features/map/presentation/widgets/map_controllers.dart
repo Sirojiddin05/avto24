@@ -32,14 +32,14 @@ class MapControllers extends StatelessWidget {
               listener: (BuildContext context, MapState state) async {
                 if (state.isMapInitialized) {
                   print('state.isMapInitialized');
-                  await Future.delayed(const Duration(seconds: 3));
                   context.read<UserLocationBloc>().add(const SetMyPositionEvent());
                 }
               },
               child: BlocBuilder<UserLocationBloc, UserLocationState>(
                 buildWhen: (o, n) {
                   final isLocationAccessStatusChanged = o.locationAccessStatus != n.locationAccessStatus;
-                  final isUserLocationAccessingStatusChanged = o.userLocationAccessingStatus != n.userLocationAccessingStatus;
+                  final isUserLocationAccessingStatusChanged =
+                      o.userLocationAccessingStatus != n.userLocationAccessingStatus;
                   return isLocationAccessStatusChanged || isUserLocationAccessingStatusChanged;
                 },
                 builder: (context, state) {

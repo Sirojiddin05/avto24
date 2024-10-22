@@ -65,7 +65,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    final res = await mapController.queryRenderedFeatures(
+        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     print('res $res');
     if (res.isEmpty) return;
 
@@ -287,6 +288,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   Future<bool> _isSamePosition(LatLng position) async {
     final cameraState = mapController.cameraPosition;
+    print('cameraState $cameraState');
     final center = cameraState?.target;
     final zoomLevel = cameraState?.zoom;
     print('center $center, zoom $zoomLevel, position $position');

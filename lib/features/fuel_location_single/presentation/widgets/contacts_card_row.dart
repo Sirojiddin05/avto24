@@ -11,7 +11,7 @@ class FuelContactsCardRow extends StatefulWidget {
   final String hint;
   final VoidCallback onTap;
   final bool isColor;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
   final SendContactDetailBloc sendContactDetailBloc;
   final String type;
 
@@ -35,10 +35,7 @@ class _FuelContactsCardRowState extends State<FuelContactsCardRow> {
 
   void seeContact() {
     widget.sendContactDetailBloc.add(SendContactEvent(
-        id: widget.fuelDetail.commonStationId,
-        action: 'SEE',
-        onSuccess: () {},
-        contactType: widget.type));
+        id: widget.fuelDetail.commonStationId, action: 'SEE', onSuccess: () {}, contactType: widget.type));
   }
 
   @override
@@ -53,12 +50,8 @@ class _FuelContactsCardRowState extends State<FuelContactsCardRow> {
           Container(
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: context.themedColors.solitudeToAliceBlueO4),
-            child: SvgPicture.asset(widget.icon,
-                color: widget.isColor
-                    ? null
-                    : context.themedColors.blueBayouxToWhite),
+                borderRadius: BorderRadius.circular(8), color: context.themedColors.solitudeToAliceBlueO4),
+            child: SvgPicture.asset(widget.icon, color: widget.isColor ? null : context.themedColors.blueBayouxToWhite),
           ),
           const SizedBox(width: 12),
           Builder(builder: (ctx) {
@@ -67,8 +60,7 @@ class _FuelContactsCardRowState extends State<FuelContactsCardRow> {
                 padding: const EdgeInsets.symmetric(vertical: 5.5),
                 child: SelectableText(
                   widget.value,
-                  style: context.textTheme.headlineMedium!
-                      .copyWith(color: context.themedColors.cyprusToWhite),
+                  style: context.textTheme.headlineMedium!.copyWith(color: context.themedColors.cyprusToWhite),
                   onTap: widget.onTap,
                 ),
               );

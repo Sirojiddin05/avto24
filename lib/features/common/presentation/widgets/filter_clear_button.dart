@@ -16,20 +16,28 @@ class FilterClearButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FilterBloc, FilterState>(
       buildWhen: (previous, current) {
-        final isConnectorTypesChanged = previous.temporaryConnectorTypes != current.temporaryConnectorTypes;
-        final isPowerTypesChanged = previous.temporaryPowerTypes != current.temporaryPowerTypes;
+        final isConnectorTypesChanged = previous.connectorTypes != current.connectorTypes;
+        final isPowerTypesChanged = previous.powerTypes != current.powerTypes;
         final isStatusesChanged = previous.statuses != current.statuses;
-        final isGasolinesChanged = previous.temporaryGasolineTypes != current.temporaryGasolineTypes;
+        final isGasolinesChanged = previous.petrolTypes != current.petrolTypes;
         final isOtherFuelsTypesChanged = previous.otherFuelTypes != current.otherFuelTypes;
-        return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isGasolinesChanged || isOtherFuelsTypesChanged;
+        return isConnectorTypesChanged ||
+            isPowerTypesChanged ||
+            isStatusesChanged ||
+            isGasolinesChanged ||
+            isOtherFuelsTypesChanged;
       },
       builder: (context, state) {
-        final connectorTypes = state.temporaryConnectorTypes;
-        final powers = state.temporaryPowerTypes;
+        final connectorTypes = state.connectorTypes;
+        final powers = state.powerTypes;
         final statuses = state.statuses;
-        final gasolines = state.temporaryGasolineTypes;
+        final gasolines = state.petrolTypes;
         final otherFuelTypes = state.otherFuelTypes;
-        final isActive = powers.isNotEmpty || connectorTypes.isNotEmpty || statuses.isNotEmpty || gasolines.isNotEmpty || otherFuelTypes.isNotEmpty;
+        final isActive = powers.isNotEmpty ||
+            connectorTypes.isNotEmpty ||
+            statuses.isNotEmpty ||
+            gasolines.isNotEmpty ||
+            otherFuelTypes.isNotEmpty;
         return IgnorePointer(
           ignoring: !isActive,
           child: WScaleAnimation(
@@ -40,7 +48,8 @@ class FilterClearButton extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
               child: Text(
                 LocaleKeys.clear.tr(),
-                style: context.textTheme.headlineSmall!.copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
+                style: context.textTheme.headlineSmall!
+                    .copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
               ),
             ),
           ),

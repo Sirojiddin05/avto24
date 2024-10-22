@@ -5,6 +5,8 @@ class StorageKeys {
   static const refreshToken = 'refresh_token';
   static const commetaAccessToken = 'commeta_access_token';
   static const commetaRefreshToken = 'commeta_refresh_token';
+  static const iWattAccessToken = 'i_watt_access_token';
+  static const iWattRefreshToken = 'i_watt_refresh_token';
   static const mapBoxApiKey = 'map_box_api_key';
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';

@@ -14,10 +14,13 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     required List<String> otherFuelTypes,
   }) : super(FilterState(
           statuses: defaultSelectedStatuses,
+          connectorTypes: defaultSelectedConnectorTypes,
           temporaryConnectorTypes: defaultSelectedConnectorTypes,
+          powerTypes: defaultSelectedPowerTypes,
           temporaryPowerTypes: defaultSelectedPowerTypes,
           otherFuelTypes: otherFuelTypes,
-          temporaryGasolineTypes: petrolTypes,
+          temporaryPetrolTypes: petrolTypes,
+          petrolTypes: petrolTypes,
         )) {
     on<SelectTemporaryConnectorTypeEvent>(_selectTemporaryConnectorType);
     on<SelectTemporaryPowerTypeEvent>(_selectTemporaryPowerType);
@@ -42,8 +45,8 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
   void _selectChargingType(SelectChargingTypeEvent event, Emitter<FilterState> emit) {
     emit(
       state.copyWith(
-        connectorTypes: [...state.connectorTypes],
-        powerTypes: [...state.powerTypes],
+        connectorTypes: [...state.temporaryConnectorTypes],
+        powerTypes: [...state.temporaryPowerTypes],
         page: 0,
       ),
     );
@@ -60,13 +63,13 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
   }
 
   void _selectGasolineType(SelectPetrolTypeEvent event, Emitter<FilterState> emit) {
-    emit(state.copyWith(gasolineTypes: [
-      ...state.temporaryGasolineTypes,
+    emit(state.copyWith(petrolTypes: [
+      ...state.temporaryPetrolTypes,
     ], page: 0));
   }
 
   void _selectTemporaryPetrolType(SelectTemporaryPetrolTypeEvent event, Emitter<FilterState> emit) {
-    final gasolineTypes = [...state.temporaryGasolineTypes];
+    final gasolineTypes = [...state.temporaryPetrolTypes];
     if (gasolineTypes.contains(event.gasolineKey)) {
       gasolineTypes.remove(event.gasolineKey);
     } else {
@@ -74,7 +77,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     }
     emit(
       state.copyWith(
-        temporaryGasolineTypes: [...gasolineTypes],
+        temporaryPetrolTypes: [...gasolineTypes],
       ),
     );
   }
@@ -98,9 +101,11 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       temporaryPowerTypes: [],
       temporaryConnectorTypes: [],
       statuses: [],
-      temporaryGasolineTypes: [],
+      temporaryPetrolTypes: [],
       otherFuelTypes: [],
-      gasolineTypes: [],
+      petrolTypes: [],
+      powerTypes: [],
+      connectorTypes: [],
     ));
   }
 

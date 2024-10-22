@@ -50,7 +50,6 @@ class _FilterSheetState extends State<FilterSheet> {
   void initState() {
     super.initState();
     haShadow = ValueNotifier<bool>(false);
-    print('filter init ${widget.otherFuelTypes}');
     filterBloc = FilterBloc(
       defaultSelectedConnectorTypes: widget.selectedConnectorTypes,
       defaultSelectedPowerTypes: widget.selectedPowerTypes,

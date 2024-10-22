@@ -1,3 +1,4 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +16,7 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
   UserLocationBloc() : super(const UserLocationState()) {
     on<RequestLocationAccess>(_requestLocationAccess);
     on<CheckIfSettingsTriggered>(_checkIfSettingsTriggered);
-    on<SetMyPositionEvent>(_setMyPosition);
+    on<SetMyPositionEvent>(_setMyPosition, transformer: droppable());
   }
 
   void _requestLocationAccess(RequestLocationAccess event, Emitter<UserLocationState> emit) async {

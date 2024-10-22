@@ -47,13 +47,12 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             rippleBaseColor: AppColors.limeGreen1,
             badge: BlocBuilder<FilterBloc, FilterState>(
               buildWhen: (o, n) {
-                final oldStateCount = o.temporaryPowerTypes.length + o.temporaryConnectorTypes.length;
-                final newStateCount = n.temporaryPowerTypes.length + n.temporaryConnectorTypes.length;
+                final oldStateCount = o.connectorTypes.length + o.connectorTypes.length;
+                final newStateCount = n.powerTypes.length + n.powerTypes.length;
                 return oldStateCount != newStateCount;
               },
               builder: (context, state) {
-                final count = state.temporaryPowerTypes.length + state.temporaryConnectorTypes.length;
-
+                final count = state.powerTypes.length + state.connectorTypes.length;
                 return AnimatedSwitcher(
                   duration: AppConstants.animationDuration,
                   transitionBuilder: (child, anim) {
@@ -77,12 +76,12 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             rippleBaseColor: AppColors.dodgerBlue,
             badge: BlocBuilder<FilterBloc, FilterState>(
               buildWhen: (o, n) {
-                final oldStateCount = o.temporaryGasolineTypes.length;
-                final newStateCount = n.temporaryGasolineTypes.length;
+                final oldStateCount = o.petrolTypes.length;
+                final newStateCount = n.petrolTypes.length;
                 return oldStateCount != newStateCount;
               },
               builder: (context, state) {
-                final count = state.temporaryGasolineTypes.length;
+                final count = state.petrolTypes.length;
                 return AnimatedSwitcher(
                   duration: AppConstants.animationDuration,
                   transitionBuilder: (child, anim) {

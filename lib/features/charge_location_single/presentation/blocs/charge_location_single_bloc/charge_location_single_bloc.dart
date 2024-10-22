@@ -119,17 +119,20 @@ class ChargeLocationSingleBloc extends Bloc<ChargeLocationSingleEvent, ChargeLoc
     if (latitude != 0 && longitude != 0) {
       final locationPermission = await MyFunctions.getWhetherPermissionGranted();
       if (locationPermission.isPermissionGranted) {
-        Geolocator.getPositionStream().listen((position) {
-          final distance = Geolocator.distanceBetween(
-            position.latitude,
-            position.longitude,
-            latitude,
-            longitude,
-          );
-          if (distance <= 15) {
-            add(const SetIsNearToStation(true));
-          } else {
-            add(const SetIsNearToStation(false));
+        final locationStream = Geolocator.getPositionStream();
+        final subscribe = locationStream.listen((position) {
+          if (!isClosed) {
+            final distance = Geolocator.distanceBetween(
+              position.latitude,
+              position.longitude,
+              latitude,
+              longitude,
+            );
+            if (distance <= 15) {
+              add(const SetIsNearToStation(true));
+            } else {
+              add(const SetIsNearToStation(false));
+            }
           }
         });
       }
