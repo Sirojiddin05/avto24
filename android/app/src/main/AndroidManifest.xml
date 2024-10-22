@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.uicgroup.iwatt">
+    package="com.avto24.uz">
+  <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -24,13 +25,13 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="https" android:host="app.i-watt.uz" android:pathPattern="/AppRedirect/.*" />
+        <data android:scheme="https" android:host="avto24.uicgroup.tech" android:pathPattern="/AppRedirect/.*" />
       </intent-filter>
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="http" android:host="app.i-watt.uz" android:pathPattern="/AppRedirect/.*" />
+        <data android:scheme="http" android:host="avto24.uicgroup.tech" android:pathPattern="/AppRedirect/.*" />
       </intent-filter>
     </activity>
     <activity

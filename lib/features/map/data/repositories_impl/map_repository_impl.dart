@@ -21,6 +21,7 @@ class MapRepositoryImpl implements MapRepository {
   Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetLocationParamEntity params) async {
     try {
       final result = await _remoteDataSource.getChargeLocationsList(params);
+
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));

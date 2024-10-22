@@ -71,42 +71,49 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   }
 
   void _getAllLocationsFromRemote(GeAllLocationsFromRemoteEvent event, Emitter<MapLocationsState> emit) async {
+    print('_getAllLocationsFromRemote');
     emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
-    final chargersResult = getChargeLocations.call(const GetLocationParamEntity());
-    final fuelsResult = getFuelLocations.call(const GetFuelLocationsParams());
-    final results = await Future.wait([chargersResult, fuelsResult]);
-    if (results[0].isRight && results[1].isRight) {
-      final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
-      final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
-      final count = chargers.length > fuels.length ? chargers.length : fuels.length;
-      for (int i = 0; i < count; i++) {
-        if (i < chargers.length) {
-          final appearance = await _getChargerAppearance(chargers[i]);
-          chargers[i] = chargers[i].copyWith(locationAppearance: base64Encode(appearance));
-        }
-        if (i < fuels.length) {
-          final fuelList = getFuelList(fuels[i].fuels);
-          if (fuelList.isEmpty) {
-            continue;
+    try {
+      final chargersResult = getChargeLocations.call(const GetLocationParamEntity());
+      final fuelsResult = getFuelLocations.call(const GetFuelLocationsParams());
+      final results = await Future.wait([chargersResult, fuelsResult]);
+      print('results[0].isRight ${results[0].isRight} && results[1].isRight ${results[1].isRight}');
+      if (results[0].isRight && results[1].isRight) {
+        final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
+        final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
+        final count = chargers.length > fuels.length ? chargers.length : fuels.length;
+        for (int i = 0; i < count; i++) {
+          if (i < chargers.length) {
+            final appearance = await _getChargerAppearance(chargers[i]);
+            chargers[i] = chargers[i].copyWith(locationAppearance: base64Encode(appearance));
           }
-          final before = DateTime.now();
-          final appearance = await _getFuelAppearance(fuels[i].isOpenNow, fuelList);
-          final after = DateTime.now();
-          fuels[i] = fuels[i].copyWith(locationAppearance: base64Encode(appearance));
+          if (i < fuels.length) {
+            final fuelList = getFuelList(fuels[i].fuels);
+            if (fuelList.isEmpty) {
+              continue;
+            }
+            final before = DateTime.now();
+            final appearance = await _getFuelAppearance(fuels[i].isOpenNow, fuelList);
+            final after = DateTime.now();
+            fuels[i] = fuels[i].copyWith(locationAppearance: base64Encode(appearance));
+          }
         }
-      }
-      final chargerSave = _saveChargeLocations(chargers);
-      final fuelSave = _saveFuelLocations(fuels);
-      final saved = await Future.wait([chargerSave, fuelSave]);
-      if (saved[0] && saved[1]) {
-        await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
-        add(GetLocationsFromLocal());
-        emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
+        final chargerSave = _saveChargeLocations(chargers);
+        final fuelSave = _saveFuelLocations(fuels);
+        final saved = await Future.wait([chargerSave, fuelSave]);
+        if (saved[0] && saved[1]) {
+          await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
+          add(GetLocationsFromLocal());
+          emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
+        } else {
+          await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
+        }
       } else {
-        await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
+        emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
       }
-    } else {
-      emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
+    } catch (e, s) {
+      print('error: $e');
+      print('stack: $s');
     }
   }
 

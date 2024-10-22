@@ -31,6 +31,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: params.toJson(),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        print('got getChargeLocationsList from server');
         try {
           final fetchTime = DateFormat('yyyy-MM-ddThh:mm:ss').format(DateTime.now().toLocal());
           await StorageRepository.putString(StorageKeys.locationsLastFetch, fetchTime);
@@ -189,6 +190,8 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: params.toJson(),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        print('got getChargeLocationsList from server');
+
         final data =
             GenericPagination<FuelLocationModel>.fromJson({'results': response.data}, (p0) => FuelLocationModel.fromJson(p0 as Map<String, dynamic>))
                 .results;

@@ -248,10 +248,44 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
-      await StorageRepository.putString(StorageKeys.accessToken, accessToken);
-      await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
       await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data['access']}');
       await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data['refresh']}');
+      return;
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  Future<void> _getIwattToken() async {
+    final data = await getDeviceInfo();
+    try {
+      final response = await _dio.post(
+        'users/token/obtain-iwatt-token/ ',
+        options: Options(
+          headers: {
+            'Authorization': accessToken,
+          },
+        ),
+        data: data,
+      );
+      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+      await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+      await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
+      await StorageRepository.putString(StorageKeys.iWattAccessToken, 'Bearer ${response.data['access']}');
+      await StorageRepository.putString(StorageKeys.iWattRefreshToken, '${response.data['refresh']}');
       return;
     } on ServerException {
       rethrow;

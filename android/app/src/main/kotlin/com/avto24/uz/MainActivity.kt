@@ -1,4 +1,4 @@
-package org.uicgroup.iwatt
+package com.avto24.uz
 
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity
