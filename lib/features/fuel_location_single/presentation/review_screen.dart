@@ -4,7 +4,6 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/util/activity_indicator.dart';
 import 'package:i_watt_app/core/util/paginator_new.dart';
 import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
-import 'package:i_watt_app/core/util/sliver_paginator.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
@@ -15,7 +14,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 class ReviewScreen extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
   final ScrollController scrollController;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
 
   const ReviewScreen({
     super.key,
@@ -37,12 +36,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        if (mounted)
-          widget.scrollControllerChanged(
-              _scrollController, widget.scrollController);
+        if (mounted) widget.scrollControllerChanged(_scrollController, widget.scrollController);
       });
-    _reviewBloc = ReviewBloc()
-      ..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+    _reviewBloc = ReviewBloc()..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
     // addFunctionToRefreshObserver(context, getReviewList);
   }
 
@@ -55,8 +51,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   /// --- Methods ---
 
-  void getReviewList() =>
-      _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+  void getReviewList() => _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
 
   /// --- Widgets ---
   Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(

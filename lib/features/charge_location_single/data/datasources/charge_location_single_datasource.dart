@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/charge_location_single/data/models/charge_location_single_model.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 
@@ -13,12 +15,24 @@ class ChargeLocationSingleDataSourceImpl implements ChargeLocationSingleDataSour
   const ChargeLocationSingleDataSourceImpl(this._dio);
   @override
   Future<ChargeLocationSingleModel> getLocationSingle(int id) async {
+    final Map<String, dynamic> params = {};
+    final lat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
+    final long = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    if (lat != -1 && long != -1) {
+      params['user_latitude'] = lat;
+      params['user_longitude'] = long;
+    }
     try {
-      final response = await _dio.getUri(
-        Uri.parse('https://app.i-watt.uz/api/v1/chargers/LocationDetail/$id/'),
+      final response = await Dio().get(
+        'https://xn--ls8h.i-watt.uz/api/v1/chargers/LocationDetail/$id/',
+        queryParameters: params,
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return ChargeLocationSingleModel.fromJson(response.data);
+        final data = response.data as Map<String, dynamic>;
+        final isSaved = await _dio.get('common/StationDetail/iwattLocation/${data['id']}/');
+        data['is_favorite'] = isSaved.data['is_favorite'];
+        data.putIfAbsent('common_station_id', () => isSaved.data['id']);
+        return ChargeLocationSingleModel.fromJson(data);
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

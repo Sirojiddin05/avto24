@@ -16,8 +16,8 @@ class ConnectorTypesDataSourceImpl extends ConnectorTypesDataSource {
   @override
   Future<GenericPagination<IdNameModel>> getConnectorTypes() async {
     try {
-      final response = await _dio.get(
-        'common/ConnectTypeList/',
+      final response = await Dio().get(
+        'https://xn--ls8h.i-watt.uz/api/v1/common/ConnectTypeList/',
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));

@@ -1,10 +1,3 @@
-//{
-//     "id": 1,
-//     "icon": "https://app.i-watt.uz/media/location_filter_keys/2024/07/TYPE_2_MENNEKES.svg",
-//     "title": "Working",
-//     "key": "is_working"
-//   },
-
 import 'package:i_watt_app/features/common/data/models/location_filter_key_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 

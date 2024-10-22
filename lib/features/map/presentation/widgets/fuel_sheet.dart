@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
@@ -14,9 +13,10 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.da
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelTypesSheet extends StatefulWidget {
-  final List<String> selectedGazolines;
+  final List<String> selectedPetrol;
   final List<String> selectedOtherFuelTypes;
-  const FuelTypesSheet({super.key, required this.selectedOtherFuelTypes, required this.selectedGazolines});
+  final Function(List<String> selectedPetrol, List<String> selectedOtherFuelTypes) onFuelTypesChanged;
+  const FuelTypesSheet({super.key, required this.selectedOtherFuelTypes, required this.selectedPetrol, required this.onFuelTypesChanged});
 
   @override
   State<FuelTypesSheet> createState() => _FuelTypesSheetState();
@@ -29,8 +29,9 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
   @override
   void initState() {
     super.initState();
-    selectedGazolines = [...widget.selectedGazolines];
+    selectedGazolines = [...widget.selectedPetrol];
     selectedOtherFuels = [...widget.selectedOtherFuelTypes];
+    print('initState selectedOtherFuels ${selectedOtherFuels}');
   }
 
   @override
@@ -115,6 +116,9 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
               ),
               WButton(
                 onTap: () {
+                  widget.onFuelTypesChanged(selectedGazolines, selectedOtherFuels);
+                  print('selectedGazolines: $selectedGazolines');
+                  print('selectedqOtherFuels: $selectedOtherFuels');
                   Navigator.pop(context);
                 },
                 text: LocaleKeys.save.tr(),

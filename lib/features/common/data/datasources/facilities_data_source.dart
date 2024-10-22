@@ -3,24 +3,28 @@ import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/data/models/id_name_model.dart';
+import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 
-abstract class FuelTypesDataSource {
-  Future<GenericPagination<IdNameModel>> getFuelTypes();
+abstract class FacilitiesDataSource {
+  Future<List<IdNameEntity>> getFacilities();
 }
 
-class FuelTypesDataSourceImpl extends FuelTypesDataSource {
+class FacilitiesDataSourceImpl implements FacilitiesDataSource {
   final Dio _dio;
 
-  FuelTypesDataSourceImpl(this._dio);
-
+  FacilitiesDataSourceImpl(this._dio);
   @override
-  Future<GenericPagination<IdNameModel>> getFuelTypes() async {
+  Future<List<IdNameEntity>> getFacilities() async {
     try {
       final response = await _dio.get(
-        'common/FuelTypes/',
+        'common/FacilityList/',
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+        final results = GenericPagination.fromJson(
+          {'results': response.data},
+          (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>),
+        ).results;
+        return results;
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

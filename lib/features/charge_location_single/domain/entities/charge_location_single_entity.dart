@@ -16,6 +16,7 @@ class ChargeLocationSingleEntity {
   final List<IdNameEntity> facilities;
   final String latitude;
   final String longitude;
+  final int commonStationId;
 
   const ChargeLocationSingleEntity({
     this.id = -1,
@@ -28,6 +29,7 @@ class ChargeLocationSingleEntity {
     this.facilities = const [],
     this.latitude = '',
     this.longitude = '',
+    this.commonStationId = -1,
   });
 
   ChargeLocationSingleEntity copyWith({
@@ -41,6 +43,7 @@ class ChargeLocationSingleEntity {
     List<IdNameEntity>? facilities,
     String? latitude,
     String? longitude,
+    int? commonStationId,
   }) {
     return ChargeLocationSingleEntity(
       id: id ?? this.id,
@@ -53,6 +56,7 @@ class ChargeLocationSingleEntity {
       facilities: facilities ?? this.facilities,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
+      commonStationId: commonStationId ?? this.commonStationId,
     );
   }
 }

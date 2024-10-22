@@ -8,10 +8,11 @@ class MapLocationsState extends Equatable {
     this.getLocationsFromRemoteStatus = FormzSubmissionStatus.initial,
     this.selectedPowerTypes = const [],
     this.selectedConnectorTypes = const [],
-    this.selectedVendors = const [],
+    this.selectedFacilities = const [],
     this.selectedStatuses = const [],
-    this.visibleBounds,
-    this.integrated = false,
+    this.selectedPetrolTypes = const [],
+    this.selectedOtherFuelTypes = const [],
+    this.selectedWorkingModes = const [],
     this.filteredChargeLocationIds = const [],
     this.filteredFuelLocationIds = const [],
   });
@@ -22,27 +23,28 @@ class MapLocationsState extends Equatable {
   final FormzSubmissionStatus getLocationsFromRemoteStatus;
   final List<int> selectedPowerTypes;
   final List<int> selectedConnectorTypes;
-  final LatLngBounds? visibleBounds;
-  final List<IdNameEntity> selectedVendors;
   final List<String> selectedStatuses;
-  final bool integrated;
+  final List<String> selectedPetrolTypes;
+  final List<String> selectedOtherFuelTypes;
+  final List<String> selectedWorkingModes;
+  final List<int> selectedFacilities;
   final List<int> filteredChargeLocationIds;
   final List<int> filteredFuelLocationIds;
 
   MapLocationsState copyWith({
     List<ChargeLocationEntity>? chargeLocations,
     List<FuelLocationEntity>? fuelLocations,
-    FormzSubmissionStatus? getChargeLocationsStatus,
+    FormzSubmissionStatus? getLocationsStatus,
     FormzSubmissionStatus? getLocationsFromRemoteStatus,
+    List<int>? selectedFacilities,
     List<int>? selectedPowerTypes,
     List<int>? selectedConnectorTypes,
     List<IdNameEntity>? selectedVendors,
     List<String>? selectedStatuses,
+    List<String>? selectedPetrolTypes,
+    List<String>? selectedOtherFuelTypes,
+    List<String>? selectedWorkingModes,
     bool? integrated,
-    double? northEastLatitude,
-    double? northEastLongitude,
-    double? southWestLatitude,
-    double? southWestLongitude,
     List<int>? filteredChargeLocationIds,
     List<int>? filteredFuelLocationIds,
     LatLngBounds? visibleBounds,
@@ -50,16 +52,17 @@ class MapLocationsState extends Equatable {
     return MapLocationsState(
       chargeLocations: chargeLocations ?? this.chargeLocations,
       fuelLocations: fuelLocations ?? this.fuelLocations,
-      getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
+      getChargeLocationsStatus: getLocationsStatus ?? this.getChargeLocationsStatus,
       getLocationsFromRemoteStatus: getLocationsFromRemoteStatus ?? this.getLocationsFromRemoteStatus,
+      selectedFacilities: selectedFacilities ?? this.selectedFacilities,
       selectedPowerTypes: selectedPowerTypes ?? this.selectedPowerTypes,
       selectedConnectorTypes: selectedConnectorTypes ?? this.selectedConnectorTypes,
-      integrated: integrated ?? this.integrated,
       selectedStatuses: selectedStatuses ?? this.selectedStatuses,
-      selectedVendors: selectedVendors ?? this.selectedVendors,
+      selectedOtherFuelTypes: selectedOtherFuelTypes ?? this.selectedOtherFuelTypes,
+      selectedPetrolTypes: selectedPetrolTypes ?? this.selectedPetrolTypes,
+      selectedWorkingModes: selectedWorkingModes ?? this.selectedWorkingModes,
       filteredChargeLocationIds: filteredChargeLocationIds ?? this.filteredChargeLocationIds,
       filteredFuelLocationIds: filteredFuelLocationIds ?? this.filteredFuelLocationIds,
-      visibleBounds: visibleBounds ?? this.visibleBounds,
     );
   }
 
@@ -68,13 +71,14 @@ class MapLocationsState extends Equatable {
         chargeLocations,
         fuelLocations,
         getChargeLocationsStatus,
+        getLocationsFromRemoteStatus,
         selectedPowerTypes,
         selectedConnectorTypes,
-        selectedVendors,
+        selectedFacilities,
         selectedStatuses,
-        integrated,
-        getChargeLocationsStatus,
-        getLocationsFromRemoteStatus,
+        selectedPetrolTypes,
+        selectedOtherFuelTypes,
+        selectedWorkingModes,
         filteredChargeLocationIds,
         filteredFuelLocationIds,
       ];

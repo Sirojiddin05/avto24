@@ -13,9 +13,9 @@ import android.content.Intent
 import android.os.Bundle
 
 class MainActivity : FlutterActivity() {
-    private val CHANNEL = "https://app.i-watt.uz/AppRedirect/channel"
+    private val CHANNEL = "https://xn--ls8h.i-watt.uz/AppRedirect/channel"
     private var startString: String? = null
-    private val EVENTS = "https://app.i-watt.uz/AppRedirect/events"
+    private val EVENTS = "https://xn--ls8h.i-watt.uz/AppRedirect/events"
     private var linksReceiver: BroadcastReceiver? = null
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         GeneratedPluginRegistrant.registerWith(flutterEngine)

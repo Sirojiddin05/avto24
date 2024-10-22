@@ -11,7 +11,6 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/entities/connector_entity.dart';
@@ -190,7 +189,7 @@ class ConnectorCard extends StatelessWidget {
                                 );
                           }
                         } else {
-                          showLoginDialog(context, onConfirm: () {
+                          showLoginSheet(context, onConfirm: () {
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (context) => const SignInPage(),

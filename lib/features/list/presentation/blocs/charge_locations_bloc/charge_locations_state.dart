@@ -11,13 +11,13 @@ class LocationsState extends Equatable {
     this.searchPattern = '',
     this.selectedConnectorTypes = const [],
     this.selectedPowerTypes = const [],
+    this.selectedOtherFuelTypes = const [],
+    this.selectedPetrolTypes = const [],
     this.zoom = -1,
     this.latitude = -1,
     this.longitude = -1,
     this.isFavourite = false,
-    this.selectedVendors = const [],
     this.selectedStatuses = const [],
-    this.integrated = false,
     this.radius = -1,
   });
 
@@ -30,9 +30,9 @@ class LocationsState extends Equatable {
   final String searchPattern;
   final List<int> selectedPowerTypes;
   final List<int> selectedConnectorTypes;
-  final List<IdNameEntity> selectedVendors;
   final List<String> selectedStatuses;
-  final bool integrated;
+  final List<String> selectedPetrolTypes;
+  final List<String> selectedOtherFuelTypes;
   final double zoom;
   final int radius;
   final double latitude;
@@ -40,7 +40,7 @@ class LocationsState extends Equatable {
   final bool isFavourite;
 
   LocationsState copyWith({
-    List<LocationEntity>? chargeLocations,
+    List<LocationEntity>? locations,
     FormzSubmissionStatus? getChargeLocationsStatus,
     ChargeLocationEntity? singleChargeLocation,
     FormzSubmissionStatus? getSingleChargeLocationStatus,
@@ -49,9 +49,9 @@ class LocationsState extends Equatable {
     String? searchPattern,
     List<int>? selectedPowerTypes,
     List<int>? selectedConnectorTypes,
-    List<IdNameEntity>? selectedVendors,
     List<String>? selectedStatuses,
-    bool? integrated,
+    List<String>? selectedPetrolTypes,
+    List<String>? selectedOtherFuelTypes,
     double? zoom,
     double? latitude,
     double? longitude,
@@ -59,7 +59,7 @@ class LocationsState extends Equatable {
     int? radius,
   }) {
     return LocationsState(
-      locations: chargeLocations ?? this.locations,
+      locations: locations ?? this.locations,
       getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
       singleChargeLocation: singleChargeLocation ?? this.singleChargeLocation,
       getSingleChargeLocationStatus: getSingleChargeLocationStatus ?? this.getSingleChargeLocationStatus,
@@ -68,9 +68,9 @@ class LocationsState extends Equatable {
       searchPattern: searchPattern ?? this.searchPattern,
       selectedPowerTypes: selectedPowerTypes ?? this.selectedPowerTypes,
       selectedConnectorTypes: selectedConnectorTypes ?? this.selectedConnectorTypes,
-      selectedVendors: selectedVendors ?? this.selectedVendors,
       selectedStatuses: selectedStatuses ?? this.selectedStatuses,
-      integrated: integrated ?? this.integrated,
+      selectedOtherFuelTypes: selectedOtherFuelTypes ?? this.selectedOtherFuelTypes,
+      selectedPetrolTypes: selectedPetrolTypes ?? this.selectedPetrolTypes,
       zoom: zoom ?? this.zoom,
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
@@ -80,23 +80,23 @@ class LocationsState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
+  List<Object> get props => [
         locations,
-        getSingleChargeLocationStatus,
         getChargeLocationsStatus,
-        fetchMore,
-        next,
         singleChargeLocation,
+        getSingleChargeLocationStatus,
+        next,
+        fetchMore,
         searchPattern,
-        selectedConnectorTypes,
         selectedPowerTypes,
-        selectedVendors,
+        selectedConnectorTypes,
+        selectedStatuses,
+        selectedPetrolTypes,
+        selectedOtherFuelTypes,
         zoom,
+        radius,
         latitude,
         longitude,
         isFavourite,
-        radius,
-        integrated,
-        selectedStatuses,
       ];
 }

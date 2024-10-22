@@ -10,7 +10,6 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
@@ -20,27 +19,29 @@ import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usec
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_cards_loader.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/charge_location_item.dart';
+import 'package:i_watt_app/features/list/presentation/widgets/list_fuel_card.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:vibration/vibration.dart';
 
-class SavedLocations extends StatefulWidget {
-  const SavedLocations({super.key});
+class SavedListScreen extends StatefulWidget {
+  const SavedListScreen({super.key});
 
   @override
-  State<SavedLocations> createState() => _SavedLocationsState();
+  State<SavedListScreen> createState() => _SavedListScreenState();
 }
 
-class _SavedLocationsState extends State<SavedLocations> {
+class _SavedListScreenState extends State<SavedListScreen> {
   late final LocationsBloc chargeLocationsBloc;
 
   @override
   void initState() {
     super.initState();
     chargeLocationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     )..add(const SetFavouriteEvent(isFavourite: true));
   }
@@ -54,11 +55,9 @@ class _SavedLocationsState extends State<SavedLocations> {
           systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
         ),
         child: Scaffold(
-            appBar: AppBarWrapper(
-              hasBackButton: true,
-              title: LocaleKeys.saved_stations.tr(),
-            ),
-            body: BlocBuilder<LocationsBloc, LocationsState>(
+          body: Padding(
+            padding: EdgeInsets.only(top: context.padding.top),
+            child: BlocBuilder<LocationsBloc, LocationsState>(
               buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
               builder: (context, state) {
                 if (state.getChargeLocationsStatus.isInProgress) {
@@ -102,7 +101,7 @@ class _SavedLocationsState extends State<SavedLocations> {
                       context.read<LocationsBloc>().add(const GetLocationsEvent());
                     },
                     child: Paginator(
-                      physics: const BouncingScrollPhysics(),
+                      physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom),
                       paginatorStatus: FormzSubmissionStatus.success,
                       itemCount: itemNumber,
@@ -112,35 +111,24 @@ class _SavedLocationsState extends State<SavedLocations> {
                       hasMoreToFetch: state.fetchMore,
                       itemBuilder: (ctx, index) {
                         final location = state.locations[index];
+                        if (location.type == LocationType.FUEL.name) {
+                          return FuelLocationCard(
+                            location: location,
+                            highlightedTitle: state.searchPattern,
+                            hasSavedIcon: true,
+                            onTap: () {
+                              HomeTabControllerProvider.of(context).controller.animateTo(0);
+                              context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
+                            },
+                          );
+                        }
                         return ChargeLocationCard(
                           location: location,
                           highlightedTitle: state.searchPattern,
                           hasSavedIcon: true,
                           onTap: () async {
-                            Navigator.popUntil(context, (route) => route.isFirst);
-                            Future.delayed(const Duration(milliseconds: 200), () {
-                              HomeTabControllerProvider.of(context).controller.animateTo(0);
-                              context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
-                            });
-
-                            // showModalBottomSheet(
-                            //   context: context,
-                            //   useRootNavigator: true,
-                            //   isScrollControlled: true,
-                            //   backgroundColor: Colors.transparent,
-                            //   barrierColor: AppColors.black.withOpacity(.52),
-                            //   builder: (ctx) {
-                            //     return LocationSingleSheet(
-                            //       title: '${location.vendor.name} "${location.locationName}"',
-                            //       address: location.address,
-                            //       distance: location.distance,
-                            //       midSize: true,
-                            //       id: location.id,
-                            //       latitude: location.latitude,
-                            //       longitude: location.longitude,
-                            //     );
-                            //   },
-                            // );
+                            HomeTabControllerProvider.of(context).controller.animateTo(0);
+                            context.read<LocationTappedBloc>().add(NewLocationTappedEvent(location));
                           },
                         );
                       },
@@ -152,7 +140,9 @@ class _SavedLocationsState extends State<SavedLocations> {
                 }
                 return const SizedBox.shrink();
               },
-            )),
+            ),
+          ),
+        ),
       ),
     );
   }

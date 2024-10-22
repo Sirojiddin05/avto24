@@ -148,17 +148,11 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
       (scanData) async {
         final code = scanData.code;
 
-        ///  https://app.i-watt.uz/?location_id=3,station_id=3connector_id=2
-        if (code != null &&
-            code.contains("connector_id") &&
-            code.contains("station_id") &&
-            code.contains("connector_id")) {
+        ///  https://xn--ls8h.i-watt.uz/?location_id=3,station_id=3connector_id=2
+        if (code != null && code.contains("connector_id") && code.contains("station_id") && code.contains("connector_id")) {
           await qrController.pauseCamera();
           qrController.dispose();
-          cleanedText = code
-              .replaceAll('https://app.i-watt.uz/location_id=', '')
-              .replaceAll('station_id=', '')
-              .replaceAll('connector_id=', '');
+          cleanedText = code.replaceAll('https://xn--ls8h.i-watt.uz/location_id=', '').replaceAll('station_id=', '').replaceAll('connector_id=', '');
           final split = cleanedText.split(',');
           locationId = split[0];
           stationId = split[1];

@@ -31,6 +31,7 @@ class LocationPricePin extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 if (isOpen) ...{
                   if (isDiscount) ...[

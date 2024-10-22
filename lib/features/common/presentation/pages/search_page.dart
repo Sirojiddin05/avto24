@@ -41,8 +41,8 @@ class _SearchPageState extends State<SearchPage> {
     _searchController = TextEditingController();
     focusNode = FocusNode()..requestFocus();
     chargeLocationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
   }
@@ -85,7 +85,7 @@ class _SearchPageState extends State<SearchPage> {
                             paginatorStatus: FormzSubmissionStatus.success,
                             itemBuilder: (ctx, index) {
                               final location = state.locations[index];
-                              if (location.type == LocationType.fuel.name) {
+                              if (location.type == LocationType.FUEL.name) {
                                 return FuelLocationCard(
                                   location: location,
                                   highlightedTitle: state.searchPattern,

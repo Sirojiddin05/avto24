@@ -26,9 +26,9 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
   @override
   Future<List<ChargeLocationModel>> getChargeLocationsList(GetLocationParamEntity params) async {
     try {
-      final response = await _dio.getUri(
-        Uri.parse('https://app.i-watt.uz/api/v1/chargers/MapLocationList/'),
-        // queryParameters: params.toJson(),
+      final response = await Dio().get(
+        'https://xn--ls8h.i-watt.uz/api/v1/chargers/MapLocationList/',
+        queryParameters: params.toJson(),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         try {
@@ -186,6 +186,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
     try {
       final response = await _dio.get(
         'zapravka/MapStationList/',
+        queryParameters: params.toJson(),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         final data =

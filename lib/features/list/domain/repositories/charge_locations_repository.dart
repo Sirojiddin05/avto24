@@ -6,6 +6,6 @@ import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 
 abstract class LocationsRepository {
   Future<Either<Failure, GenericPagination<LocationEntity>>> getLocations({required GetLocationParamEntity paramEntity});
-  Future<Either<Failure, void>> saveUnSaveChargeLocation({required LocationEntity location});
+  Future<Either<Failure, void>> saveUnSaveLocation({required LocationEntity location});
   Stream<LocationEntity> saveUnSaveChargeLocationStream();
 }

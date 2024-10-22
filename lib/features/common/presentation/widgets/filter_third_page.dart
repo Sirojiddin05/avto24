@@ -17,12 +17,12 @@ class FilterThirdPage extends StatelessWidget {
       controller: controller,
       padding: const EdgeInsets.only(top: 8),
       child: BlocBuilder<FilterBloc, FilterState>(
-        buildWhen: (o, n) => o.selectedGasolineTypes != n.selectedGasolineTypes,
+        buildWhen: (o, n) => o.temporaryGasolineTypes != n.temporaryGasolineTypes,
         builder: (context, state) {
           return Column(
             children: List.generate(PetrolTypes.values.length, (index) {
               final gasoline = PetrolTypes.values[index];
-              final isSelected = state.selectedGasolineTypes.contains(gasoline.key);
+              final isSelected = state.temporaryGasolineTypes.contains(gasoline.key);
               return WSwitchTile(
                 title: gasoline.title,
                 isSelectedDefault: isSelected,
@@ -36,7 +36,7 @@ class FilterThirdPage extends StatelessWidget {
                   duration: const Duration(milliseconds: 300),
                 ),
                 onSwitch: (val) {
-                  context.read<FilterBloc>().add(SelectUnSelectGasolineTypeEvent(gasolineKey: gasoline.key));
+                  context.read<FilterBloc>().add(SelectTemporaryPetrolTypeEvent(gasolineKey: gasoline.key));
                 },
               );
             }),

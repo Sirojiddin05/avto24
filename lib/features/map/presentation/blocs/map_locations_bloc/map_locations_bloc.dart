@@ -8,6 +8,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
+import 'package:i_watt_app/core/util/enums/working_mode_enum.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
@@ -29,6 +30,7 @@ import 'package:i_watt_app/features/map/domain/usecases/save_location_list_useca
 import 'package:i_watt_app/features/map/presentation/widgets/charge_location_pin_widget.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_collection_pin.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
+import 'package:rxdart/rxdart.dart';
 
 part 'map_locations_event.dart';
 part 'map_locations_state.dart';
@@ -56,11 +58,15 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     this.context,
   ) : super(const MapLocationsState()) {
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
-    on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote);
-    on<ChargeLocationsFilteredEvent>(_setFilterForMapLocations);
+    add(GetLocationsFromLocal());
+    on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote, transformer: debounceRestartable());
+    on<LocationsFiltered>(_setFilterForMapLocations);
+    on<LocationsFilteredByFacilities>(_locationsFilteredByFacilities);
+    on<FuelLocationsFilteredByWorkingModes>(_fuelLocationsFilteredByWorkingModes);
+    on<FuelLocationsFilteredByFuelTypes>(_fuelLocationsFilteredByFuelTypes);
     on<GetFilteredChargeLocations>(_getFilteredChargeLocations);
-    on<SetVendorForMapLocationsEvent>(_setVendorForMapLocations);
-    on<VisibleRegionsChangedEvent>(_visibleRegionsChanged);
+    on<GetFilteredFuelLocations>(_getFilteredFuelLocations);
+    on<GetFilteredLocations>(_getFilteredLocations);
     add(const GeAllLocationsFromRemoteEvent());
   }
 
@@ -68,13 +74,11 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
     final chargersResult = getChargeLocations.call(const GetLocationParamEntity());
     final fuelsResult = getFuelLocations.call(const GetFuelLocationsParams());
-    final before = DateTime.now();
     final results = await Future.wait([chargersResult, fuelsResult]);
     if (results[0].isRight && results[1].isRight) {
       final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
       final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
       final count = chargers.length > fuels.length ? chargers.length : fuels.length;
-      final before = DateTime.now();
       for (int i = 0; i < count; i++) {
         if (i < chargers.length) {
           final appearance = await _getChargerAppearance(chargers[i]);
@@ -85,25 +89,19 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
           if (fuelList.isEmpty) {
             continue;
           }
-          final appearance = await _getFuelAppearance(
-            fuels[i].isOpenNow,
-            fuelList,
-          );
+          final before = DateTime.now();
+          final appearance = await _getFuelAppearance(fuels[i].isOpenNow, fuelList);
+          final after = DateTime.now();
           fuels[i] = fuels[i].copyWith(locationAppearance: base64Encode(appearance));
         }
       }
-      final after = DateTime.now();
-      print('after ${after.difference(before)}');
       final chargerSave = _saveChargeLocations(chargers);
       final fuelSave = _saveFuelLocations(fuels);
       final saved = await Future.wait([chargerSave, fuelSave]);
       if (saved[0] && saved[1]) {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
-        emit(
-          state.copyWith(
-            getLocationsFromRemoteStatus: FormzSubmissionStatus.success,
-          ),
-        );
+        add(GetLocationsFromLocal());
+        emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
       } else {
         await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
       }
@@ -112,63 +110,91 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     }
   }
 
+  void _fuelLocationsFilteredByWorkingModes(FuelLocationsFilteredByWorkingModes event, Emitter<MapLocationsState> emit) {
+    emit(state.copyWith(selectedWorkingModes: event.workingModes));
+    add(const GetFilteredFuelLocations());
+  }
+
+  void _fuelLocationsFilteredByFuelTypes(FuelLocationsFilteredByFuelTypes event, Emitter<MapLocationsState> emit) {
+    emit(
+      state.copyWith(
+        selectedPetrolTypes: event.petrolTypes,
+        selectedOtherFuelTypes: event.otherFuelTypes,
+      ),
+    );
+    add(const GetFilteredFuelLocations());
+  }
+
+  void _locationsFilteredByFacilities(LocationsFilteredByFacilities event, Emitter<MapLocationsState> emit) {
+    emit(state.copyWith(selectedFacilities: event.facilities));
+    add(const GetFilteredFuelLocations());
+  }
+
   void _getLocationsFromLocal(GetLocationsFromLocal event, Emitter<MapLocationsState> emit) async {
     final chargersResult = getChargeLocationsFromLocal.call(
       GetChargeLocationsFromLocalSourceParams(
         locationIds: state.filteredChargeLocationIds,
-        visibleRegion: state.visibleBounds,
       ),
     );
     final fuelsResult = getFuelLocationsFromLocal.call(
       GetFuelLocationsFromLocalParams(
         locationIds: state.filteredFuelLocationIds,
-        visibleRegion: state.visibleBounds,
       ),
     );
     final result = await Future.wait([chargersResult, fuelsResult]);
     if (result[0].isRight && result[1].isRight) {
       emit(
         state.copyWith(
-          getChargeLocationsStatus: FormzSubmissionStatus.success,
+          getLocationsStatus: FormzSubmissionStatus.success,
           chargeLocations: [...(result[0].right as List<ChargeLocationEntity>)],
           fuelLocations: [...(result[1].right as List<FuelLocationEntity>)],
         ),
       );
     } else {
-      emit(
-        state.copyWith(
-          getChargeLocationsStatus: FormzSubmissionStatus.failure,
-        ),
-      );
+      emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.failure));
     }
   }
 
-  void _visibleRegionsChanged(VisibleRegionsChangedEvent event, Emitter<MapLocationsState> emit) {
-    emit(state.copyWith(visibleBounds: event.visibleRegion));
-    add(GetLocationsFromLocal());
-  }
-
-  void _setFilterForMapLocations(ChargeLocationsFilteredEvent event, Emitter<MapLocationsState> emit) {
-    emit(state.copyWith(
-      selectedConnectorTypes: event.connectorTypes,
-      selectedPowerTypes: event.powerTypes,
-      selectedVendors: event.vendors,
-      selectedStatuses: event.locationStatuses,
-      integrated: event.integrated,
+  void _getFilteredLocations(GetFilteredLocations event, Emitter<MapLocationsState> emit) async {
+    emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
+    final chargerResult = getChargeLocations.call(GetLocationParamEntity(
+      connectorType: state.selectedConnectorTypes,
+      powerType: state.selectedPowerTypes,
+      locationStatuses: state.selectedStatuses,
     ));
-    add(const GetFilteredChargeLocations());
+    final fuelResult = getFuelLocations.call(GetFuelLocationsParams(
+      locationStatuses: state.selectedStatuses,
+      petrolTypes: state.selectedPetrolTypes,
+      otherFuelTypes: state.selectedOtherFuelTypes,
+      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+      isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
+      facilities: state.selectedFacilities,
+    ));
+    final results = await Future.wait([chargerResult, fuelResult]);
+    if (results[0].isRight && results[1].isRight) {
+      final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
+      final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
+      emit(state.copyWith(
+        filteredChargeLocationIds: List<int>.generate(
+          results[0].right.length,
+          (index) => chargers[index].id,
+        ),
+        filteredFuelLocationIds: List<int>.generate(
+          results[1].right.length,
+          (index) => fuels[index].id,
+        ),
+      ));
+      add(GetLocationsFromLocal());
+    } else {
+      emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.failure));
+    }
   }
 
   void _getFilteredChargeLocations(GetFilteredChargeLocations event, Emitter<MapLocationsState> emit) async {
-    emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
+    emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
     final result = await getChargeLocations.call(GetLocationParamEntity(
-      integrated: state.integrated,
       connectorType: state.selectedConnectorTypes,
       powerType: state.selectedPowerTypes,
-      vendors: List<int>.generate(
-        state.selectedVendors.length,
-        (index) => state.selectedVendors[index].id,
-      ),
       locationStatuses: state.selectedStatuses,
     ));
     if (result.isRight) {
@@ -182,19 +208,64 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
       );
       add(GetLocationsFromLocal());
     } else {
-      emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.failure));
+      emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.failure));
     }
   }
 
-  void _setVendorForMapLocations(SetVendorForMapLocationsEvent event, Emitter<MapLocationsState> emit) async {
-    emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
-    final result = await getVendorSingleUseCase.call(event.vendor);
+  void _getFilteredFuelLocations(GetFilteredFuelLocations event, Emitter<MapLocationsState> emit) async {
+    emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
+    final result = await getFuelLocations.call(GetFuelLocationsParams(
+      locationStatuses: state.selectedStatuses,
+      petrolTypes: state.selectedPetrolTypes,
+      otherFuelTypes: state.selectedOtherFuelTypes,
+      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+      isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
+      facilities: state.selectedFacilities,
+    ));
     if (result.isRight) {
-      emit(state.copyWith(
-        selectedVendors: [result.right],
-      ));
+      emit(
+        state.copyWith(
+          filteredFuelLocationIds: List<int>.generate(
+            result.right.length,
+            (index) => result.right[index].id,
+          ),
+        ),
+      );
+      add(GetLocationsFromLocal());
+    } else {
+      emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.failure));
     }
-    add(const GetFilteredChargeLocations());
+  }
+
+  void _setFilterForMapLocations(LocationsFiltered event, Emitter<MapLocationsState> emit) {
+    final connectorsSet = {...state.selectedConnectorTypes, event.connectorTypes};
+    final powersSet = {...state.selectedPowerTypes, event.powerTypes};
+    final statusesSet = {...state.selectedStatuses, event.locationStatuses};
+    final petrolSet = {...state.selectedPetrolTypes, event.petrolTypes};
+    final otherFuelsSet = {...state.selectedOtherFuelTypes, event.otherFuelTypes};
+    final areConnectorsEqual = state.selectedConnectorTypes.length == connectorsSet.length;
+    final arePowersEqual = state.selectedPowerTypes.length == powersSet.length;
+    final areStatusesEqual = state.selectedStatuses.length == statusesSet.length;
+    final chargersNotNeedToBeUpdated = areConnectorsEqual && arePowersEqual && areStatusesEqual;
+    final arePetrolEqual = state.selectedPetrolTypes.length == petrolSet.length;
+    final areOtherFuelsEqual = state.selectedOtherFuelTypes.length == otherFuelsSet.length;
+    final fuelsNotNeedToBeUpdated = arePetrolEqual && areOtherFuelsEqual;
+    emit(state.copyWith(
+      selectedConnectorTypes: event.connectorTypes,
+      selectedPowerTypes: event.powerTypes,
+      selectedStatuses: event.locationStatuses,
+      selectedPetrolTypes: event.petrolTypes,
+      selectedOtherFuelTypes: event.otherFuelTypes,
+    ));
+    if (!chargersNotNeedToBeUpdated && !fuelsNotNeedToBeUpdated) {
+      add(const GetFilteredLocations());
+      return;
+    }
+    if (!chargersNotNeedToBeUpdated) {
+      add(const GetFilteredChargeLocations());
+      return;
+    }
+    add(const GetFilteredFuelLocations());
   }
 
   Future<bool> _saveChargeLocations(List<ChargeLocationEntity> locations) async {
@@ -247,5 +318,11 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
       list.add({'diesel': fuelList.diesel});
     }
     return list;
+  }
+
+  EventTransformer<E> debounceRestartable<E>() {
+    return (events, mapper) {
+      return events.switchMap(mapper);
+    };
   }
 }

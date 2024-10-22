@@ -1,9 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/aplly_filter_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_first_page.dart';
@@ -13,27 +11,27 @@ import 'package:i_watt_app/features/common/presentation/widgets/filter_third_pag
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FilterSheet extends StatefulWidget {
-  final Function(
-    List<int> powerTypes,
-    List<int> connectorType,
-    List<IdNameEntity> vendors,
-    List<String> locationStatuses,
-    bool integrated,
-  ) onChanged;
+  final Function({
+    required List<int> powerTypes,
+    required List<int> connectorType,
+    required List<String> locationStatuses,
+    required List<String> petrolTypes,
+    required List<String> otherFuelTypes,
+  }) onChanged;
   final List<int> selectedPowerTypes;
   final List<int> selectedConnectorTypes;
-  final List<IdNameEntity> selectedVendors;
   final List<String> locationStatuses;
-  final bool integrated;
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
 
   const FilterSheet({
     super.key,
     required this.onChanged,
     required this.selectedPowerTypes,
     required this.selectedConnectorTypes,
-    required this.selectedVendors,
     required this.locationStatuses,
-    required this.integrated,
+    required this.petrolTypes,
+    required this.otherFuelTypes,
   });
 
   @override
@@ -52,12 +50,13 @@ class _FilterSheetState extends State<FilterSheet> {
   void initState() {
     super.initState();
     haShadow = ValueNotifier<bool>(false);
+    print('filter init ${widget.otherFuelTypes}');
     filterBloc = FilterBloc(
       defaultSelectedConnectorTypes: widget.selectedConnectorTypes,
       defaultSelectedPowerTypes: widget.selectedPowerTypes,
-      defaultSelectedVendors: widget.selectedVendors,
       defaultSelectedStatuses: widget.locationStatuses,
-      integrated: widget.integrated,
+      petrolTypes: widget.petrolTypes,
+      otherFuelTypes: widget.otherFuelTypes,
     );
     pageController = PageController();
     firstPageController = ScrollController()..addListener(firstPageControllerListener);
@@ -152,15 +151,19 @@ class _FilterSheetState extends State<FilterSheet> {
                       onTap: () {
                         if (state.page == 0) {
                           widget.onChanged(
-                            state.powerTypes,
-                            state.connectorTypes,
-                            state.vendors,
-                            state.statuses,
-                            state.integrated,
+                            connectorType: state.connectorTypes,
+                            locationStatuses: state.statuses,
+                            otherFuelTypes: state.otherFuelTypes,
+                            petrolTypes: state.petrolTypes,
+                            powerTypes: state.powerTypes,
                           );
-                        } else {
-                          context.read<FilterBloc>().add(const SetVendorsEvent());
+                          return;
                         }
+                        if (state.secondPageType == 1) {
+                          context.read<FilterBloc>().add(SelectPetrolTypeEvent());
+                          return;
+                        }
+                        context.read<FilterBloc>().add(const SelectChargingTypeEvent());
                       },
                     );
                   },

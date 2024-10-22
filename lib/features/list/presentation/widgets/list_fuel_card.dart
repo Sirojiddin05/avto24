@@ -6,6 +6,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/location_status_badge.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_highlighted_text.dart';
@@ -92,7 +93,7 @@ class FuelLocationCard extends StatelessWidget {
                   margin: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
                   alignment: Alignment.center,
                   decoration: ShapeDecoration(
-                    color: location.isOpenNow ? AppColors.dodgerBlue : AppColors.jungleMist,
+                    color: getColor(),
                     shape: const OvalBorder(
                       side: BorderSide(
                         color: AppColors.white, // AppColors.jungleMist
@@ -102,7 +103,7 @@ class FuelLocationCard extends StatelessWidget {
                     ),
                   ),
                   child: SvgPicture.asset(
-                    AppIcons.fuelStation,
+                    icon,
                     height: 24,
                     width: 24,
                   ),
@@ -120,6 +121,8 @@ class FuelLocationCard extends StatelessWidget {
                           textAlign: TextAlign.left,
                           maxLines: 2,
                         ),
+                        const SizedBox(height: 6),
+                        LocationStatusBadge(isOpen: location.isOpenNow),
                       ],
                     ),
                   ),
@@ -172,6 +175,7 @@ class FuelLocationCard extends StatelessWidget {
   }
 
   String get fuelTypes {
+    location.fuels.retainWhere((e) => e.contains('PETROL'));
     final powerTypes = location.fuels.map((e) {
       if (e.contains('PETROL')) {
         return PetrolTypes.getTitleFromKey(e);
@@ -179,5 +183,42 @@ class FuelLocationCard extends StatelessWidget {
     }).toList();
 
     return powerTypes.join(', ');
+  }
+
+  String get icon {
+    if (location.fuels.isEmpty) {
+      return AppIcons.petrolLocation;
+    }
+    final first = location.fuels.first;
+    if (first.contains('PETROL')) {
+      return AppIcons.petrolLocation;
+    }
+    if (first.contains('METHANE') || first.contains('PROPANE')) {
+      return AppIcons.gasLocation;
+    }
+    if (first.contains('DIESEL')) {
+      return AppIcons.dieselLocation;
+    }
+    return AppIcons.petrolLocation;
+  }
+
+  Color getColor() {
+    if (!location.isOpenNow) {
+      return AppColors.jungleMist;
+    }
+    if (location.fuels.isEmpty) {
+      return AppColors.dodgerBlue;
+    }
+    final first = location.fuels.first;
+    if (first.contains('PETROL')) {
+      return AppColors.dodgerBlue;
+    }
+    if (first.contains('METHANE')) {
+      return AppColors.limeGreen;
+    }
+    if (first.contains('PROPANE')) {
+      return AppColors.internationOrange;
+    }
+    return AppColors.solitude1;
   }
 }

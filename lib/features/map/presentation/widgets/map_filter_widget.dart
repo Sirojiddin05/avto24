@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_Icon_card.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
@@ -15,17 +14,17 @@ class MapFilterWidget extends StatelessWidget {
       buildWhen: (o, n) {
         final isConnectorTypesChanged = o.selectedConnectorTypes != n.selectedConnectorTypes;
         final isPowerTypesChanged = o.selectedPowerTypes != n.selectedPowerTypes;
-        final isVendorsChanged = o.selectedVendors != n.selectedVendors;
         final isStatusesChanged = o.selectedStatuses != n.selectedStatuses;
-        final isIntegratedChanged = o.integrated != n.integrated;
-        return isConnectorTypesChanged || isPowerTypesChanged || isVendorsChanged || isStatusesChanged || isIntegratedChanged;
+        final isPetrolTypesChanged = o.selectedPetrolTypes != n.selectedPetrolTypes;
+        final isOtherFuelTypesChanged = o.selectedOtherFuelTypes != n.selectedOtherFuelTypes;
+        return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
       },
       builder: (context, state) {
         final isActive = state.selectedPowerTypes.isNotEmpty ||
             state.selectedConnectorTypes.isNotEmpty ||
-            state.selectedVendors.isNotEmpty ||
             state.selectedStatuses.isNotEmpty ||
-            state.integrated;
+            state.selectedPetrolTypes.isNotEmpty ||
+            state.selectedOtherFuelTypes.isNotEmpty;
         return FilterIconCard(
           isActive: isActive,
           onTap: () {
@@ -37,29 +36,29 @@ class MapFilterWidget extends StatelessWidget {
               constraints: BoxConstraints(maxHeight: context.sizeOf.height - kToolbarHeight),
               builder: (ctx) {
                 return FilterSheet(
-                  onChanged: (
-                    List<int> powerTypes,
-                    List<int> connectorType,
-                    List<IdNameEntity> vendors,
-                    List<String> locationStatuses,
-                    bool integrated,
-                  ) {
+                  onChanged: ({
+                    required List<int> powerTypes,
+                    required List<int> connectorType,
+                    required List<String> locationStatuses,
+                    required List<String> petrolTypes,
+                    required List<String> otherFuelTypes,
+                  }) {
                     context.read<MapLocationsBloc>().add(
-                          ChargeLocationsFilteredEvent(
+                          LocationsFiltered(
                             powerTypes: powerTypes,
                             connectorTypes: connectorType,
-                            vendors: vendors,
                             locationStatuses: locationStatuses,
-                            integrated: integrated,
+                            petrolTypes: petrolTypes,
+                            otherFuelTypes: otherFuelTypes,
                           ),
                         );
                     Navigator.pop(ctx);
                   },
                   selectedPowerTypes: state.selectedPowerTypes,
                   selectedConnectorTypes: state.selectedConnectorTypes,
-                  selectedVendors: state.selectedVendors,
                   locationStatuses: state.selectedStatuses,
-                  integrated: state.integrated,
+                  petrolTypes: state.selectedPetrolTypes,
+                  otherFuelTypes: state.selectedOtherFuelTypes,
                 );
               },
             );

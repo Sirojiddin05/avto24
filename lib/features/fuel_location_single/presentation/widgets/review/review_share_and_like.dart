@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,14 +11,11 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animatio
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/like_animation.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ReviewShareAndLike extends StatefulWidget {
-  const ReviewShareAndLike(
-      {Key? key, required this.context, required this.review})
-      : super(key: key);
+  const ReviewShareAndLike({super.key, required this.context, required this.review});
 
   final BuildContext context;
   final ReviewEntity review;
@@ -57,20 +53,14 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
   }
 
   void generallyLocalChangeReviewLike(bool isLiked) {
-    serviceLocator<LikeStream>()
-        .sink
-        .add({"review_id": widget.review.id, "is_liked": isLiked});
+    serviceLocator<LikeStream>().sink.add({"review_id": widget.review.id, "is_liked": isLiked});
     // context
     //     .read<ProfileBloc>()
     //     .add(ChangeProfileDetailEvent(change: {'reaction': isLiked}));
   }
 
   void onLikeTapped() {
-    if (context
-        .read<AuthenticationBloc>()
-        .state
-        .authenticationStatus
-        .isAuthenticated) {
+    if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
       setState(() {
         liked = !liked;
         likeCount += liked ? 1 : (-1);
@@ -79,10 +69,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
       generallyLocalChangeReviewLike(liked);
 
       context.read<ReviewBloc>().add(OnLikeReactionEvent(
-          onSuccess: () {},
-          isLiked: liked,
-          id: widget.review.id,
-          onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
+          onSuccess: () {}, isLiked: liked, id: widget.review.id, onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
     } else {
       showModalBottomSheet(
           context: context,
@@ -105,8 +92,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
                 'Share'
                 // context.watch<LocaleBloc>().state.localeEntity.share
                 ,
-                style: context.textTheme.labelMedium!
-                    .copyWith(color: AppColors.shuttleGrey))
+                style: context.textTheme.labelMedium!.copyWith(color: AppColors.shuttleGrey))
           ])));
 
   Widget get likeCountWidget => likeCount > 0
@@ -119,10 +105,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
               Text("$likeCount odam",
 
                   // "$likeCount ${context.watch<LocaleBloc>().state.localeEntity.peopleLiked}",
-                  style: context.textTheme.labelMedium!.copyWith(
-                      color: liked
-                          ? AppColors.dodgerBlue1
-                          : AppColors.secondaryText)),
+                  style: context.textTheme.labelMedium!.copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
             ],
           ),
         )
@@ -134,27 +117,35 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
               const SizedBox(width: 8),
               Text('No rated yet',
                   // context.watch<LocaleBloc>().state.localeEntity.noRatedYet,
-                  style: context.textTheme.labelMedium!.copyWith(
-                      color: liked
-                          ? AppColors.dodgerBlue1
-                          : AppColors.secondaryText)),
+                  style: context.textTheme.labelMedium!.copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
             ],
           ),
         );
   //const SizedBox();
 
-  Widget get likeIconButton => RepaintBoundary(
+  Widget get likeIconButton {
+    return RepaintBoundary(
       child: LikeAnimation(
-          onTap: onLikeTapped,
-          usefulText: 'Foydali',
-          // context.watch<LocaleBloc>().state.localeEntity.useful,
-          isLiked: liked,
-          child: Padding(
-              padding: const EdgeInsets.fromLTRB(4, 12, 12, 12),
-              child: SvgPicture.asset(
-                  liked ? AppIcons.likedActive : AppIcons.likedInActive))));
+        onTap: onLikeTapped,
+        usefulText: 'Foydali',
+        // context.watch<LocaleBloc>().state.localeEntity.useful,
+        isLiked: liked,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 12, 12, 12),
+          child: SvgPicture.asset(liked ? AppIcons.likedActive : AppIcons.likedInActive),
+        ),
+      ),
+    );
+  }
 
   @override
-  Widget build(BuildContext c) =>
-      Row(children: [likeCountWidget, const Spacer(), likeIconButton]);
+  Widget build(BuildContext c) {
+    return Row(
+      children: [
+        likeCountWidget,
+        const Spacer(),
+        likeIconButton,
+      ],
+    );
+  }
 }

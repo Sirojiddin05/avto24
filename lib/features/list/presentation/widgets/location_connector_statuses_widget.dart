@@ -40,7 +40,7 @@ class LocationStatusesWidget extends StatelessWidget {
             // padding: const EdgeInsets.symmetric(vertical: 3),
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: AppColors.limeGreen,
+              color: AppColors.deepSkyBlue,
             ),
             alignment: Alignment.center,
             child: DecoratedBox(
@@ -83,20 +83,34 @@ class _StatusIconPainter extends CustomPainter {
         ..strokeWidth = 2.5,
     );
 
-    const availableSpace = 2 * pi;
-    const indentSingleLength = pi / 12;
-    final indentFullLength = statuses.length * indentSingleLength;
-    final lengthOfStatus = (availableSpace - indentFullLength) / statuses.length;
-    double startAngle = (3 * pi / 2) + (indentSingleLength / 2);
-    for (int i = 0; i < statuses.length; i++) {
-      canvas.drawArc(
+    if (statuses.isEmpty) {
+      return;
+    }
+    if (statuses.length > 1) {
+      const availableSpace = 2 * pi;
+      const indentSingleLength = pi / 12;
+      final indentFullLength = statuses.length * indentSingleLength;
+      final lengthOfStatus = (availableSpace - indentFullLength) / statuses.length;
+      double startAngle = (3 * pi / 2) + indentSingleLength / 2;
+      for (int i = 0; i < statuses.length; i++) {
+        canvas.drawArc(
           rect,
           startAngle,
           lengthOfStatus, // Sweep angle (adjust as needed)
           false,
-          paints[i]);
-      startAngle = startAngle + lengthOfStatus + indentSingleLength;
+          paints[i],
+        );
+        startAngle = startAngle + lengthOfStatus + indentSingleLength;
+      }
+      return;
     }
+    canvas.drawArc(
+      rect,
+      0,
+      2 * pi, // Sweep angle (adjust as needed)
+      false,
+      paints[0],
+    );
   }
 
   @override

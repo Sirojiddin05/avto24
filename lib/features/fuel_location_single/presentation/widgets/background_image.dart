@@ -1,20 +1,14 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/logo_container.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 
 class FuelBackgroundImage extends StatefulWidget {
   final ValueNotifier<double> headerOpacity;
   final String logo;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
 
   const FuelBackgroundImage({
     super.key,
@@ -41,9 +35,7 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                 height: 2.0,
                 margin: const EdgeInsets.symmetric(horizontal: 6.0),
                 decoration: BoxDecoration(
-                  color: currentIndex == index
-                      ? Colors.white
-                      : Colors.white.withOpacity(0.20),
+                  color: currentIndex == index ? Colors.white : Colors.white.withOpacity(0.20),
                 ),
               ),
             ),
@@ -112,10 +104,7 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Container(
-                    margin: EdgeInsets.only(
-                        left: 16,
-                        right: 16,
-                        bottom: (height - viewInsets.padding.top) * 0.82),
+                    margin: EdgeInsets.only(left: 16, right: 16, bottom: (height - viewInsets.padding.top) * 0.82),
                     child: indicator,
                   ),
                 ),

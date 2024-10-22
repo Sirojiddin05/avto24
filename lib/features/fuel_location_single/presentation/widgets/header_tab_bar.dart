@@ -10,15 +10,14 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   final TabController tabController;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
   const FuelLocationSingleHeaderTabBar({
     required this.tabController,
     required this.fuelDetail,
   });
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
     return _HeaderTabBar(tabController: tabController, fuelDetail: fuelDetail);
   }
 
@@ -29,15 +28,13 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   double get minExtent => 39;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
-      this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
 }
 
 class _HeaderTabBar extends StatefulWidget {
   final TabController tabController;
-  final MapStationDetailEntity fuelDetail;
-  const _HeaderTabBar(
-      {super.key, required this.tabController, required this.fuelDetail});
+  final FuelLocationSingleEntity fuelDetail;
+  const _HeaderTabBar({super.key, required this.tabController, required this.fuelDetail});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
@@ -80,19 +77,12 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
             padding: const EdgeInsets.symmetric(vertical: 0),
             child: Text(
               LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge?.copyWith(
-                  color: widget.tabController.index == 0
-                      ? null
-                      : AppColors.eastBay),
+              style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
             ),
           ),
           Row(
             children: [
-              Text("Sharh",
-                  style: context.textTheme.bodyLarge?.copyWith(
-                      color: widget.tabController.index == 1
-                          ? null
-                          : AppColors.eastBay)),
+              Text("Sharh", style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
               const SizedBox(width: 4),
               SvgPicture.asset(AppIcons.reviewStar),
               const SizedBox(width: 4),

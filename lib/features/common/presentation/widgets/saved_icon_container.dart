@@ -16,6 +16,7 @@ import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_r
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unave_location_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:vibration/vibration.dart';
 
 class SavedUnSaveButton extends StatelessWidget {
@@ -31,7 +32,7 @@ class SavedUnSaveButton extends StatelessWidget {
       create: (context) => SaveUnSaveBloc(
         location: location,
         saveChargeLocationUseCase: SaveUnSaveChargeLocationUseCase(
-          serviceLocator<ChargeLocationsRepositoryImpl>(),
+          serviceLocator<LocationsRepositoryImpl>(),
         ),
       ),
       child: BlocConsumer<SaveUnSaveBloc, SaveUnSaveState>(
@@ -51,10 +52,10 @@ class SavedUnSaveButton extends StatelessWidget {
                 HapticFeedback.lightImpact();
               }
               if (context.read<AuthenticationBloc>().state.authenticationStatus.isUnAuthenticated) {
-                showLoginDialog(
+                showLoginSheet(
                   context,
                   onConfirm: () {
-                    Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
+                    Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                   },
                 );
               } else {

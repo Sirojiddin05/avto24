@@ -58,7 +58,6 @@ class ChargeLocationPinWidget extends StatelessWidget {
                   ),
                 ],
               ),
-              alignment: Alignment.center,
               padding: const EdgeInsets.all(9),
               child: Container(
                 height: 30,

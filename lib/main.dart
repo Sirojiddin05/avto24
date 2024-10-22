@@ -25,6 +25,7 @@ import 'package:i_watt_app/features/charging_processes/domain/usecases/stop_char
 import 'package:i_watt_app/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/about_us_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/connector_types_repository_impl.dart';
+import 'package:i_watt_app/features/common/data/repositories_impl/facilities_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/location_filter_key_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/notifications_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/power_groups_repository_impl.dart';
@@ -37,6 +38,7 @@ import 'package:i_watt_app/features/common/domain/usecases/delete_single_search_
 import 'package:i_watt_app/features/common/domain/usecases/disconnect_from_socket.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_about_us_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_connector_types_usecase.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_facilities_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_help_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_location_filter_keys_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart';
@@ -56,6 +58,7 @@ import 'package:i_watt_app/features/common/domain/usecases/transaction_cheque_st
 import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
@@ -73,7 +76,6 @@ import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/instructions_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
@@ -143,11 +145,17 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          create: (context) => MapBloc(),
-        ),
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
+        BlocProvider(create: (context) => LocationTappedBloc()),
+        BlocProvider(create: (context) => PresentBottomSheetBloc()),
+        BlocProvider(create: (context) => ThemeSwitcherBloc()),
+        BlocProvider(create: (context) => InternetBloc(Connectivity())),
+        BlocProvider(
+          create: (context) => FacilitiesBloc(
+            GetFacilitiesUseCase(serviceLocator<FacilitiesRepositoryImpl>()),
+          )..add(GetFacilitiesEvent()),
+        ),
         BlocProvider(
           create: (context) => CurrencyBloc(
             GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),
@@ -155,7 +163,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
           ),
         ),
-        BlocProvider(create: (context) => LocationTappedBloc()),
         BlocProvider(
           create: (context) => MapLocationsBloc(
             GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
@@ -170,9 +177,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           ),
           lazy: false,
         ),
-        BlocProvider(create: (context) => PresentBottomSheetBloc()),
-        BlocProvider(create: (context) => ThemeSwitcherBloc()),
-        BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => InstructionsBloc(
             GetInstructionsUseCase(

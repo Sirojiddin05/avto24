@@ -51,8 +51,7 @@ class AppIcons {
   static const closeBoldGrey = 'assets/icons/ic_close_bold_grey.svg';
   static const calendar = 'assets/icons/ic_calendar.svg';
   static const qrCode = 'assets/icons/ic_qr_code.svg';
-  static const userImagePlaceholder =
-      'assets/icons/ic_user_image_placeholder.svg';
+  static const userImagePlaceholder = 'assets/icons/ic_user_image_placeholder.svg';
   static const cardBlue = 'assets/icons/ic_cards_blue.svg';
   static const savings = 'assets/icons/ic_savings.svg';
   static const notificationsBlue = 'assets/icons/ic_notification_blue.svg';
@@ -104,8 +103,7 @@ class AppIcons {
   static const numberUzb = 'assets/icons/ic_number_uzb.svg';
   static const uz = 'assets/icons/ic_uz.svg';
   static const carBigBlue = 'assets/icons/ic_car_blue_big.svg';
-  static const smallCarPlaceHolder =
-      'assets/icons/ic_small_car_placeholder.svg';
+  static const smallCarPlaceHolder = 'assets/icons/ic_small_car_placeholder.svg';
   static const bigFlag = 'assets/icons/ic_big_flag.svg';
   static const bigUz = 'assets/icons/ic_big_uz.svg';
   static const searchLong = 'assets/icons/ic_search_long.svg';
@@ -166,6 +164,12 @@ class AppIcons {
   static const nearest = 'assets/icons/ic_nearest.svg';
   static const selectedNearest = 'assets/icons/ic_selected_nearest.svg';
   static const fuel = 'assets/icons/ic_fuel.svg';
+  static const clockAll = 'assets/icons/ic_clock_all.svg';
+  static const clockAllUnselected = 'assets/icons/ic_clock_all_unselected.svg';
+  static const open = 'assets/icons/ic_open.svg';
+  static const openUnselected = 'assets/icons/ic_open_unselected.svg';
+  static const open_24_7 = 'assets/icons/ic_24_7.svg';
+  static const open_24_7Unselected = 'assets/icons/ic_24_7_unselected.svg';
   static const clock = 'assets/icons/ic_clock.svg';
   static const wc = 'assets/icons/ic_wc.svg';
   static const signIn = 'assets/icons/ic_sign_in.svg';
@@ -235,6 +239,6 @@ class AppIcons {
   static const diesell = 'assets/icons/diesel.svg';
   static const metan = 'assets/icons/instagram_icon.svg';
   static const arrowDown = 'assets/icons/arrow_down.svg';
-    static const reviewStar = 'assets/icons/review_star.svg';
-
+  static const reviewStar = 'assets/icons/review_star.svg';
+  static const iconPlaceholder = 'assets/icons/ic_icon_placeholder.svg';
 }

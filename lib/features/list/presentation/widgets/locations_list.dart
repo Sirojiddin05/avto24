@@ -32,20 +32,19 @@ class LocationsList extends StatelessWidget {
       children: [
         BlocBuilder<LocationsBloc, LocationsState>(
           buildWhen: (o, n) {
-            final oldPowerTypes = o.selectedPowerTypes;
-            final oldConnectorTypes = o.selectedConnectorTypes;
-            final newPowerTypes = n.selectedPowerTypes;
-            final newConnectorTypes = n.selectedConnectorTypes;
-            final oldVendors = o.selectedVendors;
-            final newVendors = n.selectedVendors;
-            final isPowersChanged = oldPowerTypes != newPowerTypes;
-            final isTypesChanged = oldConnectorTypes != newConnectorTypes;
-            final isVendorsChanged = oldVendors != newVendors;
-            final isIntegratedChanged = o.integrated != n.integrated;
+            final isPowersChanged = o.selectedPowerTypes != n.selectedPowerTypes;
+            final isTypesChanged = o.selectedConnectorTypes != n.selectedConnectorTypes;
             final isStatusesChanged = o.selectedStatuses != n.selectedStatuses;
-            return isPowersChanged || isTypesChanged || isVendorsChanged || isStatusesChanged || isIntegratedChanged;
+            final isPetrolTypesChanged = o.selectedPetrolTypes != n.selectedPetrolTypes;
+            final isOtherFuelTypesChanged = o.selectedOtherFuelTypes != n.selectedOtherFuelTypes;
+            return isPowersChanged || isTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
           },
           builder: (context, state) {
+            final isActive = state.selectedPowerTypes.isNotEmpty ||
+                state.selectedConnectorTypes.isNotEmpty ||
+                state.selectedStatuses.isNotEmpty ||
+                state.selectedPetrolTypes.isNotEmpty ||
+                state.selectedOtherFuelTypes.isNotEmpty;
             return AnimatedCrossFade(
               firstChild: InfoContainer(
                 infoText: LocaleKeys.filter_is_active.tr(),
@@ -60,24 +59,20 @@ class LocationsList extends StatelessWidget {
                   textStyle: context.textTheme.bodySmall!.copyWith(fontSize: 12),
                   color: context.colorScheme.primaryContainer,
                   onTap: () {
-                    context.read<LocationsBloc>().add(const SetFilterEvent(
-                          powerTypes: [],
-                          connectorTypes: [],
-                          vendors: [],
-                          locationStatuses: [],
-                          integrated: false,
-                        ));
+                    context.read<LocationsBloc>().add(
+                          const SetFilterEvent(
+                            powerTypes: [],
+                            connectorTypes: [],
+                            locationStatuses: [],
+                            otherFuelTypes: [],
+                            petrolTypes: [],
+                          ),
+                        );
                   },
                 ),
               ),
               secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-              crossFadeState: state.selectedPowerTypes.isNotEmpty ||
-                      state.selectedConnectorTypes.isNotEmpty ||
-                      state.selectedVendors.isNotEmpty ||
-                      state.selectedStatuses.isNotEmpty ||
-                      state.integrated
-                  ? CrossFadeState.showFirst
-                  : CrossFadeState.showSecond,
+              crossFadeState: isActive ? CrossFadeState.showFirst : CrossFadeState.showSecond,
               duration: AppConstants.animationDuration,
             );
           },
@@ -120,7 +115,7 @@ class LocationsList extends StatelessWidget {
                     hasMoreToFetch: state.fetchMore,
                     itemBuilder: (ctx, index) {
                       final location = state.locations[index];
-                      if (location.type == LocationType.fuel.name) {
+                      if (location.type == LocationType.FUEL.name) {
                         return FuelLocationCard(
                           location: location,
                           highlightedTitle: state.searchPattern,

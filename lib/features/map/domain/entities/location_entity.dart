@@ -19,10 +19,10 @@ class MapLocationEntity {
 }
 
 enum LocationType {
-  charge,
-  fuel,
+  CHARGE,
+  FUEL,
   none;
 
-  bool get isChargeLocation => this == LocationType.charge;
-  bool get isFuelLocation => this == LocationType.fuel;
+  bool get isChargeLocation => this == LocationType.CHARGE;
+  bool get isFuelLocation => this == LocationType.FUEL;
 }

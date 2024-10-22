@@ -6,9 +6,7 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/contacts_card_row.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card_row.dart';
@@ -19,7 +17,7 @@ class FuelContactsCard extends StatelessWidget {
   final String email;
   final String phone;
   final String website;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
   // final List<IdNameEntity> socialMedia;
   const FuelContactsCard({
     super.key,
@@ -30,9 +28,7 @@ class FuelContactsCard extends StatelessWidget {
     // required this.socialMedia,
   });
 
-  Widget socialMedia(
-          {required String url, required String text, required String icon}) =>
-      WScaleAnimation(
+  Widget socialMedia({required String url, required String text, required String icon}) => WScaleAnimation(
         onTap: () {
           launchUrlString(url, mode: LaunchMode.externalApplication);
         },
@@ -40,20 +36,14 @@ class FuelContactsCard extends StatelessWidget {
           children: [
             Container(
                 padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(8),
-                    color: AppColors.solitude),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: AppColors.solitude),
                 child: SvgPicture.asset(
                   icon,
                 )),
             SizedBox(width: 12),
             Text(
               text,
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14,
-                  fontFamily: 'Inter',
-                  color: AppColors.cyprus),
+              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14, fontFamily: 'Inter', color: AppColors.cyprus),
             )
           ],
         ),
@@ -114,24 +104,14 @@ class FuelContactsCard extends StatelessWidget {
             ),
           },
           SizedBox(height: 12),
-          if (fuelDetail.telegram.isNotEmpty)
-            socialMedia(
-                url: fuelDetail.telegram,
-                text: 'Telegram',
-                icon: AppIcons.telegramIcon),
+          if (fuelDetail.telegram.isNotEmpty) socialMedia(url: fuelDetail.telegram, text: 'Telegram', icon: AppIcons.telegramIcon),
           if (fuelDetail.instagram.isNotEmpty) ...{
             SizedBox(height: 12),
-            socialMedia(
-                url: fuelDetail.instagram,
-                text: 'Instagram',
-                icon: AppIcons.instagramIcon),
+            socialMedia(url: fuelDetail.instagram, text: 'Instagram', icon: AppIcons.instagramIcon),
           },
           if (fuelDetail.youtube.isNotEmpty) ...{
             SizedBox(height: 12),
-            socialMedia(
-                url: fuelDetail.youtube,
-                text: 'Youtube',
-                icon: AppIcons.youtubeIcon),
+            socialMedia(url: fuelDetail.youtube, text: 'Youtube', icon: AppIcons.youtubeIcon),
           }
         ],
       ),

@@ -7,13 +7,13 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/features/fuel_location_single/domain/repositories/fuel_repository.dart';
 import 'package:i_watt_app/service_locator.dart';
 
-class FuelRepositoryImpl extends FuelRepository {
-  final FuelDataSource dataSource = serviceLocator<FuelDataSourceImpl>();
+class FuelLocationSingleRepositoryImpl extends FuelLocationRepository {
+  final FuelDataSource dataSource = serviceLocator<FuelLocationSingleDataSourceImpl>();
 
-  FuelRepositoryImpl(FuelDataSourceImpl fuelDataSourceImpl);
+  FuelLocationSingleRepositoryImpl(FuelLocationSingleDataSourceImpl fuelDataSourceImpl);
 
   @override
-  Future<Either<Failure, MapStationDetailEntity>> getFuelSingle({
+  Future<Either<Failure, FuelLocationSingleEntity>> getFuelSingle({
     required int id,
   }) async {
     try {
@@ -29,11 +29,10 @@ class FuelRepositoryImpl extends FuelRepository {
   }
 
   @override
-  Future<Either<Failure, void>> sendSave(
-      {required int id, required bool isSaved}) async {
+  Future<Either<Failure, void>> sendSave({required int id, required bool isSaved}) async {
     try {
       final result = await dataSource.sendSave(id: id, isSaved: isSaved);
-      return Right('result');
+      return Right(result);
     } on DioException {
       return Left(DioFailure(errorMessage: ''));
     } on ParsingException catch (e) {

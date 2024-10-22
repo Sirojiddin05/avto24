@@ -1,18 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/vendors_bloc/vendors_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/connector_types_list.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/search_sliver_delegate.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_check_box_tile.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -35,13 +27,13 @@ class _FilterSecondPageState extends State<FilterSecondPage> with AutomaticKeepA
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) => previous.connectorTypes != current.connectorTypes,
+            buildWhen: (previous, current) => previous.temporaryConnectorTypes != current.temporaryConnectorTypes,
             builder: (ctx, state) {
-              final connectorTypes = state.connectorTypes;
+              final connectorTypes = state.temporaryConnectorTypes;
               return ConnectorTypesList(
                 defaultSelectedTypes: connectorTypes,
                 onChanged: (List<int> value) {
-                  context.read<FilterBloc>().add(SelectConnectorTypeEvent(connectorTypes: value));
+                  context.read<FilterBloc>().add(SelectTemporaryConnectorTypeEvent(connectorTypes: value));
                 },
               );
             },
@@ -53,9 +45,9 @@ class _FilterSecondPageState extends State<FilterSecondPage> with AutomaticKeepA
           BlocBuilder<PowerTypesBloc, PowerTypesState>(
             builder: (ctx, state) {
               return BlocBuilder<FilterBloc, FilterState>(
-                buildWhen: (previous, current) => previous.powerTypes != current.powerTypes,
+                buildWhen: (previous, current) => previous.temporaryPowerTypes != current.temporaryPowerTypes,
                 builder: (context, filterState) {
-                  final powerTypes = filterState.powerTypes;
+                  final powerTypes = filterState.temporaryPowerTypes;
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: List.generate(
@@ -70,7 +62,7 @@ class _FilterSecondPageState extends State<FilterSecondPage> with AutomaticKeepA
                           isSelectedDefault: powerTypes.contains(power.maxElectricPower),
                           onSwitch: (val) {
                             context.read<FilterBloc>().add(
-                                  SelectPowerTypeEvent(
+                                  SelectTemporaryPowerTypeEvent(
                                     powerType: power.maxElectricPower,
                                   ),
                                 );

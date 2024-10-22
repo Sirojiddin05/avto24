@@ -76,47 +76,6 @@ class MapSources {
     return clusterSource;
   }
 
-  static const clusterLayer = {
-    "id": "clusters",
-    "type": "symbol",
-    "source": "earthquakes",
-    "filter": ["has", "point_count"],
-    "layout": {
-      "icon-image": "cluster-icon", // Use the custom cluster image
-      "icon-size": [
-        "step",
-        ["get", "point_count"],
-        0.22, // Default size for small clusters
-        9,
-        0.3, // Default size for small clusters
-        99, // If point_count is greater than 10
-        0.4, // Icon size for medium clusters
-        1000, // If point_count is greater than 50
-        0.4 // Icon size for large clusters
-      ],
-      "icon-allow-overlap": true, // Allow overlapping icons if needed
-      "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
-    },
-    "paint": {
-      "icon-opacity": 1.0 // Ensure icons are fully visible
-    }
-  };
-  static const clusterCountLayer = {
-    "id": "cluster-count",
-    "type": "symbol",
-    "source": "earthquakes",
-    "filter": ["has", "point_count"],
-    "layout": {
-      "text-field": "{point_count_abbreviated}",
-      "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
-      "text-size": 14,
-      "text-anchor": "center",
-      "text-allow-overlap": true,
-      "text-ignore-placement": true
-    },
-    "minzoom": 0,
-    "maxzoom": 22,
-  };
   static const userLocationLayer = {
     "id": "user-location-layer",
     "type": "symbol",
@@ -144,11 +103,14 @@ class MapSources {
               "coordinates": [long, lat]
             },
             "properties": {
+              "id": "user-location",
               "icon": "user-location",
             }
           }
         ]
-      }
+      },
+      "minzoom": 8.0,
+      "maxzoom": 22.0,
     };
   }
 }

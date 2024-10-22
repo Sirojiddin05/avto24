@@ -5,7 +5,6 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/fuel_type_item.dart';
@@ -13,10 +12,9 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/se
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelTypesCard extends StatelessWidget {
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
-  const FuelTypesCard(
-      {super.key, required this.fuelDetail, required this.fuelBloc});
+  const FuelTypesCard({super.key, required this.fuelDetail, required this.fuelBloc});
 
   @override
   Widget build(BuildContext context) {
@@ -28,8 +26,7 @@ class FuelTypesCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            separatorBuilder: (context, index) =>
-                const Divider(height: 1, indent: 60),
+            separatorBuilder: (context, index) => const Divider(height: 1, indent: 60),
             itemCount: fuelDetail.fuels.length,
             itemBuilder: (context, index) {
               return FuelTypeItem(

@@ -3,11 +3,10 @@ import 'package:i_watt_app/features/navigation/domain/entity/nav_bar.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class AppConstants {
-  static const String baseUrl =
-      'https://avto24.uicgroup.tech/api/v1/'; //'https://avto24.uicgroup.tech/api/v1/';
+  static const String baseUrl = 'https://avto24.uicgroup.tech/api/v1/'; //'https://avto24.uicgroup.tech/api/v1/';
 
   // 'https://xn--ls8h.i-watt.uz/api/v1/';
-  static const String shareUrl = 'https://app.i-watt.uz/AppRedirect/';
+  static const String shareUrl = 'https://avto24.uicgroup.tech/AppRedirect/';
   static const String commetaCdnProd = 'https://cdn.commeta.uz';
   static const commetaBaseUrlProd = 'https://commeta.uz/review/api/v1';
   static const commetaProdUrlCdnReview = 'https://commeta.uz/cdn/api/v1';

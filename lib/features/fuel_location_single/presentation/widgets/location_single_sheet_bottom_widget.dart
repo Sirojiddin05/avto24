@@ -5,10 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/action_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/not_integrated_bottom_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
@@ -16,8 +13,8 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/action_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/saved_icon_container.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -26,7 +23,7 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   final VoidCallback onChargeTap;
   final String? distance;
   final TabController? tabController;
-  final MapStationDetailEntity companyDetail;
+  final FuelLocationSingleEntity companyDetail;
   final FuelBloc fuelBloc;
   const FuelLocationSingleSheetBottomWidget({
     super.key,
@@ -38,12 +35,10 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   });
 
   @override
-  State<FuelLocationSingleSheetBottomWidget> createState() =>
-      _FuelLocationSingleSheetBottomWidgetState();
+  State<FuelLocationSingleSheetBottomWidget> createState() => _FuelLocationSingleSheetBottomWidgetState();
 }
 
-class _FuelLocationSingleSheetBottomWidgetState
-    extends State<FuelLocationSingleSheetBottomWidget> {
+class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingleSheetBottomWidget> {
   late ValueNotifier<int> buttonState;
 
   @override
@@ -74,8 +69,7 @@ class _FuelLocationSingleSheetBottomWidgetState
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  ...(List.generate(
-                      10, (index) => context.colorScheme.background)),
+                  ...(List.generate(10, (index) => context.colorScheme.background)),
                   context.colorScheme.background.withOpacity(.9),
                   context.colorScheme.background.withOpacity(.7),
                   context.colorScheme.background.withOpacity(.5),
@@ -87,10 +81,29 @@ class _FuelLocationSingleSheetBottomWidgetState
             ),
             child: Row(
               children: [
-                FuelSavedUnSaveButton(
-                  fuelDetail: widget.companyDetail,
-                  fuelBloc: widget.fuelBloc,
-                  size: 24,
+                SavedUnSaveButton(
+                  location: LocationEntity(
+                    type: LocationType.FUEL.name,
+                    id: widget.companyDetail.id,
+                    name: widget.companyDetail.name,
+                    address: widget.companyDetail.address,
+                    spotsCount: widget.companyDetail.spotsCount,
+                    isOpenNow: widget.companyDetail.isOpenNow,
+                    isOpen_24_7: widget.companyDetail.isOpen_24_7,
+                    latitude: widget.companyDetail.latitude,
+                    longitude: widget.companyDetail.longitude,
+                    logo: widget.companyDetail.logo,
+                    fuels: List.generate(
+                      widget.companyDetail.fuels.length,
+                      (index) {
+                        return widget.companyDetail.fuels[index].type;
+                      },
+                    ),
+                    distance: widget.companyDetail.distance,
+                    commonStationId: widget.companyDetail.commonStationId,
+                    legalName: widget.companyDetail.legalName,
+                    isFavorite: widget.companyDetail.isFavorite,
+                  ),
                 ),
                 Expanded(
                   child: ValueListenableBuilder(
@@ -104,21 +117,15 @@ class _FuelLocationSingleSheetBottomWidgetState
                           rippleColor: AppColors.white.withAlpha(30),
                           onTap: () async {
                             final maps = await MapLauncher.installedMaps;
-                            final destinationLat =
-                                widget.companyDetail.latitude;
-                            final destinationLong =
-                                widget.companyDetail.longitude;
+                            final destinationLat = widget.companyDetail.latitude;
+                            final destinationLong = widget.companyDetail.longitude;
                             value == 1
                                 ? showCupertinoModalBottomSheet(
                                     enableDrag: false,
                                     useRootNavigator: true,
                                     context: context,
-                                    builder: (__) =>
-                                        AddReviewToCompanyProductPage(
-                                            companyDetail: widget.companyDetail,
-                                            parentContext: context,
-                                            isCompany: true,
-                                            whenAdded: (review) {}))
+                                    builder: (__) => AddReviewToCompanyProductPage(
+                                        companyDetail: widget.companyDetail, parentContext: context, isCompany: true, whenAdded: (review) {}))
                                 : showModalBottomSheet(
                                     context: context,
                                     backgroundColor: Colors.transparent,
@@ -132,8 +139,7 @@ class _FuelLocationSingleSheetBottomWidgetState
                                           double.tryParse(destinationLong) ?? 0,
                                         ),
                                         title: widget.companyDetail.name,
-                                        description:
-                                            widget.companyDetail.address,
+                                        description: widget.companyDetail.address,
                                       );
                                     },
                                   );
@@ -144,22 +150,17 @@ class _FuelLocationSingleSheetBottomWidgetState
                               const Spacer(),
                               SvgPicture.asset(
                                 value == 1 ? AppIcons.star : AppIcons.route,
-                                colorFilter: const ColorFilter.mode(
-                                    AppColors.white, BlendMode.srcIn),
+                                colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                value == 1
-                                    ? "Sharh qoldirish"
-                                    : LocaleKeys.route.tr(),
-                                style: context.textTheme.bodySmall!
-                                    .copyWith(color: AppColors.white),
+                                value == 1 ? "Sharh qoldirish" : LocaleKeys.route.tr(),
+                                style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                               ),
                               const Spacer(),
                               if (value == 0) ...{
                                 Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                  padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.white.withOpacity(.1),
                                     borderRadius: BorderRadius.circular(16),
@@ -170,16 +171,12 @@ class _FuelLocationSingleSheetBottomWidgetState
                                         AppIcons.runner,
                                         width: 16,
                                         height: 16,
-                                        colorFilter: const ColorFilter.mode(
-                                            AppColors.white, BlendMode.srcIn),
+                                        colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                                       ),
                                       const SizedBox(width: 2),
                                       Text(
                                         widget.distance ?? '',
-                                        style: context.textTheme.titleMedium
-                                            ?.copyWith(
-                                                fontSize: 12,
-                                                color: AppColors.white),
+                                        style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
                                       ),
                                     ],
                                   ),
@@ -191,8 +188,8 @@ class _FuelLocationSingleSheetBottomWidgetState
                       }),
                 ),
                 WScaleAnimation(
-                  onTap: () {
-                    showModalBottomSheet(
+                  onTap: () async {
+                    await showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
                       backgroundColor: Colors.transparent,

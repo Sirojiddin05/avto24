@@ -1,45 +1,44 @@
-import 'package:equatable/equatable.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/facilities_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/fuels_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/map_station_detail_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/work_times_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/facilities_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
-import 'package:json_annotation/json_annotation.dart';
 
-class MapStationDetailEntity extends Equatable {
-  const MapStationDetailEntity(
-      {this.id = -1,
-      this.name = '',
-      this.legalName = '',
-      this.address = '',
-      this.isOpenNow = false,
-      this.isOpen_24_7 = false,
-      this.longitude = '',
-      this.latitude = '',
-      this.phone = '',
-      this.email = '',
-      this.website = '',
-      this.logo = '',
-      this.sharhId = '',
-      this.commonStationId = -1,
-      this.isFavorite = false,
-      this.instagram = '',
-      this.telegram = '',
-      this.youtube = '',
-      this.distance = -1,
-      this.galleries = const [],
-      this.workTimes = const [],
-      this.rating = '',
-      this.facilities = const [],
-      this.workType = 1,
-      this.reviewCount = -1,
-      this.fuels = const []});
-
+class FuelLocationSingleEntity {
+  const FuelLocationSingleEntity({
+    this.id = -1,
+    this.name = '',
+    this.legalName = '',
+    this.address = '',
+    this.isOpenNow = false,
+    this.isOpen_24_7 = false,
+    this.longitude = '',
+    this.latitude = '',
+    this.phone = '',
+    this.email = '',
+    this.website = '',
+    this.logo = '',
+    this.sharhId = '',
+    this.commonStationId = -1,
+    this.spotsCount = -1,
+    this.isFavorite = false,
+    this.instagram = '',
+    this.telegram = '',
+    this.youtube = '',
+    this.distance = -1,
+    this.galleries = const [],
+    this.workTimes = const [],
+    this.rating = '',
+    this.facilities = const [],
+    this.workType = 1,
+    this.reviewCount = -1,
+    this.fuels = const [],
+  });
   final int id;
   final String name;
   final String legalName;
+  final int spotsCount;
   final String address;
   final bool isOpenNow;
   final bool isOpen_24_7;
@@ -66,33 +65,64 @@ class MapStationDetailEntity extends Equatable {
   final int reviewCount;
   final String rating;
   final int workType;
-  @override
-  List<Object?> get props => [
-        id,
-        name,
-        legalName,
-        latitude,
-        longitude,
-        address,
-        isOpenNow,
-        isOpen_24_7,
-        phone,
-        email,
-        website,
-        logo,
-        sharhId,
-        commonStationId,
-        isFavorite,
-        distance,
-        youtube,
-        telegram,
-        instagram,
-        fuels,
-        galleries,
-        workTimes,
-        reviewCount,
-        facilities,
-        rating,
-        workType
-      ];
+
+  FuelLocationSingleEntity copyWith({
+    int? id,
+    String? name,
+    String? legalName,
+    int? spotsCount,
+    String? address,
+    bool? isOpenNow,
+    bool? isOpen_24_7,
+    String? longitude,
+    String? latitude,
+    String? phone,
+    String? email,
+    String? website,
+    String? logo,
+    String? sharhId,
+    int? commonStationId,
+    bool? isFavorite,
+    double? distance,
+    String? telegram,
+    String? instagram,
+    String? youtube,
+    List<String>? galleries,
+    List<FuelsEntity>? fuels,
+    List<WorkTimesEntity>? workTimes,
+    List<FacilitiesEntity>? facilities,
+    int? reviewCount,
+    String? rating,
+    int? workType,
+  }) {
+    return FuelLocationSingleEntity(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      legalName: legalName ?? this.legalName,
+      spotsCount: spotsCount ?? this.spotsCount,
+      address: address ?? this.address,
+      isOpenNow: isOpenNow ?? this.isOpenNow,
+      isOpen_24_7: isOpen_24_7 ?? this.isOpen_24_7,
+      longitude: longitude ?? this.longitude,
+      latitude: latitude ?? this.latitude,
+      phone: phone ?? this.phone,
+      email: email ?? this.email,
+      website: website ?? this.website,
+      logo: logo ?? this.logo,
+      sharhId: sharhId ?? this.sharhId,
+      commonStationId: commonStationId ?? this.commonStationId,
+      isFavorite: isFavorite ?? this.isFavorite,
+      distance: distance ?? this.distance,
+      telegram: telegram ?? this.telegram,
+      instagram: instagram ?? this.instagram,
+      youtube: youtube ?? this.youtube,
+      galleries: galleries ?? this.galleries,
+      fuels: fuels ?? this.fuels,
+      workTimes: workTimes ?? this.workTimes,
+      facilities: facilities ?? this.facilities,
+      reviewCount: reviewCount ?? this.reviewCount,
+      rating: rating ?? this.rating,
+      workType: workType ?? this.workType,
+    );
+  }
 }

@@ -434,7 +434,10 @@ class CodegenLoader extends AssetLoader{
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "Круглосуточно",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -856,7 +859,10 @@ static const Map<String,dynamic> en = {
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1278,7 +1284,10 @@ static const Map<String,dynamic> ka = {
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1700,7 +1709,10 @@ static const Map<String,dynamic> ro = {
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2122,7 +2134,10 @@ static const Map<String,dynamic> uz = {
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

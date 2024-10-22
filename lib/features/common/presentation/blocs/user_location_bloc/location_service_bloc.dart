@@ -1,4 +1,3 @@
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,7 +15,7 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
   UserLocationBloc() : super(const UserLocationState()) {
     on<RequestLocationAccess>(_requestLocationAccess);
     on<CheckIfSettingsTriggered>(_checkIfSettingsTriggered);
-    on<SetMyPositionEvent>(_setMyPosition, transformer: droppable());
+    on<SetMyPositionEvent>(_setMyPosition);
   }
 
   void _requestLocationAccess(RequestLocationAccess event, Emitter<UserLocationState> emit) async {
@@ -34,13 +33,16 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
   void _setMyPosition(SetMyPositionEvent event, Emitter<UserLocationState> emit) async {
     emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.inProgress));
     final locationStatus = await MyFunctions.getWhetherPermissionGranted();
+    print('locationStatus $locationStatus');
     if (!locationStatus.isPermissionGranted) {
       emit(state.copyWith(
         userLocationAccessingStatus: FormzSubmissionStatus.failure,
         locationAccessStatus: locationStatus,
       ));
     }
+    print('before value');
     final value = await MyFunctions.getCurrentLocation();
+    print('value ${value?.longitude} ${value?.latitude}');
     if (value == null) return;
     if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
       await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);
@@ -56,8 +58,6 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
     } else {
       emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.success));
     }
-    // add(MoveMapCamera(value.latitude, value.longitude, 16));
-    // add(const ChangeLuminosityStateEvent(hasLuminosity: false));
   }
 
   void _checkIfSettingsTriggered(CheckIfSettingsTriggered event, Emitter<UserLocationState> emit) async {

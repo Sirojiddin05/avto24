@@ -418,5 +418,8 @@
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
   "middle_name": "Sharifingiz",
-  "about_station": "Shoxobcha haqida"
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "Круглосуточно",
+  "closed": "Yopiq"
 }

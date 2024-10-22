@@ -4,24 +4,20 @@ class FuelSingleState extends Equatable {
   final FormzSubmissionStatus fuelDetailStatus;
   final FormzSubmissionStatus sendSaveStatus;
   final FormzSubmissionStatus sendFuelStatus;
-  final MapStationDetailEntity fuelDetail;
+  final FuelLocationSingleEntity fuelDetail;
 
   const FuelSingleState({
     this.fuelDetailStatus = FormzSubmissionStatus.initial,
     this.sendSaveStatus = FormzSubmissionStatus.initial,
-    this.fuelDetail = const MapStationDetailEntity(),
+    this.fuelDetail = const FuelLocationSingleEntity(),
     this.sendFuelStatus = FormzSubmissionStatus.initial,
   });
-
-  @override
-  List<Object?> get props =>
-      [fuelDetailStatus, fuelDetail, sendSaveStatus, sendFuelStatus];
 
   FuelSingleState copyWith({
     FormzSubmissionStatus? fuelDetailStatus,
     FormzSubmissionStatus? sendSaveStatus,
     FormzSubmissionStatus? sendFuelStatus,
-    MapStationDetailEntity? fuelDetail,
+    FuelLocationSingleEntity? fuelDetail,
   }) {
     return FuelSingleState(
         fuelDetailStatus: fuelDetailStatus ?? this.fuelDetailStatus,
@@ -29,4 +25,7 @@ class FuelSingleState extends Equatable {
         sendFuelStatus: sendFuelStatus ?? this.sendFuelStatus,
         fuelDetail: fuelDetail ?? this.fuelDetail);
   }
+
+  @override
+  List<Object?> get props => [fuelDetailStatus, fuelDetail, sendSaveStatus, sendFuelStatus];
 }

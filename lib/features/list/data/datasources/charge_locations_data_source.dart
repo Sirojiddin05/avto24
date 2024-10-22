@@ -7,7 +7,7 @@ import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_pa
 
 abstract class LocationsDataSource {
   Future<GenericPagination<LocationModel>> getLocations({required GetLocationParamEntity paramEntity});
-  Future<void> saveUnSaveChargeLocation({required int id});
+  Future<void> saveUnSaveChargeLocation({required int id, required bool isFavorite});
 }
 
 class ChargeLocationsDataSourceImpl implements LocationsDataSource {
@@ -55,11 +55,11 @@ class ChargeLocationsDataSourceImpl implements LocationsDataSource {
   }
 
   @override
-  Future<void> saveUnSaveChargeLocation({required int id}) async {
+  Future<void> saveUnSaveChargeLocation({required int id, required bool isFavorite}) async {
     try {
-      final response = await _dio.post(
-        'common/SavedLocation/',
-        data: {'location': id},
+      final response = await _dio.put(
+        'common/FavouriteStation/$id/',
+        data: {"is_saved": isFavorite},
       );
       if (!(response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);

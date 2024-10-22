@@ -10,6 +10,6 @@ class SaveUnSaveChargeLocationUseCase implements UseCase<void, LocationEntity> {
 
   @override
   Future<Either<Failure, void>> call(LocationEntity location) async {
-    return await repo.saveUnSaveChargeLocation(location: location);
+    return await repo.saveUnSaveLocation(location: location);
   }
 }

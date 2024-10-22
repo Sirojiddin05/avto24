@@ -27,16 +27,16 @@ class SetSearchPatternEvent extends LocationsEvent {
 class SetFilterEvent extends LocationsEvent {
   final List<int> connectorTypes;
   final List<int> powerTypes;
-  final List<IdNameEntity> vendors;
   final List<String> locationStatuses;
-  final bool integrated;
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
 
   const SetFilterEvent({
     required this.connectorTypes,
     required this.powerTypes,
-    required this.vendors,
     required this.locationStatuses,
-    required this.integrated,
+    required this.petrolTypes,
+    required this.otherFuelTypes,
   });
 }
 

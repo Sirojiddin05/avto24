@@ -22,6 +22,7 @@ import 'package:i_watt_app/features/charging_processes/data/repositories_impl/ch
 import 'package:i_watt_app/features/charging_processes/data/repositories_impl/transaction_history_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/datasources/about_us_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/connector_types_datasource.dart';
+import 'package:i_watt_app/features/common/data/datasources/facilities_data_source.dart';
 import 'package:i_watt_app/features/common/data/datasources/location_filter_key_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/notifications_datasource.dart';
 import 'package:i_watt_app/features/common/data/datasources/power_groups_datasource.dart';
@@ -30,6 +31,7 @@ import 'package:i_watt_app/features/common/data/datasources/socket_datasource.da
 import 'package:i_watt_app/features/common/data/datasources/vendors_datasource.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/about_us_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/connector_types_repository_impl.dart';
+import 'package:i_watt_app/features/common/data/repositories_impl/facilities_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/location_filter_key_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/notifications_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/power_groups_repository_impl.dart';
@@ -86,7 +88,8 @@ Future<void> setupLocator() async {
   );
 
   serviceLocator.registerLazySingleton(() => DioSettings());
-  serviceLocator.registerLazySingleton(() => LocationsDbHelper());
+  serviceLocator.registerLazySingleton(() => ChargeLocationsDbHelper());
+  serviceLocator.registerLazySingleton(() => FuelLocationsDbHelper());
   serviceLocator.registerFactory(() => AuthenticationDatasourceImpl(dio: serviceLocator<DioSettings>().dio));
   serviceLocator.registerFactory(() => AuthenticationRepositoryImpl(serviceLocator<AuthenticationDatasourceImpl>()));
   serviceLocator.registerLazySingleton(() => SignInDataSourceImpl(serviceLocator<DioSettings>().dio));
@@ -102,7 +105,12 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(() => VendorsDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => VendorsRepositoryImpl(serviceLocator<VendorsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => MapRemoteDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => MapLocalDataSourceImpl(serviceLocator<LocationsDbHelper>()));
+  serviceLocator.registerLazySingleton(
+    () => MapLocalDataSourceImpl(
+      serviceLocator<ChargeLocationsDbHelper>(),
+      serviceLocator<FuelLocationsDbHelper>(),
+    ),
+  );
   serviceLocator.registerLazySingleton(
     () => MapRepositoryImpl(
       serviceLocator<MapRemoteDataSourceImpl>(),
@@ -110,7 +118,7 @@ Future<void> setupLocator() async {
     ),
   );
   serviceLocator.registerLazySingleton(() => ChargeLocationsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => ChargeLocationsRepositoryImpl(serviceLocator<ChargeLocationsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() => LocationsRepositoryImpl(serviceLocator<ChargeLocationsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => VersionCheckDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => VersionCheckRepositoryImpl(serviceLocator<VersionCheckDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => InstructionsDataSourceImpl(serviceLocator<DioSettings>().dio));
@@ -151,20 +159,17 @@ Future<void> setupLocator() async {
   );
   serviceLocator.registerLazySingleton(() => CurrencyDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => CurrencyRepositoryImpl(serviceLocator<CurrencyDataSourceImpl>()));
-
   serviceLocator.registerLazySingleton(() => ReviewDataSourceImpl(
         serviceLocator<DioSettings>().reviewDio(),
         serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCdnReview),
         serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCommon),
       ));
   serviceLocator.registerLazySingleton(() => ReviewRepositoryImpl(serviceLocator<ReviewDataSourceImpl>()));
-
   serviceLocator.registerLazySingleton<LikeStream>(() => LikeStream());
-
-  serviceLocator.registerLazySingleton(
-      () => FuelDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(
-      () => FuelRepositoryImpl(serviceLocator<FuelDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() => FuelLocationSingleDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => FuelLocationSingleRepositoryImpl(serviceLocator<FuelLocationSingleDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() => FacilitiesDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => FacilitiesRepositoryImpl(serviceLocator<FacilitiesDataSourceImpl>()));
 }
 
 Future resetLocator() async {

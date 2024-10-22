@@ -5,10 +5,14 @@ abstract class FilterEvent {
   const FilterEvent();
 }
 
-class SelectConnectorTypeEvent extends FilterEvent {
-  const SelectConnectorTypeEvent({required this.connectorTypes});
+class SelectTemporaryConnectorTypeEvent extends FilterEvent {
+  const SelectTemporaryConnectorTypeEvent({required this.connectorTypes});
 
   final List<int> connectorTypes;
+}
+
+class SelectChargingTypeEvent extends FilterEvent {
+  const SelectChargingTypeEvent();
 }
 
 class SelectStatusesEvent extends FilterEvent {
@@ -17,33 +21,11 @@ class SelectStatusesEvent extends FilterEvent {
   final List<String> statuses;
 }
 
-class SelectPowerTypeEvent extends FilterEvent {
-  const SelectPowerTypeEvent({required this.powerType});
+class SelectTemporaryPowerTypeEvent extends FilterEvent {
+  const SelectTemporaryPowerTypeEvent({required this.powerType});
 
   final int powerType;
 }
-
-class SwitchIntegratedEvent extends FilterEvent {}
-
-class SelectVendorEvent extends FilterEvent {
-  const SelectVendorEvent({required this.vendor});
-
-  final IdNameEntity vendor;
-}
-
-class UnSelectVendorEvent extends FilterEvent {
-  const UnSelectVendorEvent({required this.vendor});
-
-  final IdNameEntity vendor;
-}
-
-class SelectAllVendorsEvent extends FilterEvent {
-  const SelectAllVendorsEvent(this.vendors);
-
-  final List<IdNameEntity> vendors;
-}
-
-class UnSelectAllVendorsEvent extends FilterEvent {}
 
 class SetPageEvent extends FilterEvent {
   const SetPageEvent({required this.page});
@@ -55,30 +37,18 @@ class ClearFilterEvent extends FilterEvent {
   const ClearFilterEvent();
 }
 
-class SetVendorsEvent extends FilterEvent {
-  const SetVendorsEvent();
-}
-
-class SetTemporaryVendors extends FilterEvent {
-  const SetTemporaryVendors();
-}
-
-class ChangeVendorsList extends FilterEvent {
-  final List<IdNameEntity> vendors;
-
-  const ChangeVendorsList({required this.vendors});
-}
-
-class SelectUnSelectGasolineTypeEvent extends FilterEvent {
+class SelectTemporaryPetrolTypeEvent extends FilterEvent {
   final String gasolineKey;
 
-  const SelectUnSelectGasolineTypeEvent({required this.gasolineKey});
+  const SelectTemporaryPetrolTypeEvent({required this.gasolineKey});
 }
 
-class SelectUnSelectOtherFuelTypeEvent extends FilterEvent {
+class SelectPetrolTypeEvent extends FilterEvent {}
+
+class SelectOtherFuelTypeEvent extends FilterEvent {
   final String otherFuelKey;
 
-  const SelectUnSelectOtherFuelTypeEvent({required this.otherFuelKey});
+  const SelectOtherFuelTypeEvent({required this.otherFuelKey});
 }
 
 class SetSecondPageType extends FilterEvent {

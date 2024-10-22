@@ -10,11 +10,11 @@ import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_pa
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/repositories/charge_locations_repository.dart';
 
-class ChargeLocationsRepositoryImpl implements LocationsRepository {
+class LocationsRepositoryImpl implements LocationsRepository {
   final LocationsDataSource _datasource;
   final StreamController<LocationEntity> _chargeLocationController = StreamController.broadcast(sync: true);
 
-  ChargeLocationsRepositoryImpl(this._datasource);
+  LocationsRepositoryImpl(this._datasource);
   @override
   Future<Either<Failure, GenericPagination<LocationEntity>>> getLocations({required GetLocationParamEntity paramEntity}) async {
     try {
@@ -31,10 +31,10 @@ class ChargeLocationsRepositoryImpl implements LocationsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> saveUnSaveChargeLocation({required LocationEntity location}) async {
+  Future<Either<Failure, void>> saveUnSaveLocation({required LocationEntity location}) async {
     try {
       _chargeLocationController.add(location.copyWith(isFavorite: !location.isFavorite));
-      final result = await _datasource.saveUnSaveChargeLocation(id: location.id);
+      final result = await _datasource.saveUnSaveChargeLocation(id: location.commonStationId, isFavorite: !location.isFavorite);
       return Right(result);
     } on ServerException catch (e) {
       _chargeLocationController.add(location.copyWith(isFavorite: location.isFavorite));

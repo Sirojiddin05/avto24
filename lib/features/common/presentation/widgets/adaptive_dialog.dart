@@ -40,7 +40,7 @@ Future showCustomAdaptiveDialog(
   );
 }
 
-Future showLoginDialog(
+Future showLoginSheet(
   BuildContext context, {
   required Function() onConfirm,
 }) async {
@@ -52,13 +52,6 @@ Future showLoginDialog(
     backgroundColor: Colors.transparent,
     builder: (context) => NoAuthSheet(context, onConfirm: onConfirm),
   );
-  // return await showCustomAdaptiveDialog(
-  //   context,
-  //   title: LocaleKeys.you_need_to_login_to_do_this_action.tr(),
-  //   cancelText: LocaleKeys.cancel.tr(),
-  //   confirmText: LocaleKeys.login.tr(),
-  //   onConfirm: onConfirm,
-  // );
 }
 
 class CustomAdaptiveDialog extends StatelessWidget {
@@ -190,8 +183,7 @@ class CustomAdaptiveDialog extends StatelessWidget {
             children: [
               if (hasCancel) ...{
                 MaterialButton(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   onPressed: onCancel ?? () => Navigator.pop(context),
                   child: Text(
                     cancelText ?? LocaleKeys.cancel.tr(),
@@ -204,8 +196,7 @@ class CustomAdaptiveDialog extends StatelessWidget {
                 const SizedBox(width: 8),
               },
               MaterialButton(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                 onPressed: () {
                   Navigator.pop(context);
                   onConfirm();

@@ -7,7 +7,6 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
@@ -125,7 +124,7 @@ class ActionSheet extends StatelessWidget {
                         ),
                       );
                     } else {
-                      showLoginDialog(context, onConfirm: () {
+                      showLoginSheet(context, onConfirm: () {
                         Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
                       });
                     }

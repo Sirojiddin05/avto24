@@ -11,12 +11,14 @@ class IdNameEntity {
   @JsonKey(name: 'max_electric_power', defaultValue: -1)
   final int maxElectricPower;
   final String logo;
+  final String title;
 
   const IdNameEntity({
     this.id = -1,
     this.name = '',
     this.icon = '',
     this.type = '',
+    this.title = '',
     this.descriptions = const [],
     this.maxElectricPower = -1,
     this.logo = '',
