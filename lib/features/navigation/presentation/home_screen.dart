@@ -26,7 +26,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/no_internet_bott
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/single_notification_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/version_check_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_version_features_usecase.dart';
@@ -40,7 +39,6 @@ import 'package:i_watt_app/features/navigation/presentation/widgets/navigator.da
 import 'package:i_watt_app/features/navigation/presentation/widgets/update_dialog.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/service_locator.dart';
@@ -55,8 +53,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen>
-    with TickerProviderStateMixin, WidgetsBindingObserver {
+class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
   late final TabController _tabController;
   late final ValueNotifier<int> _currentIndex;
   late final VersionCheckBloc _versionCheckBloc;
@@ -82,17 +79,13 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   void initState() {
     super.initState();
-    animationController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 120));
+    animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 120));
     _versionCheckBloc = VersionCheckBloc(
       GetAppLatestVersionUseCase(serviceLocator<VersionCheckRepositoryImpl>()),
       GetVersionFeaturesUseCase(serviceLocator<VersionCheckRepositoryImpl>()),
     )..add(GetVersionEvent());
     _currentIndex = ValueNotifier<int>(0);
-    _tabController = TabController(
-        length: 4,
-        vsync: this,
-        animationDuration: const Duration(milliseconds: 0))
+    _tabController = TabController(length: 4, vsync: this, animationDuration: const Duration(milliseconds: 0))
       ..addListener(() => _currentIndex.value = _tabController.index);
     PushNotificationService.initializeAndListenFirebaseMessaging();
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
@@ -119,11 +112,7 @@ class _HomeScreenState extends State<HomeScreen>
         context.read<ProfileBloc>().add(GetUserData());
       }
     });
-    final isUserAuthenticated = context
-        .read<AuthenticationBloc>()
-        .state
-        .authenticationStatus
-        .isAuthenticated;
+    final isUserAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
     if (isUserAuthenticated) {
       getAuthorizedUserData();
     }
@@ -146,15 +135,12 @@ class _HomeScreenState extends State<HomeScreen>
 
   void checkIfUserDataSynchronized() async {
     final profileState = context.read<ProfileBloc>().state;
-    final notificationPermissionIsGranted =
-        await Permission.notification.status;
-    if (profileState.user.isNotificationEnabled !=
-        notificationPermissionIsGranted.isGranted) {
+    final notificationPermissionIsGranted = await Permission.notification.status;
+    if (profileState.user.isNotificationEnabled != notificationPermissionIsGranted.isGranted) {
       await runWithDelay(() {
         context.read<ProfileBloc>().add(
               UpdateProfile(
-                isNotificationEnabled:
-                    notificationPermissionIsGranted.isGranted,
+                isNotificationEnabled: notificationPermissionIsGranted.isGranted,
               ),
             );
       });
@@ -173,8 +159,7 @@ class _HomeScreenState extends State<HomeScreen>
         child: MultiBlocListener(
           listeners: [
             BlocListener<InternetBloc, InternetState>(
-              listenWhen: (state1, state2) =>
-                  state1.isConnected != state2.isConnected,
+              listenWhen: (state1, state2) => state1.isConnected != state2.isConnected,
               listener: (context, state) {
                 final isConnected = state.isConnected;
                 if (!isConnected) {
@@ -183,17 +168,14 @@ class _HomeScreenState extends State<HomeScreen>
               },
             ),
             BlocListener<AuthenticationBloc, AuthenticationState>(
-              listenWhen: (o, n) =>
-                  o.authenticationStatus != n.authenticationStatus,
+              listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus,
               listener: (context, state) async {
                 if (state.authenticationStatus.isAuthenticated) {
                   getAuthorizedUserData();
                 } else {
                   print('authenticationStatus is not authenticated');
                   context.read<ProfileBloc>().add(GetUserData());
-                  context
-                      .read<ChargingProcessBloc>()
-                      .add(DisconnectFromSocketEvent());
+                  context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
                 }
               },
             ),
@@ -207,8 +189,7 @@ class _HomeScreenState extends State<HomeScreen>
                   enableDrag: true,
                   isDismissible: true,
                   overlayStyle: SystemUiOverlayStyle.dark.copyWith(
-                    systemNavigationBarColor:
-                        context.theme.scaffoldBackgroundColor,
+                    systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
                     statusBarBrightness: Brightness.dark,
                     statusBarIconBrightness: Brightness.light,
                   ),
@@ -224,20 +205,17 @@ class _HomeScreenState extends State<HomeScreen>
               },
             ),
             BlocListener<InstructionsBloc, InstructionsState>(
-              listenWhen: (o, n) =>
-                  o.getOnBoardingStatus != n.getOnBoardingStatus,
+              listenWhen: (o, n) => o.getOnBoardingStatus != n.getOnBoardingStatus,
               listener: (context, state) {
                 if (state.getOnBoardingStatus.isSuccess) {
-                  StorageRepository.putBool(
-                      key: StorageKeys.onBoarding, value: true);
+                  StorageRepository.putBool(key: StorageKeys.onBoarding, value: true);
                   showModalBottomSheet(
                     context: context,
                     useSafeArea: true,
                     isScrollControlled: true,
                     useRootNavigator: true,
                     backgroundColor: Colors.transparent,
-                    builder: (context) =>
-                        BlocBuilder<InstructionsBloc, InstructionsState>(
+                    builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
                       builder: (context, state) {
                         return VersionFeaturesSheet(list: state.onBoarding);
                       },
@@ -249,25 +227,19 @@ class _HomeScreenState extends State<HomeScreen>
             BlocListener<VersionCheckBloc, VersionCheckState>(
               listenWhen: (o, n) => o.version != n.version,
               listener: (context, state) async {
-                final needToUpdate =
-                    await MyFunctions.needToUpdate(state.version);
+                final needToUpdate = await MyFunctions.needToUpdate(state.version);
                 if (needToUpdate) {
                   updateAppDialog(state.isRequired, context);
                 }
               },
             ),
             BlocListener<VersionCheckBloc, VersionCheckState>(
-              listenWhen: (o, n) =>
-                  o.getVersionFeaturesStatus != n.getVersionFeaturesStatus,
+              listenWhen: (o, n) => o.getVersionFeaturesStatus != n.getVersionFeaturesStatus,
               listener: (context, state) async {
                 if (state.getVersionFeaturesStatus.isSuccess) {
                   StorageRepository.putList(
                     StorageKeys.versionFeatures,
-                    [
-                      ...(StorageRepository.getList(
-                          StorageKeys.versionFeatures)),
-                      state.version
-                    ],
+                    [...(StorageRepository.getList(StorageKeys.versionFeatures)), state.version],
                   );
                   showModalBottomSheet(
                     context: context,
@@ -279,8 +251,7 @@ class _HomeScreenState extends State<HomeScreen>
                       value: _versionCheckBloc,
                       child: BlocBuilder<VersionCheckBloc, VersionCheckState>(
                         builder: (context, state) {
-                          return VersionFeaturesSheet(
-                              list: state.versionFeatures);
+                          return VersionFeaturesSheet(list: state.versionFeatures);
                         },
                       ),
                     ),
@@ -303,13 +274,10 @@ class _HomeScreenState extends State<HomeScreen>
               // },
               listener: (context, state) {
                 if (state is ChargeLocationScanned) {
-                  final vendorScanned =
-                      StorageRepository.getInt(StorageKeys.vendorScanned);
-                  final locationScanned =
-                      StorageRepository.getInt(StorageKeys.locationScanned);
+                  final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
+                  final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);
                   if (vendorScanned != 0 && locationScanned != 0) {
-                    BlocProvider.of<MapLocationsBloc>(context).add(
-                        SetVendorForMapLocationsEvent(vendor: vendorScanned));
+                    BlocProvider.of<MapLocationsBloc>(context).add(SetVendorForMapLocationsEvent(vendor: vendorScanned));
                   }
                   showFuelLocationSingle(context, 3762);
                   //todo fueldetail id
@@ -320,9 +288,7 @@ class _HomeScreenState extends State<HomeScreen>
               listenWhen: (o, n) => o.creditCards != n.creditCards,
               listener: (context, state) {
                 if (state.creditCards.isNotEmpty) {
-                  context.read<PaymentBloc>().add(
-                      InitializeSelectedUserCardEvent(
-                          state.creditCards.first.id));
+                  context.read<PaymentBloc>().add(InitializeSelectedUserCardEvent(state.creditCards.first.id));
                 }
               },
             )
@@ -345,21 +311,16 @@ class _HomeScreenState extends State<HomeScreen>
                 return AnnotatedRegion(
                   value: themeState.appTheme.isDark
                       ? SystemUiOverlayStyle.light.copyWith(
-                          systemNavigationBarColor:
-                              context.themedColors.whiteToCyprus,
+                          systemNavigationBarColor: context.themedColors.whiteToCyprus,
                         )
                       : SystemUiOverlayStyle.dark.copyWith(
-                          systemNavigationBarColor:
-                              context.themedColors.whiteToCyprus,
+                          systemNavigationBarColor: context.themedColors.whiteToCyprus,
                         ),
                   child: HomeTabControllerProvider(
                     controller: _tabController,
                     child: PopScope(
                       onPopInvoked: (bool didPop) async {
-                        final isFirstRouteInCurrentTab = !await _navigatorKeys[
-                                NavItemEnum.values[_currentIndex.value]]!
-                            .currentState!
-                            .maybePop();
+                        final isFirstRouteInCurrentTab = !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
                         if (isFirstRouteInCurrentTab) {
                           _changePage(0);
                         }
@@ -377,24 +338,18 @@ class _HomeScreenState extends State<HomeScreen>
                             _buildPageNavigator(NavItemEnum.profile),
                           ],
                         ),
-                        bottomNavigationBar:
-                            BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
+                        bottomNavigationBar: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
                           builder: (context, state) {
                             return Container(
                               height: context.padding.bottom + 50,
                               decoration: BoxDecoration(
-                                color: context
-                                    .bottomNavigationBarTheme.backgroundColor,
-                                border: Border(
-                                    top: BorderSide(
-                                        color: context.themedColors
-                                            .lillyWhiteToTaxBreak)),
+                                color: context.bottomNavigationBarTheme.backgroundColor,
+                                border: Border(top: BorderSide(color: context.themedColors.lillyWhiteToTaxBreak)),
                                 boxShadow: state.appTheme.isDark
                                     ? []
                                     : [
                                         BoxShadow(
-                                          color:
-                                              context.appBarTheme.shadowColor!,
+                                          color: context.appBarTheme.shadowColor!,
                                           spreadRadius: 0,
                                           blurRadius: 40,
                                           offset: const Offset(0, -2),
@@ -431,15 +386,13 @@ class _HomeScreenState extends State<HomeScreen>
       );
 
   Future<void> _onTabChange(index) async {
-    final userAuthStatus =
-        context.read<AuthenticationBloc>().state.authenticationStatus;
+    final userAuthStatus = context.read<AuthenticationBloc>().state.authenticationStatus;
     final isUnAuthenticated = userAuthStatus.isUnAuthenticated;
     if (index == 2 && isUnAuthenticated) {
-      showLoginDialog(
+      showLoginSheet(
         context,
         onConfirm: () {
-          Navigator.of(context).push(
-              MaterialPageRoute(builder: (context) => const SignInPage()));
+          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
         },
       );
     } else {
@@ -452,8 +405,7 @@ class _HomeScreenState extends State<HomeScreen>
     }
   }
 
-  Widget _buildPageNavigator(NavItemEnum tabItem) =>
-      TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
+  Widget _buildPageNavigator(NavItemEnum tabItem) => TabNavigator(navigatorKey: _navigatorKeys[tabItem]!, tabItem: tabItem);
 
   Future<void> _changePage(int index) async {
     _tabController.animateTo(index);

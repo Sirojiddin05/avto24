@@ -30,6 +30,7 @@ ChargeLocationSingleModel _$ChargeLocationSingleModelFromJson(
           const [],
       latitude: json['latitude'] as String? ?? '',
       longitude: json['longitude'] as String? ?? '',
+      commonStationId: (json['common_station_id'] as num?)?.toInt() ?? -1,
     );
 
 Map<String, dynamic> _$ChargeLocationSingleModelToJson(
@@ -47,4 +48,5 @@ Map<String, dynamic> _$ChargeLocationSingleModelToJson(
           instance.facilities.map(const IdNameConverter().toJson).toList(),
       'latitude': instance.latitude,
       'longitude': instance.longitude,
+      'common_station_id': instance.commonStationId,
     };

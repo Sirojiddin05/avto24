@@ -24,9 +24,13 @@ class SetCarOnMapEvent extends MapEvent {
 }
 
 class SetPresentPlaceMarks extends MapEvent {
-  const SetPresentPlaceMarks(this.locations);
+  const SetPresentPlaceMarks(
+    this.chargeLocations,
+    this.fuelLocations,
+  );
 
-  final List<ChargeLocationEntity> locations;
+  final List<ChargeLocationEntity> chargeLocations;
+  final List<FuelLocationEntity> fuelLocations;
 }
 
 class ZoomInEvent extends MapEvent {

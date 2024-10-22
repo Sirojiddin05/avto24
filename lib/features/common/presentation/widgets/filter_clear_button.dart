@@ -16,36 +16,20 @@ class FilterClearButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FilterBloc, FilterState>(
       buildWhen: (previous, current) {
-        final isConnectorTypesChanged = previous.connectorTypes != current.connectorTypes;
-        final isPowerTypesChanged = previous.powerTypes != current.powerTypes;
-        final isVendorsChanged = previous.vendors != current.vendors;
+        final isConnectorTypesChanged = previous.temporaryConnectorTypes != current.temporaryConnectorTypes;
+        final isPowerTypesChanged = previous.temporaryPowerTypes != current.temporaryPowerTypes;
         final isStatusesChanged = previous.statuses != current.statuses;
-        final isIntegratedChanged = previous.integrated != current.integrated;
-        final isGasolinesChanged = previous.selectedGasolineTypes != current.selectedGasolineTypes;
-        final isOtherFuelsTypesChanged = previous.selectedOtherFuelTypes != current.selectedOtherFuelTypes;
-        return isConnectorTypesChanged ||
-            isPowerTypesChanged ||
-            isVendorsChanged ||
-            isStatusesChanged ||
-            isIntegratedChanged ||
-            isGasolinesChanged ||
-            isOtherFuelsTypesChanged;
+        final isGasolinesChanged = previous.temporaryGasolineTypes != current.temporaryGasolineTypes;
+        final isOtherFuelsTypesChanged = previous.otherFuelTypes != current.otherFuelTypes;
+        return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isGasolinesChanged || isOtherFuelsTypesChanged;
       },
       builder: (context, state) {
-        final connectorTypes = state.connectorTypes;
-        final powers = state.powerTypes;
-        final vendors = state.vendors;
+        final connectorTypes = state.temporaryConnectorTypes;
+        final powers = state.temporaryPowerTypes;
         final statuses = state.statuses;
-        final integrated = state.integrated;
-        final gasolines = state.selectedGasolineTypes;
-        final otherFuelTypes = state.selectedOtherFuelTypes;
-        final isActive = powers.isNotEmpty ||
-            connectorTypes.isNotEmpty ||
-            vendors.isNotEmpty ||
-            statuses.isNotEmpty ||
-            integrated ||
-            gasolines.isNotEmpty ||
-            otherFuelTypes.isNotEmpty;
+        final gasolines = state.temporaryGasolineTypes;
+        final otherFuelTypes = state.otherFuelTypes;
+        final isActive = powers.isNotEmpty || connectorTypes.isNotEmpty || statuses.isNotEmpty || gasolines.isNotEmpty || otherFuelTypes.isNotEmpty;
         return IgnorePointer(
           ignoring: !isActive,
           child: WScaleAnimation(
@@ -56,8 +40,7 @@ class FilterClearButton extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
               child: Text(
                 LocaleKeys.clear.tr(),
-                style: context.textTheme.headlineSmall!
-                    .copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
+                style: context.textTheme.headlineSmall!.copyWith(color: !isActive ? AppColors.gullGrey : AppColors.dodgerBlue),
               ),
             ),
           ),

@@ -9,8 +9,7 @@ import 'package:i_watt_app/features/common/data/models/error_model.dart';
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});
-  Future<bool> verifyPhoneNumber(
-      {required String code, required String phone, required String session, required String type});
+  Future<bool> verifyPhoneNumber({required String code, required String phone, required String session, required String type});
   Future<void> loginWithQr({required String token});
   Future<Map<String, String>> getTelegramBotLink();
   Future<bool> loginWithTelegram({required Map<String, String> code});
@@ -197,6 +196,11 @@ class SignInDataSourceImpl extends SignInDataSource {
     try {
       final response = await _dio.patch(
         'users/profile-update/',
+        options: Options(
+          headers: {
+            'Authorization': accessToken,
+          },
+        ),
         data: {
           "first_name": firstName,
           "last_name": lastName,

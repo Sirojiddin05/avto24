@@ -9,14 +9,14 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_highlighted_text.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_connector_statuses_widget.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class ChargeLocationCard extends StatelessWidget {
-  final ChargeLocationEntity location;
+  final LocationEntity location;
   final String highlightedTitle;
   final VoidCallback onTap;
   final bool hasSavedIcon;
@@ -141,8 +141,7 @@ class ChargeLocationCard extends StatelessWidget {
                 if (location.chargersCount > 0) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.station,
-                    value:
-                        "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
+                    value: "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
                   ),
                 },
                 if ((location.chargersCount > 0 || powerTypes.isNotEmpty) && location.distance != -1) ...{

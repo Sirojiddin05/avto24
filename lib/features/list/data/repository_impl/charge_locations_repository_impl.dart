@@ -6,19 +6,19 @@ import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/list/data/datasources/charge_locations_data_source.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/repositories/charge_locations_repository.dart';
 
-class ChargeLocationsRepositoryImpl implements ChargeLocationsRepository {
-  final ChargeLocationsDataSource _datasource;
-  final StreamController<ChargeLocationEntity> _chargeLocationController = StreamController.broadcast(sync: true);
+class LocationsRepositoryImpl implements LocationsRepository {
+  final LocationsDataSource _datasource;
+  final StreamController<LocationEntity> _chargeLocationController = StreamController.broadcast(sync: true);
 
-  ChargeLocationsRepositoryImpl(this._datasource);
+  LocationsRepositoryImpl(this._datasource);
   @override
-  Future<Either<Failure, GenericPagination<ChargeLocationEntity>>> getChargeLocations({required GetChargeLocationParamEntity paramEntity}) async {
+  Future<Either<Failure, GenericPagination<LocationEntity>>> getLocations({required GetLocationParamEntity paramEntity}) async {
     try {
-      final result = await _datasource.getChargeLocations(paramEntity: paramEntity);
+      final result = await _datasource.getLocations(paramEntity: paramEntity);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -31,10 +31,10 @@ class ChargeLocationsRepositoryImpl implements ChargeLocationsRepository {
   }
 
   @override
-  Future<Either<Failure, void>> saveUnSaveChargeLocation({required ChargeLocationEntity location}) async {
+  Future<Either<Failure, void>> saveUnSaveLocation({required LocationEntity location}) async {
     try {
       _chargeLocationController.add(location.copyWith(isFavorite: !location.isFavorite));
-      final result = await _datasource.saveUnSaveChargeLocation(id: location.id);
+      final result = await _datasource.saveUnSaveChargeLocation(id: location.commonStationId, isFavorite: !location.isFavorite);
       return Right(result);
     } on ServerException catch (e) {
       _chargeLocationController.add(location.copyWith(isFavorite: location.isFavorite));
@@ -50,7 +50,7 @@ class ChargeLocationsRepositoryImpl implements ChargeLocationsRepository {
   }
 
   @override
-  Stream<ChargeLocationEntity> saveUnSaveChargeLocationStream() async* {
+  Stream<LocationEntity> saveUnSaveChargeLocationStream() async* {
     yield* _chargeLocationController.stream;
   }
 }

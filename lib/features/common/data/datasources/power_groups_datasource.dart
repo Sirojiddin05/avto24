@@ -16,7 +16,9 @@ class PowerTypesDataSourceImpl extends PowerTypesDataSource {
   @override
   Future<GenericPagination<IdNameModel>> getPowerTypes() async {
     try {
-      final response = await _dio.get('chargers/MaxElectricPowerList/');
+      final response = await Dio().get(
+        'https://xn--ls8h.i-watt.uz/api/v1/chargers/MaxElectricPowerList/',
+      );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return GenericPagination.fromJson({'results': response.data}, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
       } else {

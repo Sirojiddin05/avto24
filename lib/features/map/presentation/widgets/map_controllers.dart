@@ -29,8 +29,10 @@ class MapControllers extends StatelessWidget {
             const MapZoomButtons(),
             BlocListener<MapBloc, MapState>(
               listenWhen: (o, n) => o.isMapInitialized != n.isMapInitialized,
-              listener: (BuildContext context, MapState state) {
+              listener: (BuildContext context, MapState state) async {
                 if (state.isMapInitialized) {
+                  print('state.isMapInitialized');
+                  await Future.delayed(const Duration(seconds: 3));
                   context.read<UserLocationBloc>().add(const SetMyPositionEvent());
                 }
               },

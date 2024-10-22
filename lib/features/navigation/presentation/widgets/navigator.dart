@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:i_watt_app/core/util/enums/nav_bat_item.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/chargings_screen.dart';
 import 'package:i_watt_app/features/list/presentation/list_screen.dart';
 import 'package:i_watt_app/features/map/presentation/map_screen.dart';
 import 'package:i_watt_app/features/profile/presentation/profile_screen.dart';
+import 'package:i_watt_app/features/saved_list/presentation/saved_list_page.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class TabNavigatorRoutes {
@@ -43,7 +43,7 @@ class _TabNavigatorState extends State<TabNavigator> with AutomaticKeepAliveClie
       return {TabNavigatorRoutes.root: (context) => const ListScreen()};
     }
     if (tabItem.isChargers) {
-      return {TabNavigatorRoutes.root: (context) => const ChargingProcessesScreen()};
+      return {TabNavigatorRoutes.root: (context) => const SavedListScreen()};
     }
     if (tabItem.isProfile) {
       return {TabNavigatorRoutes.root: (context) => const ProfileScreen()};

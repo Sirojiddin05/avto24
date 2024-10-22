@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
@@ -10,9 +11,11 @@ import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bl
 import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
+import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
@@ -33,8 +36,10 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, TickerProviderStateMixin {
   late final AnimationController headerSizeController;
-  late final ChargeLocationsBloc chargeLocationsBloc;
+  late final LocationsBloc locationsBloc;
   late final MapBloc mapBloc;
+  late final MapLocationsBloc mapLocationsBloc;
+  late final MapLibreMapController mapController;
   late final UserLocationBloc userLocationBloc;
   late final CurrencyBloc currencyBloc;
 
@@ -42,12 +47,13 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    mapBloc = BlocProvider.of<MapBloc>(context);
+    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
+    mapBloc = MapBloc();
     currencyBloc = BlocProvider.of<CurrencyBloc>(context);
     userLocationBloc = UserLocationBloc();
-    chargeLocationsBloc = ChargeLocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<ChargeLocationsRepositoryImpl>()),
+    locationsBloc = LocationsBloc(
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
       getVendorSingleUseCase: GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
     );
     headerSizeController = AnimationController(
@@ -60,11 +66,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<ChargeLocationsBloc>.value(
-          value: chargeLocationsBloc,
+        BlocProvider<LocationsBloc>.value(
+          value: locationsBloc,
         ),
         BlocProvider<UserLocationBloc>.value(
           value: userLocationBloc,
+        ),
+        BlocProvider<MapBloc>.value(
+          value: mapBloc,
         ),
       ],
       child: Scaffold(
@@ -75,23 +84,32 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
               listeners: [
                 BlocListener<UserLocationBloc, UserLocationState>(
                   listener: (ctx, state) {
+                    print('user location state changed ${state.userCurrentLat} ${state.userCurrentLong}');
                     mapBloc.add(
                       SetUserLocationEvent(
                         lat: state.userCurrentLat,
                         long: state.userCurrentLong,
                       ),
                     );
-                    final isAuthenticated =
-                        context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                    final isAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                     if (!StorageRepository.getBool(StorageKeys.isCurrencySet, defValue: false) && isAuthenticated) {
                       currencyBloc.add(DetermineCurrencyEvent(state.userCurrentLat, state.userCurrentLong));
                     }
                   },
                 ),
                 BlocListener<MapLocationsBloc, MapLocationsState>(
-                  listenWhen: (o, n) => o.chargeLocations != n.chargeLocations,
+                  listenWhen: (o, n) {
+                    final chargeLocationsChanged = o.chargeLocations != n.chargeLocations;
+                    final fuelLocationsChanged = o.fuelLocations != n.fuelLocations;
+                    return chargeLocationsChanged || fuelLocationsChanged;
+                  },
                   listener: (ctx, state) {
-                    mapBloc.add(SetPresentPlaceMarks(state.chargeLocations));
+                    mapBloc.add(
+                      SetPresentPlaceMarks(
+                        state.chargeLocations,
+                        state.fuelLocations,
+                      ),
+                    );
                   },
                 ),
                 BlocListener<CarOnMapBloc, CarOnMapState>(
@@ -118,8 +136,30 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final long = double.tryParse(location.longitude) ?? 0;
                       mapBloc.add(MapCameraMovedEvent(lat, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
-                      await showFuelLocationSingle(context, 3762);
-                      //fueldetail id
+                      if (location.type == LocationType.FUEL.name) {
+                        await showFuelLocationSingle(context, state.location.id);
+                      } else {
+                        await showLocationSingle(
+                          context,
+                          ChargeLocationEntity(
+                            id: state.location.id,
+                            locationName: state.location.locationName,
+                            longitude: state.location.longitude,
+                            latitude: state.location.latitude,
+                            vendor: state.location.vendor,
+                            address: state.location.address,
+                            chargersCount: state.location.chargersCount,
+                            connectorsCount: state.location.connectorsCount,
+                            connectorsStatus: state.location.connectorsStatus,
+                            distance: state.location.distance,
+                            isFavorite: state.location.isFavorite,
+                            logo: state.location.logo,
+                            maxElectricPowers: state.location.maxElectricPowers,
+                            commonStationId: state.location.commonStationId,
+                          ),
+                        );
+                      }
+                      // await showFuelLocationSingle(context, state.location);
                       mapBloc.add(const SetLocationSingleOpened(isOpened: false));
                     });
                   },
@@ -150,6 +190,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   }
 
   void _onMapCreated(MapLibreMapController controller) async {
+    mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
     await Future.delayed(const Duration(seconds: 1));
     headerSizeController.forward();

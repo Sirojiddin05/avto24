@@ -42,7 +42,7 @@
     "plural_genitive": "stations",
     "cpital": "Station"
   },
-  "search_stations": "Search for a chargers",
+  "search_stations": "Search for stations",
   "input_for_search": "Enter to search",
   "recent_requests": "Recent requests",
   "find_station": "Find a station",
@@ -417,6 +417,9 @@
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 }

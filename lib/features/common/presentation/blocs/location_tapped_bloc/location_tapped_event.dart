@@ -4,7 +4,7 @@ part of 'location_tapped_bloc.dart';
 abstract class LocationTappedEvent {}
 
 class NewLocationTappedEvent extends LocationTappedEvent {
-  final ChargeLocationEntity location;
+  final LocationEntity location;
 
   NewLocationTappedEvent(this.location);
 }

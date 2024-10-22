@@ -16,6 +16,7 @@ class BaseAuthWrapper extends StatelessWidget {
   final Widget? subtitleWidget;
   final String title;
   final String icon;
+  final bool hasBackButton;
 
   const BaseAuthWrapper({
     required this.icon,
@@ -24,6 +25,7 @@ class BaseAuthWrapper extends StatelessWidget {
     required this.bodyWidgets,
     required this.bottomWidgets,
     this.subtitleWidget,
+    this.hasBackButton = true,
     super.key,
   });
 
@@ -45,10 +47,14 @@ class BaseAuthWrapper extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: context.padding.top),
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: ChevronBackButton(),
-                  ),
+                  if (hasBackButton) ...{
+                    const Align(
+                      alignment: Alignment.centerLeft,
+                      child: ChevronBackButton(),
+                    )
+                  } else ...{
+                    const SizedBox(height: 60)
+                  },
                   Container(
                     margin: const EdgeInsets.fromLTRB(16, 36, 0, 16),
                     padding: const EdgeInsets.all(17),

@@ -1,11 +1,14 @@
-class GetChargeLocationParamEntity {
-  const GetChargeLocationParamEntity({
+class GetLocationParamEntity {
+  const GetLocationParamEntity({
     this.isFavourite = false,
     this.powerType = const [],
     this.connectorType = const [],
-    this.vendors = const [],
     this.locationStatuses = const [],
-    this.integrated = false,
+    this.petrolTypes = const [],
+    this.otherFuelTypes = const [],
+    this.isOpen = false,
+    this.facilities = const [],
+    this.isOpen_24_7 = false,
     this.next = '',
     this.searchPattern = '',
     this.longitude = -1,
@@ -15,17 +18,20 @@ class GetChargeLocationParamEntity {
   final bool isFavourite;
   final List<int> powerType;
   final List<int> connectorType;
-  final List<int> vendors;
   final List<String> locationStatuses;
-  final bool integrated;
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
   final String searchPattern;
   final String next;
   final double longitude;
   final double latitude;
+  final bool isOpen;
+  final bool isOpen_24_7;
+  final List<int> facilities;
 
   Map<String, dynamic> toJson() {
     Map<String, dynamic> params = {};
-    if (integrated) params.putIfAbsent('integrated', () => true);
+    if (isFavourite) params.putIfAbsent('is_favorite', () => isFavourite);
     if (locationStatuses.isNotEmpty) {
       for (var status in locationStatuses) {
         params.putIfAbsent(status, () => true);
@@ -46,9 +52,27 @@ class GetChargeLocationParamEntity {
       String connector = connectorType.join(', ');
       params.putIfAbsent('type_connection', () => connector);
     }
-    if (vendors.isNotEmpty) {
-      String vendor = vendors.join(', ');
-      params.putIfAbsent('vendors', () => vendor);
+    if (petrolTypes.isNotEmpty) {
+      String petrolType = petrolTypes.join(', ');
+      params.putIfAbsent('fuel_types', () => petrolType);
+    }
+    if (otherFuelTypes.isNotEmpty) {
+      String otherFuelType = otherFuelTypes.join(', ');
+      if (params.containsKey('fuel_types')) {
+        otherFuelType = params['fuel_types'] + ', ' + otherFuelType;
+      }
+      params.remove('fuel_types');
+      params.putIfAbsent('fuel_types', () => otherFuelType);
+    }
+    if (isOpen) {
+      params.putIfAbsent('is_open', () => isOpen);
+    }
+    if (isOpen_24_7) {
+      params.putIfAbsent('is_open_24_7', () => isOpen_24_7);
+    }
+    if (facilities.isNotEmpty) {
+      String facility = facilities.join(', ');
+      params.putIfAbsent('facilities', () => facility);
     }
     return params;
   }

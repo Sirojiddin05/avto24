@@ -2,17 +2,17 @@ part of 'save_un_save_bloc.dart';
 
 class SaveUnSaveState extends Equatable {
   const SaveUnSaveState({
-    this.location = const ChargeLocationEntity(),
+    this.location = const LocationEntity(),
     this.status = FormzSubmissionStatus.initial,
     this.error = '',
   });
 
-  final ChargeLocationEntity location;
+  final LocationEntity location;
   final FormzSubmissionStatus status;
   final String error;
 
   SaveUnSaveState copyWith({
-    ChargeLocationEntity? location,
+    LocationEntity? location,
     FormzSubmissionStatus? status,
     String? error,
   }) {

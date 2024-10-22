@@ -58,7 +58,7 @@ class CodegenLoader extends AssetLoader{
     "plural_genitive": "станций",
     "cpital": "Станция"
   },
-  "search_stations": "Поиск электростанции",
+  "search_stations": "Поиск станций",
   "input_for_search": "Введите для поиска",
   "recent_requests": "Недавние запросы",
   "find_station": "Найти станцию",
@@ -433,8 +433,11 @@ class CodegenLoader extends AssetLoader{
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "Круглосуточно",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -480,7 +483,7 @@ static const Map<String,dynamic> en = {
     "plural_genitive": "stations",
     "cpital": "Station"
   },
-  "search_stations": "Search for a chargers",
+  "search_stations": "Search for stations",
   "input_for_search": "Enter to search",
   "recent_requests": "Recent requests",
   "find_station": "Find a station",
@@ -855,8 +858,11 @@ static const Map<String,dynamic> en = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1277,8 +1283,11 @@ static const Map<String,dynamic> ka = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1324,7 +1333,7 @@ static const Map<String,dynamic> ro = {
     "plural_genitive": "шохобчалар",
     "cpital": "Шохобча"
   },
-  "search_stations": "Электр шохобчасини излаш",
+  "search_stations": "Шохобчаларни излаш",
   "input_for_search": "Сўровни киритинг",
   "recent_requests": "Охирги сўровлар",
   "find_station": "Станция топинг",
@@ -1699,8 +1708,11 @@ static const Map<String,dynamic> ro = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -1746,7 +1758,7 @@ static const Map<String,dynamic> uz = {
     "plural_genitive": "shoxobchalar",
     "cpital": "Shoxobcha"
   },
-  "search_stations": "Elektr shoxobchasini izlash",
+  "search_stations": "Shoxobchalarni izlash",
   "input_for_search": "So‘rovni kiriting",
   "recent_requests": "Oxirgi so‘rovlar",
   "find_station": "Stansiya toping",
@@ -2121,8 +2133,11 @@ static const Map<String,dynamic> uz = {
   "gasoline_types": "Benzin turlari",
   "first_name": "Ismingiz",
   "last_name": "Familiyangiz",
-  "middle_name": "Sharif",
-  "about_station": "Shoxobcha haqida"
+  "middle_name": "Sharifingiz",
+  "about_station": "Shoxobcha haqida",
+  "open": "Ochiq",
+  "open_24": "24 soat",
+  "closed": "Yopiq"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

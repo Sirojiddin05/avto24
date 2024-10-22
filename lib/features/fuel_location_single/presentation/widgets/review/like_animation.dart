@@ -17,15 +17,14 @@ class LikeAnimation extends StatefulWidget {
     required this.onTap,
     required this.isLiked,
     this.duration = const Duration(milliseconds: 200),
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
 
   @override
   State<LikeAnimation> createState() => _LikeAnimationState();
 }
 
-class _LikeAnimationState extends State<LikeAnimation>
-    with TickerProviderStateMixin {
+class _LikeAnimationState extends State<LikeAnimation> with TickerProviderStateMixin {
   late AnimationController _scaleController;
   late AnimationController _rotateController;
   late Animation<double> _scaleAnimation;
@@ -71,38 +70,41 @@ class _LikeAnimationState extends State<LikeAnimation>
   }
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          widget.onTap();
-          HapticFeedback.heavyImpact();
-          _scaleController.forward().then((value) {
-            _scaleController.reverse();
-          });
-          _rotateController.forward().then((value) {
-            _rotateController.reverse();
-          });
-        },
-        child: Row(
-          children: [
-            Text(widget.usefulText,
-                style: context.textTheme.labelMedium!.copyWith(
-                    color: widget.isLiked
-                        ? AppColors.dodgerBlue1
-                        : AppColors.secondaryText)),
-            ScaleTransition(
-              scale: _scaleAnimation,
-              child: AnimatedBuilder(
-                animation: _rotateAnimation,
-                builder: (BuildContext context, Widget? child) {
-                  return Transform.rotate(
-                    angle: _rotateAnimation.value,
-                    child: widget.child,
-                  );
-                },
-              ),
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        widget.onTap();
+        HapticFeedback.heavyImpact();
+        _scaleController.forward().then((value) {
+          _scaleController.reverse();
+        });
+        _rotateController.forward().then((value) {
+          _rotateController.reverse();
+        });
+      },
+      child: Row(
+        children: [
+          Text(
+            widget.usefulText,
+            style: context.textTheme.labelMedium!.copyWith(
+              color: widget.isLiked ? AppColors.dodgerBlue1 : AppColors.secondaryText,
             ),
-          ],
-        ),
-      );
+          ),
+          ScaleTransition(
+            scale: _scaleAnimation,
+            child: AnimatedBuilder(
+              animation: _rotateAnimation,
+              builder: (BuildContext context, Widget? child) {
+                return Transform.rotate(
+                  angle: _rotateAnimation.value,
+                  child: widget.child,
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

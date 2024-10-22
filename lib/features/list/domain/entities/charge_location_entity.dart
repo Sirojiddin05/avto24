@@ -19,6 +19,7 @@ class ChargeLocationEntity {
   final List<String> status;
   @VendorConverter()
   final VendorEntity vendor;
+  final int commonStationId;
 
   const ChargeLocationEntity({
     this.id = -1,
@@ -36,6 +37,7 @@ class ChargeLocationEntity {
     this.locationAppearance = '',
     this.status = const [],
     this.vendor = const VendorEntity(),
+    this.commonStationId = -1,
   });
 
   ChargeLocationEntity copyWith({

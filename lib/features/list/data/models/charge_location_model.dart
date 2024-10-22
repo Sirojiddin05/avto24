@@ -22,6 +22,7 @@ class ChargeLocationModel extends ChargeLocationEntity {
     super.locationAppearance,
     super.status,
     super.vendor,
+    super.commonStationId,
   });
 
   factory ChargeLocationModel.fromJson(Map<String, dynamic> json) => _$ChargeLocationModelFromJson(json);

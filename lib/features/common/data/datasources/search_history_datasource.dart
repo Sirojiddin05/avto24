@@ -22,7 +22,12 @@ class SearchHistoryDataSourceImpl extends SearchHistoryDataSource {
   @override
   Future<SearchHistoryModel> postSearchHistory(int locationId) async {
     try {
-      final response = await _dio.post('common/HistorySearchedLocation/', data: {"location": locationId});
+      final response = await _dio.post(
+        'common/HistorySearchedLocation/',
+        data: {
+          "station": locationId,
+        },
+      );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return SearchHistoryModel.fromJson(response.data);
       } else {
@@ -47,10 +52,11 @@ class SearchHistoryDataSourceImpl extends SearchHistoryDataSource {
   @override
   Future<GenericPagination<SearchHistoryModel>> getSearchHistory() async {
     try {
-      final response = await _dio.get('common/HistorySearchedLocation/');
+      final response = await _dio.get(
+        'common/HistorySearchedLocation/',
+      );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(
-            response.data, (p0) => SearchHistoryModel.fromJson(p0 as Map<String, dynamic>));
+        return GenericPagination.fromJson(response.data, (p0) => SearchHistoryModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

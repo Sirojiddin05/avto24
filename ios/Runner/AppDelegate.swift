@@ -13,8 +13,8 @@ import Flutter
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     let controller = window.rootViewController as! FlutterViewController
-    methodChannel = FlutterMethodChannel(name: "https://app.i-watt.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
-    eventChannel = FlutterEventChannel(name: "https://app.i-watt.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
+    methodChannel = FlutterMethodChannel(name: "https://xn--ls8h.i-watt.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
+    eventChannel = FlutterEventChannel(name: "https://xn--ls8h.i-watt.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
     methodChannel?.setMethodCallHandler({ (call: FlutterMethodCall, result: FlutterResult) in
       guard call.method == "deeplink" else {
         result(FlutterMethodNotImplemented)

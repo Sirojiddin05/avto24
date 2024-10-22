@@ -13,6 +13,7 @@ class IdNameModel extends IdNameEntity {
     super.descriptions,
     super.maxElectricPower,
     super.logo,
+    super.title,
   });
 
   factory IdNameModel.fromJson(Map<String, dynamic> json) => _$IdNameModelFromJson(json);

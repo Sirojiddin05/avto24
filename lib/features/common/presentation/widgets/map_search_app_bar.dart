@@ -34,7 +34,7 @@ class SearchAppBar extends StatelessWidget {
         controller: controller,
         onChanged: (v) {
           if (v.length >= 3 || v.isEmpty) {
-            context.read<ChargeLocationsBloc>().add(SetSearchPatternEvent(v));
+            context.read<LocationsBloc>().add(SetSearchPatternEvent(v));
           }
         },
         focusNode: focusNode,

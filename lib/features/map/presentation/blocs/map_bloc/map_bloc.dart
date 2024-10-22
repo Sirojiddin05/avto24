@@ -11,11 +11,13 @@ import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
 import 'package:i_watt_app/core/util/enums/car_on_map.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_map_box_api_key_usecase.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -23,13 +25,12 @@ part 'map_event.dart';
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
-  final GetMapBoxApiKeyUseCase getMapBoxApiKeyUseCase;
   late final MapLibreMapController mapController;
   late final BuildContext context;
-  List<ChargeLocationEntity> locations = [];
-  Map<int, ChargeLocationEntity> locationMap = {};
+  List<MapLocationEntity> locations = [];
+  Map<int, MapLocationEntity> locationMap = {};
 
-  MapBloc(this.getMapBoxApiKeyUseCase) : super(const MapState()) {
+  MapBloc() : super(const MapState()) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -45,34 +46,44 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
     final lat = event.lat;
     final long = event.long;
+    print('_setUserLocationEvent');
     if (state.userCurrentLat != event.lat || state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
+    print('state.userCurrentLat ${state.userCurrentLat}, state.userCurrentLong ${state.userCurrentLong}');
+    print('lat $lat, long $long');
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
     add(MapCameraMovedEvent(lat, long, 16));
   }
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
+    emit(state.copyWith(isMapInitialized: true));
+    context = event.context;
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
     if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
-    context = event.context;
-    emit(state.copyWith(isMapInitialized: true));
     mapController.onFeatureTapped.add(_onFeatureTapped);
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point'], null);
-    if (res.isNotEmpty && res.first['properties'].containsKey('cluster')) {
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    print('res $res');
+    if (res.isEmpty) return;
+
+    if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
       final pointCount = res.first['properties']['point_count'];
       final coordinates = LatLng(lat, long);
       _handleClusterTap(coordinates, pointCount);
+    } else if (res.first['properties']['id'] == 'user-location') {
+      print('user-location tapped');
+      _handleUserLocationTap();
     } else {
       final pointId = res.first['properties']['id'];
+      final type = res.first['properties']['type'];
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
-      _handlePointTap(pointId, lat, long);
+      _handlePointTap(pointId, lat, long, type);
     }
   }
 
@@ -86,7 +97,24 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
-    locations = event.locations;
+    final chargers = List.generate(
+      event.chargeLocations.length,
+      (index) {
+        return MapLocationEntity(
+          type: LocationType.CHARGE,
+          id: index,
+          chargeLocation: event.chargeLocations[index],
+        );
+      },
+    );
+    final fuels = List.generate(event.fuelLocations.length, (index) {
+      return MapLocationEntity(
+        type: LocationType.FUEL,
+        id: chargers.length + index,
+        fuelLocation: event.fuelLocations[index],
+      );
+    });
+    locations = chargers + fuels;
     _setLocations();
   }
 
@@ -191,30 +219,28 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setUserLocationObject(double latitude, double longitude) async {
-    // await mapController.style.styleLayerExists("user-location-layer").then((value) async {
-    //   if (value) {
-    //     await mapController.style.removeStyleLayer('user-location-layer');
-    //   }
-    // });
-    // await mapController.style.styleSourceExists("user-location").then((value) async {
-    //   if (value) {
-    //     await mapController.style.removeStyleSource("user-location");
-    //   }
-    // });
-    // await mapController.style.hasStyleImage("user-location").then((value) async {
-    //   if (value) {
-    //     await mapController.style.removeStyleImage('user-location');
-    //   }
-    // });
-    // final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
-    // final image = await rootBundle.load(imagePath);
-    // final uInt = image.buffer.asUint8List();
-    // final parsedImage = await decodeImageFromList(uInt);
-    // _addSingleImageToMap('user-location', MbxImage(width: parsedImage.width, height: parsedImage.height, data: uInt));
-    // final source = jsonEncode(MapSources.userLocationSource(latitude, longitude));
-    // await mapController.style.addStyleSource("user-location", source);
-    // final layer = jsonEncode(MapSources.userLocationLayer);
-    // await mapController.style.addStyleLayer(layer, null);
+    await mapController.removeLayer('user-location-layer');
+    await mapController.removeSource('user-location');
+    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
+    final image = await rootBundle.load(imagePath);
+    final uInt = image.buffer.asUint8List();
+    _addSingleImageToMap('user-location', uInt);
+    final source = MapSources.userLocationSource(latitude, longitude);
+    await mapController.addSource('user-location', GeojsonSourceProperties.fromJson(source));
+    final layer = jsonEncode(MapSources.userLocationLayer);
+    await mapController.addSymbolLayer(
+      'user-location',
+      'user-location-layer',
+      SymbolLayerProperties.fromJson(
+        {
+          "icon-image": "user-location",
+          "icon-size": 1,
+          "icon-anchor": "center",
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      ),
+    );
   }
 
   void _handleClusterTap(LatLng coors, int featureCount) async {
@@ -222,33 +248,34 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(MapCameraMovedEvent(coors.latitude, coors.longitude, zoom));
   }
 
-  void _handlePointTap(int id, double lat, double lng) async {
-    print('_handlePointTap');
+  void _handlePointTap(int id, double lat, double lng, String type) async {
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
-    await showFuelLocationSingle(context, 3762);
-    //todo fueldetail id
+    if (type == LocationType.FUEL.name) {
+      await showFuelLocationSingle(context, locationMap[id]!.fuelLocation.id);
+    } else {
+      await showLocationSingle(context, locationMap[id]!.chargeLocation);
+    }
     add(const SetLocationSingleOpened(isOpened: false));
   }
 
-  // void _handleUserLocationTap() async {
-  //   final isSamePosition = await _isSamePosition(Position(state.userCurrentLong, state.userCurrentLat));
-  //   if (isSamePosition) {
-  //     showCarOnMapSheet(context);
-  //   } else {
-  //     add(MapCameraMovedEvent(state.userCurrentLat, state.userCurrentLong, 16));
-  //   }
-  // }
+  void _handleUserLocationTap() async {
+    final isSamePosition = await _isSamePosition(LatLng(state.userCurrentLat, state.userCurrentLong));
+    if (isSamePosition) {
+      showCarOnMapSheet(context);
+    } else {
+      add(MapCameraMovedEvent(state.userCurrentLat, state.userCurrentLong, 16));
+    }
+  }
 
   void _addImagesToMap() async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
-    final parsedCluster = await decodeImageFromList(imageData);
+
     _addSingleImageToMap('cluster-icon', imageData);
     for (var location in locations) {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
-      final parsedImage = await decodeImageFromList(imageData);
       _addSingleImageToMap(id, imageData);
       locationMap.putIfAbsent(location.id, () => location);
     }
@@ -258,16 +285,17 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     mapController.addImage(id, image);
   }
 
-  // Future<bool> _isSamePosition(Position position) async {
-  // final cameraState = await mapController.getCameraState();
-  // final center = cameraState.center.coordinates;
-  // final zoomLevel = cameraState.zoom;
-  // final isSameLat = center.lat.toStringAsFixed(6) == position.lat.toStringAsFixed(6);
-  // final isSameLong = center.lng.toStringAsFixed(6) == position.lng.toStringAsFixed(6);
-  // final isSameZoom = zoomLevel == 16;
-  // return isSameLat && isSameLong && isSameZoom;
-  //   return true;
-  // }
+  Future<bool> _isSamePosition(LatLng position) async {
+    final cameraState = mapController.cameraPosition;
+    final center = cameraState?.target;
+    final zoomLevel = cameraState?.zoom;
+    print('center $center, zoom $zoomLevel, position $position');
+    final isSameLat = center?.latitude.toStringAsFixed(6) == position.latitude.toStringAsFixed(6);
+    final isSameLong = center?.longitude.toStringAsFixed(6) == position.longitude.toStringAsFixed(6);
+    final isSameZoom = zoomLevel == 18;
+
+    return isSameLat && isSameLong && isSameZoom;
+  }
 
   double _determineZoomLevel(int featureCount) {
     if (featureCount <= 2) {

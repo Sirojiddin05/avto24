@@ -9,9 +9,8 @@ sealed class FuelEvent extends Equatable {
 
 class GetFuelDetailsEvent extends FuelEvent {
   final int id;
-  final Function() onSuccess;
 
-  const GetFuelDetailsEvent({required this.onSuccess, required this.id});
+  const GetFuelDetailsEvent({required this.id});
 }
 
 class SendSaveEvent extends FuelEvent {
@@ -32,4 +31,10 @@ class SendFuelPriceEvent extends FuelEvent {
     required this.fuels,
     required this.onSuccess,
   });
+}
+
+class ChangeSavedStateOfLocation extends FuelEvent {
+  final bool saved;
+
+  const ChangeSavedStateOfLocation({required this.saved});
 }

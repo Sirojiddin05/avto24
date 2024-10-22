@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 
 class MapSources {
   const MapSources._();
@@ -23,12 +23,12 @@ class MapSources {
     "minzoom": 0,
     "maxzoom": 22,
   };
-  static Map<String, dynamic> clusterSource(List<ChargeLocationEntity> locations) {
+  static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
       "clusterMaxZoom": 23.0,
-      "clusterRadius": 20.0,
+      "clusterRadius": 50.0,
     };
     clusterSource.putIfAbsent('data', () {
       return {
@@ -41,18 +41,29 @@ class MapSources {
     });
     final features = <Map<String, dynamic>>[];
     for (final location in locations) {
-      final lat = double.tryParse(location.latitude) ?? 0;
-      final long = double.tryParse(location.longitude) ?? 0;
+      late final double lat;
+      late final double long;
+      late final int id;
+      if (location.type.isChargeLocation) {
+        lat = double.tryParse(location.chargeLocation.latitude) ?? 0;
+        long = double.tryParse(location.chargeLocation.longitude) ?? 0;
+        id = location.chargeLocation.id;
+      } else {
+        lat = location.fuelLocation.latitude;
+        long = location.fuelLocation.longitude;
+        id = location.fuelLocation.id;
+      }
       final newFeature = {
         "type": "Feature",
         "properties": {
           "id": location.id,
+          "location_id": id,
           "mag": 2.3,
           "felt": null,
           "tsunami": 0,
           "icon": "unclustered-point-${location.id}",
-          "anchor": location.vendor.integrated ? "bottom" : "center",
-          "cluster_id": ['get', 'cluster_id']
+          "anchor": "center",
+          "type": location.type.name,
         },
         "geometry": {
           "type": "Point",
@@ -65,47 +76,6 @@ class MapSources {
     return clusterSource;
   }
 
-  static const clusterLayer = {
-    "id": "clusters",
-    "type": "symbol",
-    "source": "earthquakes",
-    "filter": ["has", "point_count"],
-    "layout": {
-      "icon-image": "cluster-icon", // Use the custom cluster image
-      "icon-size": [
-        "step",
-        ["get", "point_count"],
-        0.22, // Default size for small clusters
-        9,
-        0.3, // Default size for small clusters
-        99, // If point_count is greater than 10
-        0.4, // Icon size for medium clusters
-        1000, // If point_count is greater than 50
-        0.4 // Icon size for large clusters
-      ],
-      "icon-allow-overlap": true, // Allow overlapping icons if needed
-      "icon-ignore-placement": true, // Ignore placement rules to prevent hiding
-    },
-    "paint": {
-      "icon-opacity": 1.0 // Ensure icons are fully visible
-    }
-  };
-  static const clusterCountLayer = {
-    "id": "cluster-count",
-    "type": "symbol",
-    "source": "earthquakes",
-    "filter": ["has", "point_count"],
-    "layout": {
-      "text-field": "{point_count_abbreviated}",
-      "text-font": ["Inter Bold", "Arial Unicode MS Bold"],
-      "text-size": 14,
-      "text-anchor": "center",
-      "text-allow-overlap": true,
-      "text-ignore-placement": true
-    },
-    "minzoom": 0,
-    "maxzoom": 22,
-  };
   static const userLocationLayer = {
     "id": "user-location-layer",
     "type": "symbol",
@@ -133,11 +103,14 @@ class MapSources {
               "coordinates": [long, lat]
             },
             "properties": {
+              "id": "user-location",
               "icon": "user-location",
             }
           }
         ]
-      }
+      },
+      "minzoom": 8.0,
+      "maxzoom": 22.0,
     };
   }
 }

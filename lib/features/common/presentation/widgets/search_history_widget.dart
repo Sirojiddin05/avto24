@@ -75,7 +75,7 @@ class SearchHistoryWidget extends StatelessWidget {
                 (index) => Column(
                   children: [
                     TouchRipple(
-                      onTap: () => onTap(searchHistory[index].locationName),
+                      onTap: () => onTap(searchHistory[index].stationName),
                       onLongTap: (count) {
                         return true;
                       },
@@ -87,7 +87,7 @@ class SearchHistoryWidget extends StatelessWidget {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              searchHistory[index].locationName,
+                              searchHistory[index].stationName,
                               style: context.textTheme.headlineMedium,
                               maxLines: 2,
                             ),
@@ -97,8 +97,7 @@ class SearchHistoryWidget extends StatelessWidget {
                               showCustomAdaptiveDialog(
                                 context,
                                 title: LocaleKeys.search_histories.tr(),
-                                description: LocaleKeys.delete_single_from_search_history
-                                    .tr(args: ["\"${searchHistory[index].locationName}\""]),
+                                description: LocaleKeys.delete_single_from_search_history.tr(args: ["\"${searchHistory[index].stationName}\""]),
                                 cancelStyle: context.textTheme.headlineLarge?.copyWith(
                                   fontSize: 17,
                                   color: AppColors.dodgerBlue,
@@ -109,9 +108,7 @@ class SearchHistoryWidget extends StatelessWidget {
                                   color: AppColors.amaranth,
                                 ),
                                 onConfirm: () {
-                                  context
-                                      .read<SearchHistoryBloc>()
-                                      .add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
+                                  context.read<SearchHistoryBloc>().add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
                                 },
                               );
                             },

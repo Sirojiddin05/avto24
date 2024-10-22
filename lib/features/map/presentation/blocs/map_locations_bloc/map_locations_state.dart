@@ -3,81 +3,83 @@ part of 'map_locations_bloc.dart';
 class MapLocationsState extends Equatable {
   const MapLocationsState({
     this.chargeLocations = const [],
+    this.fuelLocations = const [],
     this.getChargeLocationsStatus = FormzSubmissionStatus.initial,
     this.getLocationsFromRemoteStatus = FormzSubmissionStatus.initial,
     this.selectedPowerTypes = const [],
     this.selectedConnectorTypes = const [],
-    this.selectedVendors = const [],
+    this.selectedFacilities = const [],
     this.selectedStatuses = const [],
-    this.integrated = false,
-    this.northEastLatitude = -1,
-    this.northEastLongitude = -1,
-    this.southWestLatitude = -1,
-    this.southWestLongitude = -1,
-    this.filteredLocationIds = const [],
+    this.selectedPetrolTypes = const [],
+    this.selectedOtherFuelTypes = const [],
+    this.selectedWorkingModes = const [],
+    this.filteredChargeLocationIds = const [],
+    this.filteredFuelLocationIds = const [],
   });
 
   final List<ChargeLocationEntity> chargeLocations;
+  final List<FuelLocationEntity> fuelLocations;
   final FormzSubmissionStatus getChargeLocationsStatus;
   final FormzSubmissionStatus getLocationsFromRemoteStatus;
   final List<int> selectedPowerTypes;
   final List<int> selectedConnectorTypes;
-  final List<IdNameEntity> selectedVendors;
   final List<String> selectedStatuses;
-  final bool integrated;
-  final double northEastLatitude;
-  final double northEastLongitude;
-  final double southWestLatitude;
-  final double southWestLongitude;
-  final List<int> filteredLocationIds;
+  final List<String> selectedPetrolTypes;
+  final List<String> selectedOtherFuelTypes;
+  final List<String> selectedWorkingModes;
+  final List<int> selectedFacilities;
+  final List<int> filteredChargeLocationIds;
+  final List<int> filteredFuelLocationIds;
 
   MapLocationsState copyWith({
     List<ChargeLocationEntity>? chargeLocations,
-    FormzSubmissionStatus? getChargeLocationsStatus,
+    List<FuelLocationEntity>? fuelLocations,
+    FormzSubmissionStatus? getLocationsStatus,
     FormzSubmissionStatus? getLocationsFromRemoteStatus,
+    List<int>? selectedFacilities,
     List<int>? selectedPowerTypes,
     List<int>? selectedConnectorTypes,
     List<IdNameEntity>? selectedVendors,
     List<String>? selectedStatuses,
+    List<String>? selectedPetrolTypes,
+    List<String>? selectedOtherFuelTypes,
+    List<String>? selectedWorkingModes,
     bool? integrated,
-    double? northEastLatitude,
-    double? northEastLongitude,
-    double? southWestLatitude,
-    double? southWestLongitude,
-    List<int>? filteredLocationIds,
+    List<int>? filteredChargeLocationIds,
+    List<int>? filteredFuelLocationIds,
+    LatLngBounds? visibleBounds,
   }) {
     return MapLocationsState(
       chargeLocations: chargeLocations ?? this.chargeLocations,
-      getChargeLocationsStatus: getChargeLocationsStatus ?? this.getChargeLocationsStatus,
+      fuelLocations: fuelLocations ?? this.fuelLocations,
+      getChargeLocationsStatus: getLocationsStatus ?? this.getChargeLocationsStatus,
       getLocationsFromRemoteStatus: getLocationsFromRemoteStatus ?? this.getLocationsFromRemoteStatus,
+      selectedFacilities: selectedFacilities ?? this.selectedFacilities,
       selectedPowerTypes: selectedPowerTypes ?? this.selectedPowerTypes,
       selectedConnectorTypes: selectedConnectorTypes ?? this.selectedConnectorTypes,
-      integrated: integrated ?? this.integrated,
-      northEastLatitude: northEastLatitude ?? this.northEastLatitude,
-      northEastLongitude: northEastLongitude ?? this.northEastLongitude,
-      southWestLatitude: southWestLatitude ?? this.southWestLatitude,
-      southWestLongitude: southWestLongitude ?? this.southWestLongitude,
       selectedStatuses: selectedStatuses ?? this.selectedStatuses,
-      selectedVendors: selectedVendors ?? this.selectedVendors,
-      filteredLocationIds: filteredLocationIds ?? this.filteredLocationIds,
+      selectedOtherFuelTypes: selectedOtherFuelTypes ?? this.selectedOtherFuelTypes,
+      selectedPetrolTypes: selectedPetrolTypes ?? this.selectedPetrolTypes,
+      selectedWorkingModes: selectedWorkingModes ?? this.selectedWorkingModes,
+      filteredChargeLocationIds: filteredChargeLocationIds ?? this.filteredChargeLocationIds,
+      filteredFuelLocationIds: filteredFuelLocationIds ?? this.filteredFuelLocationIds,
     );
   }
 
   @override
   List<Object> get props => [
         chargeLocations,
-        getChargeLocationsStatus,
-        selectedPowerTypes,
-        selectedConnectorTypes,
-        selectedVendors,
-        selectedStatuses,
-        integrated,
-        northEastLatitude,
-        northEastLongitude,
-        southWestLatitude,
-        southWestLongitude,
+        fuelLocations,
         getChargeLocationsStatus,
         getLocationsFromRemoteStatus,
-        filteredLocationIds
+        selectedPowerTypes,
+        selectedConnectorTypes,
+        selectedFacilities,
+        selectedStatuses,
+        selectedPetrolTypes,
+        selectedOtherFuelTypes,
+        selectedWorkingModes,
+        filteredChargeLocationIds,
+        filteredFuelLocationIds,
       ];
 }

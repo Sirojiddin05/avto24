@@ -24,10 +24,14 @@ class QuickFilterWidget extends StatelessWidget {
             children: [
               SvgPicture.asset(icon),
               const SizedBox(width: 4),
-              Text(
-                title,
-                style: context.textTheme.bodyMedium?.copyWith(
-                  fontSize: 14,
+              Expanded(
+                child: Text(
+                  title,
+                  style: context.textTheme.bodyMedium?.copyWith(
+                    fontSize: 14,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
                 ),
               ),
             ],

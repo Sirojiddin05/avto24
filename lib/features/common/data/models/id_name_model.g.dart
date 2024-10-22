@@ -17,6 +17,7 @@ IdNameModel _$IdNameModelFromJson(Map<String, dynamic> json) => IdNameModel(
           const [],
       maxElectricPower: (json['max_electric_power'] as num?)?.toInt() ?? -1,
       logo: json['logo'] as String? ?? '',
+      title: json['title'] as String? ?? '',
     );
 
 Map<String, dynamic> _$IdNameModelToJson(IdNameModel instance) =>
@@ -28,4 +29,5 @@ Map<String, dynamic> _$IdNameModelToJson(IdNameModel instance) =>
       'descriptions': instance.descriptions,
       'max_electric_power': instance.maxElectricPower,
       'logo': instance.logo,
+      'title': instance.title,
     };
