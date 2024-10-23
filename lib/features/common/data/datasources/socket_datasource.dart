@@ -38,7 +38,7 @@ class SocketDataSourceImpl implements SocketDataSource {
 
   @override
   Future<void> connectToSocket() async {
-    final token = StorageRepository.getString(StorageKeys.accessToken).replaceAll('Bearer ', '');
+    final token = StorageRepository.getString(StorageKeys.iWattAccessToken).replaceAll('Bearer ', '');
     log('token $token');
     final url = "wss://xn--ls8h.i-watt.uz/ws/v1/mobile/?token=$token";
     final wsUrl = Uri.parse(url);

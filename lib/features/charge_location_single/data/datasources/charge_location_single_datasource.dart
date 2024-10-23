@@ -10,9 +10,10 @@ abstract class ChargeLocationSingleDataSource {
 }
 
 class ChargeLocationSingleDataSourceImpl implements ChargeLocationSingleDataSource {
+  final Dio _iWattDio;
   final Dio _dio;
 
-  const ChargeLocationSingleDataSourceImpl(this._dio);
+  const ChargeLocationSingleDataSourceImpl(this._iWattDio, this._dio);
   @override
   Future<ChargeLocationSingleModel> getLocationSingle(int id) async {
     final Map<String, dynamic> params = {};
@@ -23,7 +24,7 @@ class ChargeLocationSingleDataSourceImpl implements ChargeLocationSingleDataSour
       params['user_longitude'] = long;
     }
     try {
-      final response = await Dio().get(
+      final response = await _iWattDio.get(
         'https://xn--ls8h.i-watt.uz/api/v1/chargers/LocationDetail/$id/',
         queryParameters: params,
       );

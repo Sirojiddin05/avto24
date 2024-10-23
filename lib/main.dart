@@ -180,7 +180,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => InstructionsBloc(
             GetInstructionsUseCase(
-              serviceLocator<InstructionsRepositoryImpl>(),
+              serviceLocator<IWattInstructionsRepositoryImpl>(),
             ),
           ),
         ),

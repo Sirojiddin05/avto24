@@ -10,10 +10,10 @@ abstract class LocationsDataSource {
   Future<void> saveUnSaveChargeLocation({required int id, required bool isFavorite});
 }
 
-class ChargeLocationsDataSourceImpl implements LocationsDataSource {
+class LocationsDataSourceImpl implements LocationsDataSource {
   final Dio _dio;
 
-  const ChargeLocationsDataSourceImpl(this._dio);
+  const LocationsDataSourceImpl(this._dio);
 
   @override
   Future<GenericPagination<LocationModel>> getLocations({required GetLocationParamEntity paramEntity}) async {

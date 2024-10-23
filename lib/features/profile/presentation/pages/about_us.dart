@@ -103,19 +103,6 @@ class AboutUsPage extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    Text(
-                      LocaleKeys.product_is_developed_by_company.tr(),
-                      style: context.textTheme.labelMedium?.copyWith(color: context.textTheme.titleSmall?.color),
-                    ),
-                    const SizedBox(height: 12),
-                    GestureDetector(
-                      onTap: () => launchUrlString('https://uic.group/portfolio', mode: LaunchMode.externalApplication),
-                      behavior: HitTestBehavior.opaque,
-                      child: Image.asset(
-                        context.themedIcons.uicLogo,
-                        width: context.sizeOf.width * .37,
-                      ),
-                    ),
                   ],
                 ),
               );

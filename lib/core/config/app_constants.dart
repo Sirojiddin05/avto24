@@ -27,7 +27,7 @@ class AppConstants {
       unSelectedIcon: AppIcons.nearest,
     ),
     const NavBar(
-      title: LocaleKeys.charging_processes_plural_nominative,
+      title: LocaleKeys.saved,
       id: 2,
       selectedIcon: AppIcons.selectedBatteryBack,
       unSelectedIcon: AppIcons.batteryBackground,

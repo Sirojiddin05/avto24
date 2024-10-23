@@ -7,10 +7,10 @@ import 'package:i_watt_app/features/navigation/data/datasources/instructions_dat
 import 'package:i_watt_app/features/navigation/domain/entity/version_features_entity.dart';
 import 'package:i_watt_app/features/navigation/domain/repositories/instructions_repository.dart';
 
-class InstructionsRepositoryImpl implements InstructionsRepository {
-  final InstructionsDataSource dataSource;
+class IWattInstructionsRepositoryImpl implements InstructionsRepository {
+  final IWattInstructionsDataSource dataSource;
 
-  InstructionsRepositoryImpl(this.dataSource);
+  IWattInstructionsRepositoryImpl(this.dataSource);
 
   @override
   Future<Either<Failure, GenericPagination<SliderDataEntity>>> getInstructions(String type) async {

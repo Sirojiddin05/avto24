@@ -18,7 +18,8 @@ class MapRepositoryImpl implements MapRepository {
   const MapRepositoryImpl(this._remoteDataSource, this._localDataSource);
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(GetLocationParamEntity params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromRemote(
+      GetLocationParamEntity params) async {
     try {
       final result = await _remoteDataSource.getChargeLocationsList(params);
 
@@ -44,7 +45,8 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(GetChargeLocationsFromLocalSourceParams params) async {
+  Future<Either<Failure, List<ChargeLocationEntity>>> getChargeLocationsFromLocal(
+      GetChargeLocationsFromLocalSourceParams params) async {
     try {
       final result = await _localDataSource.getMapChargeLocations(params);
       return Right(result);
@@ -86,7 +88,7 @@ class MapRepositoryImpl implements MapRepository {
   @override
   Future<Either<Failure, List<ChargeLocationEntity>>> getUpdatedChargeLocations() async {
     try {
-      final result = await _remoteDataSource.getChargeLocations();
+      final result = await _remoteDataSource.getUpdatedChargeLocations();
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -144,7 +146,8 @@ class MapRepositoryImpl implements MapRepository {
   }
 
   @override
-  Future<Either<Failure, List<FuelLocationEntity>>> getFuelLocationsFromLocal(GetFuelLocationsFromLocalParams params) async {
+  Future<Either<Failure, List<FuelLocationEntity>>> getFuelLocationsFromLocal(
+      GetFuelLocationsFromLocalParams params) async {
     try {
       final result = await _localDataSource.getMapFuelLocations(params);
       return Right(result);

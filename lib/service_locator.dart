@@ -106,7 +106,12 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(() => PowerTypesRepositoryImpl(serviceLocator<PowerTypesDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => VendorsDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => VendorsRepositoryImpl(serviceLocator<VendorsDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => MapRemoteDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(
+    () => MapRemoteDataSourceImpl(
+      serviceLocator<DioSettings>().dio,
+      serviceLocator<DioSettings>().iWattDio,
+    ),
+  );
   serviceLocator.registerLazySingleton(
     () => MapLocalDataSourceImpl(
       serviceLocator<ChargeLocationsDbHelper>(),
@@ -119,12 +124,13 @@ Future<void> setupLocator() async {
       serviceLocator<MapLocalDataSourceImpl>(),
     ),
   );
-  serviceLocator.registerLazySingleton(() => ChargeLocationsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => LocationsRepositoryImpl(serviceLocator<ChargeLocationsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() => LocationsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => LocationsRepositoryImpl(serviceLocator<LocationsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => VersionCheckDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => VersionCheckRepositoryImpl(serviceLocator<VersionCheckDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => InstructionsDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(() => InstructionsRepositoryImpl(serviceLocator<InstructionsDataSourceImpl>()));
+  serviceLocator.registerLazySingleton(() => IWattInstructionsDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator
+      .registerLazySingleton(() => IWattInstructionsRepositoryImpl(serviceLocator<IWattInstructionsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => SearchHistoryDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator
       .registerLazySingleton(() => SearchHistoryRepositoryImpl(serviceLocator<SearchHistoryDataSourceImpl>()));
@@ -133,22 +139,21 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(() => NotificationDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => NotificationsRepositoryImpl(serviceLocator<NotificationDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => ChangeLanguageDataSourceImpl(serviceLocator<DioSettings>().dio));
-  serviceLocator.registerLazySingleton(
-    () => ChangeLanguageRepositoryImpl(serviceLocator<ChangeLanguageDataSourceImpl>()),
-  );
+  serviceLocator
+      .registerLazySingleton(() => ChangeLanguageRepositoryImpl(serviceLocator<ChangeLanguageDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => CarsDatasourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => CarsRepositoryImpl(serviceLocator<CarsDatasourceImpl>()));
   serviceLocator.registerLazySingleton(() => CarBrandsDatasourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => CarBrandsRepositoryImpl(serviceLocator<CarBrandsDatasourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ChargeLocationSingleDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() =>
+      ChargeLocationSingleDataSourceImpl(serviceLocator<DioSettings>().iWattDio, serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(
-    () => ChargeLocationSingleRepositoryImpl(serviceLocator<ChargeLocationSingleDataSourceImpl>()),
-  );
+      () => ChargeLocationSingleRepositoryImpl(serviceLocator<ChargeLocationSingleDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => AppealDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => AppealRepositoryImpl(serviceLocator<AppealDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => SocketDataSourceImpl());
   serviceLocator.registerLazySingleton(() => SocketRepositoryImpl(serviceLocator<SocketDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ChargingProcessDataSourceImpl(serviceLocator<DioSettings>().dio));
+  serviceLocator.registerLazySingleton(() => ChargingProcessDataSourceImpl(serviceLocator<DioSettings>().iWattDio));
   serviceLocator.registerLazySingleton(
     () => ChargingProcessRepositoryImpl(serviceLocator<ChargingProcessDataSourceImpl>()),
   );
@@ -164,11 +169,13 @@ Future<void> setupLocator() async {
   );
   serviceLocator.registerLazySingleton(() => CurrencyDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => CurrencyRepositoryImpl(serviceLocator<CurrencyDataSourceImpl>()));
-  serviceLocator.registerLazySingleton(() => ReviewDataSourceImpl(
-        serviceLocator<DioSettings>().reviewDio(),
-        serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCdnReview),
-        serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCommon),
-      ));
+  serviceLocator.registerLazySingleton(
+    () => ReviewDataSourceImpl(
+      serviceLocator<DioSettings>().reviewDio(),
+      serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCdnReview),
+      serviceLocator<DioSettings>().reviewDio(baseUrl: AppConstants.commetaProdUrlCommon),
+    ),
+  );
   serviceLocator.registerLazySingleton(() => ReviewRepositoryImpl(serviceLocator<ReviewDataSourceImpl>()));
   serviceLocator.registerLazySingleton<LikeStream>(() => LikeStream());
   serviceLocator.registerLazySingleton(() => FuelLocationSingleDataSourceImpl(serviceLocator<DioSettings>().dio));

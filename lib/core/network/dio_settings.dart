@@ -81,7 +81,7 @@ class DioSettings {
     return dio;
   }
 
-  Dio iWattDio() {
+  Dio get iWattDio {
     final dio = Dio(
       _iWattDioOption(),
     );

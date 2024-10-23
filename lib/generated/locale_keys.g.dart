@@ -402,5 +402,6 @@ abstract class  LocaleKeys {
   static const open = 'open';
   static const open_24 = 'open_24';
   static const closed = 'closed';
+  static const saved = 'saved';
 
 }

@@ -4,14 +4,14 @@ import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/navigation/data/models/version_features_model.dart';
 
-abstract class InstructionsDataSource {
+abstract class IWattInstructionsDataSource {
   Future<GenericPagination<SliderDataModel>> getInstructions(String type);
 }
 
-class InstructionsDataSourceImpl extends InstructionsDataSource {
+class IWattInstructionsDataSourceImpl extends IWattInstructionsDataSource {
   final Dio dio;
 
-  InstructionsDataSourceImpl(this.dio);
+  IWattInstructionsDataSourceImpl(this.dio);
 
   @override
   Future<GenericPagination<SliderDataModel>> getInstructions(String type) async {
