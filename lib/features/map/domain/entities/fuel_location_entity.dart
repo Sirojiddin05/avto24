@@ -13,6 +13,7 @@ class FuelLocationEntity {
   @FuelListConverter()
   final FuelListEntity fuels;
   final String locationAppearance;
+  final double distance;
 
   const FuelLocationEntity({
     this.id = -1,
@@ -24,6 +25,7 @@ class FuelLocationEntity {
     this.isOpen_24_7 = false,
     this.longitude = -1,
     this.latitude = -1,
+    this.distance = -1,
     this.locationAppearance = '',
     this.fuels = const FuelListEntity(),
   });
@@ -54,6 +56,7 @@ class FuelLocationEntity {
     double? latitude,
     FuelListEntity? fuels,
     String? locationAppearance,
+    double? distance,
   }) {
     return FuelLocationEntity(
       id: id ?? this.id,
@@ -67,6 +70,7 @@ class FuelLocationEntity {
       latitude: latitude ?? this.latitude,
       fuels: fuels ?? this.fuels,
       locationAppearance: locationAppearance ?? this.locationAppearance,
+      distance: distance ?? this.distance,
     );
   }
 }

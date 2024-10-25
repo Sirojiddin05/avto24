@@ -25,7 +25,7 @@ class _ChargingProcessesScreenState extends State<ChargingProcessesScreen> with 
     super.initState();
     tabController = TabController(length: 2, vsync: this);
     transactionsBloc = TransactionHistoryBloc(
-      GetTransactionHistoryUseCase(serviceLocator<TransactionHistoryRepositoryImpl>()),
+      GetTransactionHistoryUseCase(serviceLocator<IWattTransactionHistoryRepositoryImpl>()),
     )..add(GetTransactionHistoryEvent());
   }
 

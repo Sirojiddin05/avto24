@@ -27,8 +27,6 @@ part 'map_state.dart';
 class MapBloc extends Bloc<MapEvent, MapState> {
   late final MapLibreMapController mapController;
   late final BuildContext context;
-  List<MapLocationEntity> locations = [];
-  Map<int, MapLocationEntity> locationMap = {};
 
   MapBloc() : super(const MapState()) {
     on<InitializeMapControllerEvent>(_initializeController);
@@ -46,30 +44,24 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
     final lat = event.lat;
     final long = event.long;
-    print('_setUserLocationEvent');
     if (state.userCurrentLat != event.lat || state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
-    print('state.userCurrentLat ${state.userCurrentLat}, state.userCurrentLong ${state.userCurrentLong}');
-    print('lat $lat, long $long');
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
     add(MapCameraMovedEvent(lat, long, 16));
   }
 
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
-    emit(state.copyWith(isMapInitialized: true));
     context = event.context;
     final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
     final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    emit(state.copyWith(isMapInitialized: true));
     if (lastLat != -1 && lastLong != -1) add(MapCameraMovedEvent(lastLat, lastLong, 14));
     mapController.onFeatureTapped.add(_onFeatureTapped);
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    final res = await mapController.queryRenderedFeatures(
-        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
-    print('res $res');
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
-
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
@@ -77,14 +69,19 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final coordinates = LatLng(lat, long);
       _handleClusterTap(coordinates, pointCount);
     } else if (res.first['properties']['id'] == 'user-location') {
-      print('user-location tapped');
       _handleUserLocationTap();
     } else {
       final pointId = res.first['properties']['id'];
       final type = res.first['properties']['type'];
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
-      _handlePointTap(pointId, lat, long, type);
+      _handlePointTap(
+        pointId,
+        lat,
+        long,
+        type,
+        res.first['properties']['location-data'],
+      );
     }
   }
 
@@ -115,8 +112,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         fuelLocation: event.fuelLocations[index],
       );
     });
-    locations = chargers + fuels;
-    _setLocations();
+    _setLocations([...chargers, ...fuels]);
   }
 
   void _changeLuminosityState(ChangeLuminosityStateEvent event, Emitter<MapState> emit) async {
@@ -147,12 +143,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     mapController.animateCamera(CameraUpdate.zoomOut(), duration: AppConstants.animationDuration);
   }
 
-  void _setLocations() async {
+  void _setLocations(List<MapLocationEntity> locations) async {
     await mapController.removeLayer('cluster-count');
     await mapController.removeLayer('clusters');
     await mapController.removeLayer('unclustered-point');
     await mapController.removeSource("earthquakes");
-    _addImagesToMap();
+    _addImagesToMap(locations);
 
     final source = MapSources.clusterSource(locations);
     mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(source));
@@ -228,7 +224,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     _addSingleImageToMap('user-location', uInt);
     final source = MapSources.userLocationSource(latitude, longitude);
     await mapController.addSource('user-location', GeojsonSourceProperties.fromJson(source));
-    final layer = jsonEncode(MapSources.userLocationLayer);
     await mapController.addSymbolLayer(
       'user-location',
       'user-location-layer',
@@ -249,13 +244,27 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(MapCameraMovedEvent(coors.latitude, coors.longitude, zoom));
   }
 
-  void _handlePointTap(int id, double lat, double lng, String type) async {
+  void _handlePointTap(int id, double lat, double lng, String type, Map<String, dynamic> locationData) async {
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
-      await showFuelLocationSingle(context, locationMap[id]!.fuelLocation.id);
+      // title: '${location.vendor.name} "${location.locationName}"',
+      // address: location.address,
+      // distance: location.distance,
+      // midSize: false,
+      // id: location.id,
+      // latitude: location.latitude,
+      // longitude: location.longitude,
+      await showFuelLocationSingle(context, locationData['id']);
     } else {
-      await showLocationSingle(context, locationMap[id]!.chargeLocation);
+      await showLocationSingle(
+        context,
+        id: locationData['id'],
+        latitude: lat,
+        longitude: lng,
+        title: locationData['title'],
+        address: locationData['address'],
+      );
     }
     add(const SetLocationSingleOpened(isOpened: false));
   }
@@ -269,7 +278,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _addImagesToMap() async {
+  void _addImagesToMap(List<MapLocationEntity> locations) async {
     final clusterImage = await rootBundle.load(AppImages.clusterMark);
     final imageData = clusterImage.buffer.asUint8List();
 
@@ -278,7 +287,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final id = 'unclustered-point-${location.id}';
       final imageData = base64Decode(location.locationAppearance);
       _addSingleImageToMap(id, imageData);
-      locationMap.putIfAbsent(location.id, () => location);
     }
   }
 
@@ -288,14 +296,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   Future<bool> _isSamePosition(LatLng position) async {
     final cameraState = mapController.cameraPosition;
-    print('cameraState $cameraState');
     final center = cameraState?.target;
     final zoomLevel = cameraState?.zoom;
-    print('center $center, zoom $zoomLevel, position $position');
     final isSameLat = center?.latitude.toStringAsFixed(6) == position.latitude.toStringAsFixed(6);
     final isSameLong = center?.longitude.toStringAsFixed(6) == position.longitude.toStringAsFixed(6);
     final isSameZoom = zoomLevel == 18;
-
     return isSameLat && isSameLong && isSameZoom;
   }
 

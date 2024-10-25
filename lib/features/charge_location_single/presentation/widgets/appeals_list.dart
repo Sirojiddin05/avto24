@@ -40,10 +40,10 @@ class _AppealsListState extends State<AppealsList> {
     appealNotifier = ValueNotifier<int>(0);
     appealBloc = AppealBloc(
       chargerAppealUseCase: SendAppealsUseCase(
-        serviceLocator<AppealRepositoryImpl>(),
+        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
       getAppealsUseCase: GetAppealsUseCase(
-        serviceLocator<AppealRepositoryImpl>(),
+        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
     )..add(GetAppealsEvent());
     appealController = TextEditingController();
@@ -76,9 +76,7 @@ class _AppealsListState extends State<AppealsList> {
               margin: EdgeInsets.only(
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
-              decoration: BoxDecoration(
-                  color: context.colorScheme.background,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+              decoration: BoxDecoration(color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -142,9 +140,7 @@ class _AppealsListState extends State<AppealsList> {
                                           ),
                                         ),
                                         secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-                                        crossFadeState: value == state.appeals.length - 1
-                                            ? CrossFadeState.showFirst
-                                            : CrossFadeState.showSecond,
+                                        crossFadeState: value == state.appeals.length - 1 ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                                         duration: const Duration(milliseconds: 150),
                                       ),
                                       const SizedBox(height: 8)

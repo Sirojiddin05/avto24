@@ -8,7 +8,6 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/presentation/pages/notifications_page.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
@@ -16,7 +15,6 @@ import 'package:i_watt_app/features/profile/presentation/pages/about_us.dart';
 import 'package:i_watt_app/features/profile/presentation/pages/settings_page.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/help_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/notification_count_badge.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/user_data_container.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -53,38 +51,39 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
           WhiteWrapperContainer(
             child: Column(
               children: [
-                IconTextButton(
-                  title: LocaleKeys.notifications.tr(),
-                  icon: AppIcons.notificationsBlue,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-                  actions: [
-                    BlocBuilder<ProfileBloc, ProfileState>(
-                      buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
-                      builder: (ctx, state) {
-                        final count = state.user.notificationCount;
-                        if (count > 0) {
-                          return NotificationCountBadge(count: count);
-                        }
-                        return const SizedBox.shrink();
-                      },
-                    ),
-                  ],
-                  onTap: () => Navigator.of(context, rootNavigator: true).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => const NotificationsPage(),
-                    ),
-                  ),
-                ),
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: context.theme.dividerColor,
-                  indent: 48,
-                ),
+                // IconTextButton(
+                //   title: LocaleKeys.notifications.tr(),
+                //   icon: AppIcons.notificationsBlue,
+                //
+                //   actions: [
+                //     BlocBuilder<ProfileBloc, ProfileState>(
+                //       buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+                //       builder: (ctx, state) {
+                //         final count = state.user.notificationCount;
+                //         if (count > 0) {
+                //           return NotificationCountBadge(count: count);
+                //         }
+                //         return const SizedBox.shrink();
+                //       },
+                //     ),
+                //   ],
+                //   onTap: () => Navigator.of(context, rootNavigator: true).push(
+                //     MaterialWithModalsPageRoute(
+                //       builder: (ctx) => const NotificationsPage(),
+                //     ),
+                //   ),
+                // ),
+                // Divider(
+                //   height: 1,
+                //   thickness: 1,
+                //   color: context.theme.dividerColor,
+                //   indent: 48,
+                // ),
                 IconTextButton(
                   title: LocaleKeys.settings.tr(),
                   icon: AppIcons.settings,
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => BlocProvider.value(

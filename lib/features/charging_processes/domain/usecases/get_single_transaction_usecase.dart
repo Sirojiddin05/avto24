@@ -5,7 +5,7 @@ import 'package:i_watt_app/features/charging_processes/domain/repositories/trans
 import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
 
 class GetSingleTransactionUseCase implements UseCase<TransactionMessageEntity, int> {
-  final TransactionHistoryRepository repo;
+  final IWattTransactionHistoryRepository repo;
   const GetSingleTransactionUseCase(this.repo);
 
   @override

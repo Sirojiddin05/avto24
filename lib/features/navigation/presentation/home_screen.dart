@@ -173,7 +173,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 if (state.authenticationStatus.isAuthenticated) {
                   getAuthorizedUserData();
                 } else {
-                  print('authenticationStatus is not authenticated');
                   context.read<ProfileBloc>().add(GetUserData());
                   context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
                 }

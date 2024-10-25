@@ -11,10 +11,10 @@ abstract class TransactionHistoryDatasource {
   Future<TransactionMessageEntity> getSingleTransaction(int transactionId);
 }
 
-class TransactionHistoryDatasourceImpl implements TransactionHistoryDatasource {
+class IWattTransactionHistoryDatasourceImpl implements TransactionHistoryDatasource {
   final Dio _dio;
 
-  const TransactionHistoryDatasourceImpl(this._dio);
+  const IWattTransactionHistoryDatasourceImpl(this._dio);
   @override
   Future<GenericPagination<TransactionModel>> getTransactionHistory({String next = ''}) async {
     final baseUrl = next.isNotEmpty ? next : 'chargers/ChargingTransactionList/';

@@ -11,7 +11,6 @@ import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/working_mode_enum.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
@@ -42,7 +41,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
   final GetFuelLocationsFromLocalSourceUseCase getFuelLocationsFromLocal;
   final SaveChargeLocationListUseCase saveChargeLocations;
   final SaveFuelLocationListUseCase saveFuelLocationList;
-  final GetVendorSingleUseCase getVendorSingleUseCase;
   final CheckIfLocationsDbUpdatedUseCase checkIfLocationsDbUpdatedUseCase;
   final BuildContext context;
 
@@ -53,7 +51,6 @@ class MapLocationsBloc extends Bloc<MapLocationsEvent, MapLocationsState> {
     this.getFuelLocationsFromLocal,
     this.saveChargeLocations,
     this.saveFuelLocationList,
-    this.getVendorSingleUseCase,
     this.checkIfLocationsDbUpdatedUseCase,
     this.context,
   ) : super(const MapLocationsState()) {

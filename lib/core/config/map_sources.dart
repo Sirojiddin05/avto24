@@ -2,32 +2,12 @@ import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 
 class MapSources {
   const MapSources._();
-  static const unClusteredLayer = {
-    "id": "unclustered-point",
-    "type": "symbol",
-    "source": "earthquakes",
-    "filter": [
-      "!",
-      ["has", "point_count"]
-    ],
-    "layout": {
-      "icon-image": ["get", "icon"],
-      "icon-size": 0.3,
-      "icon-allow-overlap": true,
-      "icon-ignore-placement": true,
-    },
-    "paint": {
-      "icon-opacity": 1.0,
-      "icon-anchor": ["get", "anchor"],
-    },
-    "minzoom": 0,
-    "maxzoom": 22,
-  };
+
   static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
-      "clusterMaxZoom": 23.0,
+      "clusterMaxZoom": 16.0,
       "clusterRadius": 50.0,
     };
     clusterSource.putIfAbsent('data', () {
@@ -41,29 +21,45 @@ class MapSources {
     });
     final features = <Map<String, dynamic>>[];
     for (final location in locations) {
+      late final int id;
       late final double lat;
       late final double long;
-      late final int id;
+      late final String title;
+      late final String address;
+      late final double distance;
       if (location.type.isChargeLocation) {
-        lat = double.tryParse(location.chargeLocation.latitude) ?? 0;
-        long = double.tryParse(location.chargeLocation.longitude) ?? 0;
-        id = location.chargeLocation.id;
+        final charger = location.chargeLocation;
+        id = charger.id;
+        lat = double.tryParse(charger.latitude) ?? 0;
+        long = double.tryParse(charger.longitude) ?? 0;
+        title = '${charger.vendor.name} "${charger.locationName}"';
+        address = charger.address;
+        distance = charger.distance;
       } else {
-        lat = location.fuelLocation.latitude;
-        long = location.fuelLocation.longitude;
-        id = location.fuelLocation.id;
+        final fuelLocation = location.fuelLocation;
+        id = fuelLocation.id;
+        lat = fuelLocation.latitude;
+        long = fuelLocation.longitude;
+        title = '${fuelLocation.legalName} "${fuelLocation.name}"';
+        address = fuelLocation.address;
+        distance = fuelLocation.distance;
       }
       final newFeature = {
         "type": "Feature",
         "properties": {
-          "id": location.id,
-          "location_id": id,
           "mag": 2.3,
+          "anchor": "center",
           "felt": null,
           "tsunami": 0,
-          "icon": "unclustered-point-${location.id}",
-          "anchor": "center",
           "type": location.type.name,
+          "id": location.id,
+          "icon": "unclustered-point-${location.id}",
+          "location-data": {
+            "id": id,
+            "title": title,
+            "address": address,
+            "distance": distance,
+          }
         },
         "geometry": {
           "type": "Point",
@@ -76,20 +72,6 @@ class MapSources {
     return clusterSource;
   }
 
-  static const userLocationLayer = {
-    "id": "user-location-layer",
-    "type": "symbol",
-    "source": "user-location", // Reference the user location source
-    "layout": {
-      "icon-image": "user-location",
-      "icon-size": 0.3,
-      "icon-anchor": "center",
-      "icon-allow-overlap": true,
-      "icon-ignore-placement": true, // Ignore placement to always display the user icon
-    },
-    "minzoom": 8,
-    "maxzoom": 22,
-  };
   static Map<String, dynamic> userLocationSource(double lat, double long) {
     return {
       "type": "geojson",

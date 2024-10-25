@@ -28,11 +28,17 @@ import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_she
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
 
-Future<void> showLocationSingle(BuildContext context, ChargeLocationEntity location) async {
+Future<void> showLocationSingle(
+  BuildContext context, {
+  required int id,
+  required String title,
+  required String address,
+  required double latitude,
+  required double longitude,
+}) async {
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
@@ -41,13 +47,12 @@ Future<void> showLocationSingle(BuildContext context, ChargeLocationEntity locat
     barrierColor: Colors.transparent,
     builder: (ctx) {
       return LocationSingleSheet(
-        title: '${location.vendor.name} "${location.locationName}"',
-        address: location.address,
-        distance: location.distance,
+        id: id,
+        title: title,
+        address: address,
         midSize: false,
-        id: location.id,
-        latitude: location.latitude,
-        longitude: location.longitude,
+        latitude: latitude,
+        longitude: longitude,
       );
     },
   );
@@ -59,10 +64,9 @@ class LocationSingleSheet extends StatefulWidget {
   final int commentCount;
   final String address;
   final bool midSize;
-  final double distance;
   final int id;
-  final String latitude;
-  final String longitude;
+  final double latitude;
+  final double longitude;
   final int connectorId;
   final int stationId;
 
@@ -73,7 +77,6 @@ class LocationSingleSheet extends StatefulWidget {
     this.avgScore = -1,
     this.commentCount = -1,
     required this.address,
-    this.distance = -1,
     required this.id,
     required this.latitude,
     required this.longitude,
@@ -280,9 +283,7 @@ class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerPr
                                           SliverPersistentHeader(
                                             delegate: LocationSingleHeaderAddress(
                                               locationAddress: widget.address.isEmpty ? location.address : widget.address,
-                                              distance: widget.distance == -1
-                                                  ? MyFunctions.getDistanceValue(location.distance)
-                                                  : MyFunctions.getDistanceValue(widget.distance),
+                                              distance: location.distance == -1 ? '' : MyFunctions.getDistanceValue(location.distance),
                                             ),
                                           ),
                                           SliverList.list(

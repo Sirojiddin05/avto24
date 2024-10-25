@@ -15,7 +15,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/error_state_text
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:in_app_review/in_app_review.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class AboutUsPage extends StatelessWidget {
   const AboutUsPage({super.key});
@@ -51,8 +50,7 @@ class AboutUsPage extends StatelessWidget {
                     const SizedBox(height: 32),
                     BlocBuilder<AboutUsBloc, AboutUsState>(
                       builder: (context, state) {
-                        String data =
-                            "<p><span id=\"title\">I-WATT</span> - ${state.aboutUs.content.replaceAll("<p>", '')}";
+                        String data = "<p><span id=\"title\">Avto24</span> - ${state.aboutUs.content.replaceAll("<p>", '')}";
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           decoration: BoxDecoration(
@@ -65,7 +63,7 @@ class AboutUsPage extends StatelessWidget {
                               "#title": Style(
                                 padding: HtmlPaddings.zero,
                                 fontSize: FontSize(14),
-                                color: context.theme.primaryColor,
+                                color: AppColors.cyprus,
                                 fontWeight: FontWeight.w700,
                               ),
                               "p": Style(
@@ -84,8 +82,7 @@ class AboutUsPage extends StatelessWidget {
                     WCustomTappableButton(
                       onTap: _rateApp,
                       borderRadius: BorderRadius.circular(12),
-                      rippleColor:
-                          (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
+                      rippleColor: (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                         decoration: BoxDecoration(

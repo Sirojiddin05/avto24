@@ -7,7 +7,6 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
@@ -21,14 +20,12 @@ part 'charge_locations_state.dart';
 class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
   final GetChargeLocationsUseCase getChargeLocationsUseCase;
   final SaveUnSaveStreamUseCase saveStreamUseCase;
-  final GetVendorSingleUseCase getVendorSingleUseCase;
 
   late final StreamSubscription<LocationEntity> chargeLocationSaveSubscription;
 
   LocationsBloc({
     required this.getChargeLocationsUseCase,
     required this.saveStreamUseCase,
-    required this.getVendorSingleUseCase,
   }) : super(const LocationsState()) {
     chargeLocationSaveSubscription = saveStreamUseCase.call(NoParams()).listen((location) {
       if (!isClosed) {

@@ -31,7 +31,6 @@ import 'package:i_watt_app/features/common/data/repositories_impl/notifications_
 import 'package:i_watt_app/features/common/data/repositories_impl/power_groups_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/search_history_repository_impl.dart';
 import 'package:i_watt_app/features/common/data/repositories_impl/socket_repository_impl.dart';
-import 'package:i_watt_app/features/common/data/repositories_impl/vendors_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/connect_to_socket_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/delete_all_search_histories.dart';
 import 'package:i_watt_app/features/common/domain/usecases/delete_single_search_history.dart';
@@ -45,8 +44,6 @@ import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart
 import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_power_groups_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_search_history.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_vendor_single_usecase.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_vendors_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/meter_value_stream_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/parking_data_stream_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/post_search_history_usecase.dart';
@@ -67,7 +64,6 @@ import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/p
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/vendors_bloc/vendors_bloc.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
 import 'package:i_watt_app/features/map/domain/usecases/check_if_locations_db_updated.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
@@ -81,29 +77,22 @@ import 'package:i_watt_app/features/navigation/data/repositories_impl/instructio
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
-import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
-import 'package:i_watt_app/features/profile/data/repositories_impl/currency_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_credit_card_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/determine_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_currencies_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/set_currency_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/currency_bloc/currency_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
 import 'package:i_watt_app/firebase_options.dart';
 import 'package:i_watt_app/service_locator.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
 
 void main() async {
@@ -157,13 +146,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           )..add(GetFacilitiesEvent()),
         ),
         BlocProvider(
-          create: (context) => CurrencyBloc(
-            GetCurrenciesUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-            SetCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-            DetermineCurrencyUseCase(serviceLocator<CurrencyRepositoryImpl>()),
-          ),
-        ),
-        BlocProvider(
           create: (context) => MapLocationsBloc(
             GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
             GetMapChargeLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
@@ -171,7 +153,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetFuelLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
             SaveChargeLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
             SaveFuelLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetVendorSingleUseCase(serviceLocator<VendorsRepositoryImpl>()),
             CheckIfLocationsDbUpdatedUseCase(serviceLocator<MapRepositoryImpl>()),
             context,
           ),
@@ -186,10 +167,10 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         ),
         BlocProvider(
           create: (context) => CreditCardsBloc(
-            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<PaymentsRepositoryImpl>()),
-            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<PaymentsRepositoryImpl>()),
+            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
+            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
+            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
+            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
           ),
         ),
         BlocProvider(
@@ -238,13 +219,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
               serviceLocator<ConnectorTypesRepositoryImpl>(),
             ),
           )..add(GetConnectorTypesEvent()),
-        ),
-        BlocProvider(
-          create: (context) => VendorsBloc(
-            GetVendorsUseCase(
-              serviceLocator<VendorsRepositoryImpl>(),
-            ),
-          )..add(GetVendorsEvent()),
         ),
         BlocProvider(
           create: (context) => PowerTypesBloc(
@@ -305,7 +279,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => PaymentBloc(
             PayWithCardUseCase(
-              serviceLocator<PaymentsRepositoryImpl>(),
+              serviceLocator<IWattPaymentsRepositoryImpl>(),
             ),
           ),
         ),
@@ -398,23 +372,23 @@ class _MyAppState extends State<MyApp> {
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
             onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
-            builder: (context, child) {
-              return BlocListener<AuthenticationBloc, AuthenticationState>(
-                child: child,
-                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-                listener: (context, state) async {
-                  await Future.delayed(const Duration(seconds: 3));
-                  if (!state.authenticationStatus.isUnKnown) {
-                    _navigator.pushAndRemoveUntil(
-                      MaterialWithModalsPageRoute(
-                        builder: (context) => const HomeScreen(),
-                      ),
-                      (route) => false,
-                    );
-                  }
-                },
-              );
-            },
+            // builder: (context, child) {
+            //   return BlocListener<AuthenticationBloc, AuthenticationState>(
+            //     child: child,
+            //     listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+            //     listener: (context, state) async {
+            //       await Future.delayed(const Duration(seconds: 3));
+            //       if (!state.authenticationStatus.isUnKnown) {
+            //         _navigator.pushAndRemoveUntil(
+            //           MaterialWithModalsPageRoute(
+            //             builder: (context) => const HomeScreen(),
+            //           ),
+            //           (route) => false,
+            //         );
+            //       }
+            //     },
+            //   );
+            // },
             // home: const HomeScreen(),
           );
         },

@@ -182,7 +182,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
           child: Scaffold(
             body: Stack(
               children: [
-                Positioned(
+                Positioned.fill(
                   child: Image.asset(AppImages.splashBackground),
                 ),
                 Positioned(
@@ -282,29 +282,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                 ),
               ],
             ),
-            // body: Column(
-            //   crossAxisAlignment: CrossAxisAlignment.stretch,
-            //   children: [
-            //     const Spacer(),
-            //     FadeTransition(
-            //       opacity: logoController,
-            //       child: Transform.scale(
-            //         scale: 1.2,
-            //         child: SvgPicture.asset(AppImages.auto24Logo),
-            //       ),
-            //     ),
-            //     Expanded(
-            //       child: Align(
-            //         alignment: Alignment.bottomCenter,
-            //         child: Transform.scale(
-            //           scale: 2,
-            //           child: Lottie.asset(AppJsons.splashLottie, height: 32, width: 20),
-            //         ),
-            //       ),
-            //     ),
-            //     SizedBox(height: context.padding.bottom + 20)
-            //   ],
-            // ),
           ),
         );
       },

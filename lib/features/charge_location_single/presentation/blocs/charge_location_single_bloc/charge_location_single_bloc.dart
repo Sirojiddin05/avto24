@@ -18,23 +18,21 @@ part 'charge_location_single_event.dart';
 part 'charge_location_single_state.dart';
 
 class ChargeLocationSingleBloc extends Bloc<ChargeLocationSingleEvent, ChargeLocationSingleState> {
+  final double latitude;
+  final double longitude;
+  final SaveUnSaveStreamUseCase saveStreamUseCase;
   final GetChargeLocationSingleUseCase getChargeLocationSingleUseCase;
   final ConnectorStatusStreamUseCase connectorStatusStreamUseCase;
   late final StreamSubscription<ConnectorStatusMessageEntity> connectorStatusStreamSubscription;
   late final StreamSubscription<LocationEntity> chargeLocationSaveSubscription;
 
-  final SaveUnSaveStreamUseCase saveStreamUseCase;
-  final double latitude;
-  final double longitude;
   ChargeLocationSingleBloc({
     required this.getChargeLocationSingleUseCase,
     required this.connectorStatusStreamUseCase,
     required this.saveStreamUseCase,
-    required String latitude,
-    required String longitude,
-  })  : latitude = double.tryParse(latitude) ?? 0,
-        longitude = double.tryParse(longitude) ?? 0,
-        super(const ChargeLocationSingleState()) {
+    required this.latitude,
+    required this.longitude,
+  }) : super(const ChargeLocationSingleState()) {
     connectorStatusStreamSubscription = connectorStatusStreamUseCase.call(NoParams()).listen((event) {
       add(ChangeConnectorStatus(connectorId: event.connectorId, status: event.status));
     });
@@ -137,5 +135,12 @@ class ChargeLocationSingleBloc extends Bloc<ChargeLocationSingleEvent, ChargeLoc
         });
       }
     }
+  }
+
+  @override
+  Future<void> close() {
+    connectorStatusStreamSubscription.cancel();
+    chargeLocationSaveSubscription.cancel();
+    return super.close();
   }
 }

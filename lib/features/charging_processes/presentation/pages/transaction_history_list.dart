@@ -96,7 +96,7 @@ class TransactionHistoryList extends StatelessWidget {
                         return BlocProvider(
                           create: (ctx) => TransactionHistoryBloc.single(
                             GetSingleTransactionUseCase(
-                              serviceLocator<TransactionHistoryRepositoryImpl>(),
+                              serviceLocator<IWattTransactionHistoryRepositoryImpl>(),
                             ),
                           )..add(GetSingleTransactionEvent(transaction.id)),
                           child: ChargingPaymentCheck(

@@ -9,10 +9,10 @@ abstract class AppealDataSource {
   Future<void> sendAppeal({required int location, required String appeal});
 }
 
-class AppealDataSourceImpl extends AppealDataSource {
+class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
   final Dio dio;
 
-  AppealDataSourceImpl(this.dio);
+  ChargeLocationAppealDataSourceImpl(this.dio);
 
   @override
   Future<void> sendAppeal({required int location, required String appeal}) async {

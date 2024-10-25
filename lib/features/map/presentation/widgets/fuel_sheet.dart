@@ -31,7 +31,6 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
     super.initState();
     selectedGazolines = [...widget.selectedPetrol];
     selectedOtherFuels = [...widget.selectedOtherFuelTypes];
-    print('initState selectedOtherFuels ${selectedOtherFuels}');
   }
 
   @override

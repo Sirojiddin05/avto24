@@ -4,7 +4,7 @@ import 'package:i_watt_app/features/charging_processes/domain/entities/transacti
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
 
-abstract class TransactionHistoryRepository {
+abstract class IWattTransactionHistoryRepository {
   Future<Either<Failure, GenericPagination<TransactionEntity>>> getTransactions({required String next});
   Future<Either<Failure, TransactionMessageEntity>> getSingleTransaction({required int transactionId});
 }

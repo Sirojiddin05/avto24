@@ -8,10 +8,10 @@ import 'package:i_watt_app/features/profile/data/models/credit_card_model.dart';
 import 'package:i_watt_app/features/profile/domain/entities/create_credit_card_entity.dart';
 import 'package:i_watt_app/features/profile/domain/repositories/payments_repository.dart';
 
-class PaymentsRepositoryImpl extends PaymentsRepository {
-  final PaymentsDataSource dataSource;
+class IWattPaymentsRepositoryImpl extends PaymentsRepository {
+  final IWattPaymentsDataSource dataSource;
 
-  PaymentsRepositoryImpl({required this.dataSource});
+  IWattPaymentsRepositoryImpl({required this.dataSource});
 
   @override
   Future<Either<Failure, void>> payWithCard({required int cardId, required String amount}) async {
@@ -38,8 +38,7 @@ class PaymentsRepositoryImpl extends PaymentsRepository {
   }
 
   @override
-  Future<Either<Failure, CreateCreditCardEntity>> createCreditCard(
-      {required String cardNumber, required String expireDate}) async {
+  Future<Either<Failure, CreateCreditCardEntity>> createCreditCard({required String cardNumber, required String expireDate}) async {
     try {
       final result = await dataSource.createCreditCard(cardNumber: cardNumber, expireDate: expireDate);
       return Right(result);

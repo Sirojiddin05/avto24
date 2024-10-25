@@ -6,7 +6,7 @@ import 'package:i_watt_app/features/charging_processes/domain/repositories/trans
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 
 class GetTransactionHistoryUseCase implements UseCase<GenericPagination<TransactionEntity>, String> {
-  final TransactionHistoryRepository repo;
+  final IWattTransactionHistoryRepository repo;
   const GetTransactionHistoryUseCase(this.repo);
 
   @override

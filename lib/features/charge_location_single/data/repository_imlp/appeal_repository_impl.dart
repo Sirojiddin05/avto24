@@ -7,10 +7,10 @@ import 'package:i_watt_app/features/charge_location_single/domain/repositories/a
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 
-class AppealRepositoryImpl extends AppealRepository {
+class ChargeLocationAppealRepositoryImpl extends AppealRepository {
   final AppealDataSource _datasource;
 
-  AppealRepositoryImpl(this._datasource);
+  ChargeLocationAppealRepositoryImpl(this._datasource);
   @override
   Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals({required String next}) async {
     try {
