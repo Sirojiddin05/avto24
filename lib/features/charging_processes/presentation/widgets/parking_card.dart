@@ -93,7 +93,7 @@ class _ParkingCardState extends State<ParkingCard> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${getPrice()} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                      '${getPrice()} UZS',
                       style: context.textTheme.headlineSmall,
                     ),
                   ],

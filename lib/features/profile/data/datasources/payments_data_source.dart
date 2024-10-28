@@ -6,7 +6,7 @@ import 'package:i_watt_app/features/profile/data/models/create_credit_card_model
 import 'package:i_watt_app/features/profile/data/models/credit_card_model.dart';
 import 'package:i_watt_app/features/profile/data/models/payment_status_model.dart';
 
-abstract class IWattPaymentsDataSource {
+abstract class PaymentDataSource {
   Future<GenericPagination<CreditCardModel>> getCreditCards({String? next});
   Future<CreateCreditCardModel> createCreditCard({required String cardNumber, required String expireDate});
   Future<void> confirmCreditCard({required String otp, required String cardToken});
@@ -14,10 +14,10 @@ abstract class IWattPaymentsDataSource {
   Future<void> payWithCard({required int cardId, required String amount});
 }
 
-class IWattPaymentsDataSourceImpl extends IWattPaymentsDataSource {
+class PaymentDataSourceImpl extends PaymentDataSource {
   final Dio dio;
 
-  IWattPaymentsDataSourceImpl({required this.dio});
+  PaymentDataSourceImpl({required this.dio});
 
   @override
   Future<GenericPagination<CreditCardModel>> getCreditCards({String? next}) async {

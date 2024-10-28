@@ -422,5 +422,7 @@
   "open": "Ochiq",
   "open_24": "24 soat",
   "closed": "Yopiq",
-  "saved": "Saved"
+  "saved": "Saved",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 }

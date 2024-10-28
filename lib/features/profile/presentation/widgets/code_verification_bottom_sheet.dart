@@ -19,10 +19,12 @@ class CodeVerificationBottomSheet extends StatefulWidget {
   const CodeVerificationBottomSheet({super.key});
 
   @override
-  State<CodeVerificationBottomSheet> createState() => _CodeVerificationBottomSheetState();
+  State<CodeVerificationBottomSheet> createState() =>
+      _CodeVerificationBottomSheetState();
 }
 
-class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomSheet> {
+class _CodeVerificationBottomSheetState
+    extends State<CodeVerificationBottomSheet> {
   late ValueNotifier<bool> valueListenable;
 
   late final TextEditingController pinCodeController;
@@ -53,7 +55,8 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(width: 16),
-                Text(LocaleKeys.add_card.tr(), style: Theme.of(context).textTheme.displayMedium),
+                Text(LocaleKeys.add_card.tr(),
+                    style: Theme.of(context).textTheme.displayMedium),
                 const Spacer(),
                 SheetCloseButton(
                   onTap: () => Navigator.of(context).pop(),
@@ -64,7 +67,8 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
             centerTitle: true,
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(0),
-              child: Divider(height: 0, thickness: 1, color: context.theme.dividerColor),
+              child: Divider(
+                  height: 0, thickness: 1, color: context.theme.dividerColor),
             ),
           ),
           body: SingleChildScrollView(
@@ -95,7 +99,8 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                 const SizedBox(height: 32),
                 Text(
                   LocaleKeys.input_code.tr(),
-                  style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
+                  style: context.textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 8),
                 ValueListenableBuilder<bool>(
@@ -116,23 +121,19 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                 ),
                 SizedBox(
                   height: 26,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const ResendOtpText(),
-                      BlocBuilder<CreditCardsBloc, CreditCardsState>(
-                        buildWhen: (o, n) => o.codeAvailableTime != n.codeAvailableTime,
-                        builder: (ctx, state) {
-                          return ResendOtpWidget(
-                            leftSeconds: state.codeAvailableTime,
-                            onResend: () {
-                              context.read<CreditCardsBloc>().add(const ResendCode());
-                            },
-                          );
+                  child: BlocBuilder<CreditCardsBloc, CreditCardsState>(
+                    buildWhen: (o, n) =>
+                        o.codeAvailableTime != n.codeAvailableTime,
+                    builder: (ctx, state) {
+                      return ResendOtpWidget(
+                        leftSeconds: state.codeAvailableTime,
+                        onResend: () {
+                          context
+                              .read<CreditCardsBloc>()
+                              .add(const ResendCode());
                         },
-                      )
-                    ],
+                      );
+                    },
                   ),
                 ),
               ],
@@ -141,7 +142,8 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
           bottomNavigationBar: BlocBuilder<CreditCardsBloc, CreditCardsState>(
             builder: (context, state) {
               return WButton(
-                margin: EdgeInsets.fromLTRB(16, 0, 16, context.viewInsets.bottom + context.padding.bottom + 16),
+                margin: EdgeInsets.fromLTRB(16, 0, 16,
+                    context.viewInsets.bottom + context.padding.bottom + 16),
                 onTap: () async {
                   context.read<CreditCardsBloc>().add(
                         ConfirmCreditCardEvent(
@@ -153,8 +155,11 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                             );
                           },
                           onSuccess: () {
-                            context.read<CreditCardsBloc>().add(const GetCreditCards());
-                            context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.card_is_added.tr());
+                            context
+                                .read<CreditCardsBloc>()
+                                .add(const GetCreditCards());
+                            context.showPopUp(context, PopUpStatus.success,
+                                message: LocaleKeys.card_is_added.tr());
                             Navigator.of(context)
                               ..pop()
                               ..pop();

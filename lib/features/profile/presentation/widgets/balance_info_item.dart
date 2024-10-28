@@ -76,7 +76,7 @@ class BalanceInfoItem extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '$balance ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                          '$balance UZS',
                           style: context.textTheme.headlineMedium?.copyWith(
                             color: AppColors.white,
                           ),

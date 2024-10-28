@@ -52,6 +52,7 @@ Future<void> showFuelLocationSingle(BuildContext context, int id) async {
 
 class FuelLocationSingleSheet extends StatefulWidget {
   final int id;
+
   // final String title;
   // final double avgScore;
   // final int commentCount;
@@ -79,10 +80,12 @@ class FuelLocationSingleSheet extends StatefulWidget {
   });
 
   @override
-  State<FuelLocationSingleSheet> createState() => _FuelLocationSingleSheetState();
+  State<FuelLocationSingleSheet> createState() =>
+      _FuelLocationSingleSheetState();
 }
 
-class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with TickerProviderStateMixin {
+class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet>
+    with TickerProviderStateMixin {
   late final TabController tabController;
   late final DraggableScrollableController draggableScrollableController;
   late final ValueNotifier<double> headerOpacity;
@@ -107,22 +110,32 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
     )..addStatusListener(
         (status) {
           if (status == AnimationStatus.completed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+            context
+                .read<PresentBottomSheetBloc>()
+                .add(ShowPresentBottomSheet(isPresented: true));
           } else if (status == AnimationStatus.dismissed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: false));
+            context
+                .read<PresentBottomSheetBloc>()
+                .add(ShowPresentBottomSheet(isPresented: false));
           }
         },
       );
     carouselController = slider_controller.CarouselController();
-    animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
+    animation =
+        CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(0);
     dragStickTop = ValueNotifier(0);
-    draggableScrollableController = DraggableScrollableController()..addListener(draggableListener);
+    draggableScrollableController = DraggableScrollableController()
+      ..addListener(draggableListener);
     fuelBloc = FuelBloc(
-      getFuelDetailUseCase: GetFuelDetailUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      sendSaveUseCase: SendSaveUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      sendFuelPriceUseCase: SendFuelPriceUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      getFuelDetailUseCase: GetFuelDetailUseCase(
+          serviceLocator<FuelLocationSingleRepositoryImpl>()),
+      sendSaveUseCase:
+          SendSaveUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
+      sendFuelPriceUseCase: SendFuelPriceUseCase(
+          serviceLocator<FuelLocationSingleRepositoryImpl>()),
+      saveStreamUseCase:
+          SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
     )..add(GetFuelDetailsEvent(id: widget.id));
   }
 
@@ -139,7 +152,8 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
           builder: (context, child) {
             double scaleAnimation = 1 - (animationController.value * .1);
             final h = context.sizeOf.height - context.padding.top - 8;
-            double transformY = context.sizeOf.height - (h * animationController.value);
+            double transformY =
+                context.sizeOf.height - (h * animationController.value);
             double transformY2 = animationController.value;
             double borderRadius = 12 * animationController.value;
             return PopScope(
@@ -223,7 +237,8 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                     return SizedBox(
                       height: context.sizeOf.height,
                       child: NotificationListener(
-                        onNotification: (OverscrollIndicatorNotification notification) {
+                        onNotification:
+                            (OverscrollIndicatorNotification notification) {
                           notification.disallowIndicator();
                           return false;
                         },
@@ -231,7 +246,8 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                           children: [
                             FuelLocationSingleBodyWrapper(
                               child: BlocBuilder<FuelBloc, FuelSingleState>(
-                                buildWhen: (o, n) => o.fuelDetailStatus != n.fuelDetailStatus,
+                                buildWhen: (o, n) =>
+                                    o.fuelDetailStatus != n.fuelDetailStatus,
                                 builder: (context, state) {
                                   final fuelDetail = state.fuelDetail;
                                   return CustomScrollView(
@@ -252,7 +268,10 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                       ),
                                       SliverPersistentHeader(
                                         pinned: true,
-                                        delegate: FuelLocationSingleHeaderTabBar(fuelDetail: fuelDetail, tabController: tabController),
+                                        delegate: FuelLocationSingleHeaderTabBar(
+                                          fuelDetail: fuelDetail,
+                                          tabController: tabController,
+                                        ),
                                       ),
                                       SliverFillRemaining(
                                         child: TabBarView(
@@ -261,11 +280,13 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                             AboutStationView(
                                               onToggled: onToggled,
                                               fuelBloc: fuelBloc,
-                                              scrollControllerChanged: scrollControllerChanged,
+                                              scrollControllerChanged:
+                                                  scrollControllerChanged,
                                               scrollController: controller,
                                             ),
                                             ReviewScreen(
-                                              scrollControllerChanged: scrollControllerChanged,
+                                              scrollControllerChanged:
+                                                  scrollControllerChanged,
                                               scrollController: controller,
                                               fuelDetail: fuelDetail,
                                             ),
@@ -291,10 +312,13 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                         fuelBloc: fuelBloc,
                         companyDetail: state.fuelDetail,
                         tabController: tabController,
-                        distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
+                        distance: MyFunctions.getDistanceValue(
+                            state.fuelDetail.distance),
                         onChargeTap: () {
                           isStationsSheet.value = 1;
-                          context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                          context
+                              .read<PresentBottomSheetBloc>()
+                              .add(ShowPresentBottomSheet(isPresented: true));
                           onToggled();
                         },
                       )
@@ -307,26 +331,36 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
     );
   }
 
-  void scrollControllerChanged(ScrollController controller, ScrollController sliverScrollController) {
-    bool downDirection = controller.position.userScrollDirection == ScrollDirection.forward;
+  void scrollControllerChanged(
+      ScrollController controller, ScrollController sliverScrollController) {
+    bool downDirection =
+        controller.position.userScrollDirection == ScrollDirection.forward;
 
     if (downDirection) {
-      if (draggableScrollableController.size <= 1 && draggableScrollableController.size > .83) {
+      if (draggableScrollableController.size <= 1 &&
+          draggableScrollableController.size > .83) {
         // draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
-        sliverScrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        sliverScrollController.animateTo(0,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
       } else if (draggableScrollableController.size <= .83) {
         // draggableScrollableController.animateTo(.5, duration: const Duration(milliseconds: 200), curve: Curves.linear);
         // controller.jumpTo(0);
       }
     } else {
       if (draggableScrollableController.size == 1) {
-        sliverScrollController.animateTo(100, duration: const Duration(milliseconds: 200), curve: Curves.linear);
-      } else if (draggableScrollableController.size < 1 && draggableScrollableController.size >= .83) {
-        draggableScrollableController.animateTo(1, duration: const Duration(milliseconds: 200), curve: Curves.linear);
-        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        sliverScrollController.animateTo(100,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      } else if (draggableScrollableController.size < 1 &&
+          draggableScrollableController.size >= .83) {
+        draggableScrollableController.animateTo(1,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
       } else if (draggableScrollableController.size < .83) {
-        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
-        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        draggableScrollableController.animateTo(.83,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0,
+            duration: const Duration(milliseconds: 200), curve: Curves.linear);
       }
     }
   }
@@ -348,8 +382,11 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   bool _canBeDragged = false;
 
   void _onDragStart(DragStartDetails details) {
-    bool isDragOpenFromLeft = animationController.isDismissed && details.globalPosition.dy < stationSingleSheetHeight;
-    bool isDragCloseFromRight = animationController.isCompleted && details.globalPosition.dy > context.sizeOf.height - stationSingleSheetHeight;
+    bool isDragOpenFromLeft = animationController.isDismissed &&
+        details.globalPosition.dy < stationSingleSheetHeight;
+    bool isDragCloseFromRight = animationController.isCompleted &&
+        details.globalPosition.dy >
+            context.sizeOf.height - stationSingleSheetHeight;
     _canBeDragged = isDragOpenFromLeft || isDragCloseFromRight;
   }
 

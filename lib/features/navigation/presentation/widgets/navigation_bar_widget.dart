@@ -96,9 +96,9 @@ class NavigationBarWidget extends StatelessWidget {
                           )
                         : null,
                   ),
-                  if (unreadNotificationCount > 0) ...{
-                    const NotificationBadge(),
-                  }
+                  // if (unreadNotificationCount > 0) ...{
+                  //   const NotificationBadge(),
+                  // }
                 ],
               );
             },

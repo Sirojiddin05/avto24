@@ -10,6 +10,7 @@ class AppIcons {
   static const user = 'assets/icons/ic_user.svg';
   static const selectedUser = 'assets/icons/ic_selected_user.svg';
   static const noInternet = 'assets/icons/ic_no_internet.svg';
+  static const splashLogo = 'assets/icons/ic_splash_logo.svg';
   static const splashLogoLight = 'assets/icons/ic_splash_logo.png';
   static const splashLogoDark = 'assets/icons/ic_splash_logo_dark.png';
   static const plugAlt = 'assets/icons/ic_plug_alt.svg';
@@ -57,6 +58,8 @@ class AppIcons {
   static const notificationsBlue = 'assets/icons/ic_notification_blue.svg';
   static const carBlue = 'assets/icons/ic_car_blue.svg';
   static const settings = 'assets/icons/ic_settings.svg';
+  static const chargings = 'assets/icons/ic_chargings.svg';
+  static const addStation = 'assets/icons/ic_add_station.svg';
   static const myStations = 'assets/icons/ic_station_outlined.svg';
   static const doc = 'assets/icons/ic_doc_blue.svg';
   static const help = 'assets/icons/ic_help.svg';

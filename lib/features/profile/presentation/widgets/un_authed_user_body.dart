@@ -16,16 +16,16 @@ import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_c
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
-class UnAuthedUserBody extends StatefulWidget {
+class UnAuthedUserProfileBody extends StatefulWidget {
   final ScrollController controller;
 
-  const UnAuthedUserBody({super.key, required this.controller});
+  const UnAuthedUserProfileBody({super.key, required this.controller});
 
   @override
-  State<UnAuthedUserBody> createState() => _UnAuthedUserBodyState();
+  State<UnAuthedUserProfileBody> createState() => _UnAuthedUserProfileBodyState();
 }
 
-class _UnAuthedUserBodyState extends State<UnAuthedUserBody> {
+class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(

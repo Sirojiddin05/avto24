@@ -113,7 +113,7 @@ class ConnectorCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '$price ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                      '$price UZS',
                       textAlign: TextAlign.center,
                       style: context.textTheme.bodyLarge,
                     ),

@@ -31,7 +31,7 @@ class MinBalanceCard extends StatelessWidget {
                 ),
               ),
               Text(
-                '$minBalance ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                '$minBalance UZS',
                 style: context.textTheme.displaySmall!.copyWith(
                   fontSize: 13,
                   color: context.colorScheme.primary,

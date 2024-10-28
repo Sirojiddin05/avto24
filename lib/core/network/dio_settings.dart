@@ -18,7 +18,7 @@ class DioSettings {
     followRedirects: false,
     headers: <String, dynamic>{
       'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
-      'Accept-Currency': StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS'),
+      'Accept-Currency': 'UZS',
     },
     validateStatus: (status) => status != null && status <= 500,
   );

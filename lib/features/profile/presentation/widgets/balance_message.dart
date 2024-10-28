@@ -95,7 +95,7 @@ class BalanceMessage extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${state.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                      '${state.user.balance} UZS',
                       style: context.textTheme.headlineMedium?.copyWith(
                         color: AppColors.white,
                       ),

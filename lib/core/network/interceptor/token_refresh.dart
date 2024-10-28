@@ -29,7 +29,7 @@ class TokenRefreshInterceptor implements Interceptor {
     if (accessToken.isNotEmpty) {
       options.headers['Authorization'] = accessToken;
     }
-    options.headers['Accept-Currency'] = StorageRepository.getString(StorageKeys.currentCurrency, defValue: 'UZS');
+    options.headers['Accept-Currency'] = 'UZS';
     options.headers['Accept-Language'] = StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz');
     if (options.headers['Accept-Language'] == 'ta') {
       options.headers['Accept-Language'] = 'tg';

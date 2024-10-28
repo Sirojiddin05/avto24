@@ -69,7 +69,7 @@ class GridInfoCardsWidget extends StatelessWidget {
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: LocaleKeys.payed.tr(),
-                  value: '$paid ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                  value: '$paid UZS',
                   icon: AppIcons.billCheck,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),

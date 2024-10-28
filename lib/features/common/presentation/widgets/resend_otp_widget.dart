@@ -13,6 +13,7 @@ class ResendOtpWidget extends StatefulWidget {
   final int leftSeconds;
   final VoidCallback onResend;
   final bool isResendStatusInProgress;
+
   const ResendOtpWidget({
     super.key,
     required this.leftSeconds,
@@ -24,12 +25,15 @@ class ResendOtpWidget extends StatefulWidget {
   State<ResendOtpWidget> createState() => _ResendOtpWidgetState();
 }
 
-class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProviderStateMixin {
+class _ResendOtpWidgetState extends State<ResendOtpWidget>
+    with SingleTickerProviderStateMixin {
   late final AnimationController rotationController;
+
   @override
   void initState() {
     super.initState();
-    rotationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
+    rotationController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 200));
     if (widget.isResendStatusInProgress) {
       rotationController
         ..forward()
@@ -57,7 +61,19 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (widget.leftSeconds != 0) const ResendOtpText(),
+        AnimatedSwitcher(
+          duration: AppConstants.animationDuration,
+          transitionBuilder: (child, animation) {
+            return SizeTransition(
+              sizeFactor: animation,
+              axis: Axis.horizontal,
+              child: child,
+            );
+          },
+          child: widget.leftSeconds != 0
+              ? const ResendOtpText()
+              : const SizedBox(),
+        ),
         AnimatedSwitcher(
           duration: AppConstants.animationDuration,
           transitionBuilder: (child, animation) {
@@ -107,16 +123,22 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
               : Container(
                   height: 24,
                   margin: const EdgeInsets.only(left: 8),
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: widget.leftSeconds < 20 ? AppColors.amaranth.withOpacity(.12) : AppColors.solitude,
+                    color: widget.leftSeconds < 20
+                        ? AppColors.amaranth.withOpacity(.12)
+                        : AppColors.solitude,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: Text(
                     MyFunctions.getFormattedTimerTime(widget.leftSeconds),
-                    style: context.textTheme.titleMedium
-                        ?.copyWith(fontSize: 12, color: widget.leftSeconds < 20 ? AppColors.amaranth : null),
+                    style: context.textTheme.titleMedium?.copyWith(
+                        fontSize: 12,
+                        color: widget.leftSeconds < 20
+                            ? AppColors.amaranth
+                            : null),
                   ),
                 ),
         ),

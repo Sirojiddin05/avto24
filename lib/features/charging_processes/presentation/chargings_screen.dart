@@ -7,16 +7,19 @@ import 'package:i_watt_app/features/charging_processes/presentation/pages/transa
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/chargers_tab.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/chargings_list.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/chevron_back_button.dart';
 import 'package:i_watt_app/service_locator.dart';
 
 class ChargingProcessesScreen extends StatefulWidget {
   const ChargingProcessesScreen({super.key});
 
   @override
-  State<ChargingProcessesScreen> createState() => _ChargingProcessesScreenState();
+  State<ChargingProcessesScreen> createState() =>
+      _ChargingProcessesScreenState();
 }
 
-class _ChargingProcessesScreenState extends State<ChargingProcessesScreen> with SingleTickerProviderStateMixin {
+class _ChargingProcessesScreenState extends State<ChargingProcessesScreen>
+    with SingleTickerProviderStateMixin {
   late final TabController tabController;
   late final TransactionHistoryBloc transactionsBloc;
 
@@ -25,7 +28,8 @@ class _ChargingProcessesScreenState extends State<ChargingProcessesScreen> with 
     super.initState();
     tabController = TabController(length: 2, vsync: this);
     transactionsBloc = TransactionHistoryBloc(
-      GetTransactionHistoryUseCase(serviceLocator<IWattTransactionHistoryRepositoryImpl>()),
+      GetTransactionHistoryUseCase(
+          serviceLocator<IWattTransactionHistoryRepositoryImpl>()),
     )..add(GetTransactionHistoryEvent());
   }
 
@@ -35,8 +39,16 @@ class _ChargingProcessesScreenState extends State<ChargingProcessesScreen> with 
       value: transactionsBloc,
       child: Scaffold(
         appBar: AppBarWrapper(
-          child: ChargersTab(
-            tabController: tabController,
+          hasBackButton: true,
+          child: Row(
+            children: [
+              const ChevronBackButton(),
+              Expanded(
+                child: ChargersTab(
+                  tabController: tabController,
+                ),
+              ),
+            ],
           ),
         ),
         body: TabBarView(

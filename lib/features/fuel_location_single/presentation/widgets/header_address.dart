@@ -15,12 +15,19 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String distance;
   final FuelLocationSingleEntity fuelDetail;
 
-  const FuelLocationSingleHeaderAddress({required this.locationAddress, this.distance = '', required this.fuelDetail});
+  const FuelLocationSingleHeaderAddress(
+      {required this.locationAddress,
+      this.distance = '',
+      required this.fuelDetail});
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return Container(
-      height: 56,
+      height: 70,
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
@@ -61,18 +68,36 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               }
             },
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.only(left: 4, right: 4, bottom: 2, top: 2),
+                  padding: const EdgeInsets.only(
+                    left: 4,
+                    right: 4,
+                    bottom: 2,
+                    top: 2,
+                  ),
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4), color: fuelDetail.isOpenNow ? AppColors.moderationApproved : AppColors.errorText),
-                  child: Text(fuelDetail.isOpenNow ? 'Open' : 'Close',
-                      // context.watch<LocaleBloc>().state.localeEntity.open,
-                      style: context.textTheme.bodySmall!
-                          .copyWith(color: AppColors.white, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto')),
+                      borderRadius: BorderRadius.circular(4),
+                      color: fuelDetail.isOpenNow
+                          ? AppColors.moderationApproved
+                          : AppColors.errorText),
+                  child: Text(
+                    fuelDetail.isOpenNow ? 'Open' : 'Close',
+                    style: context.textTheme.bodySmall!.copyWith(
+                      color: AppColors.white,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Roboto',
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 4),
-                workingNow(context, workDays: fuelDetail.workTimes, workType: (fuelDetail.workType as int)),
+                workingNow(
+                  context,
+                  workDays: fuelDetail.workTimes,
+                  workType: fuelDetail.workType,
+                ),
               ],
             ),
           ),
@@ -87,7 +112,8 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
     required int workType,
   }) {
     bool languageRuOrEn =
-        StorageRepository.getString(StorageKeys.currentLanguage) == 'ru' || StorageRepository.getString(StorageKeys.currentLanguage) == 'en';
+        StorageRepository.getString(StorageKeys.currentLanguage) == 'ru' ||
+            StorageRepository.getString(StorageKeys.currentLanguage) == 'en';
 
     /// If company work_type is equal to 1, this company works 24/7
     if (workType == 1) {
@@ -96,14 +122,20 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
           TextSpan(
               text: 'Works',
               // context.watch<LocaleBloc>().state.localeEntity.works,
-              style:
-                  context.textTheme.bodySmall!.copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
               children: [
                 const WidgetSpan(child: SizedBox(width: 4)),
                 TextSpan(
                   text: "24/7",
-                  style: context.textTheme.labelLarge!
-                      .copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.dodgerBlue, fontFamily: 'Roboto'),
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue,
+                      fontFamily: 'Roboto'),
                 ),
               ]),
         );
@@ -111,15 +143,21 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         return Text.rich(
           TextSpan(
               text: "24/7",
-              style: context.textTheme.labelLarge!
-                  .copyWith(fontSize: 14, fontWeight: FontWeight.w500, fontFamily: 'Roboto', color: AppColors.dodgerBlue),
+              style: context.textTheme.labelLarge!.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  fontFamily: 'Roboto',
+                  color: AppColors.dodgerBlue),
               children: [
                 const WidgetSpan(child: SizedBox(width: 4)),
                 TextSpan(
                   text: 'Works',
                   // context.watch<LocaleBloc>().state.localeEntity.works,
-                  style: context.textTheme.bodySmall!
-                      .copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+                  style: context.textTheme.bodySmall!.copyWith(
+                      color: AppColors.tangaroa,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Roboto'),
                 ),
               ]),
         );
@@ -138,22 +176,24 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
       "Friday",
       "Saturday",
       "Sunday",
-
-      // context.read<LocaleBloc>().state.localeEntity.monday,
-      // context.read<LocaleBloc>().state.localeEntity.tuesday,
-      // context.read<LocaleBloc>().state.localeEntity.wednesday,
-      // context.read<LocaleBloc>().state.localeEntity.thursday,
-      // context.read<LocaleBloc>().state.localeEntity.friday,
-      // context.read<LocaleBloc>().state.localeEntity.saturday,
-      // context.read<LocaleBloc>().state.localeEntity.sunday,
     ];
 
     WorkTimesEntity today = const WorkTimesEntity();
     for (var item in workDays) {
       if (item.day == now.weekday - 1) {
         today = item;
-        final startTime = DateTime(now.year, now.month, now.day, int.parse(today.start.substring(0, 2)), int.parse(today.start.substring(3, 5)));
-        final endTime = DateTime(now.year, now.month, now.day, int.parse(today.end.substring(0, 2)), int.parse(today.end.substring(3, 5)));
+        final startTime = DateTime(
+            now.year,
+            now.month,
+            now.day,
+            int.parse(today.start.substring(0, 2)),
+            int.parse(today.start.substring(3, 5)));
+        final endTime = DateTime(
+            now.year,
+            now.month,
+            now.day,
+            int.parse(today.end.substring(0, 2)),
+            int.parse(today.end.substring(3, 5)));
         isWorkingNow = now.isAfter(startTime) && now.isBefore(endTime);
         isWorkingDayToday = now.isBefore(startTime);
         break;
@@ -167,14 +207,20 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
           TextSpan(
               text: "Open until",
               // context.watch<LocaleBloc>().state.localeEntity.openUntil,
-              style:
-                  context.textTheme.bodySmall!.copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
               children: [
                 const WidgetSpan(child: SizedBox(width: 4)),
                 TextSpan(
                   text: endTime,
-                  style: context.textTheme.labelLarge!
-                      .copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.dodgerBlue, fontFamily: 'Roboto'),
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue,
+                      fontFamily: 'Roboto'),
                 ),
                 WidgetSpan(
                     child: Padding(
@@ -187,15 +233,21 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         return Text.rich(
           TextSpan(
               text: endTime,
-              style: context.textTheme.labelLarge!
-                  .copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.dodgerBlue, fontFamily: 'Roboto'),
+              style: context.textTheme.labelLarge!.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.dodgerBlue,
+                  fontFamily: 'Roboto'),
               children: [
                 const WidgetSpan(child: SizedBox(width: 8)),
                 TextSpan(
                   text: "Open until",
                   // context.watch<LocaleBloc>().state.localeEntity.openUntil,
-                  style: context.textTheme.bodySmall!
-                      .copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+                  style: context.textTheme.bodySmall!.copyWith(
+                      color: AppColors.tangaroa,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      fontFamily: 'Roboto'),
                 ),
                 const WidgetSpan(child: SizedBox(width: 4)),
                 WidgetSpan(
@@ -239,14 +291,20 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               text:
                   // "${context.watch<LocaleBloc>().state.localeEntity.closeUntil} $openWeekDay",
                   "Close until $openWeekDay",
-              style:
-                  context.textTheme.bodySmall!.copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+              style: context.textTheme.bodySmall!.copyWith(
+                  color: AppColors.tangaroa,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  fontFamily: 'Roboto'),
               children: [
                 const WidgetSpan(child: SizedBox(width: 4)),
                 TextSpan(
                   text: openTime,
-                  style: context.textTheme.labelLarge!
-                      .copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.dodgerBlue1, fontFamily: 'Roboto'),
+                  style: context.textTheme.labelLarge!.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.dodgerBlue1,
+                      fontFamily: 'Roboto'),
                 ),
                 WidgetSpan(child: SvgPicture.asset(AppIcons.arrowDown)),
               ]),
@@ -255,20 +313,30 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         return Text.rich(
           TextSpan(
             text: openWeekDay,
-            style: context.textTheme.bodySmall!.copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+            style: context.textTheme.bodySmall!.copyWith(
+                color: AppColors.tangaroa,
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                fontFamily: 'Roboto'),
             children: [
               const WidgetSpan(child: SizedBox(width: 4)),
               TextSpan(
                 text: openTime,
-                style: context.textTheme.labelLarge!
-                    .copyWith(fontSize: 14, fontWeight: FontWeight.w500, fontFamily: 'Roboto', color: AppColors.dodgerBlue1),
+                style: context.textTheme.labelLarge!.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    fontFamily: 'Roboto',
+                    color: AppColors.dodgerBlue1),
               ),
               TextSpan(
                 text: " Close until",
 
                 // " ${context.watch<LocaleBloc>().state.localeEntity.closeUntil}",
-                style:
-                    context.textTheme.bodySmall!.copyWith(color: AppColors.tangaroa, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+                style: context.textTheme.bodySmall!.copyWith(
+                    color: AppColors.tangaroa,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: 'Roboto'),
               ),
               WidgetSpan(
                   child: Padding(
@@ -282,19 +350,23 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         return Text(
           "No schedule time",
           // context.watch<LocaleBloc>().state.localeEntity.noScheduleTime,
-          style:
-              context.textTheme.bodySmall!.copyWith(color: AppColors.secondaryText, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto'),
+          style: context.textTheme.bodySmall!.copyWith(
+              color: AppColors.secondaryText,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              fontFamily: 'Roboto'),
         );
       }
     }
   }
 
   @override
-  double get maxExtent => 56;
+  double get maxExtent => 69;
 
   @override
-  double get minExtent => 56;
+  double get minExtent => 69;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
+      this != oldDelegate;
 }

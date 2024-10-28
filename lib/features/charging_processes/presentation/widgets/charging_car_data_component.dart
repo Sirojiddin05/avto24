@@ -135,13 +135,13 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                     const SizedBox(height: 10),
                     IconDataRow(
                       icon: AppIcons.billCheck,
-                      value: '${widget.process.money} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                      value: '${widget.process.money} UZS',
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       icon: AppIcons.parking,
                       value:
-                          '${widget.process.payedParkingPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                          '${widget.process.payedParkingPrice} UZS',
                     ),
                   ],
                 ),

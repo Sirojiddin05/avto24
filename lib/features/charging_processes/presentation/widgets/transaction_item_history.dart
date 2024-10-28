@@ -83,7 +83,7 @@ class TransactionHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '- ${transaction.totalPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                      '- ${transaction.totalPrice} UZS',
                       style: context.textTheme.headlineMedium!.copyWith(
                         color: AppColors.amaranth,
                       ),

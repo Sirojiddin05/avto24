@@ -66,8 +66,14 @@ class _QrSharePageState extends State<QrSharePage> {
                 builder: (ctx, snapshot) {
                   if (snapshot.hasData && snapshot.data != null && snapshot.data != '') {
                     return QrImageView(
-                      data: "i-watt:${encryptToken(
+                      data: "avto24:${encryptToken(
                         StorageRepository.getString(StorageKeys.refreshToken).replaceAll('Bearer ', ''),
+                        snapshot.data!,
+                      )}avto24${encryptToken(
+                        StorageRepository.getString(StorageKeys.commetaRefreshToken).replaceAll('Bearer ', ''),
+                        snapshot.data!,
+                      )}avto24${encryptToken(
+                        StorageRepository.getString(StorageKeys.iWattRefreshToken).replaceAll('Bearer ', ''),
                         snapshot.data!,
                       )}",
                       version: QrVersions.auto,

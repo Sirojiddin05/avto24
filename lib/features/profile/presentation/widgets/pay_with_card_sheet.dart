@@ -124,7 +124,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                     icon: AppIcons.debtIcon,
                     title: LocaleKeys.you_have_debt_of_amount.tr(),
                     titleTextStyle: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus),
-                    infoText: '${state.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                    infoText: '${state.user.balance} UZS',
                     infoTextStyle: context.textTheme.headlineMedium?.copyWith(color: AppColors.amaranth),
                   );
                 },

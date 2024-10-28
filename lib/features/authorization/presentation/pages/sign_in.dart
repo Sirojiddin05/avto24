@@ -131,7 +131,8 @@ class _SignInPageState extends State<SignInPage> {
           BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) {
               final isStatusChanged = o.signInStatus != n.signInStatus;
-              final isErrorMessageChanged = o.signInErrorMessage != n.signInErrorMessage;
+              final isErrorMessageChanged =
+                  o.signInErrorMessage != n.signInErrorMessage;
               return isStatusChanged || isErrorMessageChanged;
             },
             listener: (context, state) {
@@ -145,12 +146,14 @@ class _SignInPageState extends State<SignInPage> {
                 Navigator.push(
                   context,
                   MaterialWithModalsPageRoute(
-                    builder: (ctx) => BlocProvider<SignInWithPhoneNumberBloc>.value(
+                    builder: (ctx) =>
+                        BlocProvider<SignInWithPhoneNumberBloc>.value(
                       value: signInWithPhoneNumberBloc,
                       child: const CodeVerificationPage(),
                     ),
                   ),
-                ).then((value) => signInWithPhoneNumberBloc.add(const ChangeOTP(otp: '')));
+                ).then((value) =>
+                    signInWithPhoneNumberBloc.add(const ChangeOTP(otp: '')));
               }
             },
             buildWhen: (o, n) {
@@ -184,7 +187,8 @@ class _SignInPageState extends State<SignInPage> {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 16),
                           child: Text(
                             LocaleKeys.or_sign_in_with.tr(),
                             style: context.textTheme.titleMedium?.copyWith(
@@ -206,21 +210,28 @@ class _SignInPageState extends State<SignInPage> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: BlocConsumer<SignInWithTelegramBloc, SignInWithTelegramState>(
-                              listenWhen: (o, n) => o.getTelegramBotLinkStatus != n.getTelegramBotLinkStatus,
+                            child: BlocConsumer<SignInWithTelegramBloc,
+                                SignInWithTelegramState>(
+                              listenWhen: (o, n) =>
+                                  o.getTelegramBotLinkStatus !=
+                                  n.getTelegramBotLinkStatus,
                               listener: (ctx, state) async {
                                 if (state.getTelegramBotLinkStatus.isSuccess) {
-                                  await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
+                                  await launchUrlString(state.telegramBotLink,
+                                      mode: LaunchMode.externalApplication);
                                   Navigator.push(
                                     context,
                                     MaterialWithModalsPageRoute(
-                                      builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
+                                      builder: (ctx) => BlocProvider<
+                                          SignInWithTelegramBloc>.value(
                                         value: signInWithTelegramBloc,
-                                        child: const TelegramUserVerificationPage(),
+                                        child:
+                                            const TelegramUserVerificationPage(),
                                       ),
                                     ),
                                   );
-                                } else if (state.getTelegramBotLinkStatus.isFailure) {
+                                } else if (state
+                                    .getTelegramBotLinkStatus.isFailure) {
                                   context.showPopUp(
                                     context,
                                     PopUpStatus.failure,
@@ -232,75 +243,78 @@ class _SignInPageState extends State<SignInPage> {
                                 return SocialAuthWidget(
                                   socialAuthType: SocialAuthType.values[0],
                                   onTap: () async {
-                                    signInWithTelegramBloc.add(GetTelegramBotLinkEvent());
+                                    signInWithTelegramBloc
+                                        .add(GetTelegramBotLinkEvent());
                                   },
-                                  isLoading: state.getTelegramBotLinkStatus.isInProgress,
+                                  isLoading: state
+                                      .getTelegramBotLinkStatus.isInProgress,
                                 );
                               },
                             ),
                           ),
-                          Expanded(
-                            child: BlocListener<SignInWithQrBloc, SignInWithQrState>(
-                              listenWhen: (o, n) {
-                                final statusChanged = o.signInStatus != n.signInStatus;
-                                final messageChanged = o.signInErrorMessage != n.signInErrorMessage;
-                                return statusChanged || messageChanged;
-                              },
-                              listener: (context, state) {
-                                if (state.signInStatus.isInProgress) {
-                                  showCommonLoaderDialog(context);
-                                } else if (state.signInStatus.isSuccess) {
-                                  context.read<AuthenticationBloc>().add(
-                                        AuthenticationStatusChanged(
-                                          authenticationStatus: AuthenticationStatus.authenticated,
-                                          isRebuild: false,
-                                        ),
-                                      );
-                                  Navigator.of(context)
-                                    ..pop()
-                                    ..pop();
-                                } else if (state.signInStatus.isFailure) {
-                                  Navigator.pop(context);
-                                  context.showPopUp(
-                                    context,
-                                    PopUpStatus.failure,
-                                    message: state.signInErrorMessage,
-                                  );
-                                }
-                              },
-                              child: WButton(
-                                color: context.themedColors.solitudeToSolitudeO4,
-                                margin: const EdgeInsets.fromLTRB(8, 0, 0, 0),
-                                rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
-                                child: SvgPicture.asset(
-                                  AppIcons.qrIcon,
-                                  height: 28,
-                                  width: 28,
-                                ),
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialWithModalsPageRoute(
-                                      builder: (ctx) => const LoginWithQr(),
-                                    ),
-                                  ).then((value) {
-                                    if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
-                                      return;
-                                    }
-                                    final token = value.replaceAll('refresh ', '');
-                                    signInWithQrBloc.add(SignInWithQr(token: token));
-                                  });
-                                },
-                              ),
-                            ),
-                          ),
+                          // Expanded(
+                          //   child: BlocListener<SignInWithQrBloc, SignInWithQrState>(
+                          //     listenWhen: (o, n) {
+                          //       final statusChanged = o.signInStatus != n.signInStatus;
+                          //       final messageChanged = o.signInErrorMessage != n.signInErrorMessage;
+                          //       return statusChanged || messageChanged;
+                          //     },
+                          //     listener: (context, state) {
+                          //       if (state.signInStatus.isInProgress) {
+                          //         showCommonLoaderDialog(context);
+                          //       } else if (state.signInStatus.isSuccess) {
+                          //         context.read<AuthenticationBloc>().add(
+                          //               AuthenticationStatusChanged(
+                          //                 authenticationStatus: AuthenticationStatus.authenticated,
+                          //                 isRebuild: false,
+                          //               ),
+                          //             );
+                          //         Navigator.of(context)
+                          //           ..pop()
+                          //           ..pop();
+                          //       } else if (state.signInStatus.isFailure) {
+                          //         Navigator.pop(context);
+                          //         context.showPopUp(
+                          //           context,
+                          //           PopUpStatus.failure,
+                          //           message: state.signInErrorMessage,
+                          //         );
+                          //       }
+                          //     },
+                          //     child: WButton(
+                          //       color: context.themedColors.solitudeToSolitudeO4,
+                          //       margin: const EdgeInsets.fromLTRB(8, 0, 0, 0),
+                          //       rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
+                          //       child: SvgPicture.asset(
+                          //         AppIcons.qrIcon,
+                          //         height: 28,
+                          //         width: 28,
+                          //       ),
+                          //       onTap: () {
+                          //         Navigator.push(
+                          //           context,
+                          //           MaterialWithModalsPageRoute(
+                          //             builder: (ctx) => const LoginWithQr(),
+                          //           ),
+                          //         ).then((value) {
+                          //           if (value == null || value is! String || value.isEmpty || !value.contains('refresh ')) {
+                          //             return;
+                          //           }
+                          //           final token = value.replaceAll('refresh ', '');
+                          //           signInWithQrBloc.add(SignInWithQr(token: token));
+                          //         });
+                          //       },
+                          //     ),
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
                   ],
                 ),
                 secondChild: const SizedBox(height: 16, width: double.infinity),
-                crossFadeState: val ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                crossFadeState:
+                    val ? CrossFadeState.showSecond : CrossFadeState.showFirst,
               );
             },
           ),

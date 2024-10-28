@@ -147,7 +147,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                     ),
                     const SizedBox(width: 2),
                     Text(
-                      StorageRepository.getString(StorageKeys.currentCurrency),
+                      "UZS",
                       style: context.textTheme.titleMedium!.copyWith(
                         color: AppColors.blueBayoux,
                         fontSize: 10,

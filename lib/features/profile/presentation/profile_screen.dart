@@ -28,7 +28,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     controller = ScrollController();
-    context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
+    context
+        .read<InstructionsBloc>()
+        .add(GetInstructionsEvent(InstructionsType.instruction.name));
   }
 
   @override
@@ -40,7 +42,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 16),
             Hero(
               tag: 'mainLogo',
-              child: Image.asset(context.themedIcons.splashLogo, width: 80, height: 20),
+              child: Image.asset(context.themedIcons.splashLogo,
+                  width: 80, height: 20),
             ),
             const SizedBox(width: 8),
             Text(
@@ -51,25 +54,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const Spacer(),
-            BlocBuilder<AuthenticationBloc, AuthenticationState>(
-              builder: (ctx, state) {
-                if (state.authenticationStatus.isAuthenticated) {
-                  return GestureDetector(
-                    onTap: () => Navigator.of(context, rootNavigator: true).push(
-                      MaterialWithModalsPageRoute(
-                        builder: (ctx) => const QrSharePage(),
-                      ),
-                    ),
-                    behavior: HitTestBehavior.opaque,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                      child: SvgPicture.asset(AppIcons.qrCode),
-                    ),
-                  );
-                }
-                return const SizedBox.shrink();
-              },
-            ),
+            // BlocBuilder<AuthenticationBloc, AuthenticationState>(
+            //   builder: (ctx, state) {
+            //     if (state.authenticationStatus.isAuthenticated) {
+            //       return GestureDetector(
+            //         onTap: () =>
+            //             Navigator.of(context, rootNavigator: true).push(
+            //           MaterialWithModalsPageRoute(
+            //             builder: (ctx) => const QrSharePage(),
+            //           ),
+            //         ),
+            //         behavior: HitTestBehavior.opaque,
+            //         child: Padding(
+            //           padding: const EdgeInsets.symmetric(
+            //               vertical: 8, horizontal: 16),
+            //           child: SvgPicture.asset(AppIcons.qrCode),
+            //         ),
+            //       );
+            //     }
+            //     return const SizedBox.shrink();
+            //   },
+            // ),
           ],
         ),
       ),
@@ -79,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           if (state.authenticationStatus.isAuthenticated) {
             return AuthedUserProfileBody(controller: controller);
           }
-          return UnAuthedUserBody(controller: controller);
+          return UnAuthedUserProfileBody(controller: controller);
         },
       ),
     );

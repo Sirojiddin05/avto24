@@ -438,7 +438,9 @@ class CodegenLoader extends AssetLoader{
   "open": "Ochiq",
   "open_24": "Круглосуточно",
   "closed": "Yopiq",
-  "saved": "Сохранённые"
+  "saved": "Сохранённые",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -864,7 +866,9 @@ static const Map<String,dynamic> en = {
   "open": "Ochiq",
   "open_24": "24 soat",
   "closed": "Yopiq",
-  "saved": "Saved"
+  "saved": "Saved",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1290,7 +1294,9 @@ static const Map<String,dynamic> ka = {
   "open": "Ochiq",
   "open_24": "24 soat",
   "closed": "Yopiq",
-  "saved": "Saqlanganlar"
+  "saved": "Saqlanganlar",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1716,7 +1722,9 @@ static const Map<String,dynamic> ro = {
   "open": "Ochiq",
   "open_24": "24 soat",
   "closed": "Yopiq",
-  "saved": "Saqlanganlar"
+  "saved": "Saqlanganlar",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2142,7 +2150,9 @@ static const Map<String,dynamic> uz = {
   "open": "Ochiq",
   "open_24": "24 soat",
   "closed": "Yopiq",
-  "saved": "Saqlanganlar"
+  "saved": "Saqlanganlar",
+  "there_is_no_comments": "Sharhlar mavjud emas",
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

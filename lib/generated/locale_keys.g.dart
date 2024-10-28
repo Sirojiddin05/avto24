@@ -403,5 +403,7 @@ abstract class  LocaleKeys {
   static const open_24 = 'open_24';
   static const closed = 'closed';
   static const saved = 'saved';
+  static const there_is_no_comments = 'there_is_no_comments';
+  static const there_is_no_comments_for_this_place = 'there_is_no_comments_for_this_place';
 
 }

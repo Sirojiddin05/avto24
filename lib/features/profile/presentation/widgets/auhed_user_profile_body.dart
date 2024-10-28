@@ -8,17 +8,23 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/charging_processes/presentation/chargings_screen.dart';
+import 'package:i_watt_app/features/common/presentation/pages/notifications_page.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/pages/about_us.dart';
 import 'package:i_watt_app/features/profile/presentation/pages/settings_page.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/balance_message.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/help_sheet.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/my_cards_sheet.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/notification_count_badge.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/user_data_container.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 import 'package:vibration/vibration.dart';
 
 class AuthedUserProfileBody extends StatefulWidget {
@@ -47,10 +53,55 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
         padding: const EdgeInsets.all(16),
         children: [
           const UserDataContainer(),
+          const BalanceMessage(),
           const SizedBox(height: 16),
           WhiteWrapperContainer(
             child: Column(
               children: [
+                IconTextButton(
+                  title: LocaleKeys.charge.tr(),
+                  icon: AppIcons.chargings,
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                  borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(12),
+                      topRight: Radius.circular(12)),
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(
+                    MaterialWithModalsPageRoute(
+                      builder: (ctx) => const ChargingProcessesScreen(),
+                    ),
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.theme.dividerColor,
+                  indent: 48,
+                ),
+                IconTextButton(
+                  title: LocaleKeys.add_card.tr(),
+                  icon: AppIcons.addStation,
+                  onTap: (){
+                    launchUrlString('t./me',mode:LaunchMode.externalApplication);
+                  }
+                ),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.theme.dividerColor,
+                  indent: 48,
+                ),
+                IconTextButton(
+                  title: LocaleKeys.my_cards.tr(),
+                  icon: AppIcons.cardBlue,
+                  onTap: () {
+                    showMyCardsSheet(context);
+                  },
+                ),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 // IconTextButton(
                 //   title: LocaleKeys.notifications.tr(),
                 //   icon: AppIcons.notificationsBlue,
@@ -82,8 +133,6 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   title: LocaleKeys.settings.tr(),
                   icon: AppIcons.settings,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => BlocProvider.value(
@@ -93,7 +142,13 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     ),
                   ),
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.theme.dividerColor,
+                  indent: 48,
+                ),
+
                 // IconTextButton(
                 //   title: LocaleKeys.my_stations.tr(),
                 //   onTap: () {},
@@ -109,7 +164,8 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
+                      builder: (context) =>
+                          BlocBuilder<InstructionsBloc, InstructionsState>(
                         builder: (context, state) {
                           return VersionFeaturesSheet(list: state.instructions);
                         },
@@ -118,7 +174,11 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   },
                   icon: AppIcons.doc,
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 IconTextButton(
                   title: LocaleKeys.help.tr(),
                   icon: AppIcons.help,
@@ -130,12 +190,18 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     );
                   },
                 ),
-                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: context.theme.dividerColor,
+                    indent: 48),
                 IconTextButton(
                   title: LocaleKeys.about_us.tr(),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(12),
+                      bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),

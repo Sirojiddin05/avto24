@@ -36,7 +36,7 @@ class TopUpBalanceMessage extends StatelessWidget {
               style: context.textTheme.titleLarge!.copyWith(color: AppColors.cyprus),
               children: [
                 TextSpan(
-                  text: '\n${message.user.balance} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                  text: '\n${message.user.balance} UZS',
                   style: context.textTheme.displaySmall!.copyWith(color: AppColors.amaranth, fontSize: 13),
                 ),
                 // if (context.locale.languageCode == 'uz') ...{

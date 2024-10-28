@@ -17,7 +17,7 @@ class ChargersTab extends StatelessWidget {
         color: context.themedColors.solitudeToSolitudeO4,
         borderRadius: BorderRadius.circular(8),
       ),
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 15),
+      margin: const EdgeInsets.fromLTRB(0, 0, 16, 0),
       child: TabBar(
         indicatorSize: TabBarIndicatorSize.tab,
         indicatorPadding: const EdgeInsets.all(0),
@@ -39,14 +39,19 @@ class ChargersTab extends StatelessWidget {
           ],
         ),
         tabs: [
-          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.in_process.tr())),
-          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.history.tr())),
+          Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(LocaleKeys.in_process.tr())),
+          Padding(
+              padding: const EdgeInsets.all(6),
+              child: Text(LocaleKeys.history.tr())),
         ],
         dividerHeight: 0,
         labelColor: context.themedColors.cyprusToWhite,
         unselectedLabelColor: AppColors.taxBreak,
         labelStyle: context.textTheme.bodySmall?.copyWith(fontSize: 13),
-        unselectedLabelStyle: context.textTheme.titleLarge?.copyWith(fontSize: 13),
+        unselectedLabelStyle:
+            context.textTheme.titleLarge?.copyWith(fontSize: 13),
       ),
     );
   }

@@ -101,7 +101,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                       //   rippleColor: context.theme.splashColor,
                       //   actions: [
                       //     Text(
-                      //       StorageRepository.getString(StorageKeys.currentCurrency),
+                      //       "UZS",
                       //       style: context.theme.textTheme.titleMedium?.copyWith(
                       //         color: AppColors.taxBreak,
                       //         fontSize: 12,

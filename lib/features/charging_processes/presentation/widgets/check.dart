@@ -64,13 +64,13 @@ class ChequeWidget extends StatelessWidget {
             children: [
               CheckDataColumn(
                 title: "${LocaleKeys.parking_price.tr()}:",
-                data: '${cheque.parkingPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                data: '${cheque.parkingPrice} UZS',
                 padding: const EdgeInsets.only(bottom: 10),
               ),
               Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
               CheckDataColumn(
                 title: "${LocaleKeys.total_charging_price.tr()}:",
-                data: '${cheque.chargingPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                data: '${cheque.chargingPrice} UZS',
                 padding: const EdgeInsets.only(top: 10),
               ),
             ],
@@ -88,7 +88,7 @@ class ChequeWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '${cheque.totalPrice} ${StorageRepository.getString(StorageKeys.currentCurrency)}',
+                '${cheque.totalPrice} UZS',
                 style: context.textTheme.displayMedium,
               ),
             ],

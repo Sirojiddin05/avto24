@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/app_theme/dark.dart';
 import 'package:i_watt_app/core/config/app_theme/light.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
@@ -77,6 +78,7 @@ import 'package:i_watt_app/features/navigation/data/repositories_impl/instructio
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
+import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
@@ -93,6 +95,7 @@ import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/prof
 import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
 import 'package:i_watt_app/firebase_options.dart';
 import 'package:i_watt_app/service_locator.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 // import 'package:sentry_flutter/sentry_flutter.dart';
 
 void main() async {
@@ -127,6 +130,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
   @override
   void initState() {
     WidgetsBinding.instance.addObserver(this);
+
     super.initState();
   }
 
@@ -167,10 +171,10 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         ),
         BlocProvider(
           create: (context) => CreditCardsBloc(
-            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
-            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
-            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
-            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<IWattPaymentsRepositoryImpl>()),
+            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
+            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
+            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
+            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<PaymentRepositoryImpl>()),
           ),
         ),
         BlocProvider(
@@ -279,7 +283,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => PaymentBloc(
             PayWithCardUseCase(
-              serviceLocator<IWattPaymentsRepositoryImpl>(),
+              serviceLocator<PaymentRepositoryImpl>(),
             ),
           ),
         ),
@@ -358,38 +362,40 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    precacheImage(const AssetImage(AppImages.splashBackground), context);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
       child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
         builder: (context, themeState) {
           return MaterialApp(
             title: 'iWatt',
-            debugShowCheckedModeBanner: false,
+            debugShowCheckedModeBanner: false  ,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             navigatorKey: _navigatorKey,
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
-            onGenerateRoute: (settings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
-            // builder: (context, child) {
-            //   return BlocListener<AuthenticationBloc, AuthenticationState>(
-            //     child: child,
-            //     listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-            //     listener: (context, state) async {
-            //       await Future.delayed(const Duration(seconds: 3));
-            //       if (!state.authenticationStatus.isUnKnown) {
-            //         _navigator.pushAndRemoveUntil(
-            //           MaterialWithModalsPageRoute(
-            //             builder: (context) => const HomeScreen(),
-            //           ),
-            //           (route) => false,
-            //         );
-            //       }
-            //     },
-            //   );
-            // },
-            // home: const HomeScreen(),
+            onGenerateRoute: (settings){
+              return MaterialPageRoute(builder: (ctx) => const SplashScreen());
+            },
+            builder: (context, child) {
+              return BlocListener<AuthenticationBloc, AuthenticationState>(
+                child: child,
+                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+                listener: (context, state) async {
+                  await Future.delayed(const Duration(seconds: 6));
+                  if (!state.authenticationStatus.isUnKnown) {
+                    _navigator.pushAndRemoveUntil(
+                      MaterialWithModalsPageRoute(
+                        builder: (context) => const HomeScreen(),
+                      ),
+                      (route) => false,
+                    );
+                  }
+                },
+              );
+            },
           );
         },
       ),

@@ -92,7 +92,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                           suffix: Padding(
                             padding: const EdgeInsets.only(right: 12),
                             child: Text(
-                              StorageRepository.getString(StorageKeys.currentCurrency),
+                              "UZS",
                               style: context.textTheme.headlineLarge!.copyWith(color: AppColors.darkGray),
                             ),
                           ),
