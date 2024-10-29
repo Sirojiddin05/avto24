@@ -24,6 +24,7 @@ class FuelLocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
               locationName,
               style: context.textTheme.displayMedium,
               maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           const SizedBox(width: 12),
@@ -42,10 +43,10 @@ class FuelLocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
   }
 
   @override
-  double get maxExtent => 50;
+  double get maxExtent => 70;
 
   @override
-  double get minExtent => 50;
+  double get minExtent => 70;
 
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>

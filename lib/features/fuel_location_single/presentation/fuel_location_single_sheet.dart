@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
@@ -261,38 +262,49 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet>
                                         ),
                                       ),
                                       SliverPersistentHeader(
-                                        delegate: FuelLocationSingleHeaderAddress(
+                                        delegate:
+                                            FuelLocationSingleHeaderAddress(
                                           locationAddress: fuelDetail.address,
                                           fuelDetail: fuelDetail,
                                         ),
                                       ),
                                       SliverPersistentHeader(
                                         pinned: true,
-                                        delegate: FuelLocationSingleHeaderTabBar(
+                                        delegate:
+                                            FuelLocationSingleHeaderTabBar(
                                           fuelDetail: fuelDetail,
                                           tabController: tabController,
                                         ),
                                       ),
-                                      SliverFillRemaining(
-                                        child: TabBarView(
-                                          controller: tabController,
-                                          children: [
-                                            AboutStationView(
-                                              onToggled: onToggled,
-                                              fuelBloc: fuelBloc,
-                                              scrollControllerChanged:
-                                                  scrollControllerChanged,
-                                              scrollController: controller,
-                                            ),
-                                            ReviewScreen(
-                                              scrollControllerChanged:
-                                                  scrollControllerChanged,
-                                              scrollController: controller,
-                                              fuelDetail: fuelDetail,
-                                            ),
+                                      if (state
+                                          .fuelDetailStatus.isInProgress) ...{
+                                        SliverList.list(
+                                          children: const [
+                                            LocationSingleLoaderView()
                                           ],
                                         ),
-                                      ),
+                                      } else ...{
+                                        SliverFillRemaining(
+                                          child: TabBarView(
+                                            controller: tabController,
+                                            children: [
+                                              AboutStationView(
+                                                onToggled: onToggled,
+                                                fuelBloc: fuelBloc,
+                                                scrollControllerChanged:
+                                                    scrollControllerChanged,
+                                                scrollController: controller,
+                                              ),
+                                              ReviewScreen(
+                                                scrollControllerChanged:
+                                                    scrollControllerChanged,
+                                                scrollController: controller,
+                                                fuelDetail: fuelDetail,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      }
                                     ],
                                   );
                                 },

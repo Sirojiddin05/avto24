@@ -9,7 +9,11 @@ class GeAllLocationsFromRemoteEvent extends MapLocationsEvent {
   const GeAllLocationsFromRemoteEvent();
 }
 
-class GetLocationsFromLocal extends MapLocationsEvent {}
+class GetLocationsFromLocal extends MapLocationsEvent {
+  final bool includeFuels;
+
+  const GetLocationsFromLocal({ this.includeFuels = true});
+}
 
 class LocationsFiltered extends MapLocationsEvent {
   final List<int> connectorTypes;
@@ -27,11 +31,11 @@ class LocationsFiltered extends MapLocationsEvent {
   });
 }
 
-class FuelLocationsFilteredByFuelTypes extends MapLocationsEvent {
+class LocationsFilteredByFuelTypes extends MapLocationsEvent {
   final List<String> petrolTypes;
   final List<String> otherFuelTypes;
 
-  const FuelLocationsFilteredByFuelTypes({
+  const LocationsFilteredByFuelTypes({
     required this.petrolTypes,
     required this.otherFuelTypes,
   });

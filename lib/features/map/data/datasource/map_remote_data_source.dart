@@ -196,7 +196,9 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         print('got getChargeLocationsList from server');
 
         final data = GenericPagination<FuelLocationModel>.fromJson(
-            {'results': response.data}, (p0) => FuelLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
+            {'results': response.data}, (p0){
+          return FuelLocationModel.fromJson(p0 as Map<String, dynamic>);
+        }).results;
         return data;
       } else {
         final error = GenericErrorModel.fromJson(response.data);

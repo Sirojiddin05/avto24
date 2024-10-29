@@ -110,17 +110,17 @@ class DioSettings {
     );
     dio.interceptors.addAll(
       [
-        LogInterceptor(
-          responseBody: true,
-          requestBody: true,
-          request: true,
-          requestHeader: true,
-          logPrint: (object) {
-            if (kDebugMode) {
-              log(object.toString());
-            }
-          },
-        ),
+        // LogInterceptor(
+        //   responseBody: true,
+        //   requestBody: true,
+        //   request: true,
+        //   requestHeader: true,
+        //   logPrint: (object) {
+        //     if (kDebugMode) {
+        //       log(object.toString());
+        //     }
+        //   },
+        // ),
         TokenRefreshInterceptor(dio: dio),
       ],
     );

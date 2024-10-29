@@ -31,7 +31,7 @@ import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_r
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
 
-Future<void> showLocationSingle(
+Future<void> showChargeLocationSingle(
   BuildContext context, {
   required int id,
   required String title,
@@ -46,7 +46,7 @@ Future<void> showLocationSingle(
     backgroundColor: Colors.transparent,
     barrierColor: Colors.transparent,
     builder: (ctx) {
-      return LocationSingleSheet(
+      return ChargeLocationSingleSheet(
         id: id,
         title: title,
         address: address,
@@ -58,7 +58,7 @@ Future<void> showLocationSingle(
   );
 }
 
-class LocationSingleSheet extends StatefulWidget {
+class ChargeLocationSingleSheet extends StatefulWidget {
   final String title;
   final double avgScore;
   final int commentCount;
@@ -70,7 +70,7 @@ class LocationSingleSheet extends StatefulWidget {
   final int connectorId;
   final int stationId;
 
-  const LocationSingleSheet({
+  const ChargeLocationSingleSheet({
     super.key,
     this.midSize = false,
     required this.title,
@@ -85,10 +85,10 @@ class LocationSingleSheet extends StatefulWidget {
   });
 
   @override
-  State<LocationSingleSheet> createState() => _LocationSingleSheetState();
+  State<ChargeLocationSingleSheet> createState() => _ChargeLocationSingleSheetState();
 }
 
-class _LocationSingleSheetState extends State<LocationSingleSheet> with TickerProviderStateMixin {
+class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> with TickerProviderStateMixin {
   late final TabController tabController;
   late final DraggableScrollableController draggableScrollableController;
   late final ValueNotifier<double> headerOpacity;

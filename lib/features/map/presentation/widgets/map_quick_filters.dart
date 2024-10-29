@@ -50,8 +50,10 @@ class MapQuickFilters extends StatelessWidget {
                           selectedPetrol: petrol,
                           selectedOtherFuelTypes: otherFuelTypes,
                           onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
+                            print('selectedOtherFuelTypes $selectedOtherFuelTypes');
+                            print('selectedPetrol $selectedPetrol');
                             context.read<MapLocationsBloc>().add(
-                                  FuelLocationsFilteredByFuelTypes(
+                                  LocationsFilteredByFuelTypes(
                                     petrolTypes: selectedPetrol,
                                     otherFuelTypes: selectedOtherFuelTypes,
                                   ),

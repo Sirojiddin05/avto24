@@ -116,8 +116,6 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
               WButton(
                 onTap: () {
                   widget.onFuelTypesChanged(selectedGazolines, selectedOtherFuels);
-                  print('selectedGazolines: $selectedGazolines');
-                  print('selectedqOtherFuels: $selectedOtherFuels');
                   Navigator.pop(context);
                 },
                 text: LocaleKeys.save.tr(),

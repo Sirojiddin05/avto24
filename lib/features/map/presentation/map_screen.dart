@@ -126,7 +126,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       if (location.type == LocationType.FUEL.name) {
                         await showFuelLocationSingle(context, state.location.id);
                       } else {
-                        await showLocationSingle(
+                        await showChargeLocationSingle(
                           context,
                           id: location.id,
                           title: '${location.vendor.name} "${location.locationName}"',

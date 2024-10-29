@@ -39,13 +39,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        if (mounted)
+        if (mounted) {
           widget.scrollControllerChanged(
               _scrollController, widget.scrollController);
+        }
       });
     _reviewBloc = ReviewBloc()
       ..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
-    // addFunctionToRefreshObserver(context, getReviewList);
   }
 
   @override
@@ -55,19 +55,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.dispose();
   }
 
-  /// --- Methods ---
-
   void getReviewList() =>
       _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
-
-  /// --- Widgets ---
-  Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
-        key: ValueKey(reviewEntity.id),
-        review: reviewEntity,
-        whenEdited: (updated) {
-          _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
-        },
-      );
 
   Widget paginatedReviewList(ReviewState state) => PaginatorNew(
         scrollController: _scrollController,
@@ -77,7 +66,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
         padding: const EdgeInsets.all(16),
         loadingWidget: const ActivityIndicator(),
         hasMoreToFetch: state.reviewsFetchMore,
-        itemBuilder: (_, i) => reviewCard(state.reviewsList[i]),
+        itemBuilder: (_,      i){
+          return ReviewCard(
+            review: state.reviewsList[i],
+            whenEdited: (updated) {
+              _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
+            },
+          );
+        },
         separatorBuilder: (_, __) => const SizedBox(height: 12),
         fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
         errorWidget: const Center(child: Icon(Icons.error)),
@@ -101,7 +97,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 child: paginatedReviewList(state),
               );
             } else {
-              print('EmptyStateWidget');
               return Center(
                 child: EmptyStateWidget(
                   icon: AppImages.reviewEmpty,

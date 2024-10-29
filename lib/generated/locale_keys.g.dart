@@ -405,5 +405,6 @@ abstract class  LocaleKeys {
   static const saved = 'saved';
   static const there_is_no_comments = 'there_is_no_comments';
   static const there_is_no_comments_for_this_place = 'there_is_no_comments_for_this_place';
+  static const you_sure_you_want_to_delete_card = 'you_sure_you_want_to_delete_card';
 
 }

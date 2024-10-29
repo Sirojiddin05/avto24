@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
@@ -9,6 +10,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animatio
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/work_time_dialog.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String locationAddress;
@@ -27,11 +29,11 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
     bool overlapsContent,
   ) {
     return Container(
-      height: 70,
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+      height: 76,
+      padding: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
-        border: const Border(
+        border: Border(
           bottom: BorderSide(
             color: AppColors.solitude,
             width: 1,
@@ -42,11 +44,14 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            locationAddress,
-            maxLines: 2,
-            style: context.textTheme.titleMedium!.copyWith(
-              fontSize: 12,
+          Padding(
+            padding: const EdgeInsets.only(left: 16, right: 16),
+            child: Text(
+              locationAddress,
+              maxLines: 2,
+              style: context.textTheme.titleMedium!.copyWith(
+                fontSize: 12,
+              ),
             ),
           ),
           WScaleAnimation(
@@ -55,50 +60,56 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
             onTap: () {
               if (fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty) {
                 showModalBottomSheet(
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(24),
-                        topLeft: Radius.circular(24),
-                      ),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.only(
+                      topRight: Radius.circular(24),
+                      topLeft: Radius.circular(24),
                     ),
-                    context: context,
-                    builder: (_) {
-                      return WorkTimeDialog(workingDays: fuelDetail.workTimes);
-                    });
+                  ),
+                  context: context,
+                  builder: (_) {
+                    return WorkTimeDialog(workingDays: fuelDetail.workTimes);
+                  },
+                );
               }
             },
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.only(
-                    left: 4,
-                    right: 4,
-                    bottom: 2,
-                    top: 2,
-                  ),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: fuelDetail.isOpenNow
-                          ? AppColors.moderationApproved
-                          : AppColors.errorText),
-                  child: Text(
-                    fuelDetail.isOpenNow ? 'Open' : 'Close',
-                    style: context.textTheme.bodySmall!.copyWith(
-                      color: AppColors.white,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      fontFamily: 'Roboto',
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.only(
+                      left: 4,
+                      right: 4,
+                      bottom: 2,
+                      top: 2,
+                    ),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: fuelDetail.isOpenNow
+                            ? AppColors.moderationApproved
+                            : AppColors.errorText),
+                    child: Text(
+                      fuelDetail.isOpenNow
+                          ? LocaleKeys.open.tr()
+                          : LocaleKeys.closed.tr(),
+                      style: context.textTheme.bodySmall!.copyWith(
+                        color: AppColors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        fontFamily: 'Roboto',
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 4),
-                workingNow(
-                  context,
-                  workDays: fuelDetail.workTimes,
-                  workType: fuelDetail.workType,
-                ),
-              ],
+                  const SizedBox(width: 4),
+                  workingNow(
+                    context,
+                    workDays: fuelDetail.workTimes,
+                    workType: fuelDetail.workType,
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -339,10 +350,11 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                     fontFamily: 'Roboto'),
               ),
               WidgetSpan(
-                  child: Padding(
-                padding: const EdgeInsets.only(left: 4.0),
-                child: SvgPicture.asset(AppIcons.arrowDown),
-              )),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 4.0),
+                  child: SvgPicture.asset(AppIcons.arrowDown),
+                ),
+              ),
             ],
           ),
         );
@@ -361,10 +373,10 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   }
 
   @override
-  double get maxExtent => 69;
+  double get maxExtent => 71;
 
   @override
-  double get minExtent => 69;
+  double get minExtent => 71;
 
   @override
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>

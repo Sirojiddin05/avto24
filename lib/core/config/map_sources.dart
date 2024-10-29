@@ -36,7 +36,12 @@ class MapSources {
         address = charger.address;
         distance = charger.distance;
       } else {
+
         final fuelLocation = location.fuelLocation;
+        if(fuelLocation.id==3315){
+          print('drawing ${3315}');
+
+        }
         id = fuelLocation.id;
         lat = fuelLocation.latitude;
         long = fuelLocation.longitude;

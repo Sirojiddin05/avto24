@@ -218,6 +218,8 @@ class AppIcons {
   static const shareReview = 'assets/icons/share.svg';
   static const selectedMetan = 'assets/icons/ic_selected_metan.svg';
   static const unSelectedMetan = 'assets/icons/ic_unselected_metan.svg';
+  static const selectedChargingStations = 'assets/icons/ic_selected_charging_stations.svg';
+  static const unSelectedChargingStations = 'assets/icons/ic_un_selected_charging_stations.svg';
   static const selectedPropan = 'assets/icons/ic_selected_propan.svg';
   static const unSelectedPropan = 'assets/icons/ic_unselected_metan.svg';
   static const diesel = 'assets/icons/ic_selected_diesel.svg';

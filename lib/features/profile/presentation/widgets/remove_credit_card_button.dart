@@ -12,7 +12,12 @@ class RemoveCreditCardButton extends StatelessWidget {
   final bool isLoading;
   final VoidCallback onCancel;
 
-  const RemoveCreditCardButton({super.key, required this.onRemove, required this.isDisabled, required this.isLoading, required this.onCancel});
+  const RemoveCreditCardButton(
+      {super.key,
+      required this.onRemove,
+      required this.isDisabled,
+      required this.isLoading,
+      required this.onCancel});
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +30,8 @@ class RemoveCreditCardButton extends StatelessWidget {
               color: AppColors.solitude,
               textColor: AppColors.cyprus,
               text: LocaleKeys.cancel.tr(),
-              onTap: () {
-                onCancel();
-              },
+              rippleColor: AppColors.cyprus.withAlpha(30),
+              onTap: onCancel,
             ),
           ),
           const SizedBox(width: 12),
@@ -42,7 +46,7 @@ class RemoveCreditCardButton extends StatelessWidget {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: "Вы действительно хотите удалить карту?",
+                  title: LocaleKeys.you_sure_you_want_to_delete_card.tr(),
                   cancelStyle: context.textTheme.headlineLarge?.copyWith(
                     color: AppColors.dodgerBlue,
                   ),

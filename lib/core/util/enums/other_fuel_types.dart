@@ -32,6 +32,13 @@ enum OtherFuelTypes {
     AppIcons.unSelectedDiesel,
     AppColors.dodgerBlue,
     'DIESEL_WINTER',
+  ),
+  chargingStations(
+    LocaleKeys.charging_stations,
+    AppIcons.selectedChargingStations,
+    AppIcons.unSelectedChargingStations,
+    AppColors.limeGreen1,
+    'CHARGING_STATIONS',
   );
 
   final String title;

@@ -440,7 +440,8 @@ class CodegenLoader extends AssetLoader{
   "closed": "Yopiq",
   "saved": "Сохранённые",
   "there_is_no_comments": "Sharhlar mavjud emas",
-  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas",
+  "you_sure_you_want_to_delete_card": "Вы действительно хотите удалить карту?"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -868,7 +869,8 @@ static const Map<String,dynamic> en = {
   "closed": "Yopiq",
   "saved": "Saved",
   "there_is_no_comments": "Sharhlar mavjud emas",
-  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas",
+  "you_sure_you_want_to_delete_card": "Вы действительно хотите удалить карту?"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1296,7 +1298,8 @@ static const Map<String,dynamic> ka = {
   "closed": "Yopiq",
   "saved": "Saqlanganlar",
   "there_is_no_comments": "Sharhlar mavjud emas",
-  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas",
+  "you_sure_you_want_to_delete_card": "Вы действительно хотите удалить карту?"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1724,7 +1727,8 @@ static const Map<String,dynamic> ro = {
   "closed": "Yopiq",
   "saved": "Saqlanganlar",
   "there_is_no_comments": "Sharhlar mavjud emas",
-  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas",
+  "you_sure_you_want_to_delete_card": "Вы действительно хотите удалить карту?"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2152,7 +2156,8 @@ static const Map<String,dynamic> uz = {
   "closed": "Yopiq",
   "saved": "Saqlanganlar",
   "there_is_no_comments": "Sharhlar mavjud emas",
-  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas"
+  "there_is_no_comments_for_this_place": "Ushbu joy uchun hozirda sharhlar mavjud emas",
+  "you_sure_you_want_to_delete_card": "Вы действительно хотите удалить карту?"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

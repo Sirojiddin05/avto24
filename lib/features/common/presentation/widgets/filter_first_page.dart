@@ -101,7 +101,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             builder: (ctx, state) {
               return Column(
                 children: List.generate(
-                  OtherFuelTypes.values.length,
+                  OtherFuelTypes.values.length-1,
                   (index) {
                     final fuelType = OtherFuelTypes.values[index];
                     final isSelected = state.otherFuelTypes.contains(fuelType.key);
