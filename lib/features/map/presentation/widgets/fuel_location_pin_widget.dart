@@ -45,7 +45,7 @@ class FuelLocationPinWidget extends StatelessWidget {
               color: AppColors.white,
               boxShadow: [
                 BoxShadow(
-                  blurRadius: 12,
+                  blurRadius: 6,
                   offset: const Offset(0, 0),
                   color: AppColors.cyprus.withOpacity(.08),
                 ),

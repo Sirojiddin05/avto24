@@ -154,7 +154,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                value == 1 ? "Sharh qoldirish" : LocaleKeys.route.tr(),
+                                value == 1 ? LocaleKeys.leave_a_review.tr() : LocaleKeys.route.tr(),
                                 style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                               ),
                               const Spacer(),

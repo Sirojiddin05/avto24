@@ -19,7 +19,11 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 class FacilityTypesSheet extends StatefulWidget {
   final List<int> selectedFacilityTypes;
   final ValueChanged<List<int>> onFacilityTypesChanged;
-  const FacilityTypesSheet({super.key, required this.selectedFacilityTypes, required this.onFacilityTypesChanged});
+
+  const FacilityTypesSheet(
+      {super.key,
+      required this.selectedFacilityTypes,
+      required this.onFacilityTypesChanged});
 
   @override
   State<FacilityTypesSheet> createState() => _FacilityTypesSheetState();
@@ -54,7 +58,8 @@ class _FacilityTypesSheetState extends State<FacilityTypesSheet> {
               ),
               const SizedBox(height: 4),
               BlocBuilder<FacilitiesBloc, FacilitiesState>(
-                buildWhen: (previous, current) => previous.facilities != current.facilities,
+                buildWhen: (previous, current) =>
+                    previous.facilities != current.facilities,
                 builder: (BuildContext context, state) {
                   if (state.getFacilitiesStatus.isInProgress) {
                     return const Padding(
@@ -70,11 +75,13 @@ class _FacilityTypesSheetState extends State<FacilityTypesSheet> {
                           facilities.length,
                           (index) {
                             final facility = facilities[index];
-                            final isSelected = selectedFacilityTypes.contains(facility.id);
+                            final isSelected =
+                                selectedFacilityTypes.contains(facility.id);
                             return WSwitchTile(
                               title: facility.title,
                               isSelectedDefault: isSelected,
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 12),
                               includeIcon: true,
                               hasDivider: index != facilities.length - 1,
                               icon: AnimatedContainer(
@@ -82,22 +89,43 @@ class _FacilityTypesSheetState extends State<FacilityTypesSheet> {
                                 padding: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
-                                  color: isSelected ? AppColors.aliceBlue1 : AppColors.solitude,
+                                  color: isSelected
+                                      ? AppColors.aliceBlue1
+                                      : AppColors.solitude,
                                 ),
                                 child: WImage(
                                   imageUrl: facility.icon,
+                                  color:
+                                      isSelected ? AppColors.dodgerBlue : null,
                                   borderRadius: BorderRadius.circular(6),
                                   width: 24,
                                   height: 24,
-                                  errorWidget: SvgPicture.asset(AppIcons.iconPlaceHolder),
+                                  errorWidget: AnimatedCrossFade(
+                                    duration: AppConstants.animationDuration,
+                                    firstChild: SvgPicture.asset(
+                                      AppIcons.iconPlaceHolder,
+                                      color: AppColors.dodgerBlue,
+                                    ),
+                                    secondChild: SvgPicture.asset(
+                                      AppIcons.iconPlaceHolder,
+                                    ),
+                                    crossFadeState: isSelected
+                                        ? CrossFadeState.showFirst
+                                        : CrossFadeState.showSecond,
+                                  ),
                                 ),
                               ),
                               onSwitch: (val) {
                                 if (val) {
-                                  selectedFacilityTypes = [...selectedFacilityTypes, facility.id];
+                                  selectedFacilityTypes = [
+                                    ...selectedFacilityTypes,
+                                    facility.id
+                                  ];
                                 } else {
                                   selectedFacilityTypes.remove(facility.id);
-                                  selectedFacilityTypes = [...selectedFacilityTypes];
+                                  selectedFacilityTypes = [
+                                    ...selectedFacilityTypes
+                                  ];
                                 }
                                 setState(() {});
                               },
@@ -115,7 +143,8 @@ class _FacilityTypesSheetState extends State<FacilityTypesSheet> {
                   Navigator.pop(context);
                 },
                 text: LocaleKeys.confirm.tr(),
-                margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
+                margin:
+                    EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
               ),
             ],
           ),

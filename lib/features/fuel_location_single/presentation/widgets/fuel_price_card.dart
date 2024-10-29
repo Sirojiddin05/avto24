@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_sheet_header.dart';
@@ -32,9 +33,9 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.fuelsEntity.type,
+          Text(MyFunctions.fuelType(widget.fuelsEntity.type),
               style: context.textTheme.headlineLarge!
-                  .copyWith(color: AppColors.tangaroa)),
+                  .copyWith(color: AppColors.tangaroa,),),
           const SizedBox(height: 8),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -67,7 +68,7 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                               child: DefaultTextField(
                                 autoFocus: true,
                                 keyboardType: TextInputType.number,
-                                hintText: "Narxni kiriting",
+                                hintText: LocaleKeys.input_price.tr(),
                                 controller: widget.fuelController,
                                 onChanged: (value) {},
                               ),

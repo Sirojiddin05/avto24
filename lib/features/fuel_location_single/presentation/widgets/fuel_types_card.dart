@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
@@ -9,12 +10,15 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/fuel_type_item.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/send_fuel_price_bottomsheet.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
-  const FuelTypesCard({super.key, required this.fuelDetail, required this.fuelBloc});
+
+  const FuelTypesCard(
+      {super.key, required this.fuelDetail, required this.fuelBloc});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +30,8 @@ class FuelTypesCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 6, 0, 0),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            separatorBuilder: (context, index) => const Divider(height: 1, indent: 60),
+            separatorBuilder: (context, index) =>
+                const Divider(height: 1, indent: 44),
             itemCount: fuelDetail.fuels.length,
             itemBuilder: (context, index) {
               return FuelTypeItem(
@@ -39,15 +44,16 @@ class FuelTypesCard extends StatelessWidget {
           WButton(
             onTap: () {
               showCupertinoModalBottomSheet(
-                  backgroundColor: AppColors.white,
-                  topRadius: Radius.circular(12),
-                  context: context,
-                  builder: (_) => SendFuelPriceBottomSheet(
-                        fuelDetail: fuelDetail,
-                        fuelBloc: fuelBloc,
-                      ));
+                backgroundColor: AppColors.white,
+                context: context,
+                builder: (_) => SendFuelPriceBottomSheet(
+                  fuelDetail: fuelDetail,
+                  fuelBloc: fuelBloc,
+                ),
+              );
             },
             color: AppColors.solitude,
+            rippleColor: AppColors.cyprusRipple30,
             borderRadius: 8,
             margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
             padding: const EdgeInsets.all(10),
@@ -56,7 +62,8 @@ class FuelTypesCard extends StatelessWidget {
               children: [
                 SvgPicture.asset(AppIcons.send),
                 const SizedBox(width: 6),
-                Text("Narxni yuborish", style: context.textTheme.bodySmall),
+                Text(LocaleKeys.send_price.tr(),
+                    style: context.textTheme.bodySmall),
               ],
             ),
           ),

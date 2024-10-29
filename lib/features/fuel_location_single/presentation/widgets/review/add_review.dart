@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -33,6 +34,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/shake.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/sure_leave_dialog.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/w_appbar.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddReviewToCompanyProductPage extends StatefulWidget {
@@ -249,7 +251,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                 appBar: WAppBar(
                   boxShadow: const [],
                   hasUnderline: true,
-                  title: "Sharh qoldirish",
+                  title: LocaleKeys.leave_a_review.tr() ,
                   // widget.localeBloc.state.localeEntity.leaveReview,
                   titleStyle: Theme.of(context)
                       .textTheme
@@ -277,7 +279,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       child: Text(
-                        "Cancel",
+                        LocaleKeys.cancel.tr(),
                         // widget.localeBloc.state.localeEntity.cancel,
                         style: Theme.of(context)
                             .textTheme
@@ -289,7 +291,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                   extraActions: [
                     WScaleAnimation(
                       onTap: () => context.openStaticPage(
-                        title: "Sharh qoldirish",
+                        title: LocaleKeys.leave_a_review.tr() ,
                         // widget
                         //     .localeBloc.state.localeEntity.leaveReview,
                         page: StaticPagesEnum.sharhEvaluateRules,
@@ -481,7 +483,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                     isAnonymous = value;
                                   });
                                 },
-                                label: 'Anonim tarzda'
+                                label: LocaleKeys.anonymously.tr()
                                 // context
                                 //     .watch<LocaleBloc>()
                                 //     .state
@@ -599,7 +601,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                                         child: Text(
-                                          "Save",
+                                          LocaleKeys.save.tr(),
                                           // widget.localeBloc.state
                                           //     .localeEntity.save,
                                           style: Theme.of(context).textTheme.titleMedium!.copyWith(

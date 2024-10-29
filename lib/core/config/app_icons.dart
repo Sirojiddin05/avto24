@@ -240,9 +240,6 @@ class AppIcons {
   static const telegramIcon = 'assets/icons/telegram_icon.svg';
   static const youtubeIcon = 'assets/icons/youtube_icon.svg';
   static const instagramIcon = 'assets/icons/instagram_icon.svg';
-  static const propan = 'assets/icons/propan.svg';
-  static const diesell = 'assets/icons/diesel.svg';
-  static const metan = 'assets/icons/instagram_icon.svg';
   static const arrowDown = 'assets/icons/arrow_down.svg';
   static const reviewStar = 'assets/icons/review_star.svg';
   static const emptyAvtoIcon = 'assets/icons/empty_avto_icon.svg';

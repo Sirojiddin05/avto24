@@ -77,19 +77,19 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   color: context.theme.dividerColor,
                   indent: 48,
                 ),
-                IconTextButton(
-                  title: LocaleKeys.add_card.tr(),
-                  icon: AppIcons.addStation,
-                  onTap: (){
-                    launchUrlString('t./me',mode:LaunchMode.externalApplication);
-                  }
-                ),
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: context.theme.dividerColor,
-                  indent: 48,
-                ),
+                // IconTextButton(
+                //   title: LocaleKeys.add_card.tr(),
+                //   icon: AppIcons.addStation,
+                //   onTap: (){
+                //     launchUrlString('t./me',mode:LaunchMode.externalApplication);
+                //   }
+                // ),
+                // Divider(
+                //   height: 1,
+                //   thickness: 1,
+                //   color: context.theme.dividerColor,
+                //   indent: 48,
+                // ),
                 IconTextButton(
                   title: LocaleKeys.my_cards.tr(),
                   icon: AppIcons.cardBlue,

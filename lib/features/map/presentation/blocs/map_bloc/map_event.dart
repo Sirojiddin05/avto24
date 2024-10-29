@@ -62,3 +62,85 @@ class SetUserLocationEvent extends MapEvent {
   final double lat;
   final double long;
 }
+
+
+
+class GeAllLocationsFromRemoteEvent extends MapEvent {
+  const GeAllLocationsFromRemoteEvent();
+}
+
+class GetLocationsFromLocal extends MapEvent {
+  final bool includeFuels;
+
+  const GetLocationsFromLocal({ this.includeFuels = true});
+}
+
+class LocationsFiltered extends MapEvent {
+  final List<int> connectorTypes;
+  final List<int> powerTypes;
+  final List<String> locationStatuses;
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
+
+  const LocationsFiltered({
+    required this.connectorTypes,
+    required this.powerTypes,
+    required this.locationStatuses,
+    required this.otherFuelTypes,
+    required this.petrolTypes,
+  });
+}
+
+class LocationsFilteredByFuelTypes extends MapEvent {
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
+
+  const LocationsFilteredByFuelTypes({
+    required this.petrolTypes,
+    required this.otherFuelTypes,
+  });
+}
+
+class FuelLocationsFilteredByWorkingModes extends MapEvent {
+  final List<String> workingModes;
+
+  const FuelLocationsFilteredByWorkingModes({
+    required this.workingModes,
+  });
+}
+
+class LocationsFilteredByFacilities extends MapEvent {
+  final List<int> facilities;
+
+  const LocationsFilteredByFacilities({
+    required this.facilities,
+  });
+}
+
+class SetVendorForMapEvent extends MapEvent {
+  final int vendor;
+
+  const SetVendorForMapEvent({
+    required this.vendor,
+  });
+}
+
+class GetFilteredChargeLocations extends MapEvent {
+  const GetFilteredChargeLocations();
+}
+
+class GetFilteredFuelLocations extends MapEvent {
+  const GetFilteredFuelLocations();
+}
+
+class GetFilteredLocations extends MapEvent {
+  const GetFilteredLocations();
+}
+
+class GetOnlyChargersEvent extends MapEvent{
+  const GetOnlyChargersEvent();
+}
+
+class GetOnlyFuelsEvent extends MapEvent{
+  const GetOnlyFuelsEvent();
+}

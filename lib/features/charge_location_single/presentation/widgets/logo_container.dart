@@ -6,7 +6,13 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 
 class LogoContainer extends StatelessWidget {
   final String logo;
-  const LogoContainer({super.key, required this.logo});
+  final bool isCharger;
+
+  const LogoContainer({
+    super.key,
+    required this.logo,
+    this.isCharger = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +31,18 @@ class LogoContainer extends StatelessWidget {
         height: 62,
         width: 62,
         borderRadius: BorderRadius.circular(16),
-        errorWidget: Padding(padding: const EdgeInsets.all(16), child: SvgPicture.asset(AppIcons.logoPlaceholder)),
+        errorWidget: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SvgPicture.asset(logoPlaceHolder),
+        ),
       ),
     );
+  }
+
+  String get logoPlaceHolder{
+    if(isCharger){
+      return AppIcons.logoPlaceholder;
+    }
+    return AppIcons.logoPlaceholder;
   }
 }

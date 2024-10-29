@@ -34,16 +34,13 @@ class UserLocationBloc extends Bloc<UserLocationEvent, UserLocationState> {
   void _setMyPosition(SetMyPositionEvent event, Emitter<UserLocationState> emit) async {
     emit(state.copyWith(userLocationAccessingStatus: FormzSubmissionStatus.inProgress));
     final locationStatus = await MyFunctions.getWhetherPermissionGranted();
-    print('locationStatus $locationStatus');
     if (!locationStatus.isPermissionGranted) {
       emit(state.copyWith(
         userLocationAccessingStatus: FormzSubmissionStatus.failure,
         locationAccessStatus: locationStatus,
       ));
     }
-    print('before value');
     final value = await MyFunctions.getCurrentLocation();
-    print('value ${value?.longitude} ${value?.latitude}');
     if (value == null) return;
     if (value.latitude != state.userCurrentLat || value.longitude != state.userCurrentLong || event.forceSet) {
       await StorageRepository.putDouble(StorageKeys.latitude, value.latitude);

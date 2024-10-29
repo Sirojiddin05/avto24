@@ -3,14 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_Icon_card.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_sheet.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
+import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 
 class MapFilterWidget extends StatelessWidget {
   const MapFilterWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<MapLocationsBloc, MapLocationsState>(
+    return BlocBuilder<MapBloc, MapState>(
       buildWhen: (o, n) {
         final isConnectorTypesChanged = o.selectedConnectorTypes != n.selectedConnectorTypes;
         final isPowerTypesChanged = o.selectedPowerTypes != n.selectedPowerTypes;
@@ -20,11 +20,7 @@ class MapFilterWidget extends StatelessWidget {
         return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
       },
       builder: (context, state) {
-        final isActive = state.selectedPowerTypes.isNotEmpty ||
-            state.selectedConnectorTypes.isNotEmpty ||
-            state.selectedStatuses.isNotEmpty ||
-            state.selectedPetrolTypes.isNotEmpty ||
-            state.selectedOtherFuelTypes.isNotEmpty;
+        final isActive = state.isFilterActive;
         return FilterIconCard(
           isActive: isActive,
           onTap: () {
@@ -43,7 +39,7 @@ class MapFilterWidget extends StatelessWidget {
                     required List<String> petrolTypes,
                     required List<String> otherFuelTypes,
                   }) {
-                    context.read<MapLocationsBloc>().add(
+                    context.read<MapBloc>().add(
                           LocationsFiltered(
                             powerTypes: powerTypes,
                             connectorTypes: connectorType,

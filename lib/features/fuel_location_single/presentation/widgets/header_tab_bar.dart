@@ -82,9 +82,9 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
           ),
           Row(
             children: [
-              Text("Sharh", style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
+              Text(LocaleKeys.review.tr(), style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
               const SizedBox(width: 4),
-              if (widget.fuelDetail.reviewCount != 0) ...{
+              if (widget.fuelDetail.reviewCount != 0) ...[
                 SvgPicture.asset(AppIcons.reviewStar),
                 const SizedBox(width: 4),
                 Text(
@@ -111,7 +111,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                     ),
                   ),
                 ),
-              }
+              ]
             ],
           ),
         ],

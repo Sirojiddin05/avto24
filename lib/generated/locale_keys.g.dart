@@ -406,5 +406,18 @@ abstract class  LocaleKeys {
   static const there_is_no_comments = 'there_is_no_comments';
   static const there_is_no_comments_for_this_place = 'there_is_no_comments_for_this_place';
   static const you_sure_you_want_to_delete_card = 'you_sure_you_want_to_delete_card';
+  static const your_phone_number = 'your_phone_number';
+  static const works = 'works';
+  static const not_exist_now = 'not_exist_now';
+  static const the_cheapest = 'the_cheapest';
+  static const input_price = 'input_price';
+  static const send_price = 'send_price';
+  static const review = 'review';
+  static const leave_a_review = 'leave_a_review';
+  static const user_want_to_leave_a_review_anonymously = 'user_want_to_leave_a_review_anonymously';
+  static const anonymous_user = 'anonymous_user';
+  static const its_you = 'its_you';
+  static const review_about = 'review_about';
+  static const anonymously = 'anonymously';
 
 }

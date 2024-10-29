@@ -193,8 +193,6 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: params.toJson(),
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        print('got getChargeLocationsList from server');
-
         final data = GenericPagination<FuelLocationModel>.fromJson(
             {'results': response.data}, (p0){
           return FuelLocationModel.fromJson(p0 as Map<String, dynamic>);

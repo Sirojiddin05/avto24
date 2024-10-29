@@ -1,3 +1,5 @@
+import 'package:i_watt_app/core/config/app_icons.dart';
+
 enum PetrolTypes {
   ai_100('AI-100', 'PETROL_100'),
   ai_98('AI-98', 'PETROL_98'),
@@ -18,5 +20,12 @@ enum PetrolTypes {
       }
     }
     return '';
+  }
+
+  static String getIcon(bool isActive) {
+    if(isActive){
+     return AppIcons.selectedGasoline;
+    }
+    return AppIcons.unSelectedGasoline;
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
+import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/fuel_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/quick_filter_row.dart';
@@ -38,8 +38,8 @@ class MapQuickFilters extends StatelessWidget {
                   title: LocaleKeys.fuel.tr(),
                   icon: AppIcons.fuel,
                   onTap: () {
-                    final petrol = context.read<MapLocationsBloc>().state.selectedPetrolTypes;
-                    final otherFuelTypes = context.read<MapLocationsBloc>().state.selectedOtherFuelTypes;
+                    final petrol = context.read<MapBloc>().state.selectedPetrolTypes;
+                    final otherFuelTypes = context.read<MapBloc>().state.selectedOtherFuelTypes;
                     showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
@@ -50,9 +50,7 @@ class MapQuickFilters extends StatelessWidget {
                           selectedPetrol: petrol,
                           selectedOtherFuelTypes: otherFuelTypes,
                           onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
-                            print('selectedOtherFuelTypes $selectedOtherFuelTypes');
-                            print('selectedPetrol $selectedPetrol');
-                            context.read<MapLocationsBloc>().add(
+                            context.read<MapBloc>().add(
                                   LocationsFilteredByFuelTypes(
                                     petrolTypes: selectedPetrol,
                                     otherFuelTypes: selectedOtherFuelTypes,
@@ -73,7 +71,7 @@ class MapQuickFilters extends StatelessWidget {
                         title: LocaleKeys.all.tr(),
                         icon: AppIcons.clock,
                         onTap: () {
-                          final selectedWorkingModes = context.read<MapLocationsBloc>().state.selectedWorkingModes;
+                          final selectedWorkingModes = context.read<MapBloc>().state.selectedWorkingModes;
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -83,7 +81,7 @@ class MapQuickFilters extends StatelessWidget {
                               return WorkingModeSheet(
                                 selectedWorkingModes: selectedWorkingModes,
                                 onWorkingModeChanged: (List<String> modes) {
-                                  context.read<MapLocationsBloc>().add(
+                                  context.read<MapBloc>().add(
                                         FuelLocationsFilteredByWorkingModes(
                                           workingModes: modes,
                                         ),
@@ -101,7 +99,7 @@ class MapQuickFilters extends StatelessWidget {
                   title: LocaleKeys.facilities.tr(),
                   icon: AppIcons.wc,
                   onTap: () {
-                    final selectedFacilities = context.read<MapLocationsBloc>().state.selectedFacilities;
+                    final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
                     showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
@@ -111,7 +109,7 @@ class MapQuickFilters extends StatelessWidget {
                         return FacilityTypesSheet(
                           selectedFacilityTypes: selectedFacilities,
                           onFacilityTypesChanged: (facilities) {
-                            context.read<MapLocationsBloc>().add(
+                            context.read<MapBloc>().add(
                                   LocationsFilteredByFacilities(facilities: facilities),
                                 );
                           },

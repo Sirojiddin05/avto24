@@ -66,14 +66,13 @@ import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_she
 import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
-import 'package:i_watt_app/features/map/domain/usecases/check_if_locations_db_updated.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
+import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/instructions_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
@@ -150,15 +149,13 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           )..add(GetFacilitiesEvent()),
         ),
         BlocProvider(
-          create: (context) => MapLocationsBloc(
+          create: (context) => MapBloc(
             GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
             GetMapChargeLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetFuelLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetFuelLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
             SaveChargeLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
             SaveFuelLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
-            CheckIfLocationsDbUpdatedUseCase(serviceLocator<MapRepositoryImpl>()),
-            context,
           ),
           lazy: false,
         ),

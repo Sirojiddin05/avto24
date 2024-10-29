@@ -54,4 +54,25 @@ enum OtherFuelTypes {
     this.selectedColor,
     this.key,
   );
+
+  static String getTitleFromKey(String key) {
+    for (var item in OtherFuelTypes.values) {
+      if (item.key == key) {
+        return item.title;
+      }
+    }
+    return '';
+  }
+
+  static String getIcon(String key,bool isActive) {
+    for (var item in OtherFuelTypes.values) {
+      if (item.key == key) {
+        if(isActive){
+          return item.selectedIcon;
+        }
+        return item.unselectedIcon;
+      }
+    }
+    return '';
+  }
 }

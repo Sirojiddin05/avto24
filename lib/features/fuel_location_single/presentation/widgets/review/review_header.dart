@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,9 +9,12 @@ import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ReviewHeader extends StatefulWidget {
@@ -56,21 +60,10 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                 context: context,
                 builder: (ctx) {
                   return CupertinoAlertDialog(
-                    title: Text('Anonim foydalanuvchi'
-                        // context
-                        //   .watch<LocaleBloc>()
-                        //   .state
-                        //   .localeEntity
-                        //   .anonymousUser
-                        ),
-                    content: Text(
-                        "Ushbu foydalanuvchi sharhni anonim holda qoldirishni afzal ko'rdi"
-                        // context
-                        //   .watch<LocaleBloc>()
-                        //   .state
-                        //   .localeEntity
-                        //   .anonymContentDialog
-                        ),
+                    title: Text(LocaleKeys.leave_a_review.tr()),
+                    content: Text(LocaleKeys
+                        .user_want_to_leave_a_review_anonymously
+                        .tr()),
                     actions: <Widget>[
                       CupertinoDialogAction(
                         onPressed: () {
@@ -78,7 +71,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                         },
                         isDestructiveAction: false,
                         isDefaultAction: true,
-                        child: Text("Yopish"
+                        child: Text(LocaleKeys.close.tr()
                             // context
                             //   .watch<LocaleBloc>()
                             //   .state
@@ -115,10 +108,10 @@ class _ReviewHeaderState extends State<ReviewHeader> {
           triggerMode: TooltipTriggerMode.tap,
           showDuration: const Duration(seconds: 2),
           message: widget.review.isAnonymous
-              ? 'Anonim foydalanuvchi'
+              ? LocaleKeys.anonymous_user.tr()
               // context.read<LocaleBloc>().state.localeEntity.anonymousUser
               : isMine
-                  ? 'Bu siz'
+                  ? LocaleKeys.its_you.tr()
                   // context.watch<LocaleBloc>().state.localeEntity.thisYou
                   : '',
           child: Padding(
@@ -148,7 +141,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                             border: Border.all(color: AppColors.dodgerBlue1),
                           ),
                           child: Text(
-                            'Bu siz',
+                            LocaleKeys.its_you.tr(),
                             // context
                             //     .watch<LocaleBloc>()
                             //     .state
@@ -214,10 +207,11 @@ class _ReviewHeaderState extends State<ReviewHeader> {
             Text(
               reviewTo,
               style: context.textTheme.labelMedium!.copyWith(
-                  color: AppColors.shuttleGrey,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: 0.5,
-                  fontFamily: 'Roboto'),
+                color: AppColors.shuttleGrey,
+                fontWeight: FontWeight.w500,
+                letterSpacing: 0.5,
+                fontFamily: 'Roboto',
+              ),
             ),
           ])
         }
@@ -244,7 +238,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
 
   String get isAnonymous {
     if (widget.review.isAnonymous) {
-      return "Anonim foydalanuvchi";
+      return LocaleKeys.anonymous_user.tr();
       // context.watch<LocaleBloc>().state.localeEntity.anonymousUser;
     } else if (widget.review.isExternal == true) {
       return widget.review.externalUser.fullName;

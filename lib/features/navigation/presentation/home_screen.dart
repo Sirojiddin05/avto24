@@ -25,8 +25,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.
 import 'package:i_watt_app/features/common/presentation/widgets/no_internet_bottomsheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/single_notification_sheet.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/version_check_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_version_features_usecase.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_version_usecase.dart';
@@ -303,18 +301,6 @@ class _HomeScreenState extends State<HomeScreen>
               //   return true;
               // },
               listener: (context, state) {
-                if (state is ChargeLocationScanned) {
-                  final vendorScanned =
-                      StorageRepository.getInt(StorageKeys.vendorScanned);
-                  final locationScanned =
-                      StorageRepository.getInt(StorageKeys.locationScanned);
-                  if (vendorScanned != 0 && locationScanned != 0) {
-                    BlocProvider.of<MapLocationsBloc>(context).add(
-                        SetVendorForMapLocationsEvent(vendor: vendorScanned));
-                  }
-                  showFuelLocationSingle(context, 3762);
-                  //todo fueldetail id
-                }
               },
             ),
             BlocListener<CreditCardsBloc, CreditCardsState>(

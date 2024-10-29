@@ -68,7 +68,7 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                         alignment: Alignment.center,
                         width: double.infinity,
                         height: context.sizeOf.height * 0.3,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                             gradient: LinearGradient(
                           colors: [
                             Color(0xff12314A),

@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 
 part 'filter_event.dart';
 part 'filter_state.dart';

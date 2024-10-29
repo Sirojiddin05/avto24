@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
@@ -9,6 +10,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fuel_price_card.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
@@ -33,17 +35,19 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
     _originalPrices = [];
     _originalAvailabilityStatuses = [];
 
-    widget.fuelDetail.fuels.forEach((fuel) {
+    for (var fuel in widget.fuelDetail.fuels) {
       _fuelControllers.add(TextEditingController(text: fuel.price.toString()));
       _availabilityStatuses.add(null);
       _originalPrices.add(fuel.price);
       _originalAvailabilityStatuses.add(null);
-    });
+    }
   }
 
   @override
   void dispose() {
-    _fuelControllers.forEach((controller) => controller.dispose());
+    for (var controller in _fuelControllers) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
@@ -98,55 +102,57 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.white,
-        body: Padding(
-          padding: EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
-                  Text("Yoqilg‘i narxini yuborish", style: context.textTheme.displayMedium),
-                  GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
-                ],
-              ),
-              SizedBox(height: 16),
-              Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
-              InfoContainer(
-                infoText: "Siz ushbu narxlarni yuborganligingiz haqida hech kimga aytmaymiz. Ma’lumotlaringiz sir saqlanadi.",
-                color: AppColors.geyser.withOpacity(0.32),
-                iconColor: AppColors.grey,
-                margin: EdgeInsets.fromLTRB(0, 16, 0, 28),
-              ),
-              Expanded(
-                child: ListView.separated(
-                  physics: BouncingScrollPhysics(),
-                  itemBuilder: (_, index) => FuelPriceCard(
-                    fuelsEntity: widget.fuelDetail.fuels[index],
-                    fuelController: _fuelControllers[index],
-                    isSelected: _availabilityStatuses[index],
-                    onAvailabilityChanged: (bool? isAvailable) {
-                      setState(() {
-                        _availabilityStatuses[index] = isAvailable;
-                        checkForChanges(); // Check for changes whenever availability changes
-                      });
-                    },
-                  ),
-                  separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemCount: widget.fuelDetail.fuels.length,
+  Widget build(BuildContext context){
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
+                Text("Yoqilg‘i narxini yuborish", style: context.textTheme.displayMedium),
+                GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
+              ],
+            ),
+            const SizedBox(height: 16),
+            Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
+            InfoContainer(
+              infoText: "Siz ushbu narxlarni yuborganligingiz haqida hech kimga aytmaymiz. Ma’lumotlaringiz sir saqlanadi.",
+              color: AppColors.geyser.withOpacity(0.32),
+              iconColor: AppColors.grey,
+              margin: const EdgeInsets.fromLTRB(0, 16, 0, 28),
+            ),
+            Expanded(
+              child: ListView.separated(
+                physics: const BouncingScrollPhysics(),
+                itemBuilder: (_, index) => FuelPriceCard(
+                  fuelsEntity: widget.fuelDetail.fuels[index],
+                  fuelController: _fuelControllers[index],
+                  isSelected: _availabilityStatuses[index],
+                  onAvailabilityChanged: (bool? isAvailable) {
+                    setState(() {
+                      _availabilityStatuses[index] = isAvailable;
+                      checkForChanges(); // Check for changes whenever availability changes
+                    });
+                  },
                 ),
+                separatorBuilder: (_, __) => const SizedBox(height: 16),
+                itemCount: widget.fuelDetail.fuels.length,
               ),
-              WButton(
-                margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
-                onTap: _hasChanges ? sendFuelPrice : () {},
-                text: "Yuborish",
-                isDisabled: !_hasChanges,
-              ),
-            ],
-          ),
+            ),
+            WButton(
+              margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
+              onTap: _hasChanges ? sendFuelPrice : () {},
+              text: LocaleKeys.send.tr(),
+              isDisabled: !_hasChanges,
+            ),
+          ],
         ),
-      );
+      ),
+    );
+  }
 }

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
+import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 
 class MapLocationsLoadingIndicator extends StatelessWidget {
   const MapLocationsLoadingIndicator({super.key});
@@ -14,7 +14,7 @@ class MapLocationsLoadingIndicator extends StatelessWidget {
       right: 0,
       left: 0,
       bottom: context.padding.bottom,
-      child: BlocBuilder<MapLocationsBloc, MapLocationsState>(
+      child: BlocBuilder<MapBloc, MapState>(
         builder: (context, state) {
           final isFetchingFromRemote = state.getLocationsFromRemoteStatus.isInProgress;
           final isFetchingFromLocal = state.getChargeLocationsStatus.isInProgress;

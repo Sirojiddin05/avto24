@@ -33,7 +33,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
       padding: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
-        border: Border(
+        border: const Border(
           bottom: BorderSide(
             color: AppColors.solitude,
             width: 1,
@@ -48,10 +48,11 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
             padding: const EdgeInsets.only(left: 16, right: 16),
             child: Text(
               locationAddress,
-              maxLines: 2,
+              maxLines: 1,
               style: context.textTheme.titleMedium!.copyWith(
                 fontSize: 12,
               ),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           WScaleAnimation(
@@ -131,7 +132,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
       if (languageRuOrEn) {
         return Text.rich(
           TextSpan(
-              text: 'Works',
+              text: LocaleKeys.works.tr(),
               // context.watch<LocaleBloc>().state.localeEntity.works,
               style: context.textTheme.bodySmall!.copyWith(
                   color: AppColors.tangaroa,

@@ -14,7 +14,9 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/app_theme.dart';
 import 'package:i_watt_app/core/util/enums/car_number_type.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
+import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
+import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -22,6 +24,14 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class MyFunctions {
   const MyFunctions._();
+
+  static String fuelType(String type) {
+    String fuelType = PetrolTypes.getTitleFromKey(type);
+    if (fuelType.isNotEmpty) {
+      return fuelType;
+    }
+    return OtherFuelTypes.getTitleFromKey(type).tr();
+  }
 
   static String getDistanceValue(double dist) {
     final distance = dist.toStringAsFixed(1);

@@ -13,7 +13,6 @@ import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usec
 import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_locations_bloc/map_locations_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_controllers.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/map_locations_loading_indicator.dart';
@@ -33,7 +32,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   late final AnimationController headerSizeController;
   late final LocationsBloc locationsBloc;
   late final MapBloc mapBloc;
-  late final MapLocationsBloc mapLocationsBloc;
   late final MapLibreMapController mapController;
   late final UserLocationBloc userLocationBloc;
 
@@ -41,8 +39,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    mapLocationsBloc = BlocProvider.of<MapLocationsBloc>(context)..add(GetLocationsFromLocal());
-    mapBloc = MapBloc();
+    mapBloc = context.read<MapBloc>();
     userLocationBloc = UserLocationBloc();
     locationsBloc = LocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
@@ -64,9 +61,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
         BlocProvider<UserLocationBloc>.value(
           value: userLocationBloc,
         ),
-        BlocProvider<MapBloc>.value(
-          value: mapBloc,
-        ),
+
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -80,21 +75,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       SetUserLocationEvent(
                         lat: state.userCurrentLat,
                         long: state.userCurrentLong,
-                      ),
-                    );
-                  },
-                ),
-                BlocListener<MapLocationsBloc, MapLocationsState>(
-                  listenWhen: (o, n) {
-                    final chargeLocationsChanged = o.chargeLocations != n.chargeLocations;
-                    final fuelLocationsChanged = o.fuelLocations != n.fuelLocations;
-                    return chargeLocationsChanged || fuelLocationsChanged;
-                  },
-                  listener: (ctx, state) {
-                    mapBloc.add(
-                      SetPresentPlaceMarks(
-                        state.chargeLocations,
-                        state.fuelLocations,
                       ),
                     );
                   },
@@ -152,6 +132,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
                 onMapCreated: _onMapCreated,
                 compassEnabled: false,
+                rotateGesturesEnabled: false,
               ),
             ),
             const MapOpacityContainer(),
