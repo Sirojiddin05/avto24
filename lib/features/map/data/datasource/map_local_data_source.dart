@@ -66,10 +66,7 @@ class MapLocalDataSourceImpl implements MapLocalDataSource {
         where: where,
         whereArgs: args,
       );
-      return List<FuelLocationModel>.generate(result.length, (index){
-        if(result[index]['id']==3315){
-          print('parsing 3315');
-        }
+      return List<FuelLocationModel>.generate(result.length, (index) {
         return FuelLocationModel.fromJson(result[index]);
       });
     } catch (e) {
