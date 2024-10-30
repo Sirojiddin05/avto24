@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart' as slider_controller;
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +14,7 @@ import 'connector_card.dart';
 class StationSingleSheet extends StatelessWidget {
   final VoidCallback onClose;
 
-  final slider_controller.CarouselController carouselController;
+  final CarouselSliderController carouselController;
   const StationSingleSheet({super.key, required this.onClose, required this.carouselController});
 
   @override
@@ -52,18 +52,18 @@ class StationSingleSheet extends StatelessWidget {
                       Positioned.fill(
                         child: BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                           builder: (ctx, state) {
-                            return slider_controller.CarouselSlider(
+                            return CarouselSlider(
                               carouselController: carouselController,
-                              options: slider_controller.CarouselOptions(
+                              options: CarouselOptions(
                                 onPageChanged: (index, reason) {
-                                  if (reason == slider_controller.CarouselPageChangedReason.manual) {
+                                  if (reason == CarouselPageChangedReason.manual) {
                                     context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(index));
                                   }
                                 },
                                 enableInfiniteScroll: false,
                                 viewportFraction: .6,
                                 disableCenter: true,
-                                enlargeStrategy: slider_controller.CenterPageEnlargeStrategy.scale,
+                                enlargeStrategy: CenterPageEnlargeStrategy.scale,
                                 enlargeCenterPage: true,
                                 enlargeFactor: .5,
                                 initialPage: state.selectedStationIndex,

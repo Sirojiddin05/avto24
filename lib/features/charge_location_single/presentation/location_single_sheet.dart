@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_controller.dart' as slider_controller;
+import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -97,7 +97,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
   late final AnimationController animationController;
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
-  late final slider_controller.CarouselController carouselController;
+  late final  CarouselSliderController carouselController;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
@@ -118,7 +118,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
           }
         },
       );
-    carouselController = slider_controller.CarouselController();
+    carouselController = CarouselSliderController();
     animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(widget.midSize ? 1 : 0);
     dragStickTop = ValueNotifier(widget.midSize ? 20 : 0);
