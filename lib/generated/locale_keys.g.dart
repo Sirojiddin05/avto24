@@ -419,5 +419,12 @@ abstract class  LocaleKeys {
   static const its_you = 'its_you';
   static const review_about = 'review_about';
   static const anonymously = 'anonymously';
+  static const today = 'today';
+  static const now = 'now';
+  static const year_ago = 'year_ago';
+  static const month_ago = 'month_ago';
+  static const day_ago = 'day_ago';
+  static const hours_ago = 'hours_ago';
+  static const minutes_ago = 'minutes_ago';
 
 }

@@ -383,7 +383,7 @@
   "download": "Скачать",
   "not_integrated_hint_text": "Зарядить электромобиль на этой станции можно в приложении {}.",
   "input_code_from_telegram": "Введите код полученный из Telegram",
-  "receive_code_again" : "Получить код снова",
+  "receive_code_again": "Получить код снова",
   "receive_code_again_after": "Получить код снова через:",
   "nearest": "Рядом",
   "map_style": "Стиль карты",
@@ -438,5 +438,12 @@
   "anonymous_user": "Анонимный пользователь",
   "its_you": "Это вы",
   "review_about": "отзыв о",
-  "anonymously": "Анонимно"
+  "anonymously": "Анонимно",
+  "today": "сегодня",
+  "now": "Сейчас",
+  "year_ago": "год назад",
+  "month_ago": "месяц назад",
+  "day_ago": "день назад",
+  "hours_ago": "час назад",
+  "minutes_ago": "минута назад"
 }

@@ -454,7 +454,14 @@ class CodegenLoader extends AssetLoader{
   "anonymous_user": "Анонимный пользователь",
   "its_you": "Это вы",
   "review_about": "отзыв о",
-  "anonymously": "Анонимно"
+  "anonymously": "Анонимно",
+  "today": "сегодня",
+  "now": "Сейчас",
+  "year_ago": "год назад",
+  "month_ago": "месяц назад",
+  "day_ago": "день назад",
+  "hours_ago": "час назад",
+  "minutes_ago": "минута назад"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -896,7 +903,14 @@ static const Map<String,dynamic> en = {
   "anonymous_user": "Anonymous user",
   "its_you": "It's you",
   "review_about": "Review about",
-  "anonymously": "Anonymously"
+  "anonymously": "Anonymously",
+  "today": "today",
+  "now": "Now",
+  "year_ago": "year ago",
+  "month_ago": "month ago",
+  "day_ago": " day ago",
+  "hours_ago": "hour ago",
+  "minutes_ago": "minute ago"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1338,7 +1352,14 @@ static const Map<String,dynamic> ka = {
   "anonymous_user": "Anonim paydalanıwshı",
   "its_you": "Bul siz",
   "review_about": "haqqında túsindiriw",
-  "anonymously": "Anonim tárzde"
+  "anonymously": "Anonim tárzde",
+  "today": "búgin",
+  "now": "Házir",
+  "year_ago": "jıl aldın",
+  "month_ago": "ay aldın",
+  "day_ago": "kún aldın",
+  "hours_ago": "saat aldın",
+  "minutes_ago": "minuta aldın"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1780,7 +1801,14 @@ static const Map<String,dynamic> ro = {
   "anonymous_user": "Аноним фойдаланувчи",
   "its_you": "Бу сиз",
   "review_about": "ҳақида шарҳ",
-  "anonymously": "Аноним тарзда"
+  "anonymously": "Аноним тарзда",
+  "today": "бугун",
+  "now": "Ҳозир",
+  "year_ago": "йил аввал",
+  "month_ago": "ой аввал",
+  "day_ago": "кун аввал",
+  "hours_ago": "соат аввал",
+  "minutes_ago": "дақиқа аввал"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2222,7 +2250,14 @@ static const Map<String,dynamic> uz = {
   "anonymous_user": "Anonim foydalanuvchi",
   "its_you": "Bu siz",
   "review_about": "haqida sharh",
-  "anonymously": "Anonim tarzda"
+  "anonymously": "Anonim tarzda",
+  "today": "bugun",
+  "now": "Hozir",
+  "year_ago": "yil avval",
+  "month_ago": "oy avval",
+  "day_ago": "kun avval",
+  "hours_ago": "soat avval",
+  "minutes_ago": "daqiqa avval"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

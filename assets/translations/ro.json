@@ -48,7 +48,7 @@
   "find_station": "Станция топинг",
   "you_can_find_the_nearest_charging_station_by_pressing_the_current_button": "Жорий тугмани босиш орқали энг яқин қувватлаш шохобчасини топишингиз мумкин",
   "nothing_found": "Ҳеч нарса топилмади",
-    "nothing_found_to_your_request": "Сўровингиз бўйича ҳеч қандай натижа топилмади",
+  "nothing_found_to_your_request": "Сўровингиз бўйича ҳеч қандай натижа топилмади",
   "authorization": "Тизимга кириш",
   "you_need_input_phone_number_for_login": "Ҳисобингизга кириш учун телефон рақамингизни киритишингиз керак",
   "resume": "Давом этиш",
@@ -133,7 +133,7 @@
     "capital": "Модел",
     "small": "модел"
   },
-   "car_mark_name": "Автомобиль марки",
+  "car_mark_name": "Автомобиль марки",
   "car_model_name": "Модел номи",
   "input_mark": "Брендни киритинг",
   "input_model": "Моделни киритинг",
@@ -285,7 +285,7 @@
   "scan_qr": "QR кодини сканерланг",
   "sorry_qr_code_is_invalid": "Кечирасиз, QR код яроқсиз. Илтimos, яна бир бор уринib кўринг.",
   "card_is_added": "Карта қўшилди",
-   "balance": "Баланс:",
+  "balance": "Баланс:",
   "january": {
     "capital": "Январь",
     "small": "январь",
@@ -438,5 +438,12 @@
   "anonymous_user": "Аноним фойдаланувчи",
   "its_you": "Бу сиз",
   "review_about": "ҳақида шарҳ",
-  "anonymously": "Аноним тарзда"
+  "anonymously": "Аноним тарзда",
+  "today": "бугун",
+  "now": "Ҳозир",
+  "year_ago": "йил аввал",
+  "month_ago": "ой аввал",
+  "day_ago": "кун аввал",
+  "hours_ago": "соат аввал",
+  "minutes_ago": "дақиқа аввал"
 }

@@ -22,7 +22,8 @@ class _TabIndicatorPainter extends BoxPainter {
   void paint(Canvas canvas, Offset offset, ImageConfiguration cfg) {
     canvas.drawRRect(
       RRect.fromRectAndCorners(
-        Rect.fromLTRB(offset.dx, cfg.size!.height - 2, offset.dx + cfg.size!.width, cfg.size!.height),
+        Rect.fromLTRB(offset.dx, cfg.size!.height - 2,
+            offset.dx + cfg.size!.width, cfg.size!.height),
         topLeft: const Radius.circular(5.0),
         topRight: const Radius.circular(5.0),
       ),

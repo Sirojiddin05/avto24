@@ -438,5 +438,12 @@
   "anonymous_user": "Anonim foydalanuvchi",
   "its_you": "Bu siz",
   "review_about": "haqida sharh",
-  "anonymously": "Anonim tarzda"
+  "anonymously": "Anonim tarzda",
+  "today": "bugun",
+  "now": "Hozir",
+  "year_ago": "yil avval",
+  "month_ago": "oy avval",
+  "day_ago": "kun avval",
+  "hours_ago": "soat avval",
+  "minutes_ago": "daqiqa avval"
 }
