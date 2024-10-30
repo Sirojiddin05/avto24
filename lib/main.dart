@@ -239,7 +239,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           create: (context) => AboutUsBloc(
             GetHelpUseCase(serviceLocator<AboutUsRepositoryImpl>()),
             GetAboutUsUseCase(serviceLocator<AboutUsRepositoryImpl>()),
-          ),
+          )..add(GetHelpEvent()),
         ),
         BlocProvider(
           create: (context) => NotificationBloc(

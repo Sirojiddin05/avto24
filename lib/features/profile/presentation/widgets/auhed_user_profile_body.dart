@@ -9,6 +9,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/chargings_screen.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/pages/notifications_page.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
@@ -59,12 +60,37 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
             child: Column(
               children: [
                 IconTextButton(
+                  title: LocaleKeys.notifications.tr(),
+                  icon: AppIcons.notificationsBlue,
+                  actions: [
+                    BlocBuilder<ProfileBloc, ProfileState>(
+                      buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+                      builder: (ctx, state) {
+                        final count = state.user.notificationCount;
+                        if (count > 0) {
+                          return NotificationCountBadge(count: count);
+                        }
+                        return const SizedBox.shrink();
+                      },
+                    ),
+                  ],
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(
+                    MaterialWithModalsPageRoute(
+                      builder: (ctx) => const NotificationsPage(),
+                    ),
+                  ),
+                ),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.theme.dividerColor,
+                  indent: 48,
+                ),
+                IconTextButton(
                   title: LocaleKeys.charge.tr(),
                   icon: AppIcons.chargings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(
-                      topLeft: Radius.circular(12),
-                      topRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => const ChargingProcessesScreen(),
@@ -77,19 +103,21 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   color: context.theme.dividerColor,
                   indent: 48,
                 ),
-                // IconTextButton(
-                //   title: LocaleKeys.add_card.tr(),
-                //   icon: AppIcons.addStation,
-                //   onTap: (){
-                //     launchUrlString('t./me',mode:LaunchMode.externalApplication);
-                //   }
-                // ),
-                // Divider(
-                //   height: 1,
-                //   thickness: 1,
-                //   color: context.theme.dividerColor,
-                //   indent: 48,
-                // ),
+                IconTextButton(
+                    title: LocaleKeys.add_station.tr(),
+                    icon: AppIcons.addStation,
+                    onTap: () {
+                      launchUrlString(
+                        context.read<AboutUsBloc>().state.help.helpAddStationTelegramLink,
+                        mode: LaunchMode.externalApplication,
+                      );
+                    }),
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  color: context.theme.dividerColor,
+                  indent: 48,
+                ),
                 IconTextButton(
                   title: LocaleKeys.my_cards.tr(),
                   icon: AppIcons.cardBlue,
@@ -97,39 +125,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     showMyCardsSheet(context);
                   },
                 ),
-                Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: context.theme.dividerColor,
-                    indent: 48),
-                // IconTextButton(
-                //   title: LocaleKeys.notifications.tr(),
-                //   icon: AppIcons.notificationsBlue,
-                //
-                //   actions: [
-                //     BlocBuilder<ProfileBloc, ProfileState>(
-                //       buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
-                //       builder: (ctx, state) {
-                //         final count = state.user.notificationCount;
-                //         if (count > 0) {
-                //           return NotificationCountBadge(count: count);
-                //         }
-                //         return const SizedBox.shrink();
-                //       },
-                //     ),
-                //   ],
-                //   onTap: () => Navigator.of(context, rootNavigator: true).push(
-                //     MaterialWithModalsPageRoute(
-                //       builder: (ctx) => const NotificationsPage(),
-                //     ),
-                //   ),
-                // ),
-                // Divider(
-                //   height: 1,
-                //   thickness: 1,
-                //   color: context.theme.dividerColor,
-                //   indent: 48,
-                // ),
+                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: LocaleKeys.settings.tr(),
                   icon: AppIcons.settings,
@@ -164,8 +160,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (context) =>
-                          BlocBuilder<InstructionsBloc, InstructionsState>(
+                      builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
                         builder: (context, state) {
                           return VersionFeaturesSheet(list: state.instructions);
                         },
@@ -174,11 +169,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   },
                   icon: AppIcons.doc,
                 ),
-                Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: context.theme.dividerColor,
-                    indent: 48),
+                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: LocaleKeys.help.tr(),
                   icon: AppIcons.help,
@@ -190,18 +181,13 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     );
                   },
                 ),
-                Divider(
-                    height: 1,
-                    thickness: 1,
-                    color: context.theme.dividerColor,
-                    indent: 48),
+                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: LocaleKeys.about_us.tr(),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(12),
-                      bottomRight: Radius.circular(12)),
+                  borderRadius:
+                      const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),

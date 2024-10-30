@@ -1,7 +1,8 @@
+import 'package:equatable/equatable.dart';
 import 'package:i_watt_app/features/common/data/models/search_history_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class SearchHistoryEntity {
+class SearchHistoryEntity extends Equatable {
   final int id;
   final String stationType;
   final String stationName;
@@ -15,6 +16,15 @@ class SearchHistoryEntity {
     this.stationName = '',
     this.stationType = '',
   });
+
+  @override
+  List<Object?> get props => [
+        id,
+        chargeStationId,
+        fuelStationId,
+        stationName,
+        stationType,
+      ];
 }
 
 class SearchHistoryConverter<S> implements JsonConverter<SearchHistoryEntity, Map<String, dynamic>?> {

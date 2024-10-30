@@ -454,7 +454,8 @@ class CodegenLoader extends AssetLoader{
   "anonymous_user": "Анонимный пользователь",
   "its_you": "Это вы",
   "review_about": "отзыв о",
-  "anonymously": "Анонимно"
+  "anonymously": "Анонимно",
+  "add_station": "Добавить станцию"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -896,7 +897,8 @@ static const Map<String,dynamic> en = {
   "anonymous_user": "Anonymous user",
   "its_you": "It's you",
   "review_about": "Review about",
-  "anonymously": "Anonymously"
+  "anonymously": "Anonymously",
+  "add_station": "Add station"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1338,7 +1340,8 @@ static const Map<String,dynamic> ka = {
   "anonymous_user": "Anonim paydalanıwshı",
   "its_you": "Bul siz",
   "review_about": "haqqında túsindiriw",
-  "anonymously": "Anonim tárzde"
+  "anonymously": "Anonim tárzde",
+  "add_station": "Shaqapsha qosıw"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1780,7 +1783,8 @@ static const Map<String,dynamic> ro = {
   "anonymous_user": "Аноним фойдаланувчи",
   "its_you": "Бу сиз",
   "review_about": "ҳақида шарҳ",
-  "anonymously": "Аноним тарзда"
+  "anonymously": "Аноним тарзда",
+  "add_station": "Станция қўшиш"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2222,7 +2226,8 @@ static const Map<String,dynamic> uz = {
   "anonymous_user": "Anonim foydalanuvchi",
   "its_you": "Bu siz",
   "review_about": "haqida sharh",
-  "anonymously": "Anonim tarzda"
+  "anonymously": "Anonim tarzda",
+  "add_station": "Stansiya qo‘shish"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

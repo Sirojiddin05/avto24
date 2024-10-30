@@ -333,7 +333,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   ));
             },
             text: LocaleKeys.save.tr(),
-            isDisabled: state.user.firstName == firstName.value &&
+            isDisabled:
+            (firstName.value.isEmpty || lastName.value.isEmpty) ||
+            state.user.firstName == firstName.value &&
                 state.user.lastName == lastName.value &&
                 state.user.photo == photo.value &&
                 state.user.dateOfBirth == dateOfBirth.value &&

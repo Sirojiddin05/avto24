@@ -419,5 +419,6 @@ abstract class  LocaleKeys {
   static const its_you = 'its_you';
   static const review_about = 'review_about';
   static const anonymously = 'anonymously';
+  static const add_station = 'add_station';
 
 }

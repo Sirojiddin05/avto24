@@ -44,7 +44,7 @@ class ChargingProcessList extends StatelessWidget {
                   height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
                   child: Center(
                     child: EmptyStateWidget(
-                      icon: AppImages.carIwatt,
+                      // icon: AppImages.carIwatt,
                       title: LocaleKeys.no_charging_cars.tr(),
                       titleTextStyle: Theme.of(context).textTheme.displayLarge,
                       subtitle: LocaleKeys.connect_to_charging_station.tr(),
