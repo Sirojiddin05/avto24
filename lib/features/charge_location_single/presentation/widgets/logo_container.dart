@@ -39,10 +39,10 @@ class LogoContainer extends StatelessWidget {
     );
   }
 
-  String get logoPlaceHolder{
-    if(isCharger){
+  String get logoPlaceHolder {
+    if (isCharger) {
       return AppIcons.logoPlaceholder;
     }
-    return AppIcons.logoPlaceholder;
+    return AppIcons.iconPlaceHolder;
   }
 }

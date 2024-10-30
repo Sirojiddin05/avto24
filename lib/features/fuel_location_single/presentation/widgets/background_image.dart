@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -118,6 +116,7 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                   bottom: (height - viewInsets.padding.top) * 0.84,
                   child: LogoContainer(
                     logo: widget.logo,
+                    isCharger: false,
                   ),
                 ),
                 if (widget.fuelDetail.galleries.isNotEmpty)
