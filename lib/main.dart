@@ -146,7 +146,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => FacilitiesBloc(
             GetFacilitiesUseCase(serviceLocator<FacilitiesRepositoryImpl>()),
-          )..add(GetFacilitiesEvent()),
+          ),
         ),
         BlocProvider(
           create: (context) => MapBloc(

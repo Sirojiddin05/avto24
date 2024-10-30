@@ -37,14 +37,16 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
     likeCount = widget.review.likesCount;
   }
 
-  @override
-  void didUpdateWidget(covariant ReviewShareAndLike oldWidget) {
-    liked = widget.review.isLiked;
-
-    likeCount = widget.review.likesCount;
-
-    super.didUpdateWidget(oldWidget);
-  }
+  // @override
+  // void didUpdateWidget(covariant ReviewShareAndLike oldWidget) {
+  //   print('liked XXXX: $liked');
+  //
+  //   liked = widget.review.isLiked;
+  //
+  //   likeCount = widget.review.likesCount;
+  //
+  //   super.didUpdateWidget(oldWidget);
+  // }
 
   /// --- Methods ---
 
