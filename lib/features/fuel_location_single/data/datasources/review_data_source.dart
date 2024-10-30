@@ -14,7 +14,8 @@ import 'package:dio/dio.dart' as dio;
 import 'package:i_watt_app/service_locator.dart';
 
 abstract class ReviewDataSource {
-  Future<GenericPagination<ReviewModel>> getReviewList({required ReviewParams params});
+  Future<GenericPagination<ReviewModel>> getReviewList(
+      {required ReviewParams params});
   Future<StaticPageDetailModel> getStaticPageDetail({required String type});
   Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params});
   Future<UploadFileModel> uploadMedia({required String filePath});
@@ -31,7 +32,8 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   ReviewDataSourceImpl(this.reviewDio, this._dioMediaImport, this._dioCommon);
 
   @override
-  Future<GenericPagination<ReviewModel>> getReviewList({ReviewParams? params, String? next}) async {
+  Future<GenericPagination<ReviewModel>> getReviewList(
+      {ReviewParams? params, String? next}) async {
     Map<String, dynamic> qp = {};
     if (params != null) {
       if (params.id != null) {
@@ -71,7 +73,8 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.categories != null && params.categories!.isNotEmpty) {
         qp.addAll({'categories': params.categories});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none && !params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none &&
+          !params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
       }
       if (params.company != null && params.company!.isNotEmpty) {
@@ -83,11 +86,13 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.shareReview != null && params.shareReview!.isNotEmpty) {
         qp.addAll({'share_review': params.shareReview});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none && params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none &&
+          params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
         qp.addAll({"user": params.user});
       }
-      if (params.startFromMyReview != null && params.startFromMyReview! == true) {
+      if (params.startFromMyReview != null &&
+          params.startFromMyReview! == true) {
         qp.addAll({'start_my_review': params.startFromMyReview});
       }
     }
@@ -105,13 +110,20 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         );
       }
 
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
+        return GenericPagination.fromJson(response.data,
+            (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         if (response.data != null) {
-          return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+          return GenericPagination.fromJson(response.data,
+              (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
         } else {
-          throw ServerException(statusCode: response.statusCode!, errorMessage: response.data.toString(), error: '');
+          throw ServerException(
+              statusCode: response.statusCode!,
+              errorMessage: response.data.toString(),
+              error: '');
         }
       }
     } on DioException {
@@ -124,7 +136,8 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params}) async {
+  Future<AddReviewSuccessModel> addNewReview(
+      {required AddReviewParams params}) async {
     Map<String, dynamic> data = {};
     try {
       if (params.isCompany) {
@@ -140,7 +153,8 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         data.addAll({'medias': params.mediaIdList});
       }
 
-      final accessToken = 'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+      final accessToken =
+          '${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
       final response = await reviewDio.post(
         '/front_office/ReviewCreate/',
         data: data,
@@ -150,8 +164,11 @@ class ReviewDataSourceImpl extends ReviewDataSource {
           },
         ),
       );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return AddReviewSuccessModel.fromJson(response.data as Map<String, dynamic>);
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
+        return AddReviewSuccessModel.fromJson(
+            response.data as Map<String, dynamic>);
       } else {
         throw ServerException(
             statusCode: response.statusCode!,
@@ -172,7 +189,8 @@ class ReviewDataSourceImpl extends ReviewDataSource {
     try {
       var fileBody = await dio.MultipartFile.fromFile(filePath);
       final formData = dio.FormData.fromMap({"file": fileBody});
-      final accessToken = 'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+      final accessToken =
+          'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
       final response = await _dioMediaImport.post(
         '/UploadFile/',
         data: formData,
@@ -182,7 +200,9 @@ class ReviewDataSourceImpl extends ReviewDataSource {
           },
         ),
       );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
         return UploadFileModel.fromJson(response.data);
       } else {
         throw ServerException(
@@ -199,13 +219,17 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<StaticPageDetailModel> getStaticPageDetail({required String type}) async {
+  Future<StaticPageDetailModel> getStaticPageDetail(
+      {required String type}) async {
     try {
       final response = await _dioCommon.get(
         '/StaticPageDetail/$type/',
       );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        return StaticPageDetailModel.fromJson(response.data as Map<String, dynamic>);
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
+        return StaticPageDetailModel.fromJson(
+            response.data as Map<String, dynamic>);
       } else {
         throw ServerException(
           statusCode: response.statusCode ?? 400,
