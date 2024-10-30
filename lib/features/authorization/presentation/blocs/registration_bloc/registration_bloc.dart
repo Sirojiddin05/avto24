@@ -13,6 +13,7 @@ import 'package:i_watt_app/features/authorization/domain/usecases/register_useca
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 part 'registration_event.dart';
+
 part 'registration_state.dart';
 
 class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
@@ -26,6 +27,7 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     on<ChangeBirthDate>(_onChangeBirthDate);
     on<RegisterEvent>(_onRegister);
   }
+
   void _onChangeFullName(ChangeFirstName event, Emitter<RegistrationState> emit) {
     emit(state.copyWith(firstName: event.fullName));
   }
@@ -50,7 +52,11 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
     emit(state.copyWith(registerStatus: FormzSubmissionStatus.inProgress));
     print('_onRegister ');
     final result = await registerUseCase.call(
-      RegisterParams(firstName: state.firstName, lastName: state.lastName, middleName: state.middleName),
+      RegisterParams(
+        firstName: state.firstName,
+        lastName: state.lastName,
+        middleName: state.middleName,
+      ),
     );
     if (result.isRight) {
       emit(state.copyWith(registerStatus: FormzSubmissionStatus.success));

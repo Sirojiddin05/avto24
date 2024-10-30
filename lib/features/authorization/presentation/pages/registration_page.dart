@@ -62,8 +62,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
               inputFormatters: [
                 Formatters.onlyLetters,
               ],
-              keyboardType: TextInputType.name,
+              keyboardType: TextInputType.text,
               onChanged: (val) => registrationBloc.add(ChangeFirstName(val)),
+              textInputAction: TextInputAction.next,
             ),
             const SizedBox(height: 20),
             DefaultTextField(
@@ -72,19 +73,20 @@ class _RegistrationPageState extends State<RegistrationPage> {
               inputFormatters: [
                 Formatters.onlyLetters,
               ],
-              keyboardType: TextInputType.name,
+              keyboardType: TextInputType.text,
               onChanged: (val) => registrationBloc.add(ChangeLastName(val)),
+              textInputAction: TextInputAction.go,
             ),
-            const SizedBox(height: 20),
-            DefaultTextField(
-              title: '${LocaleKeys.middle_name.tr()} *',
-              controller: middleNameController,
-              inputFormatters: [
-                Formatters.onlyLetters,
-              ],
-              keyboardType: TextInputType.name,
-              onChanged: (val) => registrationBloc.add(ChangeMiddleName(val)),
-            ),
+            // const SizedBox(height: 20),
+            // DefaultTextField(
+            //   title: '${LocaleKeys.middle_name.tr()} *',
+            //   controller: middleNameController,
+            //   inputFormatters: [
+            //     Formatters.onlyLetters,
+            //   ],
+            //   keyboardType: TextInputType.name,
+            //   onChanged: (val) => registrationBloc.add(ChangeMiddleName(val)),
+            // ),
           ],
           bottomWidgets: [
             BlocConsumer<RegistrationBloc, RegistrationState>(

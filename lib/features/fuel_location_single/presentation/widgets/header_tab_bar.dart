@@ -74,7 +74,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         indicator: CustomTabIndicator(),
         tabs: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 0),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
               LocaleKeys.about_station.tr(),
               style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),

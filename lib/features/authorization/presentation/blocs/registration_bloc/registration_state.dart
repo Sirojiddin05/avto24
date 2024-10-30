@@ -40,7 +40,7 @@ class RegistrationState extends Equatable {
   }
 
   bool isButtonDisabled() {
-    return firstName.isEmpty || lastName.isEmpty || middleName.isEmpty;
+    return firstName.isEmpty || lastName.isEmpty /*|| middleName.isEmpty*/;
   }
 
   @override

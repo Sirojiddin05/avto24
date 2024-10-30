@@ -13,15 +13,9 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FuelContactsCard extends StatefulWidget {
-  final String email;
-  final String phone;
-  final String website;
   final FuelLocationSingleEntity fuelDetail;
   const FuelContactsCard({
     super.key,
-    required this.email,
-    required this.phone,
-    required this.website,
     required this.fuelDetail,
   });
 
@@ -55,15 +49,15 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               style: context.textTheme.headlineLarge,
             ),
             const SizedBox(height: 8),
-            if (widget.phone.isNotEmpty) ...{
+            if (widget.fuelDetail.phone.isNotEmpty) ...{
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 icon: AppIcons.phoneFill,
-                value: widget.phone,
+                value: widget.fuelDetail.phone,
                 hint: LocaleKeys.show_phone_number.tr(),
                 onTap: () {
                   launchUrlString(
-                    'tel:${widget.phone}',
+                    'tel:${widget.fuelDetail.phone}',
                     mode: LaunchMode.externalApplication,
                   );
                   sendContact("PHONE_NUMBER");
@@ -73,15 +67,15 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               ),
               const SizedBox(height: 16),
             },
-            if (widget.website.isNotEmpty) ...{
+            if (widget.fuelDetail.website.isNotEmpty) ...{
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
                 icon: AppIcons.globe,
-                value: widget.website,
+                value: widget.fuelDetail.website,
                 hint: LocaleKeys.show_web_address.tr(),
                 onTap: () async {
-                  await Clipboard.setData(ClipboardData(text: widget.website));
+                  await Clipboard.setData(ClipboardData(text: widget.fuelDetail.website));
 
                   sendContact("WEBSITE");
 
@@ -95,17 +89,18 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               ),
               const SizedBox(height: 16),
             },
-            if (widget.email.isNotEmpty) ...{
+            if (widget.fuelDetail.email.isNotEmpty) ...{
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
                 icon: AppIcons.sms,
-                value: widget.email,
+                value: widget.fuelDetail.email,
                 hint: LocaleKeys.show_email.tr(),
                 onTap: () {
                   launchUrlString(
-                    "mailto:${widget.email}",
+                    "mailto:${widget.fuelDetail.email}",
                     mode: LaunchMode.externalApplication,
+
                   );
                   sendContact("EMAIL");
                 },

@@ -109,9 +109,7 @@ class MapQuickFilters extends StatelessWidget {
                         return FacilityTypesSheet(
                           selectedFacilityTypes: selectedFacilities,
                           onFacilityTypesChanged: (facilities) {
-                            context.read<MapBloc>().add(
-                                  LocationsFilteredByFacilities(facilities: facilities),
-                                );
+                            context.read<MapBloc>().add(LocationsFilteredByFacilities(facilities: facilities));
                           },
                         );
                       },

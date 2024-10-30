@@ -17,6 +17,7 @@ class AboutStationView extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
   final ScrollController scrollController;
   final FuelBloc fuelBloc;
+
   const AboutStationView({
     super.key,
     required this.onToggled,
@@ -37,8 +38,7 @@ class _AboutStationViewState extends State<AboutStationView> {
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        widget.scrollControllerChanged(
-            _scrollController, widget.scrollController);
+        widget.scrollControllerChanged(_scrollController, widget.scrollController);
       });
   }
 
@@ -50,47 +50,44 @@ class _AboutStationViewState extends State<AboutStationView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<FuelBloc, FuelSingleState>(builder: (context, state) {
-      final fuelDetail = state.fuelDetail;
-      // final vendor = location.vendor;
-      final facilities = fuelDetail.facilities;
-      return ListView(
-        controller: _scrollController,
-        children: [
-          FuelTypesCard(
-            fuelDetail: fuelDetail,
-            fuelBloc: widget.fuelBloc,
-          ),
-          if (state.fuelDetailStatus.isSuccess) ...{
-            if (facilities.isNotEmpty) ...{
-              FuelFacilitiesCard(
-                facilities: facilities,
-                onAll: () {
-                  // isStationsSheet.value = 2;
-                  context
-                      .read<PresentBottomSheetBloc>()
-                      .add(ShowPresentBottomSheet(isPresented: true));
-                  widget.onToggled();
-                },
-              ),
-            },
-            if (fuelDetail.name.isNotEmpty ||
-                fuelDetail.phone.isNotEmpty ||
-                fuelDetail.website.isNotEmpty) ...{
-              FuelContactsCard(
-                  email: fuelDetail.name,
-                  phone: fuelDetail.phone,
-                  website: fuelDetail.website,
-                  fuelDetail: fuelDetail
-                  // fuelDetail: fuelDetail.socialMedia,
-                  ),
-            },
-            SizedBox(height: context.padding.bottom + 56),
-          } else if (state.fuelDetailStatus.isInProgress) ...{
-            const LocationSingleLoaderView()
-          }
-        ],
-      );
-    });
+    return BlocBuilder<FuelBloc, FuelSingleState>(
+      builder: (context, state) {
+        final fuelDetail = state.fuelDetail;
+        // final vendor = location.vendor;
+        final facilities = fuelDetail.facilities;
+        return ListView(
+          controller: _scrollController,
+          children: [
+            FuelTypesCard(
+              fuelDetail: fuelDetail,
+              fuelBloc: widget.fuelBloc,
+            ),
+            if (state.fuelDetailStatus.isSuccess) ...{
+              if (facilities.isNotEmpty) ...{
+                FuelFacilitiesCard(
+                  facilities: facilities,
+                  onAll: () {
+                    // isStationsSheet.value = 2;
+                    context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                    widget.onToggled();
+                  },
+                ),
+              },
+              if (fuelDetail.instagram.isNotEmpty ||
+                  fuelDetail.phone.isNotEmpty ||
+                  fuelDetail.website.isNotEmpty ||
+                  fuelDetail.telegram.isNotEmpty ||
+                  fuelDetail.youtube.isNotEmpty ||
+                  fuelDetail.email.isNotEmpty) ...{
+                FuelContactsCard(fuelDetail: fuelDetail),
+              },
+              SizedBox(height: context.padding.bottom + 56),
+            } else if (state.fuelDetailStatus.isInProgress) ...{
+              const LocationSingleLoaderView()
+            }
+          ],
+        );
+      },
+    );
   }
 }
