@@ -49,14 +49,19 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     showModalBottomSheet(
                       context: context,
                       builder: (_) => SafeArea(
-                        minimum: EdgeInsets.only(left: 0, right: 0, top: 0, bottom: MediaQuery.of(context).viewInsets.bottom),
+                        minimum: EdgeInsets.only(
+                            left: 0,
+                            right: 0,
+                            top: 0,
+                            bottom: MediaQuery.of(context).viewInsets.bottom),
                         child: Column(
                           children: [
                             PresentSheetHeader(
                               isTitleCentered: false,
                               title: widget.fuelsEntity.type,
                               titleFotSize: 18,
-                              paddingOfCloseIcon: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                              paddingOfCloseIcon: const EdgeInsets.symmetric(
+                                  horizontal: 20, vertical: 14),
                               onCloseTap: () {
                                 Navigator.pop(context);
                               },
@@ -73,7 +78,8 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                             ),
                             const SizedBox(height: 16),
                             WButton(
-                              margin: const EdgeInsets.symmetric(horizontal: 16),
+                              margin:
+                                  const EdgeInsets.symmetric(horizontal: 16),
                               onTap: () {
                                 Navigator.pop(context);
                                 setState(() {});
@@ -93,8 +99,11 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                       border: Border.all(color: AppColors.fieldBorderZircon),
                     ),
                     child: Text(
-                      widget.fuelController.text.isEmpty ? "Narxi yoq" : widget.fuelController.text,
-                      style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w400),
+                      widget.fuelController.text.isEmpty
+                          ? LocaleKeys.no_price.tr()
+                          : widget.fuelController.text,
+                      style: context.textTheme.bodyMedium!
+                          .copyWith(fontWeight: FontWeight.w400),
                     ),
                   ),
                 ),
@@ -110,11 +119,16 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: widget.isSelected == true ? AppColors.limeGreen : AppColors.limeGreen.withOpacity(0.12)),
+                        color: widget.isSelected == true
+                            ? AppColors.limeGreen
+                            : AppColors.limeGreen.withOpacity(0.12)),
                     padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                     child: Text(
-                      "Bor",
-                      style: context.textTheme.bodySmall!.copyWith(color: widget.isSelected == true ? AppColors.white : AppColors.black),
+                      LocaleKeys.available.tr(),
+                      style: context.textTheme.bodySmall!.copyWith(
+                          color: widget.isSelected == true
+                              ? AppColors.white
+                              : AppColors.black),
                     )),
               ),
               const SizedBox(width: 8),
@@ -122,7 +136,8 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                 onTap: () {
                   showCustomAdaptiveDialog(
                     context,
-                    title: LocaleKeys.you_sure_the_fuel_does_not_exist.tr(args: [MyFunctions.fuelType(widget.fuelsEntity.type)]),
+                    title: LocaleKeys.you_sure_the_fuel_does_not_exist.tr(
+                        args: [MyFunctions.fuelType(widget.fuelsEntity.type)]),
                     confirmText: LocaleKeys.confirm.tr(),
                     cancelText: LocaleKeys.cancel.tr(),
                     onConfirm: () {
@@ -136,11 +151,16 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(8),
-                      color: widget.isSelected == false ? AppColors.amaranth : AppColors.amaranth.withOpacity(0.12)),
+                      color: widget.isSelected == false
+                          ? AppColors.amaranth
+                          : AppColors.amaranth.withOpacity(0.12)),
                   padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                   child: Text(
-                    "Yo‘q",
-                    style: context.textTheme.bodySmall!.copyWith(color: widget.isSelected == false ? AppColors.white : AppColors.black),
+                    LocaleKeys.not_available.tr(),
+                    style: context.textTheme.bodySmall!.copyWith(
+                        color: widget.isSelected == false
+                            ? AppColors.white
+                            : AppColors.black),
                   ),
                 ),
               )

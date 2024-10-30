@@ -104,33 +104,23 @@ class _AddReviewToCompanyProductPageState
         context: context,
         builder: (_) {
           return CupertinoActionSheet(
-            title: Text("Choose action"
-                // widget.localeBloc.state.localeEntity.chooseAction
-                ),
+            title: Text(LocaleKeys.choose_action.tr()),
             actions: [
               CupertinoActionSheetAction(
-                child: Text("Open camera"
-                    // widget.localeBloc.state.localeEntity.openCamera
-                    ),
+                child: Text(LocaleKeys.open_camera.tr()),
                 onPressed: () {
                   reviewBloc.add(GetMedia(
                       mediaSource: ImageSource.camera,
-                      videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
-                      // widget.localeBloc.state.localeEntity.videoExceedAlert,
-                      ));
+                      videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
                   Navigator.of(context).pop();
                 },
               ),
               CupertinoActionSheetAction(
-                child: Text("Gallery"
-                    // widget.localeBloc.state.localeEntity.gallery
-                    ),
+                child: Text(LocaleKeys.gallery.tr()),
                 onPressed: () {
                   reviewBloc.add(GetMedia(
                       mediaSource: ImageSource.gallery,
-                      videoExceedAlert: "Размер видео должен быть меньше 30 МБ"
-                      // widget.localeBloc.state.localeEntity.videoExceedAlert,
-                      ));
+                      videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
                   Navigator.of(context).pop();
                 },
               ),
@@ -141,9 +131,7 @@ class _AddReviewToCompanyProductPageState
                 Navigator.of(context).pop();
               },
               isDefaultAction: true,
-              child: Text("Cancel"
-                  // widget.localeBloc.state.localeEntity.cancel
-                  ),
+              child: Text(LocaleKeys.cancel),
             ),
           );
         },
@@ -174,18 +162,14 @@ class _AddReviewToCompanyProductPageState
                             reviewBloc.add(GetMedia(
                                 mediaSource: ImageSource.camera,
                                 videoExceedAlert:
-                                    "Размер видео должен быть меньше 30 МБ"
-                                // widget.localeBloc.state
-                                //     .localeEntity.videoExceedAlert
-                                ));
+                                    LocaleKeys.video_exceed_alert.tr()));
                             Navigator.of(_).pop();
                           },
                           child: Row(children: [
                             SvgPicture.asset(AppIcons.camera,
                                 width: 24, height: 24),
                             const SizedBox(width: 12),
-                            Text("Open camera",
-                                // widget.localeBloc.state.localeEntity.openCamera,
+                            Text(LocaleKeys.open_camera.tr(),
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleSmall!
@@ -194,23 +178,17 @@ class _AddReviewToCompanyProductPageState
                       const ProfileItemsDivider(indent: 50, height: 10),
                       TextButton(
                           onPressed: () {
-                            print("object");
-
                             reviewBloc.add(GetMedia(
                                 mediaSource: ImageSource.gallery,
                                 videoExceedAlert:
-                                    "Размер видео должен быть меньше 30 МБ"
-                                //  widget.localeBloc.state
-                                //     .localeEntity.videoExceedAlert,
-                                ));
+                                    LocaleKeys.video_exceed_alert.tr()));
                             Navigator.of(_).pop();
                           },
                           child: Row(children: [
                             SvgPicture.asset(AppIcons.gallery,
                                 width: 24, height: 24),
                             const SizedBox(width: 12),
-                            Text("Gallery",
-                                // widget.localeBloc.state.localeEntity.gallery,
+                            Text(LocaleKeys.gallery,
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleSmall!
@@ -283,7 +261,7 @@ class _AddReviewToCompanyProductPageState
                 appBar: WAppBar(
                   boxShadow: const [],
                   hasUnderline: true,
-                  title: LocaleKeys.leave_a_review.tr() ,
+                  title: LocaleKeys.leave_a_review.tr(),
                   // widget.localeBloc.state.localeEntity.leaveReview,
                   titleStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
                       fontSize: 18,
@@ -327,7 +305,7 @@ class _AddReviewToCompanyProductPageState
                   extraActions: [
                     WScaleAnimation(
                       onTap: () => context.openStaticPage(
-                        title: LocaleKeys.leave_a_review.tr() ,
+                        title: LocaleKeys.leave_a_review.tr(),
                         // widget
                         //     .localeBloc.state.localeEntity.leaveReview,
                         page: StaticPagesEnum.sharhEvaluateRules,
@@ -641,8 +619,9 @@ class _AddReviewToCompanyProductPageState
                                           }
                                           context.showPopUp(
                                               context, PopUpStatus.failure,
-                                              message:
-                                                  "Напишите не менее 85 символов"
+                                              message: LocaleKeys
+                                                  .allowed_character
+                                                  .tr()
                                               // widget.localeBloc.state
                                               //     .localeEntity.allowedCharacter
                                               //     .replaceAll("{count}",
@@ -656,7 +635,7 @@ class _AddReviewToCompanyProductPageState
                                           context.showPopUp(
                                             context, PopUpStatus.failure,
                                             message:
-                                                "Пожалуйста, оцените компанию",
+                                                LocaleKeys.rate_mandatory.tr(),
                                             // widget.localeBloc.state
                                             //     .rateMandatory
                                           );
@@ -693,8 +672,9 @@ class _AddReviewToCompanyProductPageState
 
                                               context.showPopUp(
                                                   context, PopUpStatus.success,
-                                                  message:
-                                                      "Отзыв отправлен на модерацию и ожидает одобрения модератора!"
+                                                  message: LocaleKeys
+                                                      .review_successully_uploaded
+                                                      .tr()
                                                   // widget
                                                   //     .localeBloc
                                                   //     .state

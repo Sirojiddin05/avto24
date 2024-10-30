@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +11,7 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/complaint_types_bottomsheet.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class CompanyReply extends StatelessWidget {
   const CompanyReply({
@@ -81,7 +83,7 @@ class CompanyReply extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Munosabat bildirildi'
+                      LocaleKeys.reacted.tr()
                       // context.watch<LocaleBloc>().state.localeEntity.reacted
                       ,
                       style: context.textTheme.labelMedium!.copyWith(

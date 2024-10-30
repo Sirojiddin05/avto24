@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class SureLeaveDialog extends StatelessWidget {
   const SureLeaveDialog({super.key, required this.onTapYes});
@@ -9,10 +11,11 @@ class SureLeaveDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoAlertDialog(
-      title: Text("Вы уверены, что хотите выйти?"
+      title: Text(LocaleKeys.are_you_sure.tr()
           // context.read<LocaleBloc>().state.localeEntity.areYouSure
           ),
-      content: Text("Введенная вами информация не будет сохранена"
+      content: Text(LocaleKeys.not_save.tr()
+          // "Введенная вами информация не будет сохранена"
           // context
           //   .read<LocaleBloc>()
           //   .state
@@ -24,14 +27,14 @@ class SureLeaveDialog extends StatelessWidget {
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text("Нет"
+          child: Text(LocaleKeys.no.tr()
               // context.read<LocaleBloc>().state.localeEntity.no
               ),
         ),
         CupertinoDialogAction(
           onPressed: onTapYes,
           isDestructiveAction: true,
-          child: Text("Да"
+          child: Text(LocaleKeys.yes.tr()
               // context.read<LocaleBloc>().state.localeEntity.yes
               ),
         ),

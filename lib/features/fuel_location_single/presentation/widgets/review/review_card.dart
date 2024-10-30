@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -14,6 +15,7 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_header.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_media.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_share_and_like.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class ReviewCard extends StatefulWidget {
   final ReviewEntity review;
@@ -157,7 +159,7 @@ class _ReviewCardState extends State<ReviewCard> {
                             SvgPicture.asset(AppIcons.clock),
                             const SizedBox(width: 4),
                             Text(
-                              "Pending"
+                              LocaleKeys.pending.tr()
                               // context
                               //     .watch<LocaleBloc>()
                               //     .state
