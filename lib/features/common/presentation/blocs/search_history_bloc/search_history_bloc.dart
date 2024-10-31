@@ -10,6 +10,7 @@ import 'package:i_watt_app/features/common/domain/usecases/get_search_history.da
 import 'package:i_watt_app/features/common/domain/usecases/post_search_history_usecase.dart';
 
 part 'search_history_event.dart';
+
 part 'search_history_state.dart';
 
 class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
@@ -28,10 +29,11 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
       emit(state.copyWith(getSearchHistoryStatus: FormzSubmissionStatus.inProgress));
       final result = await getSearchHistoryUseCase.call(NoParams());
       if (result.isRight) {
+        final uniqueSearchHistory = result.right.results.toSet().toList();
         emit(
           state.copyWith(
             getSearchHistoryStatus: FormzSubmissionStatus.success,
-            searchHistory: result.right.results,
+            searchHistory: uniqueSearchHistory,
           ),
         );
       } else {
@@ -42,10 +44,18 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
       emit(state.copyWith(postSearchHistoryStatus: FormzSubmissionStatus.inProgress));
       final result = await postSearchHistoryUseCase.call(event.locationId);
       if (result.isRight) {
-        emit(state.copyWith(
-          postSearchHistoryStatus: FormzSubmissionStatus.success,
-          searchHistory: [...state.searchHistory, result.right],
-        ));
+        if (state.searchHistory.contains(result.right)) {
+          final searchHistory = state.searchHistory.where((element) => element != result.right).toList();
+          emit(state.copyWith(
+            postSearchHistoryStatus: FormzSubmissionStatus.success,
+            searchHistory: [result.right, ...searchHistory],
+          ));
+        } else {
+          emit(state.copyWith(
+            postSearchHistoryStatus: FormzSubmissionStatus.success,
+            searchHistory: [result.right, ...state.searchHistory],
+          ));
+        }
       } else {
         emit(state.copyWith(postSearchHistoryStatus: FormzSubmissionStatus.failure));
       }
@@ -61,7 +71,8 @@ class SearchHistoryBloc extends Bloc<SearchHistoryEvent, SearchHistoryState> {
     });
     on<DeleteSingleSearchHistoryEvent>((event, emit) async {
       final searchHistory = state.searchHistory.where((element) => element.id != event.id).toList();
-      emit(state.copyWith(deleteSingleSearchHistoryStatus: FormzSubmissionStatus.inProgress, searchHistory: [...searchHistory]));
+      emit(state.copyWith(
+          deleteSingleSearchHistoryStatus: FormzSubmissionStatus.inProgress, searchHistory: [...searchHistory]));
       final result = await deleteSingleSearchHistoryUseCase.call(event.id);
       if (result.isRight) {
         emit(state.copyWith(deleteAllSearchHistoryStatus: FormzSubmissionStatus.success));

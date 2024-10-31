@@ -438,7 +438,6 @@
   "anonymous_user": "Аноним фойдаланувчи",
   "its_you": "Бу сиз",
   "review_about": "ҳақида шарҳ",
-  "anonymously": "Аноним тарзда",
   "choose_action": "Ҳаракатни танланг",
   "open_camera": "Камерани очиш",
   "video_exceed_alert": "Видео ҳажми 30 МБ дан кам бўлиши керак",
@@ -479,5 +478,7 @@
   "month_ago": "ой аввал",
   "day_ago": "кун аввал",
   "hours_ago": "соат аввал",
-  "minutes_ago": "дақиқа аввал"
+  "minutes_ago": "дақиқа аввал",
+  "anonymously": "Аноним тарзда",
+  "add_station": "Станция қўшиш"
 }

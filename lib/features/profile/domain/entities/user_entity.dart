@@ -33,7 +33,8 @@ class UserEntity {
   final CurrencyEntity currency;
 
   UserEntity copyWith({
-    String? fullName,
+    String? firstName,
+    String? lastName,
     String? photo,
     String? phone,
     String? balance,
@@ -46,7 +47,8 @@ class UserEntity {
   }) {
     return UserEntity(
       id: id,
-      firstName: fullName ?? this.firstName,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
       photo: photo ?? this.photo,
       phone: phone ?? this.phone,
       balance: balance ?? this.balance,

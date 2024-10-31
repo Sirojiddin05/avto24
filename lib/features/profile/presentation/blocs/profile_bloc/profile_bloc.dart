@@ -56,7 +56,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<UpdateProfile>((event, emit) async {
       final oldUser = state.user;
       final newUser = state.user.copyWith(
-        fullName: event.fullName,
+        firstName: event.firstName,
+        lastName: event.lastName,
         isNotificationEnabled: event.isNotificationEnabled,
         dateOfBirth: event.dateOfBirth,
         language: event.language,
@@ -70,6 +71,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       ));
       final result = await updateProfileDataUseCase.call(UserModel(
         firstName: newUser.firstName,
+        lastName: newUser.lastName,
         phone: newUser.phone,
         photo: newUser.photo,
         gender: newUser.gender,
@@ -96,9 +98,8 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       }
     });
     on<UpdateProfileLocally>((event, emit) async {
-      final oldUser = state.user;
       final newUser = state.user.copyWith(
-        fullName: event.fullName,
+        firstName: event.fullName,
         isNotificationEnabled: event.isNotificationEnabled,
         balance: event.balance,
         dateOfBirth: event.dateOfBirth,
@@ -112,7 +113,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       emit(state.copyWith(user: newUser));
     });
     on<DecrementNotificationCount>((event, emit) async {
-      final oldUser = state.user;
       final newUser = state.user.copyWith(notificationCount: state.user.notificationCount - 1);
       emit(state.copyWith(user: newUser));
     });

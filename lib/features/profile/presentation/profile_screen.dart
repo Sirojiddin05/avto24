@@ -28,9 +28,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     controller = ScrollController();
-    context
-        .read<InstructionsBloc>()
-        .add(GetInstructionsEvent(InstructionsType.instruction.name));
+    context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
   }
 
   @override
@@ -42,8 +40,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(width: 16),
             Hero(
               tag: 'mainLogo',
-              child: Image.asset(context.themedIcons.splashLogo,
-                  width: 80, height: 20),
+              child: Image.asset(context.themedIcons.splashLogo, width: 80, height: 20),
             ),
             const SizedBox(width: 8),
             Text(

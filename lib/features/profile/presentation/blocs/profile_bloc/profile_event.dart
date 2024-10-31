@@ -8,7 +8,8 @@ class GetUserData extends ProfileEvent {}
 class DeleteAccount extends ProfileEvent {}
 
 class UpdateProfile extends ProfileEvent {
-  final String? fullName;
+  final String? firstName;
+  final String? lastName;
   final String? photo;
   final String? phone;
   final String? balance;
@@ -19,7 +20,8 @@ class UpdateProfile extends ProfileEvent {
   final bool? isNotificationEnabled;
 
   UpdateProfile({
-    this.fullName,
+    this.firstName,
+    this.lastName,
     this.photo,
     this.phone,
     this.balance,

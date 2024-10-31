@@ -383,7 +383,7 @@
   "download": "Júklep alıw",
   "not_integrated_hint_text": "Bul shaqapshada avtomobilińizdi {} qosımshasında quwatlashingiz múmkin.",
   "input_code_from_telegram": "Telegramdan alınǵan kodtı kiritiń",
-  "receive_code_again": "Kodtı qaytaldan alıw",
+  "receive_code_again" : "Kodtı qaytaldan alıw",
   "receive_code_again_after": "Sertifikat tolıq maǵlıwmatları:",
   "nearest": "Jaqın",
   "map_style": " Xatcho'p usılı",
@@ -479,5 +479,6 @@
   "month_ago": "ay aldın",
   "day_ago": "kún aldın",
   "hours_ago": "saat aldın",
-  "minutes_ago": "minuta aldın"
+  "minutes_ago": "minuta aldın",
+  "add_station": "Shaqapsha qosıw"
 }

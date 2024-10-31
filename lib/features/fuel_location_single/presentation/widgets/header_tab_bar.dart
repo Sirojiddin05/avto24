@@ -77,22 +77,15 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         indicator: CustomTabIndicator(),
         tabs: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
               LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge?.copyWith(
-                  color: widget.tabController.index == 0
-                      ? null
-                      : AppColors.eastBay),
+              style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
             ),
           ),
           Row(
             children: [
-              Text(LocaleKeys.review.tr(),
-                  style: context.textTheme.bodyLarge?.copyWith(
-                      color: widget.tabController.index == 1
-                          ? null
-                          : AppColors.eastBay)),
+              Text(LocaleKeys.review.tr(), style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
               const SizedBox(width: 4),
               if (widget.fuelDetail.reviewCount != 0) ...[
                 SvgPicture.asset(AppIcons.reviewStar),

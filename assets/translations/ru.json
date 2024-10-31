@@ -438,7 +438,6 @@
   "anonymous_user": "Анонимный пользователь",
   "its_you": "Это вы",
   "review_about": "отзыв о",
-  "anonymously": "Анонимно",
   "choose_action": "Выберите действие",
   "open_camera": "Открыть камеру",
   "video_exceed_alert": "Размер видео должен быть меньше 30 МБ",
@@ -479,5 +478,7 @@
   "month_ago": "месяц назад",
   "day_ago": "день назад",
   "hours_ago": "час назад",
-  "minutes_ago": "минута назад"
+  "minutes_ago": "минута назад",
+  "anonymously": "Анонимно",
+  "add_station": "Добавить станцию"
 }

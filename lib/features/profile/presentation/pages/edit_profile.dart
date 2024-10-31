@@ -34,18 +34,22 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
-  late final TextEditingController fullNameController;
+  late final TextEditingController firstNameController;
+  late final TextEditingController lastNameController;
   late final ValueNotifier<String> gender;
   late final ValueNotifier<String> dateOfBirth;
   late final ValueNotifier<String> photo;
-  late final ValueNotifier<String> fullName;
+  late final ValueNotifier<String> firstName;
+  late final ValueNotifier<String> lastName;
 
   @override
   void initState() {
     super.initState();
     final user = context.read<ProfileBloc>().state.user;
-    fullNameController = TextEditingController(text: user.firstName);
-    fullName = ValueNotifier(user.firstName);
+    firstNameController = TextEditingController(text: user.firstName);
+    lastNameController = TextEditingController(text: user.lastName);
+    firstName = ValueNotifier(user.firstName);
+    lastName = ValueNotifier(user.lastName);
     gender = ValueNotifier(user.gender);
     dateOfBirth = ValueNotifier(user.dateOfBirth);
     photo = ValueNotifier(user.photo);
@@ -175,9 +179,20 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 title: '${LocaleKeys.full_name.tr()} *',
                 maxLines: 1,
                 textInputAction: TextInputAction.done,
-                controller: fullNameController,
+                controller: firstNameController,
                 onChanged: (value) {
-                  fullName.value = value;
+                  firstName.value = value;
+                  setState(() {});
+                },
+              ),
+              const SizedBox(height: 16),
+              DefaultTextField(
+                title: '${LocaleKeys.last_name.tr()} *',
+                maxLines: 1,
+                textInputAction: TextInputAction.done,
+                controller: lastNameController,
+                onChanged: (value) {
+                  lastName.value = value;
                   setState(() {});
                 },
               ),
@@ -310,14 +325,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
           builder: (context, state) => WButton(
             onTap: () {
               context.read<ProfileBloc>().add(UpdateProfile(
-                    fullName: fullName.value,
+                    firstName: firstName.value,
+                    lastName: lastName.value,
                     gender: gender.value.toUpperCase(),
                     dateOfBirth: dateOfBirth.value,
                     photo: photo.value,
                   ));
             },
             text: LocaleKeys.save.tr(),
-            isDisabled: state.user.firstName == fullName.value &&
+            isDisabled:
+            (firstName.value.isEmpty || lastName.value.isEmpty) ||
+            state.user.firstName == firstName.value &&
+                state.user.lastName == lastName.value &&
                 state.user.photo == photo.value &&
                 state.user.dateOfBirth == dateOfBirth.value &&
                 state.user.gender == gender.value,

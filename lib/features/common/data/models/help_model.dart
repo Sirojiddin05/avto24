@@ -9,6 +9,7 @@ class HelpModel extends HelpEntity {
     super.helpEmail,
     super.helpPhoneNumber,
     super.helpTelegramLink,
+    super.helpAddStationTelegramLink,
   });
 
   factory HelpModel.fromJson(Map<String, dynamic> json) => _$HelpModelFromJson(json);

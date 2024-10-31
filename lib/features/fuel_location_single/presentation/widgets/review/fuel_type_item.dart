@@ -24,7 +24,7 @@ class FuelTypeItem extends StatelessWidget {
       child: Row(
         children: [
           SvgPicture.asset(
-            fuelIcon(fuelsEntity.type,isAvailable),
+            fuelIcon(fuelsEntity.type, isAvailable),
           ),
           const SizedBox(width: 8),
           Column(
@@ -34,9 +34,7 @@ class FuelTypeItem extends StatelessWidget {
                 children: [
                   Container(
                     foregroundDecoration: BoxDecoration(
-                      color: isAvailable
-                          ? AppColors.transparent:AppColors.white.withOpacity(.8)
-                          ,
+                      color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8),
                     ),
                     child: Text(
                       MyFunctions.fuelType(fuelsEntity.type),
@@ -44,31 +42,27 @@ class FuelTypeItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  SvgPicture.asset(isAvailable
-                      ? AppIcons.checkCircle
-                      : AppIcons.minusCircle,),
+                  SvgPicture.asset(
+                    isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle,
+                  ),
                 ],
               ),
               const SizedBox(height: 2),
               if (!isAvailable || cheapestOne)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
+                  padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
                   decoration: BoxDecoration(
-                    color: cheapestOne
-                        ? AppColors.cyprus
-                        : AppColors.amaranth.withOpacity(.12),
+                    color: cheapestOne ? AppColors.cyprus : AppColors.amaranth.withOpacity(.12),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: cheapestOne
+                  child: cheapestOne && isAvailable
                       ? Row(
                           children: [
                             SvgPicture.asset(AppIcons.flash2),
                             const SizedBox(width: 2),
                             Text(
                               LocaleKeys.the_cheapest.tr(),
-                              style: context.textTheme.titleMedium?.copyWith(
-                                  fontSize: 11, color: AppColors.white),
+                              style: context.textTheme.titleMedium?.copyWith(fontSize: 11, color: AppColors.white),
                             ),
                           ],
                         )
@@ -85,10 +79,8 @@ class FuelTypeItem extends StatelessWidget {
           const Spacer(),
           Container(
             padding: const EdgeInsets.only(right: 16),
-            foregroundDecoration: BoxDecoration(
-              color: isAvailable
-                  ?AppColors.transparent: AppColors.white.withOpacity(.8)
-            ),
+            foregroundDecoration:
+                BoxDecoration(color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -98,10 +90,8 @@ class FuelTypeItem extends StatelessWidget {
                   textAlign: TextAlign.end,
                 ),
                 Text(
-                  MyFunctions.getDate(context,
-                      date: fuelsEntity.lastConfirmedAt),
-                  style: context.textTheme.labelMedium
-                      ?.copyWith(color: AppColors.blueBayoux),
+                  MyFunctions.getDate(context, date: fuelsEntity.lastConfirmedAt),
+                  style: context.textTheme.labelMedium?.copyWith(color: AppColors.blueBayoux),
                   textAlign: TextAlign.end,
                 ),
               ],
@@ -112,11 +102,9 @@ class FuelTypeItem extends StatelessWidget {
     );
   }
 
-
-
-  String fuelIcon(String type,bool isActive) {
+  String fuelIcon(String type, bool isActive) {
     String icon = OtherFuelTypes.getIcon(type, isActive);
-    if(icon.isNotEmpty){
+    if (icon.isNotEmpty) {
       return icon;
     }
     icon = PetrolTypes.getIcon(isActive);
