@@ -9,6 +9,7 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/empty_page.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_card.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 
 class ReviewScreen extends StatefulWidget {
@@ -36,9 +37,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.initState();
     _scrollController = ScrollController()
       ..addListener(() {
-        if (mounted) widget.scrollControllerChanged(_scrollController, widget.scrollController);
+        if (mounted)
+          widget.scrollControllerChanged(
+              _scrollController, widget.scrollController);
       });
-    _reviewBloc = ReviewBloc()..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+    _reviewBloc = ReviewBloc()
+      ..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
     // addFunctionToRefreshObserver(context, getReviewList);
   }
 
@@ -51,7 +55,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
   /// --- Methods ---
 
-  void getReviewList() => _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+  void getReviewList() =>
+      _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
 
   /// --- Widgets ---
   Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
