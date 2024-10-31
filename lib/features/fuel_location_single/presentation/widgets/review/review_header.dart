@@ -163,7 +163,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
             ),
           ),
         ),
-        if (languageRuOrEnglish) ...{
+        if (!languageRuOrEnglish) ...{
           Row(
             children: [
               Text(
@@ -248,10 +248,12 @@ class _ReviewHeaderState extends State<ReviewHeader> {
 
   String get reviewTo {
     if (widget.review.product.isNotEmpty()) {
-      return " ga ";
+      return '';
+      // " ga ";
       // " ${context.watch<LocaleBloc>().state.localeEntity.reviewToProduct} ";
     }
-    return " haqida sharh ";
+    return " ${LocaleKeys.review_to.tr()} ";
+    // " haqida sharh ";
     // " ${context.watch<LocaleBloc>().state.localeEntity.reviewTo} ";
   }
 }

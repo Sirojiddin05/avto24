@@ -1,8 +1,10 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class WorkTimeDialog extends StatefulWidget {
   WorkTimeDialog({Key? key, required this.workingDays}) : super(key: key);
@@ -21,13 +23,13 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
   void initState() {
     super.initState();
     weekDays = [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
+      LocaleKeys.monday.tr(),
+      LocaleKeys.tuesday.tr(),
+      LocaleKeys.wednesday.tr(),
+      LocaleKeys.thursday.tr(),
+      LocaleKeys.friday.tr(),
+      LocaleKeys.saturday.tr(),
+      LocaleKeys.sunday.tr(),
 
       // context.read<LocaleBloc>().state.localeEntity.monday,
       // context.read<LocaleBloc>().state.localeEntity.tuesday,
@@ -84,7 +86,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                       border:
                           Border(bottom: BorderSide(color: AppColors.lavender)),
                     ),
-                    child: Text("Schedule",
+                    child: Text(LocaleKeys.schedule.tr(),
                         // context.watch<LocaleBloc>().state.localeEntity.schedule,
                         style: context.textTheme.titleLarge!.copyWith(
                             fontSize: 18,
@@ -122,7 +124,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('Today',
+                                    Text(LocaleKeys.today.tr(),
                                         // context
                                         //     .watch<LocaleBloc>()
                                         //     .state
@@ -146,7 +148,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                 // ),
                                 const Spacer(),
                                 if (isTodayDayOff) ...{
-                                  Text("Close",
+                                  Text(LocaleKeys.closed,
                                       // context
                                       //     .watch<LocaleBloc>()
                                       //     .state
@@ -160,7 +162,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                         fontWeight: FontWeight.w400,
                                       )),
                                   const SizedBox(width: 8),
-                                  Text('Day off',
+                                  Text(LocaleKeys.day_off.tr(),
                                       // context
                                       //     .watch<LocaleBloc>()
                                       //     .state
@@ -212,7 +214,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                     fontFamily: 'Roboto',
                                     color: AppColors.tangaroa)),
                             if (isTodayDayOff)
-                              Text('Day off',
+                              Text(LocaleKeys.day_off.tr(),
                                   // context
                                   //     .read<LocaleBloc>()
                                   //     .state
@@ -267,7 +269,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             color: AppColors.moderationApproved),
-        child: Text('Open',
+        child: Text(LocaleKeys.open,
             // context.watch<LocaleBloc>().state.localeEntity.open,
             style: context.textTheme.bodySmall!.copyWith(
                 color: AppColors.white,
@@ -280,7 +282,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
       padding: const EdgeInsets.only(left: 4, right: 4, bottom: 2, top: 2),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(4), color: AppColors.errorText),
-      child: Text("Close",
+      child: Text(LocaleKeys.closed,
           // context.watch<LocaleBloc>().state.localeEntity.close,
           style: context.textTheme.bodySmall!.copyWith(
               color: AppColors.white,

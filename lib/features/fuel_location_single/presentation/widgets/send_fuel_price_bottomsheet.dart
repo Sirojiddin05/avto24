@@ -16,10 +16,12 @@ class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
 
-  const SendFuelPriceBottomSheet({super.key, required this.fuelDetail, required this.fuelBloc});
+  const SendFuelPriceBottomSheet(
+      {super.key, required this.fuelDetail, required this.fuelBloc});
 
   @override
-  State<SendFuelPriceBottomSheet> createState() => _SendFuelPriceBottomSheetState();
+  State<SendFuelPriceBottomSheet> createState() =>
+      _SendFuelPriceBottomSheetState();
 }
 
 class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
@@ -94,7 +96,8 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             _availabilityStatuses[index] = _originalAvailabilityStatuses[index];
           }
           // Show success popup
-          context.showPopUp(context, PopUpStatus.success, message: 'Fuel has been sent');
+          context.showPopUp(context, PopUpStatus.success,
+              message: LocaleKeys.fuel_has_been_sent.tr());
           Navigator.pop(context);
         },
       ));
@@ -102,7 +105,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
   }
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
       body: Padding(
@@ -114,14 +117,17 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
-                Text("Yoqilg‘i narxini yuborish", style: context.textTheme.displayMedium),
-                GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
+                Text(LocaleKeys.send_fuel_price.tr(),
+                    style: context.textTheme.displayMedium),
+                GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: SvgPicture.asset(AppIcons.closeBoldGrey))
               ],
             ),
             const SizedBox(height: 16),
             Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
             InfoContainer(
-              infoText: "Siz ushbu narxlarni yuborganligingiz haqida hech kimga aytmaymiz. Ma’lumotlaringiz sir saqlanadi.",
+              infoText: LocaleKeys.fuel_info_text.tr(),
               color: AppColors.geyser.withOpacity(0.32),
               iconColor: AppColors.grey,
               margin: const EdgeInsets.fromLTRB(0, 16, 0, 28),

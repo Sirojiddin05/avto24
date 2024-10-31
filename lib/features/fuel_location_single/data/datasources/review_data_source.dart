@@ -19,7 +19,8 @@ abstract class ReviewDataSource {
   Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params});
   Future<UploadFileModel> uploadMedia({required String filePath});
 
-  Future<bool> addOrRemoveUserReviewReaction({required String reviewId, required bool isLiked});
+  Future<bool> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked});
 }
 
 class ReviewDataSourceImpl extends ReviewDataSource {
@@ -188,7 +189,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       var fileBody = await dio.MultipartFile.fromFile(filePath);
       final formData = dio.FormData.fromMap({"file": fileBody});
       final accessToken =
-          'Bearer ${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+          StorageRepository.getString(StorageKeys.commetaAccessToken);
       final response = await _dioMediaImport.post(
         '/UploadFile/',
         data: formData,
@@ -245,20 +246,26 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<bool> addOrRemoveUserReviewReaction({required String reviewId, required bool isLiked}) async {
+  Future<bool> addOrRemoveUserReviewReaction(
+      {required String reviewId, required bool isLiked}) async {
     try {
       final response = await reviewDio.post(
         '/front_office/AddRemoveUserReviewReaction/',
         data: {"review": reviewId, "is_like": isLiked},
         options: Options(headers: {
           'Authorization':
-              "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzMxMzA2MTkwLCJpYXQiOjE3Mjg3MTQxOTAsImp0aSI6IjJhNmYxNTFiZjY1MjQwNmQ4YjdlY2JkNWNhOThiYWI1IiwidXNlcl9pZCI6IjlmZTllYjgxLWZhYzMtNDU5Zi05ZDM2LWJjOGI3NjQxMzY4ZCIsImRldmljZV9pZCI6IkI1NTc1NDBBLTE0N0YtNEVGOS1CNTE2LTgzRUZFQzhCM0ZCNSJ9.mBbJvBpXLuhB_ICk6bdHzFP-uW9Z4HCgXGlpYjibCNs"
+              StorageRepository.getString(StorageKeys.commetaAccessToken)
         }),
       );
-      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+      if (response.statusCode != null &&
+          response.statusCode! >= 200 &&
+          response.statusCode! < 300) {
         return response.data['is_like'];
       } else {
-        throw ServerException(statusCode: response.statusCode!, errorMessage: response.data.toString(), error: '');
+        throw ServerException(
+            statusCode: response.statusCode!,
+            errorMessage: response.data.toString(),
+            error: '');
       }
     } on DioException {
       rethrow;

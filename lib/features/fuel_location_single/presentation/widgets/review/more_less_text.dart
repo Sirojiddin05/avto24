@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class MoreLessText extends StatefulWidget {
   final String comment;
@@ -40,7 +41,7 @@ class _MoreLessTextState extends State<MoreLessText> {
   @override
   Widget build(BuildContext context) {
     truncatedComment = widget.comment.substring(0, widget.comment.length > widget.checkLength ? widget.checkLength : widget.comment.length);
-    final moreText = 'more';
+    final moreText =    LocaleKeys.yet;
     // final lessText = context.watch<LocaleBloc>().state.localeEntity.less;
 
     return ExpandablePanel(
