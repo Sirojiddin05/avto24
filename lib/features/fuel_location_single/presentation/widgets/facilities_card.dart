@@ -90,7 +90,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgPicture.asset(AppIcons.plusWhite,
-                                width: 16, height: 16),
+                                width: 16, height: 16,),
                             const SizedBox(width: 4),
                             Text(
                               "${LocaleKeys.yet.tr()} ${facilities.length - 8}",

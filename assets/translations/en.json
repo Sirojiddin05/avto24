@@ -485,5 +485,6 @@
   "leave_request_owner": "Leave a request if you are the owner",
   "should_open_on_browser": "Will have to open it on a computer",
   "control_definition": "To maximize the potential of 'Sharh Business', it is recommended to use the application on a computer. There are great opportunities for you to achieve success!",
-  "go": "Go"
+  "go": "Go",
+  "last_open_at": "Last active time"
 }

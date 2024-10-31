@@ -29,6 +29,8 @@ ChargeLocationSingleModel _$ChargeLocationSingleModelFromJson(Map<String, dynami
       sharhId: json['sharh_id'] as String? ?? '',
       reviewCount: (json['review_count'] as num?)?.toInt() ?? -1,
       rating: json['rating'] as String? ?? '',
+      lastOpenAt: json['last_open_at'] as String? ?? '',
+      lastOpenInfoSource: json['last_open_info_source'] as String? ?? '',
     );
 
 Map<String, dynamic> _$ChargeLocationSingleModelToJson(ChargeLocationSingleModel instance) => <String, dynamic>{
@@ -43,4 +45,9 @@ Map<String, dynamic> _$ChargeLocationSingleModelToJson(ChargeLocationSingleModel
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'common_station_id': instance.commonStationId,
+      'sharh_id': instance.sharhId,
+      'review_count': instance.reviewCount,
+      'rating': instance.rating,
+      'last_open_date': instance.lastOpenAt,
+      'last_open_info_source': instance.lastOpenInfoSource,
     };

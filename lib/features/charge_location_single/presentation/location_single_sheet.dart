@@ -30,6 +30,7 @@ import 'package:i_watt_app/features/common/data/repositories_impl/socket_reposit
 import 'package:i_watt_app/features/common/domain/usecases/connector_status_stream_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/last_activity_station_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
@@ -102,7 +103,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
   late final AnimationController animationController;
   late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
-  late final  CarouselSliderController carouselController;
+  late final CarouselSliderController carouselController;
   double stationSingleSheetHeight = 0;
   bool isOpened = false;
 
@@ -263,7 +264,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           widget.id != -1 &&
                                           !isOpened) {
                                         isOpened = true;
-                                        context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
+                                        context
+                                            .read<ChargeLocationSingleBloc>()
+                                            .add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
                                         isStationsSheet.value = 1;
                                         onToggled();
                                       }
@@ -288,8 +291,11 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           ),
                                           SliverPersistentHeader(
                                             delegate: LocationSingleHeaderAddress(
-                                              locationAddress: widget.address.isEmpty ? location.address : widget.address,
-                                              distance: location.distance == -1 ? '' : MyFunctions.getDistanceValue(location.distance),
+                                              locationAddress:
+                                                  widget.address.isEmpty ? location.address : widget.address,
+                                              distance: location.distance == -1
+                                                  ? ''
+                                                  : MyFunctions.getDistanceValue(location.distance),
                                             ),
                                           ),
                                           SliverPersistentHeader(
@@ -316,7 +322,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                         chargers: chargers,
                                                         onTap: () {
                                                           isStationsSheet.value = 1;
-                                                          context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                          context
+                                                              .read<PresentBottomSheetBloc>()
+                                                              .add(ShowPresentBottomSheet(isPresented: true));
                                                           onToggled();
                                                         },
                                                         isIntegrated: vendor.integrated,
@@ -335,7 +343,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                           facilities: facilities,
                                                           onAll: () {
                                                             isStationsSheet.value = 2;
-                                                            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                            context
+                                                                .read<PresentBottomSheetBloc>()
+                                                                .add(ShowPresentBottomSheet(isPresented: true));
                                                             onToggled();
                                                             //
                                                           },
@@ -352,11 +362,18 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                           socialMedia: vendor.socialMedia,
                                                         ),
                                                       },
+                                                      if (location.lastOpenAt.isNotEmpty) ...{
+                                                        LastActivityStation(
+                                                          lastOpenAt: location.lastOpenAt,
+                                                          lastOpenInfoSource: location.lastOpenInfoSource,
+                                                        ),
+                                                      },
                                                       if (location.sharhId.isNotEmpty) ...{
                                                         IsMyCompanyComponent(
                                                           margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                                                           companyId: location.sharhId,
-                                                          isMyCompany: ValueNotifier(StorageRepository.getBool(location.sharhId)),
+                                                          isMyCompany: ValueNotifier(
+                                                              StorageRepository.getBool(location.sharhId)),
                                                         ),
                                                       },
                                                       SizedBox(height: context.padding.bottom + 56),
@@ -430,7 +447,6 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
     }
   }
 
-
   @override
   void dispose() {
     animationController.dispose();
@@ -449,7 +465,8 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
 
   void _onDragStart(DragStartDetails details) {
     bool isDragOpenFromLeft = animationController.isDismissed && details.globalPosition.dy < stationSingleSheetHeight;
-    bool isDragCloseFromRight = animationController.isCompleted && details.globalPosition.dy > context.sizeOf.height - stationSingleSheetHeight;
+    bool isDragCloseFromRight =
+        animationController.isCompleted && details.globalPosition.dy > context.sizeOf.height - stationSingleSheetHeight;
     _canBeDragged = isDragOpenFromLeft || isDragCloseFromRight;
   }
 

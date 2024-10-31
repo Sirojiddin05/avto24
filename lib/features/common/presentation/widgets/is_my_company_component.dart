@@ -76,6 +76,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                     Row(children: [
                       Expanded(
                         child: WButton(
+                          height: 36,
                           onTap: onTapNo,
                           textColor: AppColors.black,
                           color: AppColors.lavender,
@@ -85,6 +86,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: WButton(
+                          height: 36,
                           onTap: onTapTes,
                           text: LocaleKeys.yes.tr(),
                         ),

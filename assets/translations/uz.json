@@ -485,5 +485,6 @@
   "leave_request_owner": "Agar siz kompaniya egasi bo‘lsangiz, ariza qoldiring",
   "should_open_on_browser": "Kompyuter orqali ochish kerak",
   "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
-  "go": "O‘tish"
+  "go": "O‘tish",
+  "last_open_at": "So'ngi faollik vaqti"
 }

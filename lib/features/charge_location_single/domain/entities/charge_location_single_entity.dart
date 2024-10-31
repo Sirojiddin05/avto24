@@ -20,6 +20,8 @@ class ChargeLocationSingleEntity {
   final String sharhId;
   final int reviewCount;
   final String rating;
+  final String lastOpenAt;
+  final String lastOpenInfoSource;
 
   const ChargeLocationSingleEntity({
     this.id = -1,
@@ -36,6 +38,8 @@ class ChargeLocationSingleEntity {
     this.sharhId = '',
     this.reviewCount = -1,
     this.rating = '',
+    this.lastOpenAt = '',
+    this.lastOpenInfoSource = '',
   });
 
   ChargeLocationSingleEntity copyWith({
@@ -53,6 +57,8 @@ class ChargeLocationSingleEntity {
     String? sharhId,
     int? reviewCount,
     String? rating,
+    String? lastOpenAt,
+    String? lastOpenInfoSource,
   }) {
     return ChargeLocationSingleEntity(
       id: id ?? this.id,
@@ -69,6 +75,8 @@ class ChargeLocationSingleEntity {
       sharhId: sharhId ?? this.sharhId,
       reviewCount: reviewCount ?? this.reviewCount,
       rating: rating ?? this.rating,
+      lastOpenAt: lastOpenAt ?? this.lastOpenAt,
+      lastOpenInfoSource: lastOpenInfoSource ?? this.lastOpenInfoSource,
     );
   }
 }

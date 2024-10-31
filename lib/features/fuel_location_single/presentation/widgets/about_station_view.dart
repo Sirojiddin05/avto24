@@ -10,6 +10,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/last_activity_station_widget.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_card.dart';
@@ -83,6 +84,12 @@ class _AboutStationViewState extends State<AboutStationView> {
                   fuelDetail.youtube.isNotEmpty ||
                   fuelDetail.email.isNotEmpty) ...{
                 FuelContactsCard(fuelDetail: fuelDetail),
+              },
+              if (fuelDetail.lastOpenAt.isNotEmpty) ...{
+                LastActivityStation(
+                  lastOpenAt: fuelDetail.lastOpenAt,
+                  lastOpenInfoSource: fuelDetail.lastOpenInfoSource,
+                ),
               },
               if (fuelDetail.sharhId.isNotEmpty) ...{
                 IsMyCompanyComponent(
