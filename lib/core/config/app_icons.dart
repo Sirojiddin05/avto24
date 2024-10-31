@@ -244,4 +244,14 @@ class AppIcons {
   static const reviewStar = 'assets/icons/review_star.svg';
   static const emptyAvtoIcon = 'assets/icons/empty_avto_icon.svg';
   static const iconPlaceholder = 'assets/icons/ic_icon_placeholder.svg';
+  static const petrolActive = 'assets/icons/ic_petrol_active.svg';
+  static const petrolInActive = 'assets/icons/ic_petrol_inactive.svg';
+  static const methaneActive = 'assets/icons/ic_methane_active.svg';
+  static const methaneInActive = 'assets/icons/ic_methane_inactive.svg';
+  static const propaneActive = 'assets/icons/ic_propane_active.svg';
+  static const propaneInActive = 'assets/icons/ic_methane_inactive.svg';
+  static const dieselActive = 'assets/icons/ic_diesel_active.svg';
+  static const dieselInActive = 'assets/icons/ic_diesel_inactive.svg';
+  static const chargerActive = 'assets/icons/ic_charger_active.svg';
+  static const chargerInActive = 'assets/icons/ic_charger_inactive.svg';
 }

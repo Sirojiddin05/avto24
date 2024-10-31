@@ -10,6 +10,7 @@ import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/app_theme/dark.dart';
 import 'package:i_watt_app/core/config/app_theme/light.dart';
+import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
@@ -380,6 +381,7 @@ class _MyAppState extends State<MyApp> {
                 child: child,
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
+                  await MapSources.setLocationImages();
                   await Future.delayed(const Duration(seconds: 6));
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(

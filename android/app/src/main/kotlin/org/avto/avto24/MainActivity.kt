@@ -1,4 +1,4 @@
-package org.uicgroup.avto24
+package org.avto.avto24
 
 import androidx.annotation.NonNull
 import io.flutter.embedding.android.FlutterActivity

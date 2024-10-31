@@ -1,21 +1,24 @@
+import 'dart:typed_data';
+
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_pin_widget.dart';
+import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
 
 class MapSources {
   MapSources._();
-
-  static final Map<String, ImageInfo> petrolImages = {};
-  static final Map<String, ImageInfo> methaneImages = {};
-  static final Map<String, ImageInfo> propaneImages = {};
-  static final Map<String, ImageInfo> dieselImages = {};
-  static final Map<String, ImageInfo> chargerImage = {};
 
   static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
       "type": "geojson",
       "cluster": true,
       "clusterMaxZoom": 16.0,
-      "clusterRadius": 50.0,
+      "clusterRadius": 44.0,
     };
     clusterSource.putIfAbsent('data', () {
       return {
@@ -154,5 +157,182 @@ class MapSources {
       "icon-allow-overlap": true,
       "icon-ignore-placement": true,
     };
+  }
+
+  static Uint8List? petrolActiveLocation;
+  static Uint8List? petrolInActiveLocation;
+  static Uint8List? methaneActiveLocation;
+  static Uint8List? methaneInActiveLocation;
+  static Uint8List? propaneActiveLocation;
+  static Uint8List? propaneInActiveLocation;
+  static Uint8List? dieselActiveLocation;
+  static Uint8List? dieselInActiveLocation;
+  static Uint8List? chargerActiveLocation;
+  static Uint8List? chargerInActiveLocation;
+
+  static Future<void> setLocationImages() async {
+    final splashItems = <SplashItem>[
+      SplashItem(color: AppColors.dodgerBlue, icon: AppIcons.petrolLocation),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.petrolLocation),
+      SplashItem(color: AppColors.limeGreen, icon: AppIcons.gasLocation),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),
+      SplashItem(
+          color: AppColors.internationOrange, icon: AppIcons.gasLocation),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.dieselLocation),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),
+      SplashItem(color: AppColors.deepSkyBlue, icon: AppIcons.union),
+      SplashItem(color: AppColors.solitude1, icon: AppIcons.union),
+    ];
+    petrolActiveLocation = await MyFunctions.createImageFromWidget(
+      Container(
+        width: 44,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: splashItems[0].color,
+          border: Border.all(width: 5.64, color: AppColors.white),
+        ),
+        child: SvgPicture.asset(splashItems[0].icon),
+      ),
+    );
+    petrolInActiveLocation = await MyFunctions.createImageFromWidget(
+      Container(
+        width: 44,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: splashItems[1].color,
+          border: Border.all(width: 5.64, color: AppColors.white),
+        ),
+        child: SvgPicture.asset(splashItems[1].icon),
+      ),
+    );
+    methaneActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[2].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[2].icon),
+    ));
+    methaneInActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[3].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[3].icon),
+    ));
+    propaneActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[4].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[4].icon),
+    ));
+    propaneInActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[5].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[5].icon),
+    ));
+    dieselActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[6].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[6].icon),
+    ));
+    dieselInActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[7].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[7].icon),
+    ));
+    chargerActiveLocation = await MyFunctions.createImageFromWidget(Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: splashItems[8].color,
+        border: Border.all(width: 5.64, color: AppColors.white),
+      ),
+      child: SvgPicture.asset(splashItems[8].icon),
+    ));
+    chargerInActiveLocation = await MyFunctions.createImageFromWidget(
+      Container(
+        width: 44,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: splashItems[9].color,
+          border: Border.all(width: 5.64, color: AppColors.white),
+        ),
+        child: SvgPicture.asset(splashItems[9].icon),
+      ),
+    );
+  }
+
+  static Uint8List getPointAppearance(String type, bool isActive) {
+    if (type == 'petrol') {
+      if (isActive) {
+        return petrolActiveLocation!;
+      }
+      return propaneInActiveLocation!;
+    }
+    if (type == 'methane') {
+      if (isActive) {
+        return methaneActiveLocation!;
+      }
+      return methaneInActiveLocation!;
+    }
+    if (type == 'propane') {
+      if (isActive) {
+        return propaneActiveLocation!;
+      }
+      return propaneInActiveLocation!;
+    }
+    if (type == 'diesel') {
+      if (isActive) {
+        return dieselActiveLocation!;
+      }
+      return dieselInActiveLocation!;
+    }
+    if (type == 'charger') {
+      if (isActive) {
+        return chargerActiveLocation!;
+      }
+      return chargerInActiveLocation!;
+    }
+    return petrolActiveLocation!;
   }
 }

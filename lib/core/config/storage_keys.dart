@@ -7,11 +7,13 @@ class StorageKeys {
   static const commetaRefreshToken = 'commeta_refresh_token';
   static const iWattAccessToken = 'i_watt_access_token';
   static const iWattRefreshToken = 'i_watt_refresh_token';
-  static const mapBoxApiKey = 'map_box_api_key';
+  static const lastTokenRefreshTime = 'last_token_refresh_time';
+
+  static const areLocationsFetchedOnce = 'are_locations_fetched_once';
+
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';
   static const isCurrencySet = 'is_currency_set';
-  static const currentMapStyle = 'map_style';
   static const previousLanguage = 'previous_language';
   static const latitude = 'lat';
   static const longitude = 'long';
@@ -29,9 +31,10 @@ class StorageKeys {
   static const caCert = 'ca_cert.pem';
   static const clientCert = 'client_cert';
   static const clientKey = 'client_key';
-  static const lastTokenRefreshTime = 'last_token_refresh_time';
+
   static const vendorScanned = 'vendor_scanned';
   static const locationScanned = 'location_scanned';
+
   static const chargeLocationDb = 'charge_locations.db';
   static const chargeLocationsTable = 'charge_locations';
   static const fuelLocationsDb = 'fuel_locations.db';

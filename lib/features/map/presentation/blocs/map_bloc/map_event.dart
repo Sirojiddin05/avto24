@@ -65,8 +65,8 @@ class SetUserLocationEvent extends MapEvent {
 
 
 
-class GeAllLocationsFromRemoteEvent extends MapEvent {
-  const GeAllLocationsFromRemoteEvent();
+class GeLocationsFromRemoteEvent extends MapEvent {
+  const GeLocationsFromRemoteEvent();
 }
 
 class GetLocationsFromLocal extends MapEvent {

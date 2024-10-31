@@ -14,7 +14,7 @@ import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
 
-class FuelLocationCard extends StatelessWidget {
+class FuelLocationCard extends StatefulWidget {
   final LocationEntity location;
   final String highlightedTitle;
   final VoidCallback onTap;
@@ -27,6 +27,12 @@ class FuelLocationCard extends StatelessWidget {
     required this.location,
     required this.onTap,
   });
+
+  @override
+  State<FuelLocationCard> createState() => _FuelLocationCardState();
+}
+
+class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepAliveClientMixin {
 
   String getFirstThatNotEmpty(List<List<String>> stations) {
     for (final station in stations) {
@@ -53,11 +59,11 @@ class FuelLocationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WCustomTappableButton(
-      onTap: onTap,
+      onTap: widget.onTap,
       rippleColor: context.theme.splashColor,
       borderRadius: BorderRadius.circular(14),
       child: Container(
-        padding: EdgeInsets.fromLTRB(16, hasSavedIcon ? 0 : 16, hasSavedIcon ? 0 : 16, 8),
+        padding: EdgeInsets.fromLTRB(16, widget.hasSavedIcon ? 0 : 16, widget.hasSavedIcon ? 0 : 16, 8),
         decoration: BoxDecoration(
           color: context.colorScheme.primaryContainer,
           borderRadius: BorderRadius.circular(14),
@@ -90,7 +96,7 @@ class FuelLocationCard extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(6),
-                  margin: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
+                  margin: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
                   alignment: Alignment.center,
                   decoration: ShapeDecoration(
                     color: getColor(),
@@ -103,7 +109,7 @@ class FuelLocationCard extends StatelessWidget {
                     ),
                   ),
                   child: SvgPicture.asset(
-                    icon,
+                    getIcon(),
                     height: 24,
                     width: 24,
                   ),
@@ -111,25 +117,25 @@ class FuelLocationCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Padding(
-                    padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
+                    padding: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         HighlightedText(
-                          allText: "${location.name} ${location.legalName}",
-                          highlightedText: highlightedTitle,
+                          allText: "${widget.location.name} ${widget.location.legalName}",
+                          highlightedText: widget.highlightedTitle,
                           textAlign: TextAlign.left,
                           maxLines: 2,
                         ),
                         const SizedBox(height: 6),
-                        LocationStatusBadge(isOpen: location.isOpenNow),
+                        LocationStatusBadge(isOpen: widget.location.isOpenNow),
                       ],
                     ),
                   ),
                 ),
-                if (hasSavedIcon) ...{
+                if (widget.hasSavedIcon) ...{
                   SavedUnSaveButton(
-                    location: location.copyWith(isFavorite: true),
+                    location: widget.location.copyWith(isFavorite: true),
                   ),
                 },
               ],
@@ -148,22 +154,22 @@ class FuelLocationCard extends StatelessWidget {
                     value: fuelTypes,
                   ),
                 },
-                if (fuelTypes.isNotEmpty && location.spotsCount > 0) ...{
+                if (fuelTypes.isNotEmpty && widget.location.spotsCount > 0) ...{
                   const LocationDataDividerCircle(),
                 },
-                if (location.spotsCount > 0) ...{
+                if (widget.location.spotsCount > 0) ...{
                   LocationCardDataRow(
                     icon: AppIcons.fuelStation,
-                    value: "${location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(location.spotsCount).tr()}",
+                    value: "${widget.location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount).tr()}",
                   ),
                 },
-                if ((location.spotsCount > 0 || fuelTypes.isNotEmpty) && location.distance != -1) ...{
+                if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{
                   const LocationDataDividerCircle(),
                 },
-                if (location.distance != -1) ...{
+                if (widget.location.distance != -1) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.runner,
-                    value: MyFunctions.getDistanceValue(location.distance),
+                    value: MyFunctions.getDistanceValue(widget.location.distance),
                   ),
                 }
               ],
@@ -175,8 +181,8 @@ class FuelLocationCard extends StatelessWidget {
   }
 
   String get fuelTypes {
-    location.fuels.retainWhere((e) => e.contains('PETROL'));
-    final powerTypes = location.fuels.map((e) {
+    widget.location.fuels.retainWhere((e) => e.contains('PETROL'));
+    final powerTypes = widget.location.fuels.map((e) {
       if (e.contains('PETROL')) {
         return PetrolTypes.getTitleFromKey(e);
       }
@@ -185,11 +191,11 @@ class FuelLocationCard extends StatelessWidget {
     return powerTypes.join(', ');
   }
 
-  String get icon {
-    if (location.fuels.isEmpty) {
+  String getIcon() {
+    if (widget.location.fuels.isEmpty) {
       return AppIcons.petrolLocation;
     }
-    final first = location.fuels.first;
+    final first = widget.location.fuels.first;
     if (first.contains('PETROL')) {
       return AppIcons.petrolLocation;
     }
@@ -203,13 +209,13 @@ class FuelLocationCard extends StatelessWidget {
   }
 
   Color getColor() {
-    if (!location.isOpenNow) {
+    if (!widget.location.isOpenNow) {
       return AppColors.jungleMist;
     }
-    if (location.fuels.isEmpty) {
+    if (widget.location.fuels.isEmpty) {
       return AppColors.dodgerBlue;
     }
-    final first = location.fuels.first;
+    final first = widget.location.fuels.first;
     if (first.contains('PETROL')) {
       return AppColors.dodgerBlue;
     }
@@ -221,4 +227,7 @@ class FuelLocationCard extends StatelessWidget {
     }
     return AppColors.solitude1;
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

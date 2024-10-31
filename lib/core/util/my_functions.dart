@@ -26,53 +26,6 @@ import 'package:package_info_plus/package_info_plus.dart';
 class MyFunctions {
   const MyFunctions._();
 
-  static Future<void> setLocationPinImages(BuildContext context) async {
-    final List<String> keys = [
-      'simple',
-      'inactive',
-      'discount',
-      'cheapest',
-    ];
-    final petrolCases = [
-      AppImages.petrolLocationSimple,
-      AppImages.petrolLocationInActive,
-      AppImages.petrolLocationDiscount,
-      AppImages.petrolLocationCheapest,
-    ];
-    final methaneCases = [
-      AppImages.methaneLocationSimple,
-      AppImages.methaneLocationInActive,
-      AppImages.methaneLocationDiscount,
-      AppImages.methaneLocationCheapest,
-    ];
-    final propaneCases = [
-      AppImages.propaneLocationSimple,
-      AppImages.propaneLocationInActive,
-      AppImages.propaneLocationDiscount,
-      AppImages.propaneLocationCheapest,
-    ];
-    final dieselCases = [
-      AppImages.dieselLocationSimple,
-      AppImages.dieselLocationInActive,
-      AppImages.dieselLocationDiscount,
-      AppImages.dieselLocationCheapest,
-    ];
-    for (int i = 0; i < keys.length; i++) {
-      final petrolImage = await MyFunctions.getImageInfo(context, petrolCases[i]);
-      MapSources.petrolImages.putIfAbsent(keys[i], ()=>petrolImage);
-      final methaneImage = await MyFunctions.getImageInfo(context, methaneCases[i]);
-      MapSources.methaneImages.putIfAbsent(keys[i], ()=>methaneImage);
-      final propaneImage = await MyFunctions.getImageInfo(context, propaneCases[i]);
-      MapSources.propaneImages.putIfAbsent(keys[i], ()=>propaneImage);
-      final dieselImage = await MyFunctions.getImageInfo(context, dieselCases[i]);
-      MapSources.dieselImages.putIfAbsent(keys[i], ()=>dieselImage);
-    }
-    final chargerImage = await MyFunctions.getImageInfo(context, AppImages.chargeLocation);
-    MapSources.chargerImage.putIfAbsent('simple', ()=>chargerImage);
-  }
-
-
-
   static String fuelType(String type) {
     String fuelType = PetrolTypes.getTitleFromKey(type);
     if (fuelType.isNotEmpty) {

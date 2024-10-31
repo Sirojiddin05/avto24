@@ -193,7 +193,7 @@ class ShimmerContainer extends StatelessWidget {
     return Container(
       width: width ?? 36,
       height: height ?? 36,
-      margin: margin ?? EdgeInsets.all(0),
+      margin: margin ?? const EdgeInsets.all(0),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius ?? 8),
           color: Colors.grey[300]

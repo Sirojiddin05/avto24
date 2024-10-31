@@ -107,10 +107,11 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             ),
           ),
           Divider(
-              color: context.theme.dividerColor,
-              thickness: 1,
-              height: 1,
-              indent: 68),
+            color: context.theme.dividerColor,
+            thickness: 1,
+            height: 1,
+            indent: 68,
+          ),
           BlocBuilder<FilterBloc, FilterState>(
             buildWhen: (previous, current) =>
                 previous.otherFuelTypes != current.otherFuelTypes,
