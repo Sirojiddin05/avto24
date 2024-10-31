@@ -497,10 +497,10 @@ class CodegenLoader extends AssetLoader{
   "minutes_ago": "минута назад",
   "anonymously": "Анонимно",
   "add_station": "Добавить станцию",
-  "are_you_owner_company": "Вы владелец компании?",
-  "leave_request_owner": "Оставьте заявку, если вы владелец компании",
-  "should_open_on_browser": "Необходимо будет открыть на компьютере",
-  "control_definition": "Для максимального использования возможностей 'Sharh Business' рекомендуется использовать приложение на компьютере. У вас есть отличные возможности для достижения успеха!",
+  "are_you_owner_company": "Вы владелец этой компании?",
+  "leave_request_owner": "Оставьте заявку, если вы являетесь владельцом",
+  "should_open_on_browser": "Придется открыть на компьютере",
+  "control_definition": "Для максимального раскрытия потенциала \"Sharh Business\", рекомендуется использовать ее на компьютере. Там вас ждут большие возможности для достижения успеха!",
   "go": "Перейти"
 };
 static const Map<String,dynamic> en = {
@@ -1475,11 +1475,11 @@ static const Map<String,dynamic> ka = {
   "hours_ago": "saat aldın",
   "minutes_ago": "minuta aldın",
   "add_station": "Shaqapsha qosıw",
-  "are_you_owner_company": "Siz kompaniyanıń iyesimisiz?",
-  "leave_request_owner": "Eger kompaniyanıń iyesi bolsаńız, súrew qaldırıń",
-  "should_open_on_browser": "Kompyuterde asiw kerek boladi",
-  "control_definition": "'Sharh Business' tiykarı potencialınınń paydası kópshin ushıń ilowanı kompyuterde qollanıw ulıwıs tavsıye etiledi. Sizdiń úshin súwetli imkaniyatlar bar!",
-  "go": "Otiw"
+  "are_you_owner_company": "Siz bul kompaniyanıń iyesimisiz?",
+  "leave_request_owner": "Eger siz kompaniya iyesi bolsańız, arza qaldıring",
+  "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
+  "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
+  "go": "Ótiw"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1964,10 +1964,10 @@ static const Map<String,dynamic> ro = {
   "minutes_ago": "дақиқа аввал",
   "anonymously": "Аноним тарзда",
   "add_station": "Станция қўшиш",
-  "are_you_owner_company": "Сиз компания эгасимисиз?",
-  "leave_request_owner": "Агар компания эгаси бўлсангиз, сўров қолдиринг",
-  "should_open_on_browser": "Компьютерда очиш керак бўлади",
-  "control_definition": "'Шарҳ Бизнес'нинг имкониятларидан максимал фойдаланиш учун иловани компьютерда ишлатишни тавсия этамиз. Муваффақиятга эришишингиз учун ажойиб имкониятлар мавжуд!",
+  "are_you_owner_company": "Сиз ушбу компаниянинг эгасимисиз?",
+  "leave_request_owner": "Агар сиз компания эгаси бўлсангиз, ариза қолдиринг",
+  "should_open_on_browser": "Компьютер орқали очиш керак",
+  "control_definition": "\"Sharh Business\" имкониятларини максимал даражада ошириш учун уни компьютерда ишлатиш тавсия этилади. У ерда сизни муваффақият учун ажойиб имкониятлар кутмоқда!",
   "go": "Ўтиш"
 };
 static const Map<String,dynamic> uz = {
@@ -2453,11 +2453,11 @@ static const Map<String,dynamic> uz = {
   "hours_ago": "soat avval",
   "minutes_ago": "daqiqa avval",
   "add_station": "Stansiya qo‘shish",
-  "are_you_owner_company": "Siz kompaniya egasimisiz?",
-  "leave_request_owner": "Agar kompaniya egasi bo'lsangiz, so'rov qoldiring",
-  "should_open_on_browser": "Kompyuterda ochish kerak bo'ladi",
-  "control_definition": "'Sharh Business'ning imkoniyatlaridan maksimal foydalanish uchun ilovani kompyuterda ishlatishni tavsiya etamiz. Muvaffaqiyatga erishishingiz uchun ajoyib imkoniyatlar mavjud!",
-  "go": "O'tish"
+  "are_you_owner_company": "Siz ushbu kompaniyaning egasimisiz?",
+  "leave_request_owner": "Agar siz kompaniya egasi bo‘lsangiz, ariza qoldiring",
+  "should_open_on_browser": "Kompyuter orqali ochish kerak",
+  "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
+  "go": "O‘tish"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

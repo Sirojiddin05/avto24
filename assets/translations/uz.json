@@ -481,9 +481,9 @@
   "hours_ago": "soat avval",
   "minutes_ago": "daqiqa avval",
   "add_station": "Stansiya qo‘shish",
-  "are_you_owner_company": "Siz kompaniya egasimisiz?",
-  "leave_request_owner": "Agar kompaniya egasi bo'lsangiz, so'rov qoldiring",
-  "should_open_on_browser": "Kompyuterda ochish kerak bo'ladi",
-  "control_definition": "'Sharh Business'ning imkoniyatlaridan maksimal foydalanish uchun ilovani kompyuterda ishlatishni tavsiya etamiz. Muvaffaqiyatga erishishingiz uchun ajoyib imkoniyatlar mavjud!",
-  "go": "O'tish"
+  "are_you_owner_company": "Siz ushbu kompaniyaning egasimisiz?",
+  "leave_request_owner": "Agar siz kompaniya egasi bo‘lsangiz, ariza qoldiring",
+  "should_open_on_browser": "Kompyuter orqali ochish kerak",
+  "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
+  "go": "O‘tish"
 }

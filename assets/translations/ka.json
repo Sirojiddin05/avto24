@@ -481,9 +481,9 @@
   "hours_ago": "saat aldın",
   "minutes_ago": "minuta aldın",
   "add_station": "Shaqapsha qosıw",
-  "are_you_owner_company": "Siz kompaniyanıń iyesimisiz?",
-  "leave_request_owner": "Eger kompaniyanıń iyesi bolsаńız, súrew qaldırıń",
-  "should_open_on_browser": "Kompyuterde asiw kerek boladi",
-  "control_definition": "'Sharh Business' tiykarı potencialınınń paydası kópshin ushıń ilowanı kompyuterde qollanıw ulıwıs tavsıye etiledi. Sizdiń úshin súwetli imkaniyatlar bar!",
-  "go": "Otiw"
+  "are_you_owner_company": "Siz bul kompaniyanıń iyesimisiz?",
+  "leave_request_owner": "Eger siz kompaniya iyesi bolsańız, arza qaldıring",
+  "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
+  "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
+  "go": "Ótiw"
 }
