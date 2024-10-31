@@ -48,7 +48,6 @@ class FuelLocationSingleEntity {
   final String email;
   final String website;
   final String logo;
-  final String sharhId;
   final int commonStationId;
   final bool isFavorite;
   final double distance;
@@ -62,6 +61,7 @@ class FuelLocationSingleEntity {
   final List<WorkTimesEntity> workTimes;
   @FacilitiesConverter()
   final List<FacilitiesEntity> facilities;
+  final String sharhId;
   final int reviewCount;
   final String rating;
   final int workType;

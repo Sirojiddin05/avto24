@@ -15,12 +15,12 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/re
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class ReviewScreen extends StatefulWidget {
+class FuelReviewScreen extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
   final ScrollController scrollController;
   final FuelLocationSingleEntity fuelDetail;
 
-  const ReviewScreen({
+  const FuelReviewScreen({
     super.key,
     required this.scrollControllerChanged,
     required this.scrollController,
@@ -28,10 +28,10 @@ class ReviewScreen extends StatefulWidget {
   });
 
   @override
-  State<ReviewScreen> createState() => _ReviewScreenState();
+  State<FuelReviewScreen> createState() => _FuelReviewScreenState();
 }
 
-class _ReviewScreenState extends State<ReviewScreen> {
+class _FuelReviewScreenState extends State<FuelReviewScreen> {
   late final ScrollController _scrollController;
   late ReviewBloc _reviewBloc;
 

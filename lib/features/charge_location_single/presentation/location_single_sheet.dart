@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
@@ -8,6 +9,7 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/charger_review_screen.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/background_image.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_points_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
@@ -16,6 +18,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_address.dart';
+import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_tab_bar.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_top.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/integrated_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_body_wrapper.dart';
@@ -104,6 +107,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
   @override
   void initState() {
     super.initState();
+    tabController = TabController(length: 2, vsync: this);
     isStationsSheet = ValueNotifier(0);
     animationController = AnimationController(
       vsync: this,
@@ -286,60 +290,79 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                               distance: location.distance == -1 ? '' : MyFunctions.getDistanceValue(location.distance),
                                             ),
                                           ),
-                                          SliverList.list(
-                                            children: [
-                                              if (state.getSingleStatus.isSuccess) ...{
-                                                if (vendor.integrated) ...{
-                                                  const IntegratedCard(),
-                                                },
-                                                if (vendor.minimumBalance.isNotEmpty) ...{
-                                                  MinBalanceCard(minBalance: vendor.minimumBalance),
-                                                },
-                                                ConnectorsCard(
-                                                  chargers: chargers,
-                                                  onTap: () {
-                                                    isStationsSheet.value = 1;
-                                                    context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
-                                                    onToggled();
-                                                  },
-                                                  isIntegrated: vendor.integrated,
-                                                  locationName: '${location.vendor.name} "${location.name}"',
-                                                  locationAddress: location.address,
-                                                  distance: location.distance.toString(),
-                                                  vendorLogo: state.location.vendor.logo,
-                                                  vendorName: state.location.vendor.name,
-                                                  organizationName: state.location.vendor.organizationName,
-                                                  appStoreUrl: state.location.vendor.appStoreUrl,
-                                                  playMarketUrl: state.location.vendor.playMarketUrl,
-                                                  appName: state.location.vendor.appName,
+                                          SliverPersistentHeader(
+                                            pinned: true,
+                                            delegate: ChargerLocationSingleHeaderTabBar(
+                                              chargerDetail: state.location,
+                                              tabController: tabController,
+                                            ),
+                                          ),
+                                          SliverFillRemaining(
+                                            child: TabBarView(
+                                              controller: tabController,
+                                              children: [
+                                                ListView(
+                                                  children: [
+                                                    if (state.getSingleStatus.isSuccess) ...{
+                                                      if (vendor.integrated) ...{
+                                                        const IntegratedCard(),
+                                                      },
+                                                      if (vendor.minimumBalance.isNotEmpty) ...{
+                                                        MinBalanceCard(minBalance: vendor.minimumBalance),
+                                                      },
+                                                      ConnectorsCard(
+                                                        chargers: chargers,
+                                                        onTap: () {
+                                                          isStationsSheet.value = 1;
+                                                          context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                          onToggled();
+                                                        },
+                                                        isIntegrated: vendor.integrated,
+                                                        locationName: '${location.vendor.name} "${location.name}"',
+                                                        locationAddress: location.address,
+                                                        distance: location.distance.toString(),
+                                                        vendorLogo: state.location.vendor.logo,
+                                                        vendorName: state.location.vendor.name,
+                                                        organizationName: state.location.vendor.organizationName,
+                                                        appStoreUrl: state.location.vendor.appStoreUrl,
+                                                        playMarketUrl: state.location.vendor.playMarketUrl,
+                                                        appName: state.location.vendor.appName,
+                                                      ),
+                                                      if (facilities.isNotEmpty) ...{
+                                                        FacilitiesCard(
+                                                          facilities: facilities,
+                                                          onAll: () {
+                                                            isStationsSheet.value = 2;
+                                                            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
+                                                            onToggled();
+                                                            //
+                                                          },
+                                                        ),
+                                                      },
+                                                      if (vendor.name.isNotEmpty ||
+                                                          vendor.phone.isNotEmpty ||
+                                                          vendor.website.isNotEmpty ||
+                                                          vendor.socialMedia.isNotEmpty) ...{
+                                                        ContactsCard(
+                                                          email: vendor.name,
+                                                          phone: vendor.phone,
+                                                          website: vendor.website,
+                                                          socialMedia: vendor.socialMedia,
+                                                        ),
+                                                      },
+                                                      SizedBox(height: context.padding.bottom + 56),
+                                                    } else if (state.getSingleStatus.isInProgress) ...{
+                                                      const LocationSingleLoaderView()
+                                                    }
+                                                  ],
                                                 ),
-                                                if (facilities.isNotEmpty) ...{
-                                                  FacilitiesCard(
-                                                    facilities: facilities,
-                                                    onAll: () {
-                                                      isStationsSheet.value = 2;
-                                                      context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
-                                                      onToggled();
-                                                      //
-                                                    },
-                                                  ),
-                                                },
-                                                if (vendor.name.isNotEmpty ||
-                                                    vendor.phone.isNotEmpty ||
-                                                    vendor.website.isNotEmpty ||
-                                                    vendor.socialMedia.isNotEmpty) ...{
-                                                  ContactsCard(
-                                                    email: vendor.name,
-                                                    phone: vendor.phone,
-                                                    website: vendor.website,
-                                                    socialMedia: vendor.socialMedia,
-                                                  ),
-                                                },
-                                                SizedBox(height: context.padding.bottom + 56),
-                                              } else if (state.getSingleStatus.isInProgress) ...{
-                                                const LocationSingleLoaderView()
-                                              }
-                                            ],
+                                                ChargerReviewScreen(
+                                                  scrollControllerChanged: scrollControllerChanged,
+                                                  scrollController: controller,
+                                                  chargerDetail: location,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ],
                                       );
@@ -373,6 +396,31 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
       ),
     );
   }
+
+  void scrollControllerChanged(ScrollController controller, ScrollController sliverScrollController) {
+    bool downDirection = controller.position.userScrollDirection == ScrollDirection.forward;
+
+    if (downDirection) {
+      if (draggableScrollableController.size <= 1 && draggableScrollableController.size > .83) {
+        // draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        sliverScrollController.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      } else if (draggableScrollableController.size <= .83) {
+        // draggableScrollableController.animateTo(.5, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        // controller.jumpTo(0);
+      }
+    } else {
+      if (draggableScrollableController.size == 1) {
+        sliverScrollController.animateTo(100, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      } else if (draggableScrollableController.size < 1 && draggableScrollableController.size >= .83) {
+        draggableScrollableController.animateTo(1, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      } else if (draggableScrollableController.size < .83) {
+        draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+        controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
+      }
+    }
+  }
+
 
   @override
   void dispose() {

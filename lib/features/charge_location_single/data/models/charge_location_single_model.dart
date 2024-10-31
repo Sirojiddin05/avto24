@@ -20,6 +20,9 @@ class ChargeLocationSingleModel extends ChargeLocationSingleEntity {
     super.latitude,
     super.longitude,
     super.commonStationId,
+    super.sharhId,
+    super.reviewCount,
+    super.rating,
   });
 
   factory ChargeLocationSingleModel.fromJson(Map<String, dynamic> json) => _$ChargeLocationSingleModelFromJson(json);

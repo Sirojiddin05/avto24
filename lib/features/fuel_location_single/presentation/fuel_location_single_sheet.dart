@@ -17,7 +17,7 @@ import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_com
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/review_screen.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_review_screen.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/about_station_view.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/background_image.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_sheet.dart';
@@ -275,7 +275,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                                 scrollControllerChanged: scrollControllerChanged,
                                                 scrollController: controller,
                                               ),
-                                              ReviewScreen(
+                                              FuelReviewScreen(
                                                 scrollControllerChanged: scrollControllerChanged,
                                                 scrollController: controller,
                                                 fuelDetail: fuelDetail,

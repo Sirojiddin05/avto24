@@ -212,6 +212,10 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
 
   _getReviewList(GetReviewListEvent event, Emitter<ReviewState> emit) async {
     emit(state.copyWith(reviewListStatus: FormzSubmissionStatus.inProgress));
+    if(event.companyId.isEmpty) {
+      emit(state.copyWith(reviewListStatus: FormzSubmissionStatus.success));
+      return;
+    }
     final result = await getReviewListUseCase.call(ReviewParams(
         user: event.userId,
         product: event.productId,

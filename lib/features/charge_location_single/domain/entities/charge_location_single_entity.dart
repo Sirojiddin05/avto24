@@ -17,6 +17,9 @@ class ChargeLocationSingleEntity {
   final String latitude;
   final String longitude;
   final int commonStationId;
+  final String sharhId;
+  final int reviewCount;
+  final String rating;
 
   const ChargeLocationSingleEntity({
     this.id = -1,
@@ -30,6 +33,9 @@ class ChargeLocationSingleEntity {
     this.latitude = '',
     this.longitude = '',
     this.commonStationId = -1,
+    this.sharhId = '',
+    this.reviewCount = -1,
+    this.rating = '',
   });
 
   ChargeLocationSingleEntity copyWith({
@@ -44,6 +50,9 @@ class ChargeLocationSingleEntity {
     String? latitude,
     String? longitude,
     int? commonStationId,
+    String? sharhId,
+    int? reviewCount,
+    String? rating,
   }) {
     return ChargeLocationSingleEntity(
       id: id ?? this.id,
@@ -57,6 +66,9 @@ class ChargeLocationSingleEntity {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       commonStationId: commonStationId ?? this.commonStationId,
+      sharhId: sharhId ?? this.sharhId,
+      reviewCount: reviewCount ?? this.reviewCount,
+      rating: rating ?? this.rating,
     );
   }
 }
