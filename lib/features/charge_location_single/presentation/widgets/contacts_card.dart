@@ -108,7 +108,7 @@ class ContactsCard extends StatelessWidget {
                 ),
               ),
             ),
-          ]
+          ],
         ],
       ),
     );

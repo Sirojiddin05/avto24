@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
@@ -28,6 +29,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/common/data/repositories_impl/socket_repository_impl.dart';
 import 'package:i_watt_app/features/common/domain/usecases/connector_status_stream_usecase.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
@@ -348,6 +350,13 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                           phone: vendor.phone,
                                                           website: vendor.website,
                                                           socialMedia: vendor.socialMedia,
+                                                        ),
+                                                      },
+                                                      if (location.sharhId.isNotEmpty) ...{
+                                                        IsMyCompanyComponent(
+                                                          margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                                                          companyId: location.sharhId,
+                                                          isMyCompany: ValueNotifier(StorageRepository.getBool(location.sharhId)),
                                                         ),
                                                       },
                                                       SizedBox(height: context.padding.bottom + 56),

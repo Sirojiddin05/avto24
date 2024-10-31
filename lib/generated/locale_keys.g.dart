@@ -461,5 +461,10 @@ abstract class  LocaleKeys {
   static const minutes_ago = 'minutes_ago';
   static const anonymously = 'anonymously';
   static const add_station = 'add_station';
+  static const are_you_owner_company = 'are_you_owner_company';
+  static const leave_request_owner = 'leave_request_owner';
+  static const should_open_on_browser = 'should_open_on_browser';
+  static const control_definition = 'control_definition';
+  static const go = 'go';
 
 }

@@ -244,4 +244,5 @@ class AppIcons {
   static const reviewStar = 'assets/icons/review_star.svg';
   static const emptyAvtoIcon = 'assets/icons/empty_avto_icon.svg';
   static const iconPlaceholder = 'assets/icons/ic_icon_placeholder.svg';
+  static const manage = 'assets/icons/manage.svg';
 }

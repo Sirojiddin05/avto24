@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/contacts_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_card.dart';
@@ -80,6 +83,13 @@ class _AboutStationViewState extends State<AboutStationView> {
                   fuelDetail.youtube.isNotEmpty ||
                   fuelDetail.email.isNotEmpty) ...{
                 FuelContactsCard(fuelDetail: fuelDetail),
+              },
+              if (fuelDetail.sharhId.isNotEmpty) ...{
+                IsMyCompanyComponent(
+                  margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                  companyId: fuelDetail.sharhId,
+                  isMyCompany: ValueNotifier(StorageRepository.getBool(fuelDetail.sharhId)),
+                ),
               },
               SizedBox(height: context.padding.bottom + 56),
             } else if (state.fuelDetailStatus.isInProgress) ...{

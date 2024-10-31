@@ -3,6 +3,7 @@ import 'package:i_watt_app/features/navigation/domain/entity/nav_bar.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class AppConstants {
+  static const BASE_URL_PROD_BUSINESS_PANEL = 'https://dev.commeta.uz/sharh-business';
   static const String baseUrl = 'https://avto24.uicgroup.tech/api/v1/'; //'https://avto24.uicgroup.tech/api/v1/';
   static const String shareUrl = 'https://avto24.uicgroup.tech/AppRedirect/';
   static const String commetaCdnProd = 'https://cdn.commeta.uz';

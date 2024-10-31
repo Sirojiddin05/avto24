@@ -1,0 +1,39 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/url_launch.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
+
+class BusinessBottomSheet extends StatelessWidget {
+  const BusinessBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) => Material(
+      color: Colors.white,
+      borderRadius: const BorderRadius.only(topLeft: Radius.circular(20.0), topRight: Radius.circular(20.0)),
+      child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
+            const SizedBox(height: 32),
+            SvgPicture.asset(AppIcons.manage),
+            const SizedBox(height: 42),
+            Text(
+              LocaleKeys.should_open_on_browser.tr(),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              LocaleKeys.control_definition.tr(),
+              style: Theme.of(context).textTheme.labelMedium!.copyWith(
+                    color: AppColors.tangaroa,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            WButton(onTap: () => UrlLauncher.getUrl("https://business.commeta.uz/sharh/"), text: LocaleKeys.go.tr()),
+            const SizedBox(height: 24),
+          ])));
+}
