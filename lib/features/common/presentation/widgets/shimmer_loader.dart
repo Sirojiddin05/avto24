@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 
 const _shimmerGradient = LinearGradient(
@@ -194,9 +195,10 @@ class ShimmerContainer extends StatelessWidget {
       height: height ?? 36,
       margin: margin ?? EdgeInsets.all(0),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(borderRadius ?? 8),
-        color: context.theme.appBarTheme.backgroundColor,
-      ),
+          borderRadius: BorderRadius.circular(borderRadius ?? 8),
+          color: Colors.grey[300]
+          // context.theme.appBarTheme.backgroundColor,
+          ),
     );
   }
 }

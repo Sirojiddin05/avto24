@@ -17,7 +17,7 @@ class ReviewCardShimmer extends StatelessWidget {
       height: 260,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         boxShadow: AppColors.componentShadow,
       ),

@@ -11,6 +11,7 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_card.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -55,8 +56,27 @@ class _ReviewScreenState extends State<ReviewScreen> {
     super.dispose();
   }
 
+  /// --- Methods ---
+
   void getReviewList() =>
       _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+
+  /// --- Widgets ---
+  Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
+      key: ValueKey(reviewEntity.id),
+      review: reviewEntity,
+      whenEdited: (updated) {
+        _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
+      });
+
+  // Widget reviewList(ReviewState state) => ReviewPaginator(
+  //       scrollController: _scrollController,
+  //       fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
+  //       itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
+  //       hasMoreToFetch: state.reviewsFetchMore,
+  //       length: state.reviewsList.length,
+  //       fetchMoreListStatus: state.reviewFetchMoreListStatus,
+  //     );
 
   Widget paginatedReviewList(ReviewState state) => PaginatorNew(
         scrollController: _scrollController,
@@ -102,7 +122,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   icon: AppImages.reviewEmpty,
                   title: LocaleKeys.there_is_no_comments.tr(),
                   subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
-                ),
+                );
               );
             }
           } else if (state.reviewListStatus.isFailure) {
