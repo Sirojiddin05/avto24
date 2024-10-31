@@ -418,7 +418,6 @@ abstract class  LocaleKeys {
   static const anonymous_user = 'anonymous_user';
   static const its_you = 'its_you';
   static const review_about = 'review_about';
-  static const anonymously = 'anonymously';
   static const choose_action = 'choose_action';
   static const open_camera = 'open_camera';
   static const video_exceed_alert = 'video_exceed_alert';
@@ -434,7 +433,6 @@ abstract class  LocaleKeys {
   static const friday = 'friday';
   static const saturday = 'saturday';
   static const sunday = 'sunday';
-  static const today = 'today';
   static const day_off = 'day_off';
   static const schedule = 'schedule';
   static const fuel_has_been_sent = 'fuel_has_been_sent';
@@ -454,5 +452,14 @@ abstract class  LocaleKeys {
   static const people_liked = 'people_liked';
   static const useful = 'useful';
   static const review_to = 'review_to';
+  static const today = 'today';
+  static const now = 'now';
+  static const year_ago = 'year_ago';
+  static const month_ago = 'month_ago';
+  static const day_ago = 'day_ago';
+  static const hours_ago = 'hours_ago';
+  static const minutes_ago = 'minutes_ago';
+  static const anonymously = 'anonymously';
+  static const add_station = 'add_station';
 
 }

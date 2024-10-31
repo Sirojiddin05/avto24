@@ -62,6 +62,8 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   title: LocaleKeys.notifications.tr(),
                   icon: AppIcons.notificationsBlue,
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   actions: [
                     BlocBuilder<ProfileBloc, ProfileState>(
                       buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
@@ -89,8 +91,6 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   title: LocaleKeys.charge.tr(),
                   icon: AppIcons.chargings,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => const ChargingProcessesScreen(),

@@ -122,7 +122,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   icon: AppImages.reviewEmpty,
                   title: LocaleKeys.there_is_no_comments.tr(),
                   subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
-                );
+                )
               );
             }
           } else if (state.reviewListStatus.isFailure) {

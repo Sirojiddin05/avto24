@@ -454,7 +454,6 @@ class CodegenLoader extends AssetLoader{
   "anonymous_user": "Анонимный пользователь",
   "its_you": "Это вы",
   "review_about": "отзыв о",
-  "anonymously": "Анонимно",
   "choose_action": "Выберите действие",
   "open_camera": "Открыть камеру",
   "video_exceed_alert": "Размер видео должен быть меньше 30 МБ",
@@ -470,7 +469,6 @@ class CodegenLoader extends AssetLoader{
   "friday": "Пятница",
   "saturday": "Суббота",
   "sunday": "Воскресенье",
-  "today": "Сегодня",
   "day_off": "Часы работы не указаны",
   "schedule": "Расписание",
   "fuel_has_been_sent": "Топливо отправлено",
@@ -489,7 +487,16 @@ class CodegenLoader extends AssetLoader{
   "some_thing_went_wrong": "Что-то пошло не так",
   "people_liked": "Человек",
   "useful": "полезно",
-  "review_to": "Отзыв о"
+  "review_to": "Отзыв о",
+  "today": "сегодня",
+  "now": "Сейчас",
+  "year_ago": "год назад",
+  "month_ago": "месяц назад",
+  "day_ago": "день назад",
+  "hours_ago": "час назад",
+  "minutes_ago": "минута назад",
+  "anonymously": "Анонимно",
+  "add_station": "Добавить станцию"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -932,6 +939,7 @@ static const Map<String,dynamic> en = {
   "its_you": "It's you",
   "review_about": "Review about",
   "anonymously": "Anonymously",
+  "add_station": "Add station",
   "choose_action": "Choose action",
   "open_camera": "Open camera",
   "video_exceed_alert": "Video size must be less than 30 MB",
@@ -966,7 +974,13 @@ static const Map<String,dynamic> en = {
   "some_thing_went_wrong": "Something went wrong",
   "people_liked": "People",
   "useful": "useful",
-  "review_to": "Review about"
+  "review_to": "Review about",
+  "now": "Now",
+  "year_ago": "year ago",
+  "month_ago": "month ago",
+  "day_ago": " day ago",
+  "hours_ago": "hour ago",
+  "minutes_ago": "minute ago"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1443,7 +1457,14 @@ static const Map<String,dynamic> ka = {
   "some_thing_went_wrong": "Bir-nege qáte kettiBir-nege qáte ketti",
   "people_liked": "Adam",
   "useful": "paydalı",
-  "review_to": "haqqında túsindiriw"
+  "review_to": "haqqında túsindiriw",
+  "now": "Házir",
+  "year_ago": "jıl aldın",
+  "month_ago": "ay aldın",
+  "day_ago": "kún aldın",
+  "hours_ago": "saat aldın",
+  "minutes_ago": "minuta aldın",
+  "add_station": "Shaqapsha qosıw"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1885,7 +1906,6 @@ static const Map<String,dynamic> ro = {
   "anonymous_user": "Аноним фойдаланувчи",
   "its_you": "Бу сиз",
   "review_about": "ҳақида шарҳ",
-  "anonymously": "Аноним тарзда",
   "choose_action": "Ҳаракатни танланг",
   "open_camera": "Камерани очиш",
   "video_exceed_alert": "Видео ҳажми 30 МБ дан кам бўлиши керак",
@@ -1901,7 +1921,6 @@ static const Map<String,dynamic> ro = {
   "friday": "Жума",
   "saturday": "Шанба",
   "sunday": "Якшанба",
-  "today": "Бугун",
   "day_off": "Иш вақти белгиланмаган",
   "schedule": "Жадвал",
   "fuel_has_been_sent": "Ёқилғи юборилди",
@@ -1920,7 +1939,16 @@ static const Map<String,dynamic> ro = {
   "some_thing_went_wrong": "Нимадир хато кетди",
   "people_liked": "Oдам",
   "useful": "фойдали",
-  "review_to": "ҳақида шарҳ"
+  "review_to": "ҳақида шарҳ",
+  "today": "бугун",
+  "now": "Ҳозир",
+  "year_ago": "йил аввал",
+  "month_ago": "ой аввал",
+  "day_ago": "кун аввал",
+  "hours_ago": "соат аввал",
+  "minutes_ago": "дақиқа аввал",
+  "anonymously": "Аноним тарзда",
+  "add_station": "Станция қўшиш"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2397,7 +2425,14 @@ static const Map<String,dynamic> uz = {
   "some_thing_went_wrong": "Nimadir xato ketdi",
   "people_liked": "Odam",
   "useful": "foydali",
-  "review_to": "haqida sharh"
+  "review_to": "haqida sharh",
+  "now": "Hozir",
+  "year_ago": "yil avval",
+  "month_ago": "oy avval",
+  "day_ago": "kun avval",
+  "hours_ago": "soat avval",
+  "minutes_ago": "daqiqa avval",
+  "add_station": "Stansiya qo‘shish"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }
