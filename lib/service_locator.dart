@@ -2,6 +2,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/network/dio_settings.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';

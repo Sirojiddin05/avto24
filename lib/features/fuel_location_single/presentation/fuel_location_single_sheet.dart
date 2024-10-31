@@ -100,6 +100,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   @override
   void initState() {
     super.initState();
+    print('FuelLocationSingleSheet ${widget.id}');
     tabController = TabController(length: 2, vsync: this);
     isStationsSheet = ValueNotifier(0);
     animationController = AnimationController(

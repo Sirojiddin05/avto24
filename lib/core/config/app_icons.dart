@@ -211,7 +211,7 @@ class AppIcons {
   static const arrowBack = "assets/icons/arrow_left.svg";
   static const emptyResult = 'assets/icons/empty.svg';
   static const gallery = 'assets/icons/gallery.svg';
-  static const addMedia = "assets/icons/add_media.svg";
+  static const addMedia = "assets/icons/ic_media.svg";
   static const deleteMedia = "assets/icons/delete_media.svg";
   static const infoCircle = 'assets/icons/info_circle.svg';
   static const arrowLeft = 'assets/icons/arrow_left.svg';
@@ -240,7 +240,7 @@ class AppIcons {
   static const telegramIcon = 'assets/icons/telegram_icon.svg';
   static const youtubeIcon = 'assets/icons/youtube_icon.svg';
   static const instagramIcon = 'assets/icons/instagram_icon.svg';
-  static const arrowDown = 'assets/icons/arrow_down.svg';
+  static const arrowDown = 'assets/icons/ic_arrow_down.svg';
   static const reviewStar = 'assets/icons/review_star.svg';
   static const emptyAvtoIcon = 'assets/icons/empty_avto_icon.svg';
   static const iconPlaceholder = 'assets/icons/ic_icon_placeholder.svg';

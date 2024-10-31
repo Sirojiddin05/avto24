@@ -1,7 +1,14 @@
+import 'package:flutter/cupertino.dart';
 import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 
 class MapSources {
-  const MapSources._();
+  MapSources._();
+
+  static final Map<String, ImageInfo> petrolImages = {};
+  static final Map<String, ImageInfo> methaneImages = {};
+  static final Map<String, ImageInfo> propaneImages = {};
+  static final Map<String, ImageInfo> dieselImages = {};
+  static final Map<String, ImageInfo> chargerImage = {};
 
   static Map<String, dynamic> clusterSource(List<MapLocationEntity> locations) {
     final clusterSource = {
@@ -68,7 +75,8 @@ class MapSources {
       };
       features.add(newFeature);
     }
-    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
+    (clusterSource['data'] as Map<String, dynamic>)
+        .putIfAbsent('features', () => features);
     return clusterSource;
   }
 
@@ -93,6 +101,58 @@ class MapSources {
       },
       "minzoom": 8.0,
       "maxzoom": 22.0,
+    };
+  }
+
+  static Map<String, dynamic> unClusteredPointLayer() {
+    return {
+      "icon-image": ["get", "icon"],
+      "icon-anchor": ["get", "anchor"],
+      "icon-size": 1,
+      "visible": true,
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    };
+  }
+
+  static Map<String, dynamic> clustersLayer() {
+    return {
+      "icon-image": "cluster-icon", // Use the custom cluster image
+      "icon-size": [
+        "step",
+        ["get", "point_count"],
+        1,
+        9,
+        1.25,
+        99,
+        1.5,
+        1000,
+        1.5
+      ],
+      "visible": true,
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
+    };
+  }
+
+  static Map<String, dynamic> clusterCountLayer() {
+    return {
+      "text-field": ["get", "point_count"],
+      "text-size": 14,
+      "text-anchor": "center",
+      "text-allow-overlap": true,
+      "text-ignore-placement": true,
+      "visible": true,
+    };
+  }
+
+  static Map<String, dynamic> userLocationLayer() {
+    return {
+      "icon-image": "user-location",
+      "icon-size": 1,
+      "icon-anchor": "center",
+      "icon-allow-overlap": true,
+      "icon-ignore-placement": true,
     };
   }
 }

@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:cached_video_player_plus/cached_video_player_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -9,6 +11,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/app_theme.dart';
@@ -17,6 +21,7 @@ import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -25,12 +30,68 @@ import 'package:package_info_plus/package_info_plus.dart';
 class MyFunctions {
   const MyFunctions._();
 
+  static Future<void> setLocationPinImages(BuildContext context) async {
+    final List<String> keys = [
+      'simple',
+      'inactive',
+      'discount',
+      'cheapest',
+    ];
+    final petrolCases = [
+      AppImages.petrolLocationSimple,
+      AppImages.petrolLocationInActive,
+      AppImages.petrolLocationDiscount,
+      AppImages.petrolLocationCheapest,
+    ];
+    final methaneCases = [
+      AppImages.methaneLocationSimple,
+      AppImages.methaneLocationInActive,
+      AppImages.methaneLocationDiscount,
+      AppImages.methaneLocationCheapest,
+    ];
+    final propaneCases = [
+      AppImages.propaneLocationSimple,
+      AppImages.propaneLocationInActive,
+      AppImages.propaneLocationDiscount,
+      AppImages.propaneLocationCheapest,
+    ];
+    final dieselCases = [
+      AppImages.dieselLocationSimple,
+      AppImages.dieselLocationInActive,
+      AppImages.dieselLocationDiscount,
+      AppImages.dieselLocationCheapest,
+    ];
+    for (int i = 0; i < keys.length; i++) {
+      final petrolImage = await MyFunctions.getImageInfo(context, petrolCases[i]);
+      MapSources.petrolImages.putIfAbsent(keys[i], ()=>petrolImage);
+      final methaneImage = await MyFunctions.getImageInfo(context, methaneCases[i]);
+      MapSources.methaneImages.putIfAbsent(keys[i], ()=>methaneImage);
+      final propaneImage = await MyFunctions.getImageInfo(context, propaneCases[i]);
+      MapSources.propaneImages.putIfAbsent(keys[i], ()=>propaneImage);
+      final dieselImage = await MyFunctions.getImageInfo(context, dieselCases[i]);
+      MapSources.dieselImages.putIfAbsent(keys[i], ()=>dieselImage);
+    }
+    final chargerImage = await MyFunctions.getImageInfo(context, AppImages.chargeLocation);
+    MapSources.chargerImage.putIfAbsent('simple', ()=>chargerImage);
+  }
+
+
+
   static String fuelType(String type) {
     String fuelType = PetrolTypes.getTitleFromKey(type);
     if (fuelType.isNotEmpty) {
       return fuelType;
     }
     return OtherFuelTypes.getTitleFromKey(type).tr();
+  }
+
+  String fuelIcon(String type, bool isActive) {
+    String icon = OtherFuelTypes.getIcon(type, isActive);
+    if (icon.isNotEmpty) {
+      return icon;
+    }
+    icon = PetrolTypes.getIcon(isActive);
+    return icon;
   }
 
   static String getDistanceValue(double dist) {
@@ -77,7 +138,8 @@ class MyFunctions {
           // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
       } else {
-        String formattedDate = intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
+        String formattedDate =
+            intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
         return formattedDate;
       }
       if (minutes > 0) {
@@ -100,13 +162,21 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes;
     if (years > 0) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
+          .format(dateTime)
+          .toString();
     } else if (days > 7) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
+          .format(dateTime)
+          .toString();
     } else if (days > 1 && days <= 7) {
-      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale).format(dateTime).toString();
+      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale)
+          .format(dateTime)
+          .toString();
     } else if (days == 1) {
-      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale).format(dateTime).toString();
+      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale)
+          .format(dateTime)
+          .toString();
     } else if (hours >= 1) {
       return MyFunctions.geHoursAgoPattern(locale, hours);
     } else if (minutes >= 1) {
@@ -190,7 +260,8 @@ class MyFunctions {
     }
   }
 
-  static List<int> getDifferenceBetweenTwoDates(String firstDate, String secondDate) {
+  static List<int> getDifferenceBetweenTwoDates(
+      String firstDate, String secondDate) {
     final time = List<int>.filled(5, 0);
     final first = DateTime.parse(firstDate);
     final second = DateTime.parse(secondDate);
@@ -199,7 +270,10 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes - hours * 60;
     final seconds = difference.inSeconds - hours * 3600 - minutes * 60;
-    final milliseconds = difference.inMilliseconds - hours * 3600000 - minutes * 60000 - seconds * 1000;
+    final milliseconds = difference.inMilliseconds -
+        hours * 3600000 -
+        minutes * 60000 -
+        seconds * 1000;
     time[0] = days;
     time[1] = hours;
     time[2] = minutes;
@@ -217,7 +291,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.day_singular_genitive;
     }
     return LocaleKeys.day_plural_genitive;
@@ -232,7 +307,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.hour_singular_genitive;
     }
     return LocaleKeys.hour_plural_genitive;
@@ -247,7 +323,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.minute_plural_nominative;
     }
     return LocaleKeys.minute_plural_genitive;
@@ -262,7 +339,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.second_plural_nominative;
     }
     return LocaleKeys.second_plural_genitive;
@@ -280,7 +358,13 @@ class MyFunctions {
   }
 
   static String formatNumber(String number) {
-    final rNumber = number.replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '').split('').reversed.join();
+    final rNumber = number
+        .replaceAll(' ', '')
+        .replaceAll('.', '')
+        .replaceAll(',', '')
+        .split('')
+        .reversed
+        .join();
     String formatted = '';
     for (int i = 0; i < rNumber.length; i++) {
       if ((i + 1) % 3 == 0 && i != rNumber.length - 1) {
@@ -318,7 +402,8 @@ class MyFunctions {
     return 0;
   }
 
-  static String getCarNumberType(int type) => CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
+  static String getCarNumberType(int type) =>
+      CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
 
   static String getFormattedDate(DateTime dateTime) {
     return DateFormat("dd.MM.yyyy").format(dateTime).toString();
@@ -372,7 +457,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.station_plural_nominative;
     }
     return LocaleKeys.station_plural_genitive;
@@ -387,7 +473,8 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
+        !isBetweenTenAndTwenty) {
       return LocaleKeys.station_plural_nominative;
     }
     return LocaleKeys.station_plural_genitive;
@@ -402,7 +489,8 @@ class MyFunctions {
     return isGreater;
   }
 
-  static bool isValidVersionNumber(String newVersion) => RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
+  static bool isValidVersionNumber(String newVersion) =>
+      RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
 
   static Future<bool> isNewVersionGreater(String newVersion) async {
     final cV = await currentVersionAsync;
@@ -419,7 +507,8 @@ class MyFunctions {
   static Future<String> get currentVersionAsync async {
     final packageInfo = await PackageInfo.fromPlatform();
     final currentVersion = packageInfo.version;
-    await StorageRepository.putString(StorageKeys.currentAppVersion, currentVersion);
+    await StorageRepository.putString(
+        StorageKeys.currentAppVersion, currentVersion);
     return currentVersion;
   }
 
@@ -457,47 +546,11 @@ class MyFunctions {
     return AppTheme.light;
   }
 
-  static Future<Uint8List> getBytesFromCanvas({
-    required int width,
-    required int height,
-    int placeCount = 0,
-    required BuildContext context,
-    Offset? offset,
-    required String image,
-    bool shouldAddText = false,
-    bool shouldAddShadow = true,
-    bool shouldAddBackCircle = false,
-    bool withLuminosity = false,
-    List<ConnectorStatus> statuses = const [],
-  }) async {
-    final pictureRecorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(pictureRecorder);
-    if (shouldAddShadow) {
-      Rect rect = ui.Rect.fromCircle(center: Offset(width / 2, height / 2), radius: 8);
-      canvas.drawShadow(Path()..addRRect(RRect.fromRectXY(rect, 0, 0)), AppColors.limeGreen, 18, false);
-    }
-    final Paint paint = Paint()..color = Colors.red;
-    canvas.drawImage(
-        await getImageInfo(context, image).then((value) => value.image), offset ?? const Offset(0, 0), paint);
-
-    if (shouldAddText) {
-      TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
-      painter.text = TextSpan(
-        text: placeCount.toString(),
-        style: Theme.of(context).textTheme.labelLarge?.copyWith(fontSize: 46, color: AppColors.cyprus),
-      );
-      painter.layout();
-      painter.paint(canvas, Offset((width * (placeCount > 9 ? 0.44 : 0.46)) - painter.width * 0.34, (height * 0.28)));
-    }
-
-    final img = await pictureRecorder.endRecording().toImage(width, height);
-    final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return data?.buffer.asUint8List() ?? Uint8List(0);
-  }
-
-  static Future<ImageInfo> getImageInfo(BuildContext context, String image) async {
+  static Future<ImageInfo> getImageInfo(
+      BuildContext context, String image) async {
     AssetImage assetImage = AssetImage(image);
-    ImageStream stream = assetImage.resolve(createLocalImageConfiguration(context));
+    ImageStream stream =
+        assetImage.resolve(createLocalImageConfiguration(context));
     Completer<ImageInfo> completer = Completer();
     stream.addListener(ImageStreamListener((ImageInfo imageInfo, _) {
       return completer.complete(imageInfo);
@@ -505,51 +558,198 @@ class MyFunctions {
     return completer.future;
   }
 
-  static Future<Uint8List?> createImageFromWidget(
-    Widget widget, {
-    Size? logicalSize,
-    Size? imageSize,
+  static Future<Uint8List> getFuelLocationImage({
+    required BuildContext context,
+    required List<Map<String, FuelEntity>> fuelTypes,
+    bool isOpenNow= false,
+    int width = 240,
+    int height = 266,
   }) async {
-    final repaintBoundary = RenderRepaintBoundary();
-    logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
-    imageSize ??= ui.window.physicalSize;
-    assert(logicalSize.aspectRatio == imageSize.aspectRatio, 'logicalSize and imageSize must not be the same');
-    final renderView = RenderView(
-      // window: ui.window,
-      child: RenderPositionedBox(alignment: Alignment.center, child: repaintBoundary),
-      configuration: ViewConfiguration(
-        devicePixelRatio: 1,
-        logicalConstraints: BoxConstraints.tight(logicalSize),
-      ),
-      view: ui.window,
+    final fuel = fuelTypes.first;
+    final fuelType = fuel.keys.first;
+    final fuelValue = fuel.values.first;
+    final pictureRecorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(pictureRecorder);
+    final Paint paint = Paint()..color = Colors.red;
+    final image = getImage(fuelType,fuelValue,isOpenNow);
+    canvas.drawImage(
+        image.image,
+      const Offset(0, 0),
+      paint,
     );
-    final pipelineOwner = PipelineOwner();
-    final buildOwner = BuildOwner(focusManager: FocusManager());
-    pipelineOwner.rootNode = renderView;
-    renderView.prepareInitialFrame();
-    final rootElement = RenderObjectToWidgetAdapter<RenderBox>(
-        container: repaintBoundary,
-        child: Directionality(
-          textDirection: ui.TextDirection.ltr,
-          child: widget,
-        )).attachToRenderTree(buildOwner);
-    buildOwner.buildScope(rootElement);
-    buildOwner
-      ..buildScope(rootElement)
-      ..finalizeTree();
-    pipelineOwner
-      ..flushLayout()
-      ..flushCompositingBits()
-      ..flushPaint();
-    // await Future.delayed(const Duration(milliseconds: 200));
-    final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
-    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    return byteData?.buffer.asUint8List();
+    TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
+    painter.text = TextSpan(
+      text: fuelValue.price.toString(),
+      style: Theme.of(context)
+          .textTheme
+          .labelLarge
+          ?.copyWith(fontSize: 40, color: AppColors.white),
+    );
+    painter.layout();
+    late final Offset textOffset;
+    if(fuelValue.discount){
+      textOffset = Offset(width/3.6,4);
+    }else if(fuelValue.cheapest){
+      textOffset = Offset(width/2.7,4);
+    }else{
+      if(fuelType=='methane'||fuelType=='propane'){
+        textOffset = Offset(width/3,4);
+      }else{
+        textOffset = Offset(width/3.1,4);
+
+      }
+    }
+    painter.paint(
+      canvas,
+       textOffset,
+    );
+    final img = await pictureRecorder.endRecording().toImage(width, height);
+    final data = await img.toByteData(format: ui.ImageByteFormat.png);
+    return data?.buffer.asUint8List() ?? Uint8List(0);
   }
+
+  static Future<Uint8List> getChargeLocationImage({
+     required List<ConnectorStatus> statuses,
+    int width = 220,
+    int height = 220,
+     bool adjustSaturation = false,
+     String price = '',
+     bool isCheapest = false,
+     bool isDiscount = false,
+     bool isOpen = true,
+     bool isFastCharger = false,
+  }) async {
+    final pictureRecorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(pictureRecorder);
+    final Paint paint = Paint()..color = Colors.red;
+    final image = MapSources.chargerImage['simple']!;
+    canvas.drawImage(
+      image.image,
+      const Offset(0, 0),
+      paint,
+    );
+    final x = width / 2;
+    final y = height / 2;
+    Rect rect = Rect.fromCircle(center: Offset(x+18, y+18), radius: width / 3.2);
+    final List<Paint> paints = List.generate(statuses.length, (index) {
+      final paint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..shader
+        ..strokeWidth = 9;
+      paint.color = isOpen ? statuses[index].color : AppColors.jungleMist;
+      return paint;
+    });
+    if (statuses.length > 1) {
+      const availableSpace = 2 * pi;
+      const indentSingleLength = pi / 12;
+      final indentFullLength = statuses.length * indentSingleLength;
+      final lengthOfStatus = (availableSpace - indentFullLength) / statuses.length;
+      double startAngle = (3 * pi / 2) + indentSingleLength / 2;
+      for (int i = 0; i < statuses.length; i++) {
+        canvas.drawArc(
+          rect,
+          startAngle,
+          lengthOfStatus, // Sweep angle (adjust as needed)
+          false,
+          paints[i],
+        );
+        startAngle = startAngle + lengthOfStatus + indentSingleLength;
+      }
+    }else{
+      canvas.drawArc(
+        rect,
+        0,
+        2 * pi,
+        false,
+        paints[0],
+      );
+    }
+    final img = await pictureRecorder.endRecording().toImage(width, height);
+    final data = await img.toByteData(format: ui.ImageByteFormat.png);
+    return data?.buffer.asUint8List() ?? Uint8List(0);
+  }
+
+
+
+  static ImageInfo getImage(String type,FuelEntity fuel,bool isOpenNow){
+    if(type=='petrol'){
+      if(isOpenNow){
+        return MapSources.petrolImages['inactive']!;
+      }
+      if(fuel.discount){
+        return MapSources.petrolImages['discount']!;
+      }
+      if(fuel.cheapest){
+        return MapSources.petrolImages['cheapest']!;
+      }
+      return MapSources.petrolImages['simple']!;
+    }
+    if(type=='methane'){
+      if(isOpenNow){
+        return MapSources.methaneImages['inactive']!;
+
+      }
+      if(fuel.discount){
+        return MapSources.methaneImages['discount']!;
+      }
+      if(fuel.cheapest){
+        return MapSources.methaneImages['cheapest']!;
+      }
+      return MapSources.methaneImages['simple']!;
+    }
+    if(type=='propane'){
+      if(isOpenNow){
+        return MapSources.propaneImages['inactive']!;
+
+      }
+      if(fuel.discount){
+        return MapSources.propaneImages['discount']!;
+      }
+      if(fuel.cheapest){
+        return MapSources.propaneImages['cheapest']!;
+      }
+      return MapSources.propaneImages['simple']!;
+    }
+    if(type=='diesel'){
+      if(isOpenNow){
+        return MapSources.dieselImages['inactive']!;
+      }
+      if(fuel.discount){
+        return MapSources.dieselImages['discount']!;
+      }
+      if(fuel.cheapest){
+        return MapSources.dieselImages['cheapest']!;
+      }
+      return MapSources.dieselImages['simple']!;
+    }
+    return MapSources.petrolImages['simple']!;
+  }
+  // Color getColor() {
+  //     if (!isOpen) {
+  //       return AppColors.jungleMist;
+  //     }
+  //     if (fuelType == 'petrol') {
+  //       return AppColors.dodgerBlue;
+  //     }
+  //     if (fuelType == 'methane') {
+  //       return AppColors.limeGreen;
+  //     }
+  //     if (fuelType == 'propane') {
+  //       return AppColors.internationOrange;
+  //     }
+  //
+  //     return AppColors.solitude1;
+  //   }
+
+  // Offset getOffsetOfText(String type){
+  //   return ;
+  // }
 
   static Future<Position?> getCurrentLocation() async {
     try {
-      final position = Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      final position =
+          Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       return position;
     } on Exception {
       return null;
@@ -558,20 +758,24 @@ class MyFunctions {
 
   static Future<LocationPermissionStatus> getWhetherPermissionGranted() async {
     try {
-      final isLocationServiceEnabled = await Geolocator.isLocationServiceEnabled();
+      final isLocationServiceEnabled =
+          await Geolocator.isLocationServiceEnabled();
       if (!isLocationServiceEnabled) {
         return LocationPermissionStatus.locationServiceDisabled;
       }
       final geoPermission = await Geolocator.checkPermission();
-      if (geoPermission == LocationPermission.denied || geoPermission == LocationPermission.deniedForever) {
+      if (geoPermission == LocationPermission.denied ||
+          geoPermission == LocationPermission.deniedForever) {
         final permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+        if (permission == LocationPermission.always ||
+            permission == LocationPermission.whileInUse) {
           return LocationPermissionStatus.permissionGranted;
         } else {
           return LocationPermissionStatus.permissionDenied;
         }
       }
-      if (geoPermission == LocationPermission.always || geoPermission == LocationPermission.whileInUse) {
+      if (geoPermission == LocationPermission.always ||
+          geoPermission == LocationPermission.whileInUse) {
         return LocationPermissionStatus.permissionGranted;
       } else {
         return LocationPermissionStatus.permissionDenied;

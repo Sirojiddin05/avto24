@@ -35,12 +35,13 @@ import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecas
 import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/charge_location_pin_widget.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_collection_pin.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
+import 'dart:developer' as dev;
 
 part 'map_event.dart';
+
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
@@ -64,51 +65,60 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
-    on<ChangeLuminosityStateEvent>(_changeLuminosityState, transformer: droppable());
+    on<ChangeLuminosityStateEvent>(_changeLuminosityState,
+        transformer: droppable());
     on<SetCarOnMapEvent>(_setCarOnMap);
     on<SetPresentPlaceMarks>(_setPresentPlaceMarks);
     on<CameraMovedEvent>(_cameraMoved);
     on<SetLocationSingleOpened>(_setLocationSingleOpened);
     on<MapCameraMovedEvent>(_moveMapCamera);
     on<SetUserLocationEvent>(_setUserLocationEvent);
-
     on<GetLocationsFromLocal>(_getLocationsFromLocal);
-    on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote, transformer: debounceRestartable());
+    on<GeAllLocationsFromRemoteEvent>(_getAllLocationsFromRemote,
+        transformer: debounceRestartable());
     on<LocationsFiltered>(_setFilterForMapLocations);
     on<LocationsFilteredByFacilities>(_locationsFilteredByFacilities);
-    on<FuelLocationsFilteredByWorkingModes>(_fuelLocationsFilteredByWorkingModes);
+    on<FuelLocationsFilteredByWorkingModes>(
+        _fuelLocationsFilteredByWorkingModes);
     on<LocationsFilteredByFuelTypes>(_locationsFilteredByFuelTypes);
     on<GetFilteredChargeLocations>(_getFilteredChargeLocations);
     on<GetFilteredFuelLocations>(_getFilteredFuelLocations);
     on<GetFilteredLocations>(_getFilteredLocations);
     on<GetOnlyChargersEvent>(_getOnlyChargers);
     on<GetOnlyFuelsEvent>(_getOnlyFuels);
-    add(const GeAllLocationsFromRemoteEvent());
   }
 
-  void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
+  void _setUserLocationEvent(
+      SetUserLocationEvent event, Emitter<MapState> emit) async {
     final lat = event.lat;
     final long = event.long;
-    if (state.userCurrentLat != event.lat || state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
+    if (state.userCurrentLat != event.lat ||
+        state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
     add(MapCameraMovedEvent(lat, long, 16));
   }
 
-  void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
+  void _initializeController(
+      InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
     context = event.context;
-    final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
-    final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    final lastLat =
+        StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
+    final lastLong =
+        StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
     emit(state.copyWith(isMapInitialized: true));
     if (lastLat != -1 && lastLong != -1) {
       add(MapCameraMovedEvent(lastLat, lastLong, 14));
     }
     mapController.onFeatureTapped.add(_onFeatureTapped);
     add(const GetLocationsFromLocal());
+    add(const GeAllLocationsFromRemoteEvent());
   }
 
-  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+  void _onFeatureTapped(
+      dynamic id, Point<double> point, LatLng coordinates) async {
+    final res = await mapController.queryRenderedFeatures(
+        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
@@ -123,7 +133,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final type = res.first['properties']['type'];
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
-      print('handled ${res.first['properties']['location-data']}');
       _handlePointTap(
         pointId,
         lat,
@@ -139,11 +148,13 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     _setUserLocationObject(state.userCurrentLat, state.userCurrentLong);
   }
 
-  void _setLocationSingleOpened(SetLocationSingleOpened event, Emitter<MapState> emit) {
+  void _setLocationSingleOpened(
+      SetLocationSingleOpened event, Emitter<MapState> emit) {
     emit(state.copyWith(locationSingleOpened: event.isOpened));
   }
 
-  void _setPresentPlaceMarks(SetPresentPlaceMarks event, Emitter<MapState> emit) async {
+  void _setPresentPlaceMarks(
+      SetPresentPlaceMarks event, Emitter<MapState> emit) async {
     final chargers = List.generate(
       event.chargeLocations.length,
       (index) {
@@ -164,7 +175,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     _setLocations([...chargers, ...fuels]);
   }
 
-  void _changeLuminosityState(ChangeLuminosityStateEvent event, Emitter<MapState> emit) async {
+  void _changeLuminosityState(
+      ChangeLuminosityStateEvent event, Emitter<MapState> emit) async {
     // if (state.hasLuminosity == event.hasLuminosity) return;
     // final hasLocationAccess = state.locationAccessStatus.isPermissionGranted;
     // if (event.hasLuminosity) {
@@ -185,11 +197,13 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _zoomIn(ZoomInEvent event, Emitter<MapState> emit) async {
-    await mapController.animateCamera(CameraUpdate.zoomIn(), duration: AppConstants.animationDuration);
+    await mapController.animateCamera(CameraUpdate.zoomIn(),
+        duration: AppConstants.animationDuration);
   }
 
   void _zoomOut(ZoomOutEvent event, Emitter<MapState> emit) async {
-    mapController.animateCamera(CameraUpdate.zoomOut(), duration: AppConstants.animationDuration);
+    mapController.animateCamera(CameraUpdate.zoomOut(),
+        duration: AppConstants.animationDuration);
   }
 
   void _setLocations(List<MapLocationEntity> locations) async {
@@ -200,58 +214,26 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await mapController.removeSource("earthquakes");
     _addImagesToMap(locations);
 
-    final source = MapSources.clusterSource(locations);
-    mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(source));
+    mapController.addSource("earthquakes",
+        GeojsonSourceProperties.fromJson(MapSources.clusterSource(locations)));
     await mapController.addSymbolLayer(
       'earthquakes',
       'unclustered-point',
       SymbolLayerProperties.fromJson(
-        {
-          "icon-image": ["get", "icon"],
-          "icon-anchor": ["get", "anchor"],
-          "icon-size": 1,
-          "visible": true,
-          "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
-        },
+        MapSources.unClusteredPointLayer(),
       ),
     );
     await mapController.addSymbolLayer(
       'earthquakes',
       'clusters',
       SymbolLayerProperties.fromJson(
-        {
-          "icon-image": "cluster-icon", // Use the custom cluster image
-          "icon-size": [
-            "step",
-            ["get", "point_count"],
-            1, // Default size for small clusters
-            9,
-            1.25, // Default size for small clusters
-            99, // If point_count is greater than 10
-            1.5, // Icon size for medium clusters
-            1000, // If point_count is greater than 50
-            1.5 // Icon size for large clusters
-          ],
-          "visible": true,
-          "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
-        },
+        MapSources.clustersLayer(),
       ),
     );
     await mapController.addSymbolLayer(
       'earthquakes',
       'cluster-count',
-      SymbolLayerProperties.fromJson(
-        {
-          "text-field": ["get", "point_count"],
-          "text-size": 14,
-          "text-anchor": "center",
-          "text-allow-overlap": true,
-          "text-ignore-placement": true,
-          "visible": true,
-        },
-      ),
+      SymbolLayerProperties.fromJson(MapSources.clusterCountLayer()),
     );
     await mapController.setFilter(
       'clusters',
@@ -262,29 +244,30 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _moveMapCamera(MapCameraMovedEvent event, Emitter<MapState> emit) async {
     final nePos = LatLng(event.lat, event.long);
     final newCameraPosition = CameraPosition(target: nePos, zoom: event.zoom);
-    mapController.animateCamera(CameraUpdate.newCameraPosition(newCameraPosition));
+    mapController
+        .animateCamera(CameraUpdate.newCameraPosition(newCameraPosition));
   }
 
   void _setUserLocationObject(double latitude, double longitude) async {
     await mapController.removeLayer('user-location-layer');
     await mapController.removeSource('user-location');
-    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
+    final imagePath =
+        CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap))
+            .imageOnMap;
     final image = await rootBundle.load(imagePath);
     final uInt = image.buffer.asUint8List();
     _addSingleImageToMap('user-location', uInt);
-    final source = MapSources.userLocationSource(latitude, longitude);
-    await mapController.addSource('user-location', GeojsonSourceProperties.fromJson(source));
+    await mapController.addSource(
+      'user-location',
+      GeojsonSourceProperties.fromJson(
+        MapSources.userLocationSource(latitude, longitude),
+      ),
+    );
     await mapController.addSymbolLayer(
       'user-location',
       'user-location-layer',
       SymbolLayerProperties.fromJson(
-        {
-          "icon-image": "user-location",
-          "icon-size": 1,
-          "icon-anchor": "center",
-          "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
-        },
+        MapSources.userLocationLayer(),
       ),
     );
   }
@@ -294,7 +277,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(MapCameraMovedEvent(coors.latitude, coors.longitude, zoom));
   }
 
-  void _handlePointTap(int id, double lat, double lng, String type, Map<String, dynamic> locationData) async {
+  void _handlePointTap(int id, double lat, double lng, String type,
+      Map<String, dynamic> locationData) async {
     add(MapCameraMovedEvent(lat, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
@@ -320,7 +304,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _handleUserLocationTap() async {
-    final isSamePosition = await _isSamePosition(LatLng(state.userCurrentLat, state.userCurrentLong));
+    final isSamePosition = await _isSamePosition(
+        LatLng(state.userCurrentLat, state.userCurrentLong));
     if (isSamePosition) {
       showCarOnMapSheet(context);
     } else {
@@ -348,8 +333,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     final cameraState = mapController.cameraPosition;
     final center = cameraState?.target;
     final zoomLevel = cameraState?.zoom;
-    final isSameLat = center?.latitude.toStringAsFixed(6) == position.latitude.toStringAsFixed(6);
-    final isSameLong = center?.longitude.toStringAsFixed(6) == position.longitude.toStringAsFixed(6);
+    final isSameLat = center?.latitude.toStringAsFixed(6) ==
+        position.latitude.toStringAsFixed(6);
+    final isSameLong = center?.longitude.toStringAsFixed(6) ==
+        position.longitude.toStringAsFixed(6);
     final isSameZoom = zoomLevel == 18;
     return isSameLat && isSameLong && isSameZoom;
   }
@@ -376,47 +363,63 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     };
   }
 
-  void _getAllLocationsFromRemote(GeAllLocationsFromRemoteEvent event, Emitter<MapState> emit) async {
-    emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
-    final chargersResult = getChargeLocations.call(const GetLocationParamEntity());
+  void _getAllLocationsFromRemote(
+      GeAllLocationsFromRemoteEvent event, Emitter<MapState> emit) async {
+    emit(state.copyWith(
+        getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
+    final chargersResult =
+        getChargeLocations.call(const GetLocationParamEntity());
     final fuelsResult = getFuelLocations.call(const GetFuelLocationsParams());
     final results = await Future.wait([chargersResult, fuelsResult]);
     if (results[0].isRight && results[1].isRight) {
-      final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
-      final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
-      final count = chargers.length > fuels.length ? chargers.length : fuels.length;
+      final chargers = <ChargeLocationEntity>[
+        ...(results[0].right as List<ChargeLocationEntity>)
+      ];
+      final fuels = <FuelLocationEntity>[
+        ...(results[1].right as List<FuelLocationEntity>)
+      ];
+      final count =
+          chargers.length > fuels.length ? chargers.length : fuels.length;
       for (int i = 0; i < count; i++) {
         if (i < chargers.length) {
           final appearance = await _getChargerAppearance(chargers[i]);
-          chargers[i] = chargers[i].copyWith(locationAppearance: base64Encode(appearance));
+          chargers[i] = chargers[i]
+              .copyWith(locationAppearance: base64Encode(appearance));
         }
         if (i < fuels.length) {
           final fuelList = getFuelList(fuels[i].fuels);
           if (fuelList.isEmpty) {
             continue;
           }
-          final appearance = await _getFuelAppearance(fuels[i].isOpenNow, fuelList);
-          fuels[i] = fuels[i].copyWith(locationAppearance: base64Encode(appearance));
+          final appearance =
+              await _getFuelAppearance(fuelList, fuels[i].isOpenNow);
+          fuels[i] =
+              fuels[i].copyWith(locationAppearance: base64Encode(appearance));
         }
       }
       final chargerSave = _saveChargeLocations(chargers);
       final fuelSave = _saveFuelLocations(fuels);
       final saved = await Future.wait([chargerSave, fuelSave]);
       if (saved[0] && saved[1]) {
-        await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: true);
+        await StorageRepository.putBool(
+            key: StorageKeys.areLocationsFetched, value: true);
         add(const GetLocationsFromLocal());
         emit(
-          state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success),
+          state.copyWith(
+              getLocationsFromRemoteStatus: FormzSubmissionStatus.success),
         );
       } else {
-        await StorageRepository.putBool(key: StorageKeys.areLocationsFetched, value: false);
+        await StorageRepository.putBool(
+            key: StorageKeys.areLocationsFetched, value: false);
       }
     } else {
-      emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
+      emit(state.copyWith(
+          getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
     }
   }
 
-  void _fuelLocationsFilteredByWorkingModes(FuelLocationsFilteredByWorkingModes event, Emitter<MapState> emit) {
+  void _fuelLocationsFilteredByWorkingModes(
+      FuelLocationsFilteredByWorkingModes event, Emitter<MapState> emit) {
     emit(state.copyWith(selectedWorkingModes: event.workingModes));
     add(const GetFilteredFuelLocations());
   }
@@ -433,11 +436,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     );
     final petrolTypes = event.petrolTypes;
     final otherFuelTypes = event.otherFuelTypes;
-    final containsChargers = otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
-    if (event.petrolTypes.isEmpty && containsChargers && event.otherFuelTypes.length == 1) {
+    final containsChargers =
+        otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+    if (event.petrolTypes.isEmpty &&
+        containsChargers &&
+        event.otherFuelTypes.length == 1) {
       add(const GetOnlyChargersEvent());
     }
-    if (!containsChargers && (otherFuelTypes.isNotEmpty || petrolTypes.isNotEmpty)) {
+    if (!containsChargers &&
+        (otherFuelTypes.isNotEmpty || petrolTypes.isNotEmpty)) {
       add(const GetOnlyFuelsEvent());
     } else {
       add(const GetFilteredFuelLocations());
@@ -495,7 +502,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       locationStatuses: state.selectedStatuses,
       petrolTypes: state.selectedPetrolTypes,
       otherFuelTypes: state.selectedOtherFuelTypes,
-      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+      isOpen_24_7:
+          state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
       isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
       facilities: state.selectedFacilities,
     ));
@@ -531,12 +539,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _locationsFilteredByFacilities(LocationsFilteredByFacilities event, Emitter<MapState> emit) {
+  void _locationsFilteredByFacilities(
+      LocationsFilteredByFacilities event, Emitter<MapState> emit) {
     emit(state.copyWith(selectedFacilities: event.facilities));
     add(const GetFilteredFuelLocations());
   }
 
-  void _getLocationsFromLocal(GetLocationsFromLocal event, Emitter<MapState> emit) async {
+  void _getLocationsFromLocal(
+      GetLocationsFromLocal event, Emitter<MapState> emit) async {
     final chargersResult = getChargeLocationsFromLocal.call(
       GetChargeLocationsFromLocalSourceParams(
         locationIds: state.filteredChargeLocationIds,
@@ -548,9 +558,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       ),
     );
     final result = await Future.wait([chargersResult, fuelsResult]);
+    print('result[0].isRight ${result[0].isRight} && ${result[1].isRight}');
     if (result[0].isRight && result[1].isRight) {
       final chargers = (result[0].right as List<ChargeLocationEntity>);
       final fuels = (result[1].right as List<FuelLocationEntity>);
+      print('chargers ${chargers.length}');
+      print('fuels ${chargers.length}');
       final chargeLocations = List.generate(
         chargers.length,
         (index) {
@@ -579,7 +592,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _getFilteredLocations(GetFilteredLocations event, Emitter<MapState> emit) async {
+  void _getFilteredLocations(
+      GetFilteredLocations event, Emitter<MapState> emit) async {
     emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
     final chargerResult = getChargeLocations.call(GetLocationParamEntity(
       connectorType: state.selectedConnectorTypes,
@@ -590,14 +604,19 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       locationStatuses: state.selectedStatuses,
       petrolTypes: state.selectedPetrolTypes,
       otherFuelTypes: state.selectedOtherFuelTypes,
-      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+      isOpen_24_7:
+          state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
       isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
       facilities: state.selectedFacilities,
     ));
     final results = await Future.wait([chargerResult, fuelResult]);
     if (results[0].isRight && results[1].isRight) {
-      final chargers = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
-      final fuels = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
+      final chargers = <ChargeLocationEntity>[
+        ...(results[0].right as List<ChargeLocationEntity>)
+      ];
+      final fuels = <FuelLocationEntity>[
+        ...(results[1].right as List<FuelLocationEntity>)
+      ];
       emit(state.copyWith(
         filteredChargeLocationIds: List<int>.generate(
           results[0].right.length,
@@ -614,7 +633,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _getFilteredChargeLocations(GetFilteredChargeLocations event, Emitter<MapState> emit) async {
+  void _getFilteredChargeLocations(
+      GetFilteredChargeLocations event, Emitter<MapState> emit) async {
     emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
     final result = await getChargeLocations.call(GetLocationParamEntity(
       connectorType: state.selectedConnectorTypes,
@@ -636,13 +656,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _getFilteredFuelLocations(GetFilteredFuelLocations event, Emitter<MapState> emit) async {
+  void _getFilteredFuelLocations(
+      GetFilteredFuelLocations event, Emitter<MapState> emit) async {
     emit(state.copyWith(getLocationsStatus: FormzSubmissionStatus.inProgress));
     final result = await getFuelLocations.call(GetFuelLocationsParams(
       locationStatuses: state.selectedStatuses,
       petrolTypes: state.selectedPetrolTypes,
       otherFuelTypes: state.selectedOtherFuelTypes,
-      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+      isOpen_24_7:
+          state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
       isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
       facilities: state.selectedFacilities,
     ));
@@ -661,18 +683,29 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
-  void _setFilterForMapLocations(LocationsFiltered event, Emitter<MapState> emit) {
-    final connectorsSet = {...state.selectedConnectorTypes, event.connectorTypes};
+  void _setFilterForMapLocations(
+      LocationsFiltered event, Emitter<MapState> emit) {
+    final connectorsSet = {
+      ...state.selectedConnectorTypes,
+      event.connectorTypes
+    };
     final powersSet = {...state.selectedPowerTypes, event.powerTypes};
     final statusesSet = {...state.selectedStatuses, event.locationStatuses};
     final petrolSet = {...state.selectedPetrolTypes, event.petrolTypes};
-    final otherFuelsSet = {...state.selectedOtherFuelTypes, event.otherFuelTypes};
-    final areConnectorsEqual = state.selectedConnectorTypes.length == connectorsSet.length;
+    final otherFuelsSet = {
+      ...state.selectedOtherFuelTypes,
+      event.otherFuelTypes
+    };
+    final areConnectorsEqual =
+        state.selectedConnectorTypes.length == connectorsSet.length;
     final arePowersEqual = state.selectedPowerTypes.length == powersSet.length;
-    final areStatusesEqual = state.selectedStatuses.length == statusesSet.length;
-    final chargersNotNeedToBeUpdated = areConnectorsEqual && arePowersEqual && areStatusesEqual;
+    final areStatusesEqual =
+        state.selectedStatuses.length == statusesSet.length;
+    final chargersNotNeedToBeUpdated =
+        areConnectorsEqual && arePowersEqual && areStatusesEqual;
     final arePetrolEqual = state.selectedPetrolTypes.length == petrolSet.length;
-    final areOtherFuelsEqual = state.selectedOtherFuelTypes.length == otherFuelsSet.length;
+    final areOtherFuelsEqual =
+        state.selectedOtherFuelTypes.length == otherFuelsSet.length;
     final fuelsNotNeedToBeUpdated = arePetrolEqual && areOtherFuelsEqual;
     emit(state.copyWith(
       selectedConnectorTypes: event.connectorTypes,
@@ -692,7 +725,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(const GetFilteredFuelLocations());
   }
 
-  Future<bool> _saveChargeLocations(List<ChargeLocationEntity> locations) async {
+  Future<bool> _saveChargeLocations(
+      List<ChargeLocationEntity> locations) async {
     final result = await saveChargeLocations.call(locations);
     return result.isRight;
   }
@@ -703,28 +737,22 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   Future<Uint8List> _getChargerAppearance(ChargeLocationEntity location) async {
-    final appearance = await MyFunctions.createImageFromWidget(
-      ChargeLocationPinWidget(
-        statuses: List<ConnectorStatus>.generate(
-          location.connectorsStatus.length,
+    final appearance = await MyFunctions.getChargeLocationImage(statuses: List<ConnectorStatus>.generate(
+      location.connectorsStatus.length,
           (index) => ConnectorStatus.fromString(
-            location.connectorsStatus[index],
-          ),
-        ),
+        location.connectorsStatus[index],
       ),
-    );
-    return appearance!;
+    ),);
+    return appearance;
   }
 
-  Future<Uint8List> _getFuelAppearance(bool isOpen, List<Map<String, FuelEntity>> fuelList) async {
-    final appearance = await MyFunctions.createImageFromWidget(
-      FuelLocationCollectionPin(
-        isOpen: isOpen,
-        fuelList: fuelList,
-      ),
+  Future<Uint8List> _getFuelAppearance(
+      List<Map<String, FuelEntity>> fuels, bool isOpen) async {
+    final appearance = await MyFunctions.getFuelLocationImage(
+      context: context,
+      fuelTypes: fuels,
     );
-
-    return appearance!;
+    return appearance;
   }
 
   List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {

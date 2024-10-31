@@ -113,7 +113,6 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
-    print('Caught error: $error, stack: $stack');
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
@@ -382,6 +381,7 @@ class _MyAppState extends State<MyApp> {
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
                   await Future.delayed(const Duration(seconds: 6));
+                  await MyFunctions.setLocationPinImages(context);
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(
                       MaterialWithModalsPageRoute(

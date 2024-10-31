@@ -55,4 +55,21 @@ class AppImages {
   static const loginVector = 'assets/images/login_vector.png';
   static const defCompLogo = 'assets/images/def_avatar_commeta.png';
   static const reviewEmpty = 'assets/images/review_empty.png';
+  static const petrolLocationDiscount = 'assets/images/petrol_location_discount.png';
+  static const petrolLocationSimple = 'assets/images/petrol_location_simple.png';
+  static const petrolLocationCheapest = 'assets/images/petrol_location_cheapest.png';
+  static const petrolLocationInActive = 'assets/images/petrol_location_inactive.png';
+  static const methaneLocationDiscount = 'assets/images/methane_location_discount.png';
+  static const methaneLocationSimple = 'assets/images/methane_location_simple.png';
+  static const methaneLocationCheapest = 'assets/images/methane_location_cheapest.png';
+  static const methaneLocationInActive = 'assets/images/methane_location_inactive.png';
+  static const propaneLocationDiscount = 'assets/images/propane_location_discount.png';
+  static const propaneLocationSimple = 'assets/images/propane_location_simple.png';
+  static const propaneLocationCheapest = 'assets/images/propane_location_cheapest.png';
+  static const propaneLocationInActive = 'assets/images/propane_location_inactive.png';
+  static const dieselLocationDiscount = 'assets/images/diesel_location_discount.png';
+  static const dieselLocationSimple = 'assets/images/diesel_location_simple.png';
+  static const dieselLocationCheapest = 'assets/images/diesel_location_cheapest.png';
+  static const dieselLocationInActive = 'assets/images/diesel_location_inactive.png';
+  static const chargeLocation = 'assets/images/charge_location.png';
 }
