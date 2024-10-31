@@ -35,6 +35,7 @@ import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecas
 import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/charge_location_pin_widget.dart';
+import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_collection_pin.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
@@ -737,22 +738,28 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   Future<Uint8List> _getChargerAppearance(ChargeLocationEntity location) async {
-    final appearance = await MyFunctions.getChargeLocationImage(statuses: List<ConnectorStatus>.generate(
-      location.connectorsStatus.length,
-          (index) => ConnectorStatus.fromString(
-        location.connectorsStatus[index],
+    final appearance = await MyFunctions.createImageFromWidget(
+      ChargeLocationPinWidget(
+        statuses: List<ConnectorStatus>.generate(
+          location.connectorsStatus.length,
+              (index) => ConnectorStatus.fromString(
+            location.connectorsStatus[index],
+          ),
+        ),
       ),
-    ),);
-    return appearance;
+    );
+    return appearance!;
   }
 
   Future<Uint8List> _getFuelAppearance(
       List<Map<String, FuelEntity>> fuels, bool isOpen) async {
-    final appearance = await MyFunctions.getFuelLocationImage(
-      context: context,
-      fuelTypes: fuels,
+    final appearance = await MyFunctions.createImageFromWidget(
+      FuelLocationCollectionPin(
+        isOpen: isOpen,
+        fuelList: fuels,
+      ),
     );
-    return appearance;
+    return appearance!;
   }
 
   List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {

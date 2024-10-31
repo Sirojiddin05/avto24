@@ -558,192 +558,101 @@ class MyFunctions {
     return completer.future;
   }
 
-  static Future<Uint8List> getFuelLocationImage({
-    required BuildContext context,
-    required List<Map<String, FuelEntity>> fuelTypes,
-    bool isOpenNow= false,
-    int width = 240,
-    int height = 266,
-  }) async {
-    final fuel = fuelTypes.first;
-    final fuelType = fuel.keys.first;
-    final fuelValue = fuel.values.first;
-    final pictureRecorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(pictureRecorder);
-    final Paint paint = Paint()..color = Colors.red;
-    final image = getImage(fuelType,fuelValue,isOpenNow);
-    canvas.drawImage(
-        image.image,
-      const Offset(0, 0),
-      paint,
+  static Future<Uint8List?> createImageFromWidget(
+      Widget widget, {
+        Size? logicalSize,
+        Size? imageSize,
+      }) async {
+    final repaintBoundary = RenderRepaintBoundary();
+    logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
+    imageSize ??= ui.window.physicalSize;
+    assert(logicalSize.aspectRatio == imageSize.aspectRatio, 'logicalSize and imageSize must not be the same');
+    final renderView = RenderView(
+      // window: ui.window,
+      child: RenderPositionedBox(alignment: Alignment.center, child: repaintBoundary),
+      configuration: ViewConfiguration(
+        devicePixelRatio: 1,
+        logicalConstraints: BoxConstraints.tight(logicalSize),
+      ),
+      view: ui.window,
     );
-    TextPainter painter = TextPainter(textDirection: ui.TextDirection.ltr);
-    painter.text = TextSpan(
-      text: fuelValue.price.toString(),
-      style: Theme.of(context)
-          .textTheme
-          .labelLarge
-          ?.copyWith(fontSize: 40, color: AppColors.white),
-    );
-    painter.layout();
-    late final Offset textOffset;
-    if(fuelValue.discount){
-      textOffset = Offset(width/3.6,4);
-    }else if(fuelValue.cheapest){
-      textOffset = Offset(width/2.7,4);
-    }else{
-      if(fuelType=='methane'||fuelType=='propane'){
-        textOffset = Offset(width/3,4);
-      }else{
-        textOffset = Offset(width/3.1,4);
-
-      }
-    }
-    painter.paint(
-      canvas,
-       textOffset,
-    );
-    final img = await pictureRecorder.endRecording().toImage(width, height);
-    final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return data?.buffer.asUint8List() ?? Uint8List(0);
-  }
-
-  static Future<Uint8List> getChargeLocationImage({
-     required List<ConnectorStatus> statuses,
-    int width = 220,
-    int height = 220,
-     bool adjustSaturation = false,
-     String price = '',
-     bool isCheapest = false,
-     bool isDiscount = false,
-     bool isOpen = true,
-     bool isFastCharger = false,
-  }) async {
-    final pictureRecorder = ui.PictureRecorder();
-    final Canvas canvas = Canvas(pictureRecorder);
-    final Paint paint = Paint()..color = Colors.red;
-    final image = MapSources.chargerImage['simple']!;
-    canvas.drawImage(
-      image.image,
-      const Offset(0, 0),
-      paint,
-    );
-    final x = width / 2;
-    final y = height / 2;
-    Rect rect = Rect.fromCircle(center: Offset(x+18, y+18), radius: width / 3.2);
-    final List<Paint> paints = List.generate(statuses.length, (index) {
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..shader
-        ..strokeWidth = 9;
-      paint.color = isOpen ? statuses[index].color : AppColors.jungleMist;
-      return paint;
-    });
-    if (statuses.length > 1) {
-      const availableSpace = 2 * pi;
-      const indentSingleLength = pi / 12;
-      final indentFullLength = statuses.length * indentSingleLength;
-      final lengthOfStatus = (availableSpace - indentFullLength) / statuses.length;
-      double startAngle = (3 * pi / 2) + indentSingleLength / 2;
-      for (int i = 0; i < statuses.length; i++) {
-        canvas.drawArc(
-          rect,
-          startAngle,
-          lengthOfStatus, // Sweep angle (adjust as needed)
-          false,
-          paints[i],
-        );
-        startAngle = startAngle + lengthOfStatus + indentSingleLength;
-      }
-    }else{
-      canvas.drawArc(
-        rect,
-        0,
-        2 * pi,
-        false,
-        paints[0],
-      );
-    }
-    final img = await pictureRecorder.endRecording().toImage(width, height);
-    final data = await img.toByteData(format: ui.ImageByteFormat.png);
-    return data?.buffer.asUint8List() ?? Uint8List(0);
+    final pipelineOwner = PipelineOwner();
+    final buildOwner = BuildOwner(focusManager: FocusManager());
+    pipelineOwner.rootNode = renderView;
+    renderView.prepareInitialFrame();
+    final rootElement = RenderObjectToWidgetAdapter<RenderBox>(
+        container: repaintBoundary,
+        child: Directionality(
+          textDirection: ui.TextDirection.ltr,
+          child: widget,
+        )).attachToRenderTree(buildOwner);
+    buildOwner.buildScope(rootElement);
+    buildOwner
+      ..buildScope(rootElement)
+      ..finalizeTree();
+    pipelineOwner
+      ..flushLayout()
+      ..flushCompositingBits()
+      ..flushPaint();
+    // await Future.delayed(const Duration(milliseconds: 200));
+    final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    return byteData?.buffer.asUint8List();
   }
 
 
-
-  static ImageInfo getImage(String type,FuelEntity fuel,bool isOpenNow){
-    if(type=='petrol'){
-      if(isOpenNow){
-        return MapSources.petrolImages['inactive']!;
-      }
-      if(fuel.discount){
-        return MapSources.petrolImages['discount']!;
-      }
-      if(fuel.cheapest){
-        return MapSources.petrolImages['cheapest']!;
-      }
-      return MapSources.petrolImages['simple']!;
-    }
-    if(type=='methane'){
-      if(isOpenNow){
-        return MapSources.methaneImages['inactive']!;
-
-      }
-      if(fuel.discount){
-        return MapSources.methaneImages['discount']!;
-      }
-      if(fuel.cheapest){
-        return MapSources.methaneImages['cheapest']!;
-      }
-      return MapSources.methaneImages['simple']!;
-    }
-    if(type=='propane'){
-      if(isOpenNow){
-        return MapSources.propaneImages['inactive']!;
-
-      }
-      if(fuel.discount){
-        return MapSources.propaneImages['discount']!;
-      }
-      if(fuel.cheapest){
-        return MapSources.propaneImages['cheapest']!;
-      }
-      return MapSources.propaneImages['simple']!;
-    }
-    if(type=='diesel'){
-      if(isOpenNow){
-        return MapSources.dieselImages['inactive']!;
-      }
-      if(fuel.discount){
-        return MapSources.dieselImages['discount']!;
-      }
-      if(fuel.cheapest){
-        return MapSources.dieselImages['cheapest']!;
-      }
-      return MapSources.dieselImages['simple']!;
-    }
-    return MapSources.petrolImages['simple']!;
-  }
-  // Color getColor() {
-  //     if (!isOpen) {
-  //       return AppColors.jungleMist;
+  // static ImageInfo getImage(String type,FuelEntity fuel,bool isOpenNow){
+  //   if(type=='petrol'){
+  //     if(isOpenNow){
+  //       return MapSources.petrolImages['inactive']!;
   //     }
-  //     if (fuelType == 'petrol') {
-  //       return AppColors.dodgerBlue;
+  //     if(fuel.discount){
+  //       return MapSources.petrolImages['discount']!;
   //     }
-  //     if (fuelType == 'methane') {
-  //       return AppColors.limeGreen;
+  //     if(fuel.cheapest){
+  //       return MapSources.petrolImages['cheapest']!;
   //     }
-  //     if (fuelType == 'propane') {
-  //       return AppColors.internationOrange;
-  //     }
-  //
-  //     return AppColors.solitude1;
+  //     return MapSources.petrolImages['simple']!;
   //   }
-
-  // Offset getOffsetOfText(String type){
-  //   return ;
+  //   if(type=='methane'){
+  //     if(isOpenNow){
+  //       return MapSources.methaneImages['inactive']!;
+  //
+  //     }
+  //     if(fuel.discount){
+  //       return MapSources.methaneImages['discount']!;
+  //     }
+  //     if(fuel.cheapest){
+  //       return MapSources.methaneImages['cheapest']!;
+  //     }
+  //     return MapSources.methaneImages['simple']!;
+  //   }
+  //   if(type=='propane'){
+  //     if(isOpenNow){
+  //       return MapSources.propaneImages['inactive']!;
+  //
+  //     }
+  //     if(fuel.discount){
+  //       return MapSources.propaneImages['discount']!;
+  //     }
+  //     if(fuel.cheapest){
+  //       return MapSources.propaneImages['cheapest']!;
+  //     }
+  //     return MapSources.propaneImages['simple']!;
+  //   }
+  //   if(type=='diesel'){
+  //     if(isOpenNow){
+  //       return MapSources.dieselImages['inactive']!;
+  //     }
+  //     if(fuel.discount){
+  //       return MapSources.dieselImages['discount']!;
+  //     }
+  //     if(fuel.cheapest){
+  //       return MapSources.dieselImages['cheapest']!;
+  //     }
+  //     return MapSources.dieselImages['simple']!;
+  //   }
+  //   return MapSources.petrolImages['simple']!;
   // }
 
   static Future<Position?> getCurrentLocation() async {
