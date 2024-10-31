@@ -17,7 +17,8 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   });
 
   @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  Widget build(
+      BuildContext context, double shrinkOffset, bool overlapsContent) {
     return _HeaderTabBar(tabController: tabController, fuelDetail: fuelDetail);
   }
 
@@ -28,13 +29,15 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   double get minExtent => 39;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
+      this != oldDelegate;
 }
 
 class _HeaderTabBar extends StatefulWidget {
   final TabController tabController;
   final FuelLocationSingleEntity fuelDetail;
-  const _HeaderTabBar({super.key, required this.tabController, required this.fuelDetail});
+  const _HeaderTabBar(
+      {super.key, required this.tabController, required this.fuelDetail});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
@@ -74,15 +77,22 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         indicator: CustomTabIndicator(),
         tabs: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 0),
+            padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(
               LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
+              style: context.textTheme.bodyLarge?.copyWith(
+                  color: widget.tabController.index == 0
+                      ? null
+                      : AppColors.eastBay),
             ),
           ),
           Row(
             children: [
-              Text(LocaleKeys.review.tr(), style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
+              Text(LocaleKeys.review.tr(),
+                  style: context.textTheme.bodyLarge?.copyWith(
+                      color: widget.tabController.index == 1
+                          ? null
+                          : AppColors.eastBay)),
               const SizedBox(width: 4),
               if (widget.fuelDetail.reviewCount != 0) ...[
                 SvgPicture.asset(AppIcons.reviewStar),

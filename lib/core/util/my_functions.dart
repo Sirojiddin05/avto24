@@ -2,14 +2,12 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:cached_video_player_plus/cached_video_player_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/map_sources.dart';
@@ -17,11 +15,9 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/app_theme.dart';
 import 'package:i_watt_app/core/util/enums/car_number_type.dart';
-import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -121,19 +117,19 @@ class MyFunctions {
       int minutes = DateTime.now().difference(DateTime.parse(date)).inMinutes;
       if (days < 4) {
         if (days > 365) {
-          return "${(days / 365).truncate()} yil avval";
+          return "${(days / 365).truncate()} ${LocaleKeys.year_ago.tr()}";
           // "${(days / 365).truncate()} ${context.read<LocaleBloc>().state.localeEntity.year} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days > 30) {
-          return "${(days / 30).truncate()} oy avval";
+          return "${(days / 30).truncate()} ${LocaleKeys.month_ago.tr()}";
           // "${(days / 30).truncate()} ${context.read<LocaleBloc>().state.localeEntity.month} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days != 0) {
-          return "$days kun avval";
+          return "$days ${LocaleKeys.day_ago.tr()}";
           // "$days ${context.read<LocaleBloc>().state.localeEntity.day} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (hours != 0) {
-          return "$hours soat avval";
+          return "$hours ${LocaleKeys.hours_ago.tr()}";
           // "$hours ${context.read<LocaleBloc>().state.localeEntity.hour} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days < 1) {
-          return "bugun ${date.substring(11, 16)}";
+          return "${LocaleKeys.today.tr()} ${date.substring(11, 16)}";
 
           // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
@@ -143,10 +139,10 @@ class MyFunctions {
         return formattedDate;
       }
       if (minutes > 0) {
-        return "$minutes daqiqa avval";
+        return "$minutes ${LocaleKeys.minutes_ago.tr()}";
         // "$minutes ${context.read<LocaleBloc>().state.localeEntity.minute} ${context.read<LocaleBloc>().state.localeEntity.ago}";
       } else {
-        return 'Hozir';
+        return LocaleKeys.now.tr();
         // context.read<LocaleBloc>().state.localeEntity.now;
       }
     } else {
@@ -323,8 +319,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.minute_plural_nominative;
     }
     return LocaleKeys.minute_plural_genitive;
@@ -507,8 +502,7 @@ class MyFunctions {
   static Future<String> get currentVersionAsync async {
     final packageInfo = await PackageInfo.fromPlatform();
     final currentVersion = packageInfo.version;
-    await StorageRepository.putString(
-        StorageKeys.currentAppVersion, currentVersion);
+    await StorageRepository.putString(StorageKeys.currentAppVersion, currentVersion);
     return currentVersion;
   }
 
@@ -657,8 +651,7 @@ class MyFunctions {
 
   static Future<Position?> getCurrentLocation() async {
     try {
-      final position =
-          Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      final position = Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       return position;
     } on Exception {
       return null;
@@ -667,24 +660,20 @@ class MyFunctions {
 
   static Future<LocationPermissionStatus> getWhetherPermissionGranted() async {
     try {
-      final isLocationServiceEnabled =
-          await Geolocator.isLocationServiceEnabled();
+      final isLocationServiceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!isLocationServiceEnabled) {
         return LocationPermissionStatus.locationServiceDisabled;
       }
       final geoPermission = await Geolocator.checkPermission();
-      if (geoPermission == LocationPermission.denied ||
-          geoPermission == LocationPermission.deniedForever) {
+      if (geoPermission == LocationPermission.denied || geoPermission == LocationPermission.deniedForever) {
         final permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.always ||
-            permission == LocationPermission.whileInUse) {
+        if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
           return LocationPermissionStatus.permissionGranted;
         } else {
           return LocationPermissionStatus.permissionDenied;
         }
       }
-      if (geoPermission == LocationPermission.always ||
-          geoPermission == LocationPermission.whileInUse) {
+      if (geoPermission == LocationPermission.always || geoPermission == LocationPermission.whileInUse) {
         return LocationPermissionStatus.permissionGranted;
       } else {
         return LocationPermissionStatus.permissionDenied;

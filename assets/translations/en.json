@@ -473,5 +473,11 @@
   "some_thing_went_wrong": "Something went wrong",
   "people_liked": "People",
   "useful": "useful",
-  "review_to": "Review about"
+  "review_to": "Review about",
+  "now": "Now",
+  "year_ago": "year ago",
+  "month_ago": "month ago",
+  "day_ago": " day ago",
+  "hours_ago": "hour ago",
+  "minutes_ago": "minute ago"
 }

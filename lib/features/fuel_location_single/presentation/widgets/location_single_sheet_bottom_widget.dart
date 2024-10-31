@@ -5,7 +5,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
@@ -35,10 +38,12 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   });
 
   @override
-  State<FuelLocationSingleSheetBottomWidget> createState() => _FuelLocationSingleSheetBottomWidgetState();
+  State<FuelLocationSingleSheetBottomWidget> createState() =>
+      _FuelLocationSingleSheetBottomWidgetState();
 }
 
-class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingleSheetBottomWidget> {
+class _FuelLocationSingleSheetBottomWidgetState
+    extends State<FuelLocationSingleSheetBottomWidget> {
   late ValueNotifier<int> buttonState;
 
   @override
@@ -69,7 +74,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                 begin: Alignment.bottomCenter,
                 end: Alignment.topCenter,
                 colors: [
-                  ...(List.generate(10, (index) => context.colorScheme.background)),
+                  ...(List.generate(
+                      10, (index) => context.colorScheme.background)),
                   context.colorScheme.background.withOpacity(.9),
                   context.colorScheme.background.withOpacity(.7),
                   context.colorScheme.background.withOpacity(.5),
@@ -117,15 +123,38 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                           rippleColor: AppColors.white.withAlpha(30),
                           onTap: () async {
                             final maps = await MapLauncher.installedMaps;
-                            final destinationLat = widget.companyDetail.latitude;
-                            final destinationLong = widget.companyDetail.longitude;
+                            final destinationLat =
+                                widget.companyDetail.latitude;
+                            final destinationLong =
+                                widget.companyDetail.longitude;
                             value == 1
-                                ? showCupertinoModalBottomSheet(
-                                    enableDrag: false,
-                                    useRootNavigator: true,
-                                    context: context,
-                                    builder: (__) => AddReviewToCompanyProductPage(
-                                        companyDetail: widget.companyDetail, parentContext: context, isCompany: true, whenAdded: (review) {}))
+                                ? context
+                                        .read<AuthenticationBloc>()
+                                        .state
+                                        .authenticationStatus
+                                        .isAuthenticated
+                                    ? showCupertinoModalBottomSheet(
+                                        enableDrag: false,
+                                        useRootNavigator: true,
+                                        context: context,
+                                        builder: (__) =>
+                                            AddReviewToCompanyProductPage(
+                                                companyDetail:
+                                                    widget.companyDetail,
+                                                parentContext: context,
+                                                isCompany: true,
+                                                whenAdded: (review) {}))
+                                    : showModalBottomSheet(
+                                        context: context,
+                                        builder: (ctx) => NoAuthSheet(
+                                              ctx,
+                                              onConfirm: () {
+                                                Navigator.of(context).push(
+                                                    MaterialPageRoute(
+                                                        builder: (_) =>
+                                                            SignInPage()));
+                                              },
+                                            ))
                                 : showModalBottomSheet(
                                     context: context,
                                     backgroundColor: Colors.transparent,
@@ -139,7 +168,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           double.tryParse(destinationLong) ?? 0,
                                         ),
                                         title: widget.companyDetail.name,
-                                        description: widget.companyDetail.address,
+                                        description:
+                                            widget.companyDetail.address,
                                       );
                                     },
                                   );
@@ -150,17 +180,22 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                               const Spacer(),
                               SvgPicture.asset(
                                 value == 1 ? AppIcons.star : AppIcons.route,
-                                colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                colorFilter: const ColorFilter.mode(
+                                    AppColors.white, BlendMode.srcIn),
                               ),
                               const SizedBox(width: 6),
                               Text(
-                                value == 1 ? LocaleKeys.leave_a_review.tr() : LocaleKeys.route.tr(),
-                                style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
+                                value == 1
+                                    ? LocaleKeys.leave_a_review.tr()
+                                    : LocaleKeys.route.tr(),
+                                style: context.textTheme.bodySmall!
+                                    .copyWith(color: AppColors.white),
                               ),
                               const Spacer(),
                               if (value == 0) ...{
                                 Container(
-                                  padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                  padding:
+                                      const EdgeInsets.fromLTRB(6, 4, 8, 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.white.withOpacity(.1),
                                     borderRadius: BorderRadius.circular(16),
@@ -171,12 +206,16 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         AppIcons.runner,
                                         width: 16,
                                         height: 16,
-                                        colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                        colorFilter: const ColorFilter.mode(
+                                            AppColors.white, BlendMode.srcIn),
                                       ),
                                       const SizedBox(width: 2),
                                       Text(
                                         widget.distance ?? '',
-                                        style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
+                                        style: context.textTheme.titleMedium
+                                            ?.copyWith(
+                                                fontSize: 12,
+                                                color: AppColors.white),
                                       ),
                                     ],
                                   ),

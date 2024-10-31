@@ -473,5 +473,11 @@
   "some_thing_went_wrong": "Nimadir xato ketdi",
   "people_liked": "Odam",
   "useful": "foydali",
-  "review_to": "haqida sharh"
+  "review_to": "haqida sharh",
+  "now": "Hozir",
+  "year_ago": "yil avval",
+  "month_ago": "oy avval",
+  "day_ago": "kun avval",
+  "hours_ago": "soat avval",
+  "minutes_ago": "daqiqa avval"
 }

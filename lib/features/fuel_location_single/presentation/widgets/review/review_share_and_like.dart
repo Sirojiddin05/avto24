@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/streams/like_stream.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
@@ -88,7 +89,10 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           context: context,
           builder: (ctx) => NoAuthSheet(
                 ctx,
-                onConfirm: () {},
+                onConfirm: () {
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => SignInPage()));
+                },
               ));
     }
   }
@@ -132,7 +136,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
             children: [
               SvgPicture.asset(AppIcons.likedUserGrey),
               const SizedBox(width: 8),
-              Text('No rated yet',
+              Text('',
                   // context.watch<LocaleBloc>().state.localeEntity.noRatedYet,
                   style: context.textTheme.labelMedium!.copyWith(
                       color: liked

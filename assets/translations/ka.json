@@ -473,5 +473,11 @@
   "some_thing_went_wrong": "Bir-nege qáte kettiBir-nege qáte ketti",
   "people_liked": "Adam",
   "useful": "paydalı",
-  "review_to": "haqqında túsindiriw"
+  "review_to": "haqqında túsindiriw",
+  "now": "Házir",
+  "year_ago": "jıl aldın",
+  "month_ago": "ay aldın",
+  "day_ago": "kún aldın",
+  "hours_ago": "saat aldın",
+  "minutes_ago": "minuta aldın"
 }
