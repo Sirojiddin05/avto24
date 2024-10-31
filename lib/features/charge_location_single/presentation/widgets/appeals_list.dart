@@ -19,7 +19,13 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 
 class AppealsList extends StatefulWidget {
-  const AppealsList({super.key, required this.location});
+  final String stationType;
+
+  const AppealsList({
+    super.key,
+    required this.location,
+    required this.stationType,
+  });
 
   final int location;
 
@@ -39,11 +45,14 @@ class _AppealsListState extends State<AppealsList> {
     super.initState();
     appealNotifier = ValueNotifier<int>(0);
     appealBloc = AppealBloc(
+      stationType: widget.stationType,
+
       chargerAppealUseCase: SendAppealsUseCase(
         serviceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
       getAppealsUseCase: GetAppealsUseCase(
         serviceLocator<ChargeLocationAppealRepositoryImpl>(),
+        // stationType: widget.stationType,
       ),
     )..add(GetAppealsEvent());
     appealController = TextEditingController();
@@ -76,7 +85,9 @@ class _AppealsListState extends State<AppealsList> {
               margin: EdgeInsets.only(
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
-              decoration: BoxDecoration(color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+              decoration: BoxDecoration(
+                  color: context.colorScheme.background,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -140,7 +151,9 @@ class _AppealsListState extends State<AppealsList> {
                                           ),
                                         ),
                                         secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-                                        crossFadeState: value == state.appeals.length - 1 ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                                        crossFadeState: value == state.appeals.length - 1
+                                            ? CrossFadeState.showFirst
+                                            : CrossFadeState.showSecond,
                                         duration: const Duration(milliseconds: 150),
                                       ),
                                       const SizedBox(height: 8)

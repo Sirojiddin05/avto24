@@ -179,7 +179,7 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(() => ChargeLocationSingleRepositoryImpl(
       serviceLocator<ChargeLocationSingleDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() =>
-      ChargeLocationAppealDataSourceImpl(serviceLocator<DioSettings>().dio));
+      ChargeLocationAppealDataSourceImpl(serviceLocator<DioSettings>().dio, serviceLocator<DioSettings>().iWattDio));
   serviceLocator.registerLazySingleton(() => ChargeLocationAppealRepositoryImpl(
       serviceLocator<ChargeLocationAppealDataSourceImpl>()));
   serviceLocator.registerLazySingleton(() => SocketDataSourceImpl());

@@ -4,6 +4,6 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 
 abstract class AppealRepository {
-  Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals({required String next});
-  Future<Either<Failure, void>> sendAppeal({required int location, required String appeal});
+  Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals({required String next, required String stationType});
+  Future<Either<Failure, void>> sendAppeal({required int location, required String appeal, required String stationType});
 }

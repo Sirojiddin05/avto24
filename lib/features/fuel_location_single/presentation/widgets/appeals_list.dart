@@ -39,6 +39,7 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
     super.initState();
     appealNotifier = ValueNotifier<int>(0);
     appealBloc = AppealBloc(
+      stationType: 'fuel',
       chargerAppealUseCase: SendAppealsUseCase(
         serviceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),

@@ -10,6 +10,6 @@ class SendAppealsUseCase implements UseCase<void, SendAppealParams> {
 
   @override
   Future<Either<Failure, void>> call(SendAppealParams params) async {
-    return await repo.sendAppeal(location: params.location, appeal: params.appeal);
+    return await repo.sendAppeal(location: params.location, appeal: params.appeal, stationType: params.stationType);
   }
 }

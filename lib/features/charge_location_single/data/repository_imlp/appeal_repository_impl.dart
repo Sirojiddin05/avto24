@@ -11,10 +11,12 @@ class ChargeLocationAppealRepositoryImpl extends AppealRepository {
   final AppealDataSource _datasource;
 
   ChargeLocationAppealRepositoryImpl(this._datasource);
+
   @override
-  Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals({required String next}) async {
+  Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals(
+      {required String next, required String stationType}) async {
     try {
-      final result = await _datasource.getAppeals(next: next);
+      final result = await _datasource.getAppeals(next: next, stationType: stationType);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
@@ -27,9 +29,9 @@ class ChargeLocationAppealRepositoryImpl extends AppealRepository {
   }
 
   @override
-  Future<Either<Failure, void>> sendAppeal({required int location, required String appeal}) async {
+  Future<Either<Failure, void>> sendAppeal({required int location, required String appeal, required String stationType}) async {
     try {
-      final result = await _datasource.sendAppeal(location: location, appeal: appeal);
+      final result = await _datasource.sendAppeal(location: location, appeal: appeal, stationType: stationType);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));

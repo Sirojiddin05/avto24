@@ -5,29 +5,45 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/data/models/id_name_model.dart';
 
 abstract class AppealDataSource {
-  Future<GenericPagination<IdNameModel>> getAppeals({required String next});
-  Future<void> sendAppeal({required int location, required String appeal});
+  Future<GenericPagination<IdNameModel>> getAppeals({required String next, required String stationType});
+
+  Future<void> sendAppeal({required int location, required String appeal, required String stationType});
 }
 
 class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
-  final Dio dio;
+  final Dio dioAutoUz;
+  final Dio dioIWatt;
 
-  ChargeLocationAppealDataSourceImpl(this.dio);
+  ChargeLocationAppealDataSourceImpl(this.dioAutoUz, this.dioIWatt);
 
   @override
-  Future<void> sendAppeal({required int location, required String appeal}) async {
+  Future<void> sendAppeal({required int location, required String appeal, required String stationType}) async {
     Map<String, dynamic> data = {};
-    data.putIfAbsent('name', () => appeal);
-    data.putIfAbsent('charge_point', () => location);
     try {
-      final response = await dio.post('common/UserAppealCreate/', data: data);
-      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
+      if (stationType == 'charger') {
+        data.putIfAbsent('name', () => appeal);
+        data.putIfAbsent('charge_point', () => location);
+        final response = await dioIWatt.post('common/UserAppealCreate/', data: data);
+        if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+          final error = GenericErrorModel.fromJson(response.data);
+          throw ServerException(
+            statusCode: error.statusCode,
+            errorMessage: error.message,
+            error: error.error,
+          );
+        }
+      } else {
+        data.putIfAbsent('text', () => appeal);
+        data.putIfAbsent('station', () => location);
+        final response = await dioAutoUz.post('common/UserAppealCreate/', data: data);
+        if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
+          final error = GenericErrorModel.fromJson(response.data);
+          throw ServerException(
+            statusCode: error.statusCode,
+            errorMessage: error.message,
+            error: error.error,
+          );
+        }
       }
     } on ServerException {
       rethrow;
@@ -41,20 +57,34 @@ class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
   }
 
   @override
-  Future<GenericPagination<IdNameModel>> getAppeals({required String next}) async {
+  Future<GenericPagination<IdNameModel>> getAppeals({required String next, required String stationType}) async {
     final baseUrl = next.isEmpty ? 'common/AppealTypeList/' : next;
 
     try {
-      final response = await dio.get(baseUrl);
-      if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+      if (stationType == 'charger') {
+        final response = await dioIWatt.get(baseUrl);
+        if (response.statusCode! >= 200 && response.statusCode! < 300) {
+          return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+        } else {
+          final error = GenericErrorModel.fromJson(response.data);
+          throw ServerException(
+            statusCode: error.statusCode,
+            errorMessage: error.message,
+            error: error.error,
+          );
+        }
       } else {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
+        final response = await dioAutoUz.get(baseUrl);
+        if (response.statusCode! >= 200 && response.statusCode! < 300) {
+          return GenericPagination.fromJson(response.data, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+        } else {
+          final error = GenericErrorModel.fromJson(response.data);
+          throw ServerException(
+            statusCode: error.statusCode,
+            errorMessage: error.message,
+            error: error.error,
+          );
+        }
       }
     } on ServerException {
       rethrow;

@@ -23,6 +23,7 @@ import 'package:share_plus/share_plus.dart';
 
 class ActionSheet extends StatelessWidget {
   final ChargeLocationSingleEntity location;
+
   const ActionSheet({super.key, required this.location});
 
   @override
@@ -121,6 +122,7 @@ class ActionSheet extends StatelessWidget {
                         backgroundColor: Colors.transparent,
                         builder: (context) => AppealsList(
                           location: location.id,
+                          stationType: 'charger',
                         ),
                       );
                     } else {
