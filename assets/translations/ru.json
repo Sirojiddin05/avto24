@@ -35,7 +35,7 @@
   "there_are_not_stations": "Нет станций",
   "there_is_nothing_here_yet": "Пока тут ничего нет",
   "failure_in_loading": "Ошибка при загрузке",
-  "filter_is_active": "Фильтр активирован.",
+  "filter_is_active": "Фильтр активирован",
   "station": {
     "singular": "станция",
     "plural_nominative": "станции",
@@ -480,5 +480,6 @@
   "hours_ago": "час назад",
   "minutes_ago": "минута назад",
   "anonymously": "Анонимно",
-  "add_station": "Добавить станцию"
+  "add_station": "Добавить станцию",
+  "see_charging_stations": "Показать зарядные станции"
 }

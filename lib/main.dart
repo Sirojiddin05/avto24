@@ -15,6 +15,7 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
 import 'package:i_watt_app/core/util/db_helpers/fuel_locations_db_helper.dart';
+import 'package:i_watt_app/core/util/db_helpers/pin_images_db_helper.dart';
 import 'package:i_watt_app/core/util/enums/instructions_type.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
@@ -105,6 +106,7 @@ void main() async {
     await setupLocator();
     serviceLocator<ChargeLocationsDbHelper>().init();
     serviceLocator<FuelLocationsDbHelper>().init();
+    serviceLocator<PinImagesDbHelper>().init();
     // await SentryFlutter.init((options) {
     //   options.dsn = 'https://388abcb382d5d3326d84efc657c5df4d@o713327.ingest.us.sentry.io/4507299428564992';
     //   options.tracesSampleRate = 1.0;
@@ -114,6 +116,7 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
+    print('$error, $stack');
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
@@ -150,12 +153,11 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         ),
         BlocProvider(
           create: (context) => MapBloc(
+            serviceLocator<PinImagesDbHelper>(),
             GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
             GetMapChargeLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetFuelLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
             GetFuelLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
-            SaveChargeLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
-            SaveFuelLocationListUseCase(serviceLocator<MapRepositoryImpl>()),
           ),
           lazy: false,
         ),
@@ -365,7 +367,7 @@ class _MyAppState extends State<MyApp> {
       child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
         builder: (context, themeState) {
           return MaterialApp(
-            title: 'iWatt',
+            title: 'Avto24',
             debugShowCheckedModeBanner: false  ,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,

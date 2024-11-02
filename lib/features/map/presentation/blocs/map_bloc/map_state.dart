@@ -76,18 +76,13 @@ class MapState extends Equatable {
     );
   }
 
-  bool get isFilterActive{
+  bool get isFilterActive {
     final isActive = selectedPowerTypes.isNotEmpty ||
         selectedConnectorTypes.isNotEmpty ||
         selectedStatuses.isNotEmpty ||
-        selectedPetrolTypes.isNotEmpty;
-    if(isActive){
-      return isActive;
-    }
-    if(selectedOtherFuelTypes.length==1&&selectedOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key)){
-      return false;
-    }
-    return selectedOtherFuelTypes.isNotEmpty;
+        selectedPetrolTypes.isNotEmpty ||
+        selectedOtherFuelTypes.isNotEmpty;
+    return isActive;
   }
 
   @override
@@ -97,18 +92,16 @@ class MapState extends Equatable {
         hasLuminosity,
         isMapInitialized,
         locationSingleOpened,
-    getChargeLocationsStatus,
-    getLocationsFromRemoteStatus,
-    selectedPowerTypes,
-    selectedConnectorTypes,
-    selectedFacilities,
-    selectedStatuses,
-    selectedPetrolTypes,
-    selectedOtherFuelTypes,
-    selectedWorkingModes,
-    filteredChargeLocationIds,
-    filteredFuelLocationIds,
+        getChargeLocationsStatus,
+        getLocationsFromRemoteStatus,
+        selectedPowerTypes,
+        selectedConnectorTypes,
+        selectedFacilities,
+        selectedStatuses,
+        selectedPetrolTypes,
+        selectedOtherFuelTypes,
+        selectedWorkingModes,
+        filteredChargeLocationIds,
+        filteredFuelLocationIds,
       ];
-
-  
 }

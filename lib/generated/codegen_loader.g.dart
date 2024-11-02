@@ -51,7 +51,7 @@ class CodegenLoader extends AssetLoader{
   "there_are_not_stations": "Нет станций",
   "there_is_nothing_here_yet": "Пока тут ничего нет",
   "failure_in_loading": "Ошибка при загрузке",
-  "filter_is_active": "Фильтр активирован.",
+  "filter_is_active": "Фильтр активирован",
   "station": {
     "singular": "станция",
     "plural_nominative": "станции",
@@ -496,7 +496,8 @@ class CodegenLoader extends AssetLoader{
   "hours_ago": "час назад",
   "minutes_ago": "минута назад",
   "anonymously": "Анонимно",
-  "add_station": "Добавить станцию"
+  "add_station": "Добавить станцию",
+  "see_charging_stations": "Показать зарядные станции"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -535,7 +536,7 @@ static const Map<String,dynamic> en = {
   "there_are_not_stations": "No stations",
   "there_is_nothing_here_yet": "There's nothing here yet",
   "failure_in_loading": "Error loading",
-  "filter_is_active": "The filter is activated.",
+  "filter_is_active": "The filter is activated",
   "station": {
     "singular": "station",
     "plural_nominative": "stations",
@@ -980,7 +981,8 @@ static const Map<String,dynamic> en = {
   "month_ago": "month ago",
   "day_ago": " day ago",
   "hours_ago": "hour ago",
-  "minutes_ago": "minute ago"
+  "minutes_ago": "minute ago",
+  "see_charging_stations": "Show charging stations"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1464,7 +1466,8 @@ static const Map<String,dynamic> ka = {
   "day_ago": "kún aldın",
   "hours_ago": "saat aldın",
   "minutes_ago": "minuta aldın",
-  "add_station": "Shaqapsha qosıw"
+  "add_station": "Shaqapsha qosıw",
+  "see_charging_stations": "Show charging stations"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1503,7 +1506,7 @@ static const Map<String,dynamic> ro = {
   "there_are_not_stations": "Бекатлар йўқ",
   "there_is_nothing_here_yet": "Бу ерда ҳозирча ҳеч нарса йўқ",
   "failure_in_loading": "Юклашда хатолик",
-  "filter_is_active": "Филтр фаол.",
+  "filter_is_active": "Филтр фаол",
   "station": {
     "singular": "шохобча",
     "plural_nominative": "шохобчалар",
@@ -1948,7 +1951,8 @@ static const Map<String,dynamic> ro = {
   "hours_ago": "соат аввал",
   "minutes_ago": "дақиқа аввал",
   "anonymously": "Аноним тарзда",
-  "add_station": "Станция қўшиш"
+  "add_station": "Станция қўшиш",
+  "see_charging_stations": "Электр шохобчаларини корсатиш"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -1987,7 +1991,7 @@ static const Map<String,dynamic> uz = {
   "there_are_not_stations": "Bekatlar yo‘q",
   "there_is_nothing_here_yet": "Bu yerda hozircha hech narsa yo‘q",
   "failure_in_loading": "Yuklashda xatolik",
-  "filter_is_active": "Filtr faol.",
+  "filter_is_active": "Filtr faol",
   "station": {
     "singular": "shoxobcha",
     "plural_nominative": "shoxobchalar",
@@ -2432,7 +2436,8 @@ static const Map<String,dynamic> uz = {
   "day_ago": "kun avval",
   "hours_ago": "soat avval",
   "minutes_ago": "daqiqa avval",
-  "add_station": "Stansiya qo‘shish"
+  "add_station": "Stansiya qo‘shish",
+  "see_charging_stations": "Elektr shoxobchalarini ko‘rsatish"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

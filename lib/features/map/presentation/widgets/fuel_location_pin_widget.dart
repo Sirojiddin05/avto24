@@ -40,18 +40,10 @@ class FuelLocationPinWidget extends StatelessWidget {
           },
           Container(
             clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
               color: AppColors.white,
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 6,
-                  offset: const Offset(0, 0),
-                  color: AppColors.cyprus.withOpacity(.08),
-                ),
-              ],
             ),
-            alignment: Alignment.center,
             padding: const EdgeInsets.all(4),
             child: Container(
               height: 36,

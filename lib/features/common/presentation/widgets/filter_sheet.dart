@@ -108,6 +108,10 @@ class _FilterSheetState extends State<FilterSheet> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.decelerate,
             );
+            if(state.page==0){
+              filterBloc.add(const TemporaryStatesClearedEvent());
+              haShadow.value = false;
+            }
           },
           child: Container(
             decoration: BoxDecoration(

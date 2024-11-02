@@ -461,5 +461,6 @@ abstract class  LocaleKeys {
   static const minutes_ago = 'minutes_ago';
   static const anonymously = 'anonymously';
   static const add_station = 'add_station';
+  static const see_charging_stations = 'see_charging_stations';
 
 }

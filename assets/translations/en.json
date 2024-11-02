@@ -35,7 +35,7 @@
   "there_are_not_stations": "No stations",
   "there_is_nothing_here_yet": "There's nothing here yet",
   "failure_in_loading": "Error loading",
-  "filter_is_active": "The filter is activated.",
+  "filter_is_active": "The filter is activated",
   "station": {
     "singular": "station",
     "plural_nominative": "stations",
@@ -480,5 +480,6 @@
   "month_ago": "month ago",
   "day_ago": " day ago",
   "hours_ago": "hour ago",
-  "minutes_ago": "minute ago"
+  "minutes_ago": "minute ago",
+  "see_charging_stations": "Show charging stations"
 }

@@ -51,19 +51,11 @@ class FilterState extends Equatable {
     );
   }
 
-  bool get isFilterActive{
-    final isActive = powerTypes.isNotEmpty ||
-        connectorTypes.isNotEmpty ||
-        statuses.isNotEmpty ||
-        petrolTypes.isNotEmpty;
-    if(isActive){
-      return isActive;
-    }
-    final otherFuelTypes = this.otherFuelTypes;
-    if(otherFuelTypes.length==1&&this.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key)){
-      return false;
-    }
-    return otherFuelTypes.isNotEmpty;
+  bool get isFilterActive {
+    print('connectorTypes.isNotEmpty ${connectorTypes.isNotEmpty}');
+    print('otherFuelTypes.isNotEmpty ${otherFuelTypes.isNotEmpty}');
+    return powerTypes.isNotEmpty || connectorTypes.isNotEmpty || statuses.isNotEmpty || petrolTypes.isNotEmpty || otherFuelTypes.isNotEmpty;
+
   }
 
   @override

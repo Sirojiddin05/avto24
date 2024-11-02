@@ -35,7 +35,7 @@
   "there_are_not_stations": "Bekatlar yo‘q",
   "there_is_nothing_here_yet": "Bu yerda hozircha hech narsa yo‘q",
   "failure_in_loading": "Yuklashda xatolik",
-  "filter_is_active": "Filtr faol.",
+  "filter_is_active": "Filtr faol",
   "station": {
     "singular": "shoxobcha",
     "plural_nominative": "shoxobchalar",
@@ -480,5 +480,6 @@
   "day_ago": "kun avval",
   "hours_ago": "soat avval",
   "minutes_ago": "daqiqa avval",
-  "add_station": "Stansiya qo‘shish"
+  "add_station": "Stansiya qo‘shish",
+  "see_charging_stations": "Elektr shoxobchalarini ko‘rsatish"
 }

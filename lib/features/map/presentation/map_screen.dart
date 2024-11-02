@@ -127,8 +127,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
-                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
-                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
+                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 41),
+                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 69),
                   ),
                   zoom: 18,
                 ),

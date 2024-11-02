@@ -15,7 +15,20 @@ class MapLocationEntity {
   });
 
   bool isChargeLocation() => type.isChargeLocation;
+
   String get locationAppearance => type.isChargeLocation ? chargeLocation.locationAppearance : fuelLocation.locationAppearance;
+
+  MapLocationEntity copyWith({
+    ChargeLocationEntity? chargeLocation,
+    FuelLocationEntity? fuelLocation,
+  }) {
+    return MapLocationEntity(
+      id: id,
+      type: type,
+      chargeLocation: chargeLocation ?? this.chargeLocation,
+      fuelLocation: fuelLocation ?? this.fuelLocation,
+    );
+  }
 }
 
 enum LocationType {
@@ -24,5 +37,6 @@ enum LocationType {
   none;
 
   bool get isChargeLocation => this == LocationType.CHARGE;
+
   bool get isFuelLocation => this == LocationType.FUEL;
 }

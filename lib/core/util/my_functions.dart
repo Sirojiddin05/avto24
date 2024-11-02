@@ -18,6 +18,9 @@ import 'package:i_watt_app/core/util/enums/car_number_type.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
+import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -25,6 +28,55 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class MyFunctions {
   const MyFunctions._();
+  static List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {
+    final list = <Map<String, FuelEntity>>[];
+    if (fuelList.petrol.price != -1) {
+      list.add({'petrol': fuelList.petrol});
+    }
+    if (fuelList.methane.price != -1) {
+      list.add({'methane': fuelList.methane});
+    }
+    if (fuelList.propane.price != -1) {
+      list.add({'propane': fuelList.propane});
+    }
+    if (fuelList.diesel.price != -1) {
+      list.add({'diesel': fuelList.diesel});
+    }
+    return list;
+  }
+
+  static String getFuelPinKey(List<Map<String, FuelEntity>> fuels, bool isOpen) {
+    if(fuels.isEmpty){
+      return '';
+    }
+    final StringBuffer buffer = StringBuffer();
+    // if (fuels.length > 1) {
+    //   for (var e in fuels) {
+    //     buffer.write(fuels.first.keys.first);
+    //     buffer.write(fuels.first[fuels.first.keys.first]!.price);
+    //   }
+    //   if (isOpen) {
+    //     buffer.write('open');
+    //   }
+    //   print('types : ${buffer.toString()}');
+    //   return buffer.toString();
+    // }
+    final fuelKey = fuels.first.keys.first;
+    final fuelValue = fuels.first[fuelKey];
+    buffer.write(fuelKey);
+    buffer.write(fuelValue!.price);
+    if (isOpen) {
+      buffer.write('open');
+    }
+    if (fuels.first[fuelKey]!.discount) {
+      buffer.write('discount');
+    }
+    return buffer.toString();
+  }
+
+  static String getChargerPinKey(ChargeLocationEntity location) {
+    return location.connectorsStatus.join(',');
+  }
 
   static String fuelType(String type) {
     String fuelType = PetrolTypes.getTitleFromKey(type);

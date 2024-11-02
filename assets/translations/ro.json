@@ -35,7 +35,7 @@
   "there_are_not_stations": "Бекатлар йўқ",
   "there_is_nothing_here_yet": "Бу ерда ҳозирча ҳеч нарса йўқ",
   "failure_in_loading": "Юклашда хатолик",
-  "filter_is_active": "Филтр фаол.",
+  "filter_is_active": "Филтр фаол",
   "station": {
     "singular": "шохобча",
     "plural_nominative": "шохобчалар",
@@ -480,5 +480,6 @@
   "hours_ago": "соат аввал",
   "minutes_ago": "дақиқа аввал",
   "anonymously": "Аноним тарзда",
-  "add_station": "Станция қўшиш"
+  "add_station": "Станция қўшиш",
+  "see_charging_stations": "Электр шохобчаларини корсатиш"
 }

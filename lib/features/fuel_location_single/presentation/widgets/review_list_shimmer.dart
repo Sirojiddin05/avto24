@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
 
 class ReviewListShimmer extends StatelessWidget {
@@ -8,14 +9,16 @@ class ReviewListShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      itemCount: 3,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      itemBuilder: (context, index) {
-        return const ReviewCardShimmer();
-      },
+    return Shimmer(
+      child: ListView.builder(
+        shrinkWrap: true,
+        itemCount: 3,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        itemBuilder: (context, index) {
+          return const ReviewCardShimmer();
+        },
+      ),
     );
   }
 }

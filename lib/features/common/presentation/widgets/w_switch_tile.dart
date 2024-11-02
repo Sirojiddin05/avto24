@@ -53,9 +53,11 @@ class WSwitchTile extends StatelessWidget {
                   icon!,
                   const SizedBox(width: 16),
                 },
-                Text(
-                  title,
-                  style: context.textTheme.headlineMedium,
+                Expanded(
+                  child: Text(
+                    title,
+                    style: context.textTheme.headlineMedium,
+                  ),
                 ),
                 const Spacer(),
                 WCupertinoSwitch(

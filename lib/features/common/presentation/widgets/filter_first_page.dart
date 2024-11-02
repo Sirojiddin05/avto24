@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/filter_active_badge.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/filter_count_badge.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/fuel_type_item.dart';
@@ -50,32 +51,29 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                 final oldStateCount =
                     o.connectorTypes.length + o.connectorTypes.length;
                 final newStateCount = n.powerTypes.length + n.powerTypes.length;
-                return oldStateCount != newStateCount;
+                final areChargersChanged = o.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key) !=
+                    n.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+                return oldStateCount != newStateCount||areChargersChanged;
               },
               builder: (context, state) {
                 final count =
                     state.powerTypes.length + state.connectorTypes.length;
+                final areChargersActive = state.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
                 return AnimatedSwitcher(
                   duration: AppConstants.animationDuration,
                   transitionBuilder: (child, anim) {
                     return ScaleTransition(
                       scale: anim,
+                      alignment: const Alignment(0.7,0),
                       child: child,
                     );
                   },
-                  child: count > 0
-                      ? FilterCountBadge(
-                          count: count, color: AppColors.limeGreen)
-                      : const SizedBox(),
+                  child: areChargersActive ?   FilterActiveBadge(count: count,) : const SizedBox(),
                 );
               },
             ),
           ),
-          Divider(
-              color: context.theme.dividerColor,
-              thickness: 1,
-              height: 1,
-              indent: 68),
+          Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: 68),
           FuelTypeItem(
             onTap: () {
               context.read<FilterBloc>().add(const SetSecondPageType(page: 1));
@@ -99,9 +97,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                       child: child,
                     );
                   },
-                  child: count > 0
-                      ? FilterCountBadge(count: count)
-                      : const SizedBox(),
+                  child: count > 0 ? FilterCountBadge(count: count) : const SizedBox(),
                 );
               },
             ),
@@ -113,31 +109,24 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             indent: 68,
           ),
           BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) =>
-                previous.otherFuelTypes != current.otherFuelTypes,
+            buildWhen: (previous, current) => previous.otherFuelTypes != current.otherFuelTypes,
             builder: (ctx, state) {
               return Column(
                 children: List.generate(
                   OtherFuelTypes.values.length - 1,
                   (index) {
                     final fuelType = OtherFuelTypes.values[index];
-                    final isSelected =
-                        state.otherFuelTypes.contains(fuelType.key);
+                    final isSelected = state.otherFuelTypes.contains(fuelType.key);
                     return WSwitchTile(
                       title: fuelType.title.tr(),
                       isSelectedDefault: isSelected,
                       hasDivider: index != OtherFuelTypes.values.length - 2,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                       includeIcon: true,
                       icon: AnimatedCrossFade(
-                        crossFadeState: isSelected
-                            ? CrossFadeState.showFirst
-                            : CrossFadeState.showSecond,
-                        firstChild: SvgPicture.asset(fuelType.selectedIcon,
-                            width: 40, height: 40),
-                        secondChild: SvgPicture.asset(fuelType.unselectedIcon,
-                            width: 40, height: 40),
+                        crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                        firstChild: SvgPicture.asset(fuelType.selectedIcon, width: 40, height: 40),
+                        secondChild: SvgPicture.asset(fuelType.unselectedIcon, width: 40, height: 40),
                         duration: const Duration(milliseconds: 300),
                       ),
                       switchColor: fuelType.selectedColor,
@@ -155,16 +144,13 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             },
           ),
           BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) =>
-                previous.statuses != current.statuses,
+            buildWhen: (previous, current) => previous.statuses != current.statuses,
             builder: (ctx, state) {
               final filterKeys = state.statuses;
               return StationStatusSwitches(
                 defaultSelectedStatuses: filterKeys,
                 onChanged: (List<String> value) {
-                  context
-                      .read<FilterBloc>()
-                      .add(SelectStatusesEvent(statuses: value));
+                  context.read<FilterBloc>().add(SelectStatusesEvent(statuses: value));
                 },
               );
             },

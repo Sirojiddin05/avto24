@@ -9,8 +9,6 @@ class StorageKeys {
   static const iWattRefreshToken = 'i_watt_refresh_token';
   static const lastTokenRefreshTime = 'last_token_refresh_time';
 
-  static const areLocationsFetchedOnce = 'are_locations_fetched_once';
-
   static const themeMode = 'theme_mode';
   static const currentLanguage = 'language';
   static const isCurrencySet = 'is_currency_set';
@@ -39,4 +37,6 @@ class StorageKeys {
   static const chargeLocationsTable = 'charge_locations';
   static const fuelLocationsDb = 'fuel_locations.db';
   static const fuelLocationsTable = 'fuel_locations';
+  static const locationPinsDb = 'location_pins.db';
+  static const locationPinsTable = 'location_pins';
 }

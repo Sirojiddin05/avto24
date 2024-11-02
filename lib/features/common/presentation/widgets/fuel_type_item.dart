@@ -39,6 +39,7 @@ class FuelTypeItem extends StatelessWidget {
               ),
             ),
             if (badge != null) ...{
+              const SizedBox(width: 2),
               badge!,
               const SizedBox(width: 4),
             },

@@ -17,6 +17,7 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/streams/like_stream.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
 import 'package:i_watt_app/core/util/db_helpers/fuel_locations_db_helper.dart';
+import 'package:i_watt_app/core/util/db_helpers/pin_images_db_helper.dart';
 import 'package:i_watt_app/features/authorization/data/datasources/authentication_datasource.dart';
 import 'package:i_watt_app/features/authorization/data/datasources/sign_in_datasource.dart';
 import 'package:i_watt_app/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
@@ -97,6 +98,7 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(() => DioSettings());
   serviceLocator.registerLazySingleton(() => ChargeLocationsDbHelper());
   serviceLocator.registerLazySingleton(() => FuelLocationsDbHelper());
+  serviceLocator.registerLazySingleton(() => PinImagesDbHelper());
   serviceLocator.registerFactory(() =>
       AuthenticationDatasourceImpl(dio: serviceLocator<DioSettings>().dio));
   serviceLocator.registerFactory(() => AuthenticationRepositoryImpl(

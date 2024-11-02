@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 
 part 'filter_event.dart';
+
 part 'filter_state.dart';
 
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
@@ -33,6 +34,18 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     on<SelectPetrolTypeEvent>(_selectGasolineType);
     on<SetSecondPageType>(_setSecondPageType);
     on<SetPageEvent>(_setPage);
+    on<TemporaryStatesClearedEvent>(_temporaryStatesCleared);
+  }
+
+  void _temporaryStatesCleared(TemporaryStatesClearedEvent event, Emitter<FilterState> emit) {
+    final areChargersIncluded = state.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+    emit(
+      state.copyWith(
+        temporaryConnectorTypes: areChargersIncluded ? state.connectorTypes : [],
+        temporaryPetrolTypes: state.petrolTypes,
+        temporaryPowerTypes: areChargersIncluded ? state.powerTypes : [],
+      ),
+    );
   }
 
   void _selectStatuses(SelectStatusesEvent event, Emitter<FilterState> emit) {

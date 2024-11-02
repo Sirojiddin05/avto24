@@ -23,16 +23,6 @@ class SetCarOnMapEvent extends MapEvent {
   final CarOnMap carOnMap;
 }
 
-class SetPresentPlaceMarks extends MapEvent {
-  const SetPresentPlaceMarks(
-    this.chargeLocations,
-    this.fuelLocations,
-  );
-
-  final List<ChargeLocationEntity> chargeLocations;
-  final List<FuelLocationEntity> fuelLocations;
-}
-
 class ZoomInEvent extends MapEvent {
   const ZoomInEvent();
 }
@@ -65,14 +55,8 @@ class SetUserLocationEvent extends MapEvent {
 
 
 
-class GeLocationsFromRemoteEvent extends MapEvent {
-  const GeLocationsFromRemoteEvent();
-}
-
-class GetLocationsFromLocal extends MapEvent {
-  final bool includeFuels;
-
-  const GetLocationsFromLocal({ this.includeFuels = true});
+class GeLocationsEvent extends MapEvent {
+  const GeLocationsEvent();
 }
 
 class LocationsFiltered extends MapEvent {
@@ -101,10 +85,10 @@ class LocationsFilteredByFuelTypes extends MapEvent {
   });
 }
 
-class FuelLocationsFilteredByWorkingModes extends MapEvent {
+class LocationsFilteredByWorkingModes extends MapEvent {
   final List<String> workingModes;
 
-  const FuelLocationsFilteredByWorkingModes({
+  const LocationsFilteredByWorkingModes({
     required this.workingModes,
   });
 }
@@ -123,18 +107,6 @@ class SetVendorForMapEvent extends MapEvent {
   const SetVendorForMapEvent({
     required this.vendor,
   });
-}
-
-class GetFilteredChargeLocations extends MapEvent {
-  const GetFilteredChargeLocations();
-}
-
-class GetFilteredFuelLocations extends MapEvent {
-  const GetFilteredFuelLocations();
-}
-
-class GetFilteredLocations extends MapEvent {
-  const GetFilteredLocations();
 }
 
 class GetOnlyChargersEvent extends MapEvent{

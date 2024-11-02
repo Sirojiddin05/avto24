@@ -37,6 +37,7 @@ class MapSources {
       late final String title;
       late final String address;
       late final double distance;
+      late final String pinKey;
       if (location.type.isChargeLocation) {
         final charger = location.chargeLocation;
         id = charger.id;
@@ -45,6 +46,7 @@ class MapSources {
         title = '${charger.vendor.name} "${charger.locationName}"';
         address = charger.address;
         distance = charger.distance;
+        pinKey = MyFunctions.getChargerPinKey(charger);
       } else {
         final fuelLocation = location.fuelLocation;
         id = fuelLocation.id;
@@ -53,7 +55,9 @@ class MapSources {
         title = '${fuelLocation.legalName} "${fuelLocation.name}"';
         address = fuelLocation.address;
         distance = fuelLocation.distance;
+        pinKey = MyFunctions.getFuelPinKey(MyFunctions.getFuelList(fuelLocation.fuels), fuelLocation.isOpenNow);
       }
+
       final newFeature = {
         "type": "Feature",
         "properties": {
@@ -63,13 +67,17 @@ class MapSources {
           "tsunami": 0,
           "type": location.type.name,
           "id": location.id,
-          "icon": "unclustered-point-${location.id}",
-          "location-data": {
+          "icon": pinKey,
+      if (pinKey.isNotEmpty)... {
+        "icon":pinKey,
+      },
+          "location-data"
+              : {
             "id": id,
             "title": title,
             "address": address,
             "distance": distance,
-          }
+          },
         },
         "geometry": {
           "type": "Point",
@@ -78,8 +86,7 @@ class MapSources {
       };
       features.add(newFeature);
     }
-    (clusterSource['data'] as Map<String, dynamic>)
-        .putIfAbsent('features', () => features);
+    (clusterSource['data'] as Map<String, dynamic>).putIfAbsent('features', () => features);
     return clusterSource;
   }
 
@@ -176,8 +183,7 @@ class MapSources {
       SplashItem(color: AppColors.solitude1, icon: AppIcons.petrolLocation),
       SplashItem(color: AppColors.limeGreen, icon: AppIcons.gasLocation),
       SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),
-      SplashItem(
-          color: AppColors.internationOrange, icon: AppIcons.gasLocation),
+      SplashItem(color: AppColors.internationOrange, icon: AppIcons.gasLocation),
       SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),
       SplashItem(color: AppColors.solitude1, icon: AppIcons.dieselLocation),
       SplashItem(color: AppColors.solitude1, icon: AppIcons.gasLocation),

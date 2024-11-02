@@ -56,3 +56,8 @@ class SetSecondPageType extends FilterEvent {
 
   const SetSecondPageType({required this.page});
 }
+
+class TemporaryStatesClearedEvent extends FilterEvent {
+
+  const TemporaryStatesClearedEvent();
+}

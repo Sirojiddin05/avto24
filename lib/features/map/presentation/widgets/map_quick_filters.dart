@@ -82,7 +82,7 @@ class MapQuickFilters extends StatelessWidget {
                                 selectedWorkingModes: selectedWorkingModes,
                                 onWorkingModeChanged: (List<String> modes) {
                                   context.read<MapBloc>().add(
-                                        FuelLocationsFilteredByWorkingModes(
+                                        LocationsFilteredByWorkingModes(
                                           workingModes: modes,
                                         ),
                                       );
