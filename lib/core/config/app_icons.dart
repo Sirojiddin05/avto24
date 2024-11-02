@@ -254,4 +254,5 @@ class AppIcons {
   static const dieselInActive = 'assets/icons/ic_diesel_inactive.svg';
   static const chargerActive = 'assets/icons/ic_charger_active.svg';
   static const chargerInActive = 'assets/icons/ic_charger_inactive.svg';
+  static const manage = 'assets/icons/manage.svg';
 }

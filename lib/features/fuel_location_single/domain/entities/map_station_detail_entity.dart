@@ -34,7 +34,10 @@ class FuelLocationSingleEntity {
     this.workType = 1,
     this.reviewCount = -1,
     this.fuels = const [],
+    this.lastOpenAt = '',
+    this.lastOpenInfoSource = '',
   });
+
   final int id;
   final String name;
   final String legalName;
@@ -48,7 +51,6 @@ class FuelLocationSingleEntity {
   final String email;
   final String website;
   final String logo;
-  final String sharhId;
   final int commonStationId;
   final bool isFavorite;
   final double distance;
@@ -62,9 +64,12 @@ class FuelLocationSingleEntity {
   final List<WorkTimesEntity> workTimes;
   @FacilitiesConverter()
   final List<FacilitiesEntity> facilities;
+  final String sharhId;
   final int reviewCount;
   final String rating;
   final int workType;
+  final String lastOpenAt;
+  final String lastOpenInfoSource;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -94,6 +99,8 @@ class FuelLocationSingleEntity {
     int? reviewCount,
     String? rating,
     int? workType,
+    String? lastOpenAt,
+    String? lastOpenInfoSource,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -123,6 +130,8 @@ class FuelLocationSingleEntity {
       reviewCount: reviewCount ?? this.reviewCount,
       rating: rating ?? this.rating,
       workType: workType ?? this.workType,
+      lastOpenAt: lastOpenAt ?? this.lastOpenAt,
+      lastOpenInfoSource: lastOpenInfoSource ?? this.lastOpenInfoSource,
     );
   }
 }

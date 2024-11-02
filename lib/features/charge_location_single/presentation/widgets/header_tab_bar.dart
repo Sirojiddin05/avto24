@@ -2,17 +2,22 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/custom_tab_indicator.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
+class ChargerLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   final TabController tabController;
-  const LocationSingleHeaderTabBar({required this.tabController});
+  final ChargeLocationSingleEntity chargerDetail;
+
+  const ChargerLocationSingleHeaderTabBar({
+    required this.tabController,
+    required this.chargerDetail,
+  });
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return _HeaderTabBar(tabController: tabController);
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return _HeaderTabBar(tabController: tabController, chargerDetail: chargerDetail);
   }
 
   @override
@@ -22,13 +27,14 @@ class LocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   double get minExtent => 39;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
-      this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
 }
 
 class _HeaderTabBar extends StatefulWidget {
   final TabController tabController;
-  const _HeaderTabBar({super.key, required this.tabController});
+  final ChargeLocationSingleEntity chargerDetail;
+
+  const _HeaderTabBar({super.key, required this.tabController, required this.chargerDetail});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
@@ -68,37 +74,46 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         indicator: CustomTabIndicator(),
         tabs: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
               LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge?.copyWith(
-                  color: widget.tabController.index == 0
-                      ? null
-                      : AppColors.eastBay),
+              style: context.textTheme.bodyLarge
+                  ?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
             ),
           ),
           Row(
             children: [
-              Text("Sharh",
-                  style: context.textTheme.bodyLarge?.copyWith(
-                      color: widget.tabController.index == 1
-                          ? null
-                          : AppColors.eastBay)),
+              Text(LocaleKeys.review.tr(),
+                  style: context.textTheme.bodyLarge
+                      ?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
               const SizedBox(width: 4),
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.whiteSmoke,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Text(
-                  "325",
-                  style: context.textTheme.titleMedium!.copyWith(
-                    color: AppColors.eastBay,
-                    fontSize: 10,
-                  ),
-                ),
-              ),
+              // if (widget.fuelDetail.reviewCount != 0) ...[
+              //   SvgPicture.asset(AppIcons.reviewStar),
+              //   const SizedBox(width: 4),
+              //   Text(
+              //     widget.fuelDetail.rating,
+              //     style: context.textTheme.titleMedium!.copyWith(
+              //       color: AppColors.eastBay,
+              //       fontSize: 11,
+              //       fontWeight: FontWeight.w600,
+              //     ),
+              //   ),
+              //   const SizedBox(width: 4),
+              //   Container(
+              //     padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+              //     decoration: BoxDecoration(
+              //       color: AppColors.whiteSmoke,
+              //       borderRadius: BorderRadius.circular(4),
+              //     ),
+              //     child: Text(
+              //       "(${widget.fuelDetail.reviewCount.toString()})",
+              //       style: context.textTheme.titleMedium!.copyWith(
+              //         color: AppColors.eastBay,
+              //         fontSize: 10,
+              //       ),
+              //     ),
+              //   ),
+              // ]
             ],
           ),
         ],

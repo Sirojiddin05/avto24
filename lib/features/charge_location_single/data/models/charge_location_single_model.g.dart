@@ -6,47 +6,48 @@ part of 'charge_location_single_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-ChargeLocationSingleModel _$ChargeLocationSingleModelFromJson(
-        Map<String, dynamic> json) =>
-    ChargeLocationSingleModel(
+ChargeLocationSingleModel _$ChargeLocationSingleModelFromJson(Map<String, dynamic> json) => ChargeLocationSingleModel(
       id: (json['id'] as num?)?.toInt() ?? -1,
       name: json['name'] as String? ?? '',
       distance: (json['distance'] as num?)?.toDouble() ?? -1,
       address: json['address'] as String? ?? '',
       chargers: (json['chargers'] as List<dynamic>?)
-              ?.map((e) =>
-                  const ChargerConverter().fromJson(e as Map<String, dynamic>))
+              ?.map((e) => const ChargerConverter().fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
       isFavorite: json['is_favorite'] as bool? ?? false,
       vendor: json['vendor'] == null
           ? const VendorEntity()
-          : const VendorConverter()
-              .fromJson(json['vendor'] as Map<String, dynamic>),
+          : const VendorConverter().fromJson(json['vendor'] as Map<String, dynamic>),
       facilities: (json['facilities'] as List<dynamic>?)
-              ?.map((e) =>
-                  const IdNameConverter().fromJson(e as Map<String, dynamic>))
+              ?.map((e) => const IdNameConverter().fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
       latitude: json['latitude'] as String? ?? '',
       longitude: json['longitude'] as String? ?? '',
       commonStationId: (json['common_station_id'] as num?)?.toInt() ?? -1,
+      sharhId: json['sharh_id'] as String? ?? '',
+      reviewCount: (json['review_count'] as num?)?.toInt() ?? -1,
+      rating: json['rating'] as String? ?? '',
+      lastOpenAt: json['last_open_at'] as String? ?? '',
+      lastOpenInfoSource: json['last_open_info_source'] as String? ?? '',
     );
 
-Map<String, dynamic> _$ChargeLocationSingleModelToJson(
-        ChargeLocationSingleModel instance) =>
-    <String, dynamic>{
+Map<String, dynamic> _$ChargeLocationSingleModelToJson(ChargeLocationSingleModel instance) => <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
       'distance': instance.distance,
       'address': instance.address,
-      'chargers':
-          instance.chargers.map(const ChargerConverter().toJson).toList(),
+      'chargers': instance.chargers.map(const ChargerConverter().toJson).toList(),
       'is_favorite': instance.isFavorite,
       'vendor': const VendorConverter().toJson(instance.vendor),
-      'facilities':
-          instance.facilities.map(const IdNameConverter().toJson).toList(),
+      'facilities': instance.facilities.map(const IdNameConverter().toJson).toList(),
       'latitude': instance.latitude,
       'longitude': instance.longitude,
       'common_station_id': instance.commonStationId,
+      'sharh_id': instance.sharhId,
+      'review_count': instance.reviewCount,
+      'rating': instance.rating,
+      'last_open_date': instance.lastOpenAt,
+      'last_open_info_source': instance.lastOpenInfoSource,
     };

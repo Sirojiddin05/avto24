@@ -1,0 +1,102 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/business_bottom_sheet.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
+
+class IsMyCompanyComponent extends StatefulWidget {
+  final String companyId;
+  final EdgeInsets? margin;
+  final ValueNotifier<bool> isMyCompany;
+
+  const IsMyCompanyComponent({
+    required this.companyId,
+    this.margin,
+    required this.isMyCompany,
+    super.key,
+    r,
+  });
+
+  @override
+  State<IsMyCompanyComponent> createState() => _IsMyCompanyComponentState();
+}
+
+class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
+  /// --- Methods ---
+
+  Future<void> onTapNo() async {
+    widget.isMyCompany.value = false;
+    await StorageRepository.putBool(key: widget.companyId, value: false);
+  }
+
+  void openControlBottomSheet() => showModalBottomSheet(
+      backgroundColor: Colors.transparent, context: context, builder: (context) => const BusinessBottomSheet());
+
+  void onTapTes() async {
+    openControlBottomSheet();
+    await StorageRepository.putBool(key: widget.companyId, value: false);
+  }
+
+  /// --- Widgets ---
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+        valueListenable: widget.isMyCompany,
+        builder: (context, isMy, child) {
+          return AnimatedCrossFade(
+            secondChild: const SizedBox(),
+            firstChild: Container(
+                width: double.maxFinite,
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+                margin: widget.margin,
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: AppColors.componentShadow,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      LocaleKeys.are_you_owner_company.tr(),
+                      style: context.textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      LocaleKeys.leave_request_owner.tr(),
+                      style: context.textTheme.labelMedium!.copyWith(
+                        color: AppColors.tangaroa,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(children: [
+                      Expanded(
+                        child: WButton(
+                          height: 36,
+                          onTap: onTapNo,
+                          textColor: AppColors.black,
+                          color: AppColors.lavender,
+                          text: LocaleKeys.no.tr(),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: WButton(
+                          height: 36,
+                          onTap: onTapTes,
+                          text: LocaleKeys.yes.tr(),
+                        ),
+                      )
+                    ])
+                  ],
+                )),
+            crossFadeState: isMy ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+            duration: const Duration(milliseconds: 300),
+          );
+        },
+      );
+}

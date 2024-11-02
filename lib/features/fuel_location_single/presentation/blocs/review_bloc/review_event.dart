@@ -12,6 +12,7 @@ class GetMoreRecentlyReviewListEvent extends ReviewEvent {}
 
 class CheckTextEvent extends ReviewEvent {
   final String text;
+
   CheckTextEvent({required this.text});
 }
 
@@ -23,13 +24,14 @@ class GetReviewListEvent extends ReviewEvent {
   final bool? startFromMyReview;
   final String externalUserId;
 
-  const GetReviewListEvent(
-      {this.userId = '',
-      this.productId = "",
-      this.companyId = '',
-      this.shareReview,
-      this.startFromMyReview,
-      this.externalUserId = ''});
+  const GetReviewListEvent({
+    this.userId = '',
+    this.productId = "",
+    this.companyId = '',
+    this.shareReview,
+    this.startFromMyReview,
+    this.externalUserId = '',
+  });
 }
 
 class GetMyReviewListEvent extends ReviewEvent {}
@@ -54,6 +56,7 @@ class AddNewReviewEvent extends ReviewEvent {
   final Function(String errorMessage) onError;
   final Function(String errorMessage) onMediaUploadError;
   final ReviewCompanyEntity? reviewCompany;
+
   // final ProductEntity? reviewProduct;
   // final ReviewUserEntity user;
 
@@ -307,11 +310,7 @@ class OnLikeReactionEvent extends ReviewEvent {
 
   final Function(bool like) onError;
 
-  OnLikeReactionEvent(
-      {required this.isLiked,
-      required this.id,
-      required this.onError,
-      required this.onSuccess});
+  OnLikeReactionEvent({required this.isLiked, required this.id, required this.onError, required this.onSuccess});
 }
 
 class FindAndChangeReactionEvent extends ReviewEvent {
@@ -400,8 +399,7 @@ class SetCompanyIdEvent extends ReviewEvent {
   final String? shareReview;
   final bool? startFromMyReview;
 
-  const SetCompanyIdEvent(this.companyId,
-      {this.shareReview, this.startFromMyReview});
+  const SetCompanyIdEvent(this.companyId, {this.shareReview, this.startFromMyReview});
 }
 
 class EmitSortTypesEvent extends ReviewEvent {
@@ -417,8 +415,7 @@ class GetCurrentLocationEvent extends ReviewEvent {
   final double long;
   final Function() onSuccess;
 
-  GetCurrentLocationEvent(
-      {required this.onSuccess, required this.lat, required this.long});
+  GetCurrentLocationEvent({required this.onSuccess, required this.lat, required this.long});
 }
 
 class GetAddressSearch extends ReviewEvent {
@@ -439,10 +436,12 @@ class CleanWroteReviewUsersListEvent extends ReviewEvent {}
 
 class GetCompanyImage extends ReviewEvent {
   final ImageSource imageSource;
+
   GetCompanyImage(this.imageSource);
 }
 
 class SaveCroppedCompanyImage extends ReviewEvent {
   final String path;
+
   SaveCroppedCompanyImage({required this.path});
 }
