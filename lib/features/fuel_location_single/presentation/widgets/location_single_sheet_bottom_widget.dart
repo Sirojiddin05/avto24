@@ -23,14 +23,12 @@ import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
-  final VoidCallback onChargeTap;
   final String? distance;
   final TabController? tabController;
   final FuelLocationSingleEntity companyDetail;
   final FuelBloc fuelBloc;
   const FuelLocationSingleSheetBottomWidget({
     super.key,
-    required this.onChargeTap,
     this.distance,
     this.tabController,
     required this.fuelBloc,
@@ -38,12 +36,10 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   });
 
   @override
-  State<FuelLocationSingleSheetBottomWidget> createState() =>
-      _FuelLocationSingleSheetBottomWidgetState();
+  State<FuelLocationSingleSheetBottomWidget> createState() => _FuelLocationSingleSheetBottomWidgetState();
 }
 
-class _FuelLocationSingleSheetBottomWidgetState
-    extends State<FuelLocationSingleSheetBottomWidget> {
+class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingleSheetBottomWidget> {
   late ValueNotifier<int> buttonState;
 
   @override
@@ -67,188 +63,176 @@ class _FuelLocationSingleSheetBottomWidgetState
         buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
         builder: (context, state) {
           // final isIntegrated = state.location.vendor.integrated;
-          return Container(
-            padding: EdgeInsets.only(bottom: context.padding.bottom),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.bottomCenter,
-                end: Alignment.topCenter,
-                colors: [
-                  ...(List.generate(
-                      10, (index) => context.colorScheme.background)),
-                  context.colorScheme.background.withOpacity(.9),
-                  context.colorScheme.background.withOpacity(.7),
-                  context.colorScheme.background.withOpacity(.5),
-                  context.colorScheme.background.withOpacity(.3),
-                  context.colorScheme.background.withOpacity(.1),
-                  context.colorScheme.background.withOpacity(0),
+          return Stack(
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(
+                    height: 12,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.solitude.withOpacity(0),
+                          AppColors.solitude,
+                        ],
+                      ),
+                    ),
+                  ),
+                  Container(
+                    height: context.padding.bottom + 50,
+                    color: AppColors.solitude,
+                  ),
                 ],
               ),
-            ),
-            child: Row(
-              children: [
-                SavedUnSaveButton(
-                  location: LocationEntity(
-                    type: LocationType.FUEL.name,
-                    id: widget.companyDetail.id,
-                    name: widget.companyDetail.name,
-                    address: widget.companyDetail.address,
-                    spotsCount: widget.companyDetail.spotsCount,
-                    isOpenNow: widget.companyDetail.isOpenNow,
-                    isOpen_24_7: widget.companyDetail.isOpen_24_7,
-                    latitude: widget.companyDetail.latitude,
-                    longitude: widget.companyDetail.longitude,
-                    logo: widget.companyDetail.logo,
-                    fuels: List.generate(
-                      widget.companyDetail.fuels.length,
-                      (index) {
-                        return widget.companyDetail.fuels[index].type;
-                      },
+              Container(
+                padding: EdgeInsets.only(bottom: context.padding.bottom),
+                child: Row(
+                  children: [
+                    SavedUnSaveButton(
+                      location: LocationEntity(
+                        type: LocationType.FUEL.name,
+                        id: widget.companyDetail.id,
+                        name: widget.companyDetail.name,
+                        address: widget.companyDetail.address,
+                        spotsCount: widget.companyDetail.spotsCount,
+                        isOpenNow: widget.companyDetail.isOpenNow,
+                        isOpen_24_7: widget.companyDetail.isOpen_24_7,
+                        latitude: widget.companyDetail.latitude,
+                        longitude: widget.companyDetail.longitude,
+                        logo: widget.companyDetail.logo,
+                        fuels: List.generate(
+                          widget.companyDetail.fuels.length,
+                          (index) {
+                            return widget.companyDetail.fuels[index].type;
+                          },
+                        ),
+                        distance: widget.companyDetail.distance,
+                        commonStationId: widget.companyDetail.commonStationId,
+                        legalName: widget.companyDetail.legalName,
+                        isFavorite: widget.companyDetail.isFavorite,
+                      ),
                     ),
-                    distance: widget.companyDetail.distance,
-                    commonStationId: widget.companyDetail.commonStationId,
-                    legalName: widget.companyDetail.legalName,
-                    isFavorite: widget.companyDetail.isFavorite,
-                  ),
-                ),
-                Expanded(
-                  child: ValueListenableBuilder(
-                      valueListenable: buttonState,
-                      builder: (context, value, child) {
-                        return WButton(
-                          height: 40,
-                          padding: const EdgeInsets.all(8),
-                          borderRadius: 20,
-                          color: AppColors.dodgerBlue,
-                          rippleColor: AppColors.white.withAlpha(30),
-                          onTap: () async {
-                            final maps = await MapLauncher.installedMaps;
-                            final destinationLat =
-                                widget.companyDetail.latitude;
-                            final destinationLong =
-                                widget.companyDetail.longitude;
-                            value == 1
-                                ? context
-                                        .read<AuthenticationBloc>()
-                                        .state
-                                        .authenticationStatus
-                                        .isAuthenticated
-                                    ? showCupertinoModalBottomSheet(
-                                        enableDrag: false,
-                                        useRootNavigator: true,
-                                        context: context,
-                                        builder: (__) =>
-                                            AddReviewToCompanyProductPage(
-                                                companyDetail:
-                                                    widget.companyDetail,
-                                                parentContext: context,
-                                                isCompany: true,
-                                                whenAdded: (review) {}))
+                    Expanded(
+                      child: ValueListenableBuilder(
+                          valueListenable: buttonState,
+                          builder: (context, value, child) {
+                            return WButton(
+                              height: 40,
+                              padding: const EdgeInsets.all(8),
+                              borderRadius: 20,
+                              color: AppColors.dodgerBlue,
+                              rippleColor: AppColors.white.withAlpha(30),
+                              onTap: () async {
+                                final maps = await MapLauncher.installedMaps;
+                                final destinationLat = widget.companyDetail.latitude;
+                                final destinationLong = widget.companyDetail.longitude;
+                                value == 1
+                                    ? context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated
+                                        ? showCupertinoModalBottomSheet(
+                                            enableDrag: false,
+                                            useRootNavigator: true,
+                                            context: context,
+                                            builder: (__) => AddReviewToCompanyProductPage(
+                                                companyDetail: widget.companyDetail, parentContext: context, isCompany: true, whenAdded: (review) {}))
+                                        : showModalBottomSheet(
+                                            context: context,
+                                            builder: (ctx) => NoAuthSheet(
+                                                  ctx,
+                                                  onConfirm: () {
+                                                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
+                                                  },
+                                                ))
                                     : showModalBottomSheet(
                                         context: context,
-                                        builder: (ctx) => NoAuthSheet(
-                                              ctx,
-                                              onConfirm: () {
-                                                Navigator.of(context).push(
-                                                    MaterialPageRoute(
-                                                        builder: (_) =>
-                                                            SignInPage()));
-                                              },
-                                            ))
-                                : showModalBottomSheet(
-                                    context: context,
-                                    backgroundColor: Colors.transparent,
-                                    isScrollControlled: true,
-                                    useRootNavigator: true,
-                                    builder: (ctx) {
-                                      return AvailableMapsSheet(
-                                        availableMaps: maps,
-                                        coordinates: Coords(
-                                          double.tryParse(destinationLat) ?? 0,
-                                          double.tryParse(destinationLong) ?? 0,
-                                        ),
-                                        title: widget.companyDetail.name,
-                                        description:
-                                            widget.companyDetail.address,
+                                        backgroundColor: Colors.transparent,
+                                        isScrollControlled: true,
+                                        useRootNavigator: true,
+                                        builder: (ctx) {
+                                          return AvailableMapsSheet(
+                                            availableMaps: maps,
+                                            coordinates: Coords(
+                                              double.tryParse(destinationLat) ?? 0,
+                                              double.tryParse(destinationLong) ?? 0,
+                                            ),
+                                            title: widget.companyDetail.name,
+                                            description: widget.companyDetail.address,
+                                          );
+                                        },
                                       );
-                                    },
-                                  );
-                          },
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Spacer(),
-                              SvgPicture.asset(
-                                value == 1 ? AppIcons.star : AppIcons.route,
-                                colorFilter: const ColorFilter.mode(
-                                    AppColors.white, BlendMode.srcIn),
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                value == 1
-                                    ? LocaleKeys.leave_a_review.tr()
-                                    : LocaleKeys.route.tr(),
-                                style: context.textTheme.bodySmall!
-                                    .copyWith(color: AppColors.white),
-                              ),
-                              const Spacer(),
-                              if (value == 0) ...{
-                                Container(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(6, 4, 8, 4),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.white.withOpacity(.1),
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      SvgPicture.asset(
-                                        AppIcons.runner,
-                                        width: 16,
-                                        height: 16,
-                                        colorFilter: const ColorFilter.mode(
-                                            AppColors.white, BlendMode.srcIn),
-                                      ),
-                                      const SizedBox(width: 2),
-                                      Text(
-                                        widget.distance ?? '',
-                                        style: context.textTheme.titleMedium
-                                            ?.copyWith(
-                                                fontSize: 12,
-                                                color: AppColors.white),
-                                      ),
-                                    ],
-                                  ),
-                                ),
                               },
-                            ],
-                          ),
-                        );
-                      }),
-                ),
-                WScaleAnimation(
-                  onTap: () async {
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      barrierColor: Colors.black.withOpacity(.52),
-                      builder: (context) {
-                        return FuelActionSheet(
-                          fuelDetail: state.fuelDetail,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Spacer(),
+                                  SvgPicture.asset(
+                                    value == 1 ? AppIcons.star : AppIcons.route,
+                                    colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    value == 1 ? LocaleKeys.leave_a_review.tr() : LocaleKeys.route.tr(),
+                                    style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
+                                  ),
+                                  const Spacer(),
+                                  if (value == 0) ...{
+                                    Container(
+                                      padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.white.withOpacity(.1),
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          SvgPicture.asset(
+                                            AppIcons.runner,
+                                            width: 16,
+                                            height: 16,
+                                            colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                          ),
+                                          const SizedBox(width: 2),
+                                          Text(
+                                            widget.distance ?? '',
+                                            style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  },
+                                ],
+                              ),
+                            );
+                          }),
+                    ),
+                    WScaleAnimation(
+                      onTap: () async {
+                        await showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          barrierColor: Colors.black.withOpacity(.52),
+                          builder: (context) {
+                            return FuelActionSheet(
+                              fuelDetail: state.fuelDetail,
+                            );
+                          },
                         );
                       },
-                    );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 20, 16, 20),
-                    child: SvgPicture.asset(
-                      AppIcons.dotsHorizontal,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 20, 16, 20),
+                        child: SvgPicture.asset(
+                          AppIcons.dotsHorizontal,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           );
         },
       ),

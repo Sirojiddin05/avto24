@@ -6,10 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
@@ -19,7 +17,6 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_review_screen.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/about_station_view.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/background_image.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_address.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_tab_bar.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_top.dart';
@@ -227,7 +224,6 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                 },
               ),
             ),
-
             BlocBuilder<FuelBloc, FuelSingleState>(
               builder: (context, state) => state.fuelDetailStatus.isSuccess
                   ? FuelLocationSingleSheetBottomWidget(
@@ -235,9 +231,6 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                       companyDetail: state.fuelDetail,
                       tabController: tabController,
                       distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
-                      onChargeTap: () {
-
-                      },
                     )
                   : const SizedBox(),
             )
