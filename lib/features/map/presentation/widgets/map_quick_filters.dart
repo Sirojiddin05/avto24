@@ -45,7 +45,6 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
             bottom: context.padding.bottom + 12,
           ),
           child: Row(
-            key: GlobalKey(),
             children: [
               Expanded(
                 child: QuickFilterWidget(
