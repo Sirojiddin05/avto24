@@ -10,19 +10,24 @@ import 'package:i_watt_app/features/profile/domain/usecases/change_language_usec
 import 'package:i_watt_app/service_locator.dart';
 
 part 'change_language_event.dart';
+
 part 'change_language_state.dart';
 
-class LanguageBloc extends Bloc<ChangeLanguageEvent, ChangeLanguageState> {
+class LanguageBloc extends Bloc<ChangeLanguageEvent, LanguageState> {
   final ChangeLanguageUseCase changeLanguageUseCase;
-  LanguageBloc(this.changeLanguageUseCase) : super(const ChangeLanguageState()) {
+
+  LanguageBloc(this.changeLanguageUseCase)
+      : super(
+          LanguageState(
+            currentLanguage: StorageRepository.getString(StorageKeys.currentLanguage),
+          ),
+        ) {
     on<ChangeLanguage>((event, emit) async {
       emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.inProgress));
-      await StorageRepository.putString(StorageKeys.previousLanguage, event.context.locale.languageCode);
       await StorageRepository.putString(StorageKeys.currentLanguage, event.languageCode);
-      await event.context.setLocale(Locale(event.languageCode));
       serviceLocator<DioSettings>().setBaseOptions();
       await resetLocator();
-      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success));
+      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success,currentLanguage: event.languageCode));
       await changeLanguageUseCase(event.languageCode);
     });
   }

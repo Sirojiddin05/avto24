@@ -53,7 +53,6 @@ class _FacilitiesListSheetState extends State<FacilitiesListSheet> {
               SheetHeaderWidget(
                 title: LocaleKeys.facilities.tr(),
               ),
-              const SizedBox(height: 4),
               BlocBuilder<FacilitiesBloc, FacilitiesState>(
                 buildWhen: (previous, current) => previous.facilities != current.facilities,
                 builder: (BuildContext context, state) {

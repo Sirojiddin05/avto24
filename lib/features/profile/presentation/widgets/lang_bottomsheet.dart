@@ -61,11 +61,12 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SheetHeaderWidget(title: LocaleKeys.language.tr()),
-                BlocConsumer<LanguageBloc, ChangeLanguageState>(
+                BlocConsumer<LanguageBloc, LanguageState>(
                   listenWhen: (o, n) => o.changeLanguageStatus != n.changeLanguageStatus,
                   listener: (context, state) {
                     if (state.changeLanguageStatus.isSuccess) {
-                      final languageCode = language.locale.languageCode;
+                      final languageCode = state.currentLanguage;
+                      context.setLocale(Locale(state.currentLanguage));
                       context.read<ProfileBloc>().add(UpdateProfileLocally(language: languageCode));
                       Navigator.of(context, rootNavigator: true).pop();
                     } else if (state.changeLanguageStatus.isFailure) {
@@ -80,20 +81,22 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                         shrinkWrap: true,
                         itemCount: LanguageEnum.values.length,
                         itemBuilder: (context, index) {
-                          return WRadioTile(
-                            onChanged: (v) {
-                              setState(() => language = v);
-                              context.read<LanguageBloc>().add(
-                                    ChangeLanguage(
-                                      languageCode: language.locale.languageCode,
-                                      context: context,
-                                    ),
-                                  );
-                            },
-                            value: LanguageEnum.values[index],
-                            groupValue: language,
-                            icon: SvgPicture.asset(LanguageEnum.values[index].icon),
-                            title: LanguageEnum.values[index].title,
+                          return IgnorePointer(
+                            ignoring: state.changeLanguageStatus.isInProgress,
+                            child: WRadioTile(
+                              onChanged: (v) {
+                                setState(() => language = v);
+                                context.read<LanguageBloc>().add(
+                                      ChangeLanguage(
+                                        languageCode: language.locale.languageCode,
+                                      ),
+                                    );
+                              },
+                              value: LanguageEnum.values[index],
+                              groupValue: language,
+                              icon: SvgPicture.asset(LanguageEnum.values[index].icon),
+                              title: LanguageEnum.values[index].title,
+                            ),
                           );
                         },
                         separatorBuilder: (context, index) {

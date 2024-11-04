@@ -81,7 +81,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
-                    print('state is ${state.petrolTypes}');
                     mapBloc.add(
                       LocationsFiltered(
                         connectorTypes: state.connectorTypes,

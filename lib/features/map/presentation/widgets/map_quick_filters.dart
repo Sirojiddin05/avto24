@@ -13,7 +13,7 @@ import 'package:i_watt_app/features/map/presentation/widgets/working_mode_sheet.
 import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class MapQuickFilters extends StatelessWidget {
+class MapQuickFilters extends StatefulWidget {
   final AnimationController headerSizeController;
 
   const MapQuickFilters({
@@ -22,6 +22,16 @@ class MapQuickFilters extends StatelessWidget {
   });
 
   @override
+  State<MapQuickFilters> createState() => _MapQuickFiltersState();
+}
+
+class _MapQuickFiltersState extends State<MapQuickFilters> {
+  @override
+  void didChangeDependencies() {
+    context.locale.languageCode;
+    super.didChangeDependencies();
+  }
+  @override
   Widget build(BuildContext context) {
     return Positioned(
       right: 10,
@@ -29,12 +39,13 @@ class MapQuickFilters extends StatelessWidget {
       bottom: 0,
       child: SizeTransition(
         axisAlignment: -1,
-        sizeFactor: headerSizeController,
+        sizeFactor: widget.headerSizeController,
         child: Padding(
           padding: EdgeInsets.only(
             bottom: context.padding.bottom + 12,
           ),
           child: Row(
+            key: GlobalKey(),
             children: [
               Expanded(
                 child: QuickFilterWidget(
@@ -94,11 +105,11 @@ class MapQuickFilters extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: BlocListener<LanguageBloc, ChangeLanguageState>(
+                child: BlocListener<LanguageBloc, LanguageState>(
                   listenWhen: (o, n) {
-                    final changed =  o.changeLanguageStatus != n.changeLanguageStatus;
+                    final changed = o.changeLanguageStatus != n.changeLanguageStatus;
                     final isNewSuccess = n.changeLanguageStatus.isSuccess;
-                    return changed&&isNewSuccess;
+                    return changed && isNewSuccess;
                   },
                   listener: (context, state) {
                     context.read<FacilitiesBloc>().add(GetFacilitiesEvent());

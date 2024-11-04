@@ -151,7 +151,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(
           create: (context) => FacilitiesBloc(
             GetFacilitiesUseCase(serviceLocator<FacilitiesRepositoryImpl>()),
-          ),
+          )..add(GetFacilitiesEvent()),
           lazy: false,
         ),
         BlocProvider(
@@ -169,7 +169,9 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetInstructionsUseCase(
               serviceLocator<IWattInstructionsRepositoryImpl>(),
             ),
-          ),
+
+          )..add(GetInstructionsEvent(InstructionsType.instruction.name)),
+          lazy: false,
         ),
         BlocProvider(
           create: (context) => CreditCardsBloc(
@@ -372,14 +374,14 @@ class _MyAppState extends State<MyApp> {
         builder: (context, themeState) {
           return MaterialApp(
             title: 'Avto24',
-            debugShowCheckedModeBanner: false  ,
+            debugShowCheckedModeBanner: false,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             navigatorKey: _navigatorKey,
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
-            onGenerateRoute: (settings){
+            onGenerateRoute: (settings) {
               return MaterialPageRoute(builder: (ctx) => const SplashScreen());
             },
             builder: (context, child) {

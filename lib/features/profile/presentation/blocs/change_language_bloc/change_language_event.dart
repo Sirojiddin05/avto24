@@ -6,6 +6,5 @@ abstract class ChangeLanguageEvent {
 
 class ChangeLanguage extends ChangeLanguageEvent {
   final String languageCode;
-  final BuildContext context;
-  const ChangeLanguage({required this.languageCode, required this.context});
+  const ChangeLanguage({required this.languageCode});
 }

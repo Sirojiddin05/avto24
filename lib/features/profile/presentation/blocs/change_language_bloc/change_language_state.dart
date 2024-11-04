@@ -1,18 +1,27 @@
 part of 'change_language_bloc.dart';
 
-class ChangeLanguageState extends Equatable {
-  const ChangeLanguageState({this.changeLanguageStatus = FormzSubmissionStatus.initial});
+class LanguageState extends Equatable {
+  const LanguageState({
+    this.changeLanguageStatus = FormzSubmissionStatus.initial,
+    required this.currentLanguage,
+  });
 
   final FormzSubmissionStatus changeLanguageStatus;
+  final String currentLanguage;
 
-  ChangeLanguageState copyWith({
+  LanguageState copyWith({
     FormzSubmissionStatus? changeLanguageStatus,
+    String? currentLanguage,
   }) {
-    return ChangeLanguageState(
+    return LanguageState(
       changeLanguageStatus: changeLanguageStatus ?? this.changeLanguageStatus,
+      currentLanguage: currentLanguage ?? this.currentLanguage,
     );
   }
 
   @override
-  List<Object> get props => [changeLanguageStatus];
+  List<Object> get props => [
+        changeLanguageStatus,
+        currentLanguage,
+      ];
 }

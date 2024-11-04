@@ -67,7 +67,7 @@ class _ListScreenState extends State<ListScreen> {
               );
             },
           ),
-          BlocListener<LanguageBloc, ChangeLanguageState>(
+          BlocListener<LanguageBloc, LanguageState>(
             listenWhen: (o, n) {
               final changed =  o.changeLanguageStatus != n.changeLanguageStatus;
               final isNewSuccess = n.changeLanguageStatus.isSuccess;

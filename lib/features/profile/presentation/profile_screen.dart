@@ -28,7 +28,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
     controller = ScrollController();
-    context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
   }
 
   @override

@@ -17,7 +17,6 @@ class StorageKeys {
   static const onBoarding = 'on_boarding';
   static const currentLanguage = 'language';
   static const themeMode = 'theme_mode';
-  static const previousLanguage = 'previous_language';
   static const latitude = 'lat';
   static const longitude = 'long';
   static const isRegisteredOnce = 'is_registered_once';
