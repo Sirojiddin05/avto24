@@ -44,7 +44,8 @@ class AppIcons {
   static const chevronRightGrey = 'assets/icons/ic_chevron_right_grey.svg';
   static const chevronDown = 'assets/icons/ic_chevron_down.svg';
   static const clearRounded = 'assets/icons/ic_clear_rounded.svg';
-  static const historyIcon = 'assets/icons/ic_history_icon.svg';
+  static const chargerHistoryIcon = 'assets/icons/ic_history_icon.svg';
+  static const fuelHistoryIcon = 'assets/icons/ic_search_history.svg';
   static const phoneEdit = 'assets/icons/ic_phone_edit.svg';
   static const phone = 'assets/icons/ic_phone.svg';
   static const phoneFill = 'assets/icons/ic_phone_fill.svg';
@@ -175,6 +176,7 @@ class AppIcons {
   static const open_24_7Unselected = 'assets/icons/ic_24_7_unselected.svg';
   static const clock = 'assets/icons/ic_clock.svg';
   static const wc = 'assets/icons/ic_wc.svg';
+  static const wcActive = 'assets/icons/ic_wc_active.svg';
   static const signIn = 'assets/icons/ic_sign_in.svg';
   static const pencil = 'assets/icons/ic_pencil.svg';
   static const refresh = 'assets/icons/ic_refresh.svg';

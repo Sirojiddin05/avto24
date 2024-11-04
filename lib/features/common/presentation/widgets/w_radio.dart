@@ -38,7 +38,7 @@ class WRadio<T> extends StatelessWidget {
             color: Colors.transparent,
           ),
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
+            duration: AppConstants.animationDuration,
             height: value == groupValue ? 10 : 0,
             width: value == groupValue ? 10 : 0,
             decoration: BoxDecoration(

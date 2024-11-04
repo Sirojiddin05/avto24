@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/appeal_repository_impl.dart';
@@ -114,7 +115,7 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                                         groupValue: value,
                                         onChanged: (int v) async {
                                           appealNotifier.value = v;
-                                          await Future.delayed(const Duration(milliseconds: 150));
+                                          await Future.delayed(AppConstants.animationDuration);
                                           FocusScope.of(context).requestFocus(focusNode);
                                         },
                                       ),
@@ -142,7 +143,7 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                                         ),
                                         secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
                                         crossFadeState: value == state.appeals.length - 1 ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-                                        duration: const Duration(milliseconds: 150),
+                                        duration: AppConstants.animationDuration,
                                       ),
                                       const SizedBox(height: 8)
                                     ],

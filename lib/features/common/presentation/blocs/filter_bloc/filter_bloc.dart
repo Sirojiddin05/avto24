@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 
 part 'filter_event.dart';
@@ -8,62 +10,84 @@ part 'filter_event.dart';
 part 'filter_state.dart';
 
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
-  FilterBloc({
-    required List<int> defaultSelectedConnectorTypes,
-    required List<int> defaultSelectedPowerTypes,
-    required List<String> defaultSelectedStatuses,
-    required List<String> petrolTypes,
-    required List<String> otherFuelTypes,
-  }) : super(FilterState(
-          statuses: defaultSelectedStatuses,
-          connectorTypes: defaultSelectedConnectorTypes,
-          temporaryConnectorTypes: defaultSelectedConnectorTypes,
-          powerTypes: defaultSelectedPowerTypes,
-          temporaryPowerTypes: defaultSelectedPowerTypes,
-          otherFuelTypes: otherFuelTypes,
-          temporaryPetrolTypes: petrolTypes,
-          petrolTypes: petrolTypes,
-        )) {
+  FilterBloc()
+      : super(
+          FilterState(
+            connectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            temporaryConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            powerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            temporaryPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            otherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+            temporaryOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+            petrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+            temporaryPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+          ),
+        ) {
     on<SelectTemporaryConnectorTypeEvent>(_selectTemporaryConnectorType);
     on<SelectTemporaryPowerTypeEvent>(_selectTemporaryPowerType);
-    on<SelectChargingTypeEvent>(_selectChargingType);
     on<SelectTemporaryPetrolTypeEvent>(_selectTemporaryPetrolType);
-    on<SelectStatusesEvent>(_selectStatuses);
-    on<SelectOtherFuelTypeEvent>(_selectOtherFuelType);
-    on<ClearFilterEvent>(_clearFilter);
-    on<SelectPetrolTypeEvent>(_selectGasolineType);
+    on<SelectTemporaryOtherFuelTypeEvent>(_selectTemporaryOtherFuelType);
+    on<SelectTemporaryStatusesEvent>(_selectTemporaryStatuses);
     on<SetSecondPageType>(_setSecondPageType);
     on<SetPageEvent>(_setPage);
-    on<TemporaryStatesClearedEvent>(_temporaryStatesCleared);
+    on<SetFilterEvent>(_setFilter);
+    on<FilterClearedEvent>(_filterCleared);
+    on<TemporaryStatesClearedEvent>(_clearTemporaryStates);
+    on<SynchronizeActualWithTemporary>(_synchronizeState);
   }
 
-  void _temporaryStatesCleared(TemporaryStatesClearedEvent event, Emitter<FilterState> emit) {
-    final areChargersIncluded = state.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+  void _synchronizeState(SynchronizeActualWithTemporary event,Emitter<FilterState> emit){
+    emit(state.copyWith(
+      temporaryStatuses: state.statuses,
+      temporaryOtherFuelTypes: state.otherFuelTypes,
+      temporaryConnectorTypes: state.connectorTypes,
+      temporaryPetrolTypes: state.petrolTypes,
+      temporaryPowerTypes: state.powerTypes,
+      secondPageType: 0,
+      page: 0,
+    ));
+  }
+
+  void _setFilter(SetFilterEvent event, Emitter<FilterState> emit) {
     emit(
       state.copyWith(
-        temporaryConnectorTypes: areChargersIncluded ? state.connectorTypes : [],
-        temporaryPetrolTypes: state.petrolTypes,
-        temporaryPowerTypes: areChargersIncluded ? state.powerTypes : [],
+        connectorTypes: state.temporaryConnectorTypes,
+        powerTypes: state.temporaryPowerTypes,
+        otherFuelTypes: state.temporaryOtherFuelTypes,
+        petrolTypes: state.temporaryPetrolTypes,
+        statuses: state.temporaryStatuses,
+      ),
+    );
+    StorageRepository.putList(StorageKeys.filteredPetrolTypes, state.petrolTypes);
+    StorageRepository.putList(StorageKeys.filteredOtherFuelTypes, state.otherFuelTypes);
+    StorageRepository.putList(StorageKeys.filteredConnectors, state.connectorTypes.map((e) => e.toString()).toList());
+    StorageRepository.putList(StorageKeys.filteredPowerTypes, state.powerTypes.map((e) => e.toString()).toList());
+  }
+
+  void _filterCleared(FilterClearedEvent event, Emitter<FilterState> emit) {
+    emit(
+      state.copyWith(
+        powerTypes: [],
+        connectorTypes: [],
+        petrolTypes: [],
+        otherFuelTypes: [],
+        statuses: [],
+        secondPageType: 0,
+        temporaryPowerTypes: [],
+        temporaryPetrolTypes: [],
+        temporaryConnectorTypes: [],
+        temporaryOtherFuelTypes: [],
+        temporaryStatuses: [],
       ),
     );
   }
 
-  void _selectStatuses(SelectStatusesEvent event, Emitter<FilterState> emit) {
-    emit(state.copyWith(statuses: event.statuses));
+  void _selectTemporaryStatuses(SelectTemporaryStatusesEvent event, Emitter<FilterState> emit) {
+    emit(state.copyWith(temporaryStatuses: event.statuses));
   }
 
   void _selectTemporaryConnectorType(SelectTemporaryConnectorTypeEvent event, Emitter<FilterState> emit) {
     emit(state.copyWith(temporaryConnectorTypes: event.connectorTypes));
-  }
-
-  void _selectChargingType(SelectChargingTypeEvent event, Emitter<FilterState> emit) {
-    emit(
-      state.copyWith(
-        connectorTypes: [...state.temporaryConnectorTypes],
-        powerTypes: [...state.temporaryPowerTypes],
-        page: 0,
-      ),
-    );
   }
 
   void _selectTemporaryPowerType(SelectTemporaryPowerTypeEvent event, Emitter<FilterState> emit) {
@@ -74,12 +98,6 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       powerTypes.add(event.powerType);
     }
     emit(state.copyWith(temporaryPowerTypes: powerTypes));
-  }
-
-  void _selectGasolineType(SelectPetrolTypeEvent event, Emitter<FilterState> emit) {
-    emit(state.copyWith(petrolTypes: [
-      ...state.temporaryPetrolTypes,
-    ], page: 0));
   }
 
   void _selectTemporaryPetrolType(SelectTemporaryPetrolTypeEvent event, Emitter<FilterState> emit) {
@@ -96,30 +114,27 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     );
   }
 
-  void _selectOtherFuelType(SelectOtherFuelTypeEvent event, Emitter<FilterState> emit) {
-    final otherFuelTypes = [...state.otherFuelTypes];
+  void _selectTemporaryOtherFuelType(SelectTemporaryOtherFuelTypeEvent event, Emitter<FilterState> emit) {
+    final otherFuelTypes = [...state.temporaryOtherFuelTypes];
     if (otherFuelTypes.contains(event.otherFuelKey)) {
       otherFuelTypes.remove(event.otherFuelKey);
     } else {
       otherFuelTypes.add(event.otherFuelKey);
     }
-    emit(state.copyWith(otherFuelTypes: [...otherFuelTypes]));
+    emit(state.copyWith(temporaryOtherFuelTypes: [...otherFuelTypes]));
   }
 
   void _setPage(SetPageEvent event, Emitter<FilterState> emit) {
     emit(state.copyWith(page: event.page));
   }
 
-  void _clearFilter(ClearFilterEvent event, Emitter<FilterState> emit) {
+  void _clearTemporaryStates(TemporaryStatesClearedEvent event, Emitter<FilterState> emit) {
     emit(state.copyWith(
       temporaryPowerTypes: [],
       temporaryConnectorTypes: [],
-      statuses: [],
+      temporaryStatuses: [],
       temporaryPetrolTypes: [],
-      otherFuelTypes: [],
-      petrolTypes: [],
-      powerTypes: [],
-      connectorTypes: [],
+      temporaryOtherFuelTypes: [],
     ));
   }
 

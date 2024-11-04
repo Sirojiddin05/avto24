@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -22,7 +23,7 @@ class LocateMeButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 150),
+            duration: AppConstants.animationDuration,
             child: isLoading
                 ? AnimatedLocationIcon(color: context.themedColors.cyprusToBlueBayoux)
                 : SvgPicture.asset(AppIcons.myLocation, color: context.themedColors.cyprusToBlueBayoux),

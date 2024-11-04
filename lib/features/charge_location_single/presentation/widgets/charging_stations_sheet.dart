@@ -12,10 +12,9 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'connector_card.dart';
 
 class StationSingleSheet extends StatelessWidget {
-  final VoidCallback onClose;
-
   final CarouselSliderController carouselController;
-  const StationSingleSheet({super.key, required this.onClose, required this.carouselController});
+
+  const StationSingleSheet({super.key, required this.carouselController});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +36,6 @@ class StationSingleSheet extends StatelessWidget {
               title: LocaleKeys.charging_stations.tr(),
               titleFotSize: 18,
               hasCloseIcon: true,
-              onCloseTap: onClose,
               paddingOfCloseIcon: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),
             ),
           ),
@@ -81,7 +79,6 @@ class StationSingleSheet extends StatelessWidget {
                                         price: station.price,
                                         isNearToStation: state.isNearToStation,
                                         locationName: '${state.location.vendor.name} "${state.location.name}"',
-                                        onClose: onClose,
                                       );
                                     }),
                                   );

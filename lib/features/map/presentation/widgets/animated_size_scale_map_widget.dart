@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 
@@ -35,7 +36,7 @@ class _AnimatedScaleSizeWidgetState extends State<AnimatedScaleSizeWidget> with 
   @override
   void initState() {
     super.initState();
-    _heightSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 150));
+    _heightSizeController = AnimationController(vsync: this, duration: AppConstants.animationDuration);
     _scaleController = AnimationController(vsync: this, duration: const Duration(milliseconds: 600));
     _scaleAnimation = CurvedAnimation(parent: _scaleController, curve: Curves.elasticInOut);
     _widthSizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 300));
@@ -52,7 +53,7 @@ class _AnimatedScaleSizeWidgetState extends State<AnimatedScaleSizeWidget> with 
 
   void _heightAnimationListener(AnimationStatus status) async {
     if (status == AnimationStatus.completed) {
-      await Future.delayed(const Duration(milliseconds: 150));
+      await Future.delayed(AppConstants.animationDuration);
       _scaleController.forward();
     }
   }
@@ -62,7 +63,7 @@ class _AnimatedScaleSizeWidgetState extends State<AnimatedScaleSizeWidget> with 
       await Future.delayed(const Duration(milliseconds: 600));
       _widthSizeController.forward();
     } else if (status == AnimationStatus.dismissed) {
-      await Future.delayed(const Duration(milliseconds: 150));
+      await Future.delayed(AppConstants.animationDuration);
       _heightSizeController.reverse();
     }
   }

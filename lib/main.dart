@@ -59,12 +59,12 @@ import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/abou
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/map/data/repositories_impl/map_repository_impl.dart';
@@ -72,16 +72,16 @@ import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/navigation/data/repositories_impl/instructions_repository_impl.dart';
 import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/navigation/presentation/home_screen.dart';
+import 'package:i_watt_app/features/profile/data/repositories_impl/change_language_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/payments_repository_impl.dart';
 import 'package:i_watt_app/features/profile/data/repositories_impl/profile_repository_impl.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
@@ -90,6 +90,7 @@ import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_use
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/update_profile_usecase.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
@@ -143,13 +144,15 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(create: (context) => DeepLinkBloc()),
         BlocProvider(create: (context) => CarOnMapBloc()),
         BlocProvider(create: (context) => LocationTappedBloc()),
-        BlocProvider(create: (context) => PresentBottomSheetBloc()),
         BlocProvider(create: (context) => ThemeSwitcherBloc()),
+        BlocProvider(create: (context) => FilterBloc()),
+        BlocProvider(create: (context) => LanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()))),
         BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => FacilitiesBloc(
             GetFacilitiesUseCase(serviceLocator<FacilitiesRepositoryImpl>()),
           ),
+          lazy: false,
         ),
         BlocProvider(
           create: (context) => MapBloc(

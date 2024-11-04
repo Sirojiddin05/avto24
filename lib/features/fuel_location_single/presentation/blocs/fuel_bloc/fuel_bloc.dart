@@ -40,7 +40,10 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
 
   _getCompanyDetails(GetFuelDetailsEvent event, emit) async {
     emit(state.copyWith(fuelDetailStatus: FormzSubmissionStatus.inProgress));
+    print('_getCompanyDetails before');
     final result = await getFuelDetailUseCase.call(event.id);
+    print('getFuelDetailUseCase befafterore');
+
     if (result.isRight) {
       emit(state.copyWith(
         fuelDetail: result.right,

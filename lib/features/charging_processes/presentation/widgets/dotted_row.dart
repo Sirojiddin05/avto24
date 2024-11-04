@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 
 class DottedRow extends StatelessWidget {
   const DottedRow({
@@ -24,7 +25,7 @@ class DottedRow extends StatelessWidget {
                 height: 2,
               )
             : AnimatedContainer(
-                duration: const Duration(milliseconds: 150),
+                duration: AppConstants.animationDuration,
                 width: 1,
                 height: 1,
                 margin: const EdgeInsets.all(1.4),

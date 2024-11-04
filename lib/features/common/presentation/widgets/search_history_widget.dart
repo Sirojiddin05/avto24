@@ -83,7 +83,7 @@ class SearchHistoryWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           const SizedBox(width: 16),
-                          SvgPicture.asset(AppIcons.historyIcon),
+                          SvgPicture.asset(searchHistory[index].stationType == 'FUEL' ? AppIcons.fuelHistoryIcon : AppIcons.chargerHistoryIcon),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -115,13 +115,17 @@ class SearchHistoryWidget extends StatelessWidget {
                             behavior: HitTestBehavior.opaque,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
-                              child: SvgPicture.asset(AppIcons.close),
+                              child: SvgPicture.asset(
+                                AppIcons.closeBoldGrey,
+                              ),
                             ),
                           )
                         ],
                       ),
                     ),
-                    Divider(height: 0, thickness: 1, indent: 16, color: context.theme.dividerColor),
+                    if (searchHistory.length - 1 != index) ...{
+                      Divider(height: 0, thickness: 1, indent: 16, color: context.theme.dividerColor),
+                    }
                   ],
                 ),
               ),

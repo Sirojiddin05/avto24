@@ -26,7 +26,12 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
   LocationsBloc({
     required this.getChargeLocationsUseCase,
     required this.saveStreamUseCase,
-  }) : super(const LocationsState()) {
+  }) : super( LocationsState(
+    selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+    selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+    selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e)=>int.parse(e)).toList(),
+    selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e)=>int.parse(e)).toList(),
+  )) {
     chargeLocationSaveSubscription = saveStreamUseCase.call(NoParams()).listen((location) {
       if (!isClosed) {
         add(ChangeSavedStateOfLocation(location: location));
@@ -35,7 +40,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
     on<GetLocationsEvent>(_getLocations, transformer: debounce(const Duration(milliseconds: 300)));
     on<GetMoreLocationsEvent>(_getMoreLocations);
     on<SetSearchPatternEvent>(_setSearchPattern);
-    on<SetFilterEvent>(_setFilter);
+    on<FilterSetEvent>(_setFilter);
     on<SetFavouriteEvent>(_setFavouriteEvent);
     on<ChangeSavedStateOfLocation>(_setSavedState, transformer: droppable());
   }
@@ -44,6 +49,10 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
     emit(state.copyWith(getChargeLocationsStatus: FormzSubmissionStatus.inProgress));
     final longitude = state.longitude == -1 ? StorageRepository.getDouble(StorageKeys.longitude) : state.longitude;
     final latitude = state.longitude == -1 ? StorageRepository.getDouble(StorageKeys.latitude) : state.latitude;
+    await StorageRepository.putList(StorageKeys.filteredPetrolTypes, state.selectedPetrolTypes);
+    await StorageRepository.putList(StorageKeys.filteredOtherFuelTypes, state.selectedOtherFuelTypes);
+    await StorageRepository.putList(StorageKeys.filteredConnectors, state.selectedConnectorTypes.map((e) => e.toString()).toList());
+    await StorageRepository.putList(StorageKeys.filteredPowerTypes, state.selectedPowerTypes.map((e) => e.toString()).toList());
     final result = await getChargeLocationsUseCase.call(
       GetLocationParamEntity(
         powerType: state.selectedPowerTypes,
@@ -100,7 +109,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
     }
   }
 
-  void _setFilter(SetFilterEvent event, Emitter<LocationsState> emit) {
+  void _setFilter(FilterSetEvent event, Emitter<LocationsState> emit) async {
     emit(state.copyWith(
       selectedConnectorTypes: event.connectorTypes,
       selectedPowerTypes: event.powerTypes,
@@ -108,6 +117,7 @@ class LocationsBloc extends Bloc<LocationsEvent, LocationsState> {
       selectedOtherFuelTypes: event.otherFuelTypes,
       selectedPetrolTypes: event.petrolTypes,
     ));
+
     add(const GetLocationsEvent());
   }
 

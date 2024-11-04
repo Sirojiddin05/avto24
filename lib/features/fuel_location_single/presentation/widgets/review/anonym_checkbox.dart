@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 
 class AnonymCheckbox extends StatelessWidget {
@@ -15,12 +16,11 @@ class AnonymCheckbox extends StatelessWidget {
       {required this.isChecked,
       this.size = 20,
       this.checkBoxColor = AppColors.dodgerBlue1,
-      Key? key,
+      super.key,
       required this.onChanged,
       this.style,
       this.label,
-      this.isExpanded = false})
-      : super(key: key);
+      this.isExpanded = false});
 
   Widget text(BuildContext context) => isExpanded
       ? Expanded(
@@ -49,7 +49,7 @@ class AnonymCheckbox extends StatelessWidget {
           children: [
             AnimatedContainer(
               key: key,
-              duration: const Duration(milliseconds: 150),
+              duration: AppConstants.animationDuration,
               height: size,
               width: size,
               alignment: Alignment.center,

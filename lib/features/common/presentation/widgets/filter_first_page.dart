@@ -48,27 +48,29 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             rippleBaseColor: AppColors.limeGreen1,
             badge: BlocBuilder<FilterBloc, FilterState>(
               buildWhen: (o, n) {
-                final oldStateCount =
-                    o.connectorTypes.length + o.connectorTypes.length;
-                final newStateCount = n.powerTypes.length + n.powerTypes.length;
-                final areChargersChanged = o.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key) !=
-                    n.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
-                return oldStateCount != newStateCount||areChargersChanged;
+                final oldStateCount = o.temporaryConnectorTypes.length + o.temporaryPowerTypes.length;
+                final newStateCount = n.temporaryConnectorTypes.length + n.temporaryPowerTypes.length;
+                final areChargersChanged =
+                    o.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key) != n.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+                return oldStateCount != newStateCount || areChargersChanged;
               },
               builder: (context, state) {
-                final count =
-                    state.powerTypes.length + state.connectorTypes.length;
-                final areChargersActive = state.otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+                final count = state.temporaryPowerTypes.length + state.temporaryConnectorTypes.length;
+                final areChargersActive = state.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
                 return AnimatedSwitcher(
                   duration: AppConstants.animationDuration,
                   transitionBuilder: (child, anim) {
                     return ScaleTransition(
                       scale: anim,
-                      alignment: const Alignment(0.7,0),
+                      alignment: const Alignment(0.7, 0),
                       child: child,
                     );
                   },
-                  child: areChargersActive ?   FilterActiveBadge(count: count,) : const SizedBox(),
+                  child: areChargersActive
+                      ? FilterActiveBadge(
+                          count: count,
+                        )
+                      : const SizedBox(),
                 );
               },
             ),
@@ -83,12 +85,12 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             rippleBaseColor: AppColors.dodgerBlue,
             badge: BlocBuilder<FilterBloc, FilterState>(
               buildWhen: (o, n) {
-                final oldStateCount = o.petrolTypes.length;
-                final newStateCount = n.petrolTypes.length;
+                final oldStateCount = o.temporaryPetrolTypes.length;
+                final newStateCount = n.temporaryPetrolTypes.length;
                 return oldStateCount != newStateCount;
               },
               builder: (context, state) {
-                final count = state.petrolTypes.length;
+                final count = state.temporaryPetrolTypes.length;
                 return AnimatedSwitcher(
                   duration: AppConstants.animationDuration,
                   transitionBuilder: (child, anim) {
@@ -109,14 +111,14 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             indent: 68,
           ),
           BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) => previous.otherFuelTypes != current.otherFuelTypes,
+            buildWhen: (previous, current) => previous.temporaryOtherFuelTypes != current.temporaryOtherFuelTypes,
             builder: (ctx, state) {
               return Column(
                 children: List.generate(
                   OtherFuelTypes.values.length - 1,
                   (index) {
                     final fuelType = OtherFuelTypes.values[index];
-                    final isSelected = state.otherFuelTypes.contains(fuelType.key);
+                    final isSelected = state.temporaryOtherFuelTypes.contains(fuelType.key);
                     return WSwitchTile(
                       title: fuelType.title.tr(),
                       isSelectedDefault: isSelected,
@@ -132,7 +134,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                       switchColor: fuelType.selectedColor,
                       onSwitch: (val) {
                         context.read<FilterBloc>().add(
-                              SelectOtherFuelTypeEvent(
+                              SelectTemporaryOtherFuelTypeEvent(
                                 otherFuelKey: fuelType.key,
                               ),
                             );
@@ -150,7 +152,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
               return StationStatusSwitches(
                 defaultSelectedStatuses: filterKeys,
                 onChanged: (List<String> value) {
-                  context.read<FilterBloc>().add(SelectStatusesEvent(statuses: value));
+                  context.read<FilterBloc>().add(SelectTemporaryStatusesEvent(statuses: value));
                 },
               );
             },

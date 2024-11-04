@@ -16,24 +16,23 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class FacilityTypesSheet extends StatefulWidget {
+class FacilitiesListSheet extends StatefulWidget {
   final List<int> selectedFacilityTypes;
   final ValueChanged<List<int>> onFacilityTypesChanged;
 
-  const FacilityTypesSheet({super.key, required this.selectedFacilityTypes, required this.onFacilityTypesChanged});
+  const FacilitiesListSheet({super.key, required this.selectedFacilityTypes, required this.onFacilityTypesChanged});
 
   @override
-  State<FacilityTypesSheet> createState() => _FacilityTypesSheetState();
+  State<FacilitiesListSheet> createState() => _FacilitiesListSheetState();
 }
 
-class _FacilityTypesSheetState extends State<FacilityTypesSheet> {
+class _FacilitiesListSheetState extends State<FacilitiesListSheet> {
   late List<int> selectedFacilityTypes;
 
   @override
   void initState() {
     super.initState();
     selectedFacilityTypes = [...widget.selectedFacilityTypes];
-    context.read<FacilitiesBloc>().add(GetFacilitiesEvent());
   }
 
   @override

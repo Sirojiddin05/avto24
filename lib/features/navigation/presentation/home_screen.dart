@@ -18,7 +18,6 @@ import 'package:i_watt_app/features/charging_processes/presentation/bloc/chargin
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/check.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/widgets/payment_ckeck_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
@@ -285,12 +284,6 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                   );
                 }
-              },
-            ),
-            BlocListener<PresentBottomSheetBloc, PresentBottomSheetState>(
-              listenWhen: (o, n) => o.isPresented != n.isPresented,
-              listener: (ctx, state) {
-                onToggled();
               },
             ),
             BlocListener<DeepLinkBloc, DeepLinkState>(

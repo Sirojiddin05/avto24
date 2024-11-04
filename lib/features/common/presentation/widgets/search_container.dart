@@ -7,6 +7,7 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/pages/search_page.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/search_filter_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/filter_widget.dart';
 import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -14,9 +15,8 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 class SearchFilterContainer extends StatefulWidget {
   final EdgeInsets? padding;
   final bool isForMap;
-  final Widget filter;
 
-  const SearchFilterContainer({super.key, this.padding, this.isForMap = false, required this.filter});
+  const SearchFilterContainer({super.key, this.padding, this.isForMap = false});
 
   @override
   State<SearchFilterContainer> createState() => _SearchFilterContainerState();
@@ -78,7 +78,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
             width: 0.5,
             height: 24,
           ),
-          widget.filter,
+          const FilterWidget()
         ],
       ),
     );

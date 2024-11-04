@@ -24,14 +24,14 @@ class SetSearchPatternEvent extends LocationsEvent {
   const SetSearchPatternEvent(this.pattern);
 }
 
-class SetFilterEvent extends LocationsEvent {
+class FilterSetEvent extends LocationsEvent {
   final List<int> connectorTypes;
   final List<int> powerTypes;
   final List<String> locationStatuses;
   final List<String> petrolTypes;
   final List<String> otherFuelTypes;
 
-  const SetFilterEvent({
+  const FilterSetEvent({
     required this.connectorTypes,
     required this.powerTypes,
     required this.locationStatuses,

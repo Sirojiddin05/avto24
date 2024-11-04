@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 
 class AnimatedLocationIcon extends StatefulWidget {
@@ -19,7 +20,7 @@ class _AnimatedLocationIconState extends State<AnimatedLocationIcon> with Ticker
   void initState() {
     super.initState();
     _iconAnimationController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 150), reverseDuration: const Duration(milliseconds: 600))
+        vsync: this, duration: AppConstants.animationDuration, reverseDuration: const Duration(milliseconds: 600))
       ..forward()
       ..addStatusListener((status) {
         if (status == AnimationStatus.completed) {

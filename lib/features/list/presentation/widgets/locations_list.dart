@@ -9,6 +9,7 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/info_container.dart';
@@ -59,14 +60,8 @@ class LocationsList extends StatelessWidget {
                   textStyle: context.textTheme.bodySmall!.copyWith(fontSize: 12),
                   color: context.colorScheme.primaryContainer,
                   onTap: () {
-                    context.read<LocationsBloc>().add(
-                          const SetFilterEvent(
-                            powerTypes: [],
-                            connectorTypes: [],
-                            locationStatuses: [],
-                            otherFuelTypes: [],
-                            petrolTypes: [],
-                          ),
+                    context.read<FilterBloc>().add(
+                          FilterClearedEvent()
                         );
                   },
                 ),
@@ -117,6 +112,7 @@ class LocationsList extends StatelessWidget {
                       final location = state.locations[index];
                       if (location.type == LocationType.FUEL.name) {
                         return FuelLocationCard(
+                          key: ValueKey(location.commonStationId),
                           location: location,
                           highlightedTitle: state.searchPattern,
                           onTap: () {

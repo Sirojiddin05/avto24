@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 
 class WScaleAnimation extends StatefulWidget {
   final int id;
@@ -15,7 +16,7 @@ class WScaleAnimation extends StatefulWidget {
     super.key,
     this.id = 1,
     this.isDisabled = false,
-    this.duration = const Duration(milliseconds: 150),
+    this.duration = AppConstants.animationDuration,
     this.scaleValue = 0.95,
   }) : assert(scaleValue <= 1 && scaleValue >= 0, 'Range error: Range should be between [0,1]');
 

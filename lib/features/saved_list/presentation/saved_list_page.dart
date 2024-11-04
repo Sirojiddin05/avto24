@@ -32,12 +32,12 @@ class SavedListScreen extends StatefulWidget {
 }
 
 class _SavedListScreenState extends State<SavedListScreen> {
-  late final LocationsBloc chargeLocationsBloc;
+  late final LocationsBloc locationsBloc;
 
   @override
   void initState() {
     super.initState();
-    chargeLocationsBloc = LocationsBloc(
+    locationsBloc = LocationsBloc(
       getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
     )..add(const SetFavouriteEvent(isFavourite: true));
@@ -46,7 +46,7 @@ class _SavedListScreenState extends State<SavedListScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(
-      value: chargeLocationsBloc,
+      value: locationsBloc,
       child: Scaffold(
         body: Padding(
           padding: EdgeInsets.only(top: context.padding.top),

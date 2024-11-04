@@ -17,21 +17,20 @@ class FilterClearButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FilterBloc, FilterState>(
       buildWhen: (previous, current) {
-        return previous.isFilterActive!=current.isFilterActive;
+        return previous.isTemporaryFilterActive != current.isTemporaryFilterActive;
       },
       builder: (context, state) {
         return IgnorePointer(
-          ignoring: !state.isFilterActive,
+          ignoring: !state.isTemporaryFilterActive,
           child: WScaleAnimation(
             onTap: () {
-              context.read<FilterBloc>().add(const ClearFilterEvent());
+              context.read<FilterBloc>().add(const TemporaryStatesClearedEvent());
             },
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
               child: Text(
                 LocaleKeys.clear.tr(),
-                style: context.textTheme.headlineSmall!
-                    .copyWith(color: !state.isFilterActive ? AppColors.gullGrey : AppColors.dodgerBlue),
+                style: context.textTheme.headlineSmall!.copyWith(color: !state.isTemporaryFilterActive ? AppColors.gullGrey : AppColors.dodgerBlue),
               ),
             ),
           ),

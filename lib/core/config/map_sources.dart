@@ -68,11 +68,10 @@ class MapSources {
           "type": location.type.name,
           "id": location.id,
           "icon": pinKey,
-      if (pinKey.isNotEmpty)... {
-        "icon":pinKey,
-      },
-          "location-data"
-              : {
+          if (pinKey.isNotEmpty) ...{
+            "icon": pinKey,
+          },
+          "location-data": {
             "id": id,
             "title": title,
             "address": address,
@@ -131,13 +130,13 @@ class MapSources {
       "icon-size": [
         "step",
         ["get", "point_count"],
-        1,
-        9,
-        1.25,
+        0.8,
+        10,
+        1.2,
         99,
-        1.5,
+        1.4,
         1000,
-        1.5
+        1.4
       ],
       "visible": true,
       "icon-allow-overlap": true,

@@ -1,3 +1,5 @@
+import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+
 class GetLocationParamEntity {
   const GetLocationParamEntity({
     this.isFavourite = false,
@@ -57,12 +59,17 @@ class GetLocationParamEntity {
       params.putIfAbsent('fuel_types', () => petrolType);
     }
     if (otherFuelTypes.isNotEmpty) {
-      String otherFuelType = otherFuelTypes.join(', ');
+      final otherFuels = [...otherFuelTypes];
+      otherFuels.remove(OtherFuelTypes.chargingStations.key);
+      String otherFuelType = otherFuels.join(', ');
       if (params.containsKey('fuel_types')) {
         otherFuelType = params['fuel_types'] + ', ' + otherFuelType;
       }
       params.remove('fuel_types');
       params.putIfAbsent('fuel_types', () => otherFuelType);
+    }
+    if(otherFuelTypes.contains(OtherFuelTypes.chargingStations.key)){
+      params.putIfAbsent('show_charge_stations', ()=>true);
     }
     if (isOpen) {
       params.putIfAbsent('is_open', () => isOpen);

@@ -10,9 +10,8 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelFacilitiesSheet extends StatelessWidget {
-  final VoidCallback onClose;
 
-  const FuelFacilitiesSheet({super.key, required this.onClose});
+  const FuelFacilitiesSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +45,9 @@ class FuelFacilitiesSheet extends StatelessWidget {
                   ),
                   WCustomTappableButton(
                     rippleColor: Colors.white.withAlpha(50),
-                    onTap: onClose,
+                    onTap: (){
+                      Navigator.pop(context);
+                    },
                     borderRadius: BorderRadius.zero,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(8, 17, 7, 11),

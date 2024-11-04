@@ -9,7 +9,7 @@ class GetChargeLocationSingleUseCase implements UseCase<ChargeLocationSingleEnti
   const GetChargeLocationSingleUseCase(this.repo);
 
   @override
-  Future<Either<Failure, ChargeLocationSingleEntity>> call(int params) async {
-    return await repo.getLocationSingle(params);
+  Future<Either<Failure, ChargeLocationSingleEntity>> call(int params)  {
+    return  repo.getLocationSingle(params);
   }
 }

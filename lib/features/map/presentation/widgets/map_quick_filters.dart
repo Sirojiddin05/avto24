@@ -1,13 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/fuel_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/quick_filter_row.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/working_mode_sheet.dart';
+import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class MapQuickFilters extends StatelessWidget {
@@ -64,57 +67,71 @@ class MapQuickFilters extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: StreamBuilder<Object>(
-                    stream: null,
-                    builder: (context, snapshot) {
-                      return QuickFilterWidget(
-                        title: LocaleKeys.all.tr(),
-                        icon: AppIcons.clock,
-                        onTap: () {
-                          final selectedWorkingModes = context.read<MapBloc>().state.selectedWorkingModes;
-                          showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            useRootNavigator: true,
-                            backgroundColor: Colors.transparent,
-                            builder: (ctx) {
-                              return WorkingModeSheet(
-                                selectedWorkingModes: selectedWorkingModes,
-                                onWorkingModeChanged: (List<String> modes) {
-                                  context.read<MapBloc>().add(
-                                        LocationsFilteredByWorkingModes(
-                                          workingModes: modes,
-                                        ),
-                                      );
-                                },
-                              );
-                            },
-                          );
-                        },
-                      );
-                    }),
-              ),
-              Expanded(
                 child: QuickFilterWidget(
-                  title: LocaleKeys.facilities.tr(),
-                  icon: AppIcons.wc,
+                  title: LocaleKeys.all.tr(),
+                  icon: AppIcons.clock,
                   onTap: () {
-                    final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
+                    final selectedWorkingModes = context.read<MapBloc>().state.selectedWorkingModes;
                     showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return FacilityTypesSheet(
-                          selectedFacilityTypes: selectedFacilities,
-                          onFacilityTypesChanged: (facilities) {
-                            context.read<MapBloc>().add(LocationsFilteredByFacilities(facilities: facilities));
+                        return WorkingModeSheet(
+                          selectedWorkingModes: selectedWorkingModes,
+                          onWorkingModeChanged: (List<String> modes) {
+                            context.read<MapBloc>().add(
+                                  LocationsFilteredByWorkingModes(
+                                    workingModes: modes,
+                                  ),
+                                );
                           },
                         );
                       },
                     );
                   },
+                ),
+              ),
+              Expanded(
+                child: BlocListener<LanguageBloc, ChangeLanguageState>(
+                  listenWhen: (o, n) {
+                    final changed =  o.changeLanguageStatus != n.changeLanguageStatus;
+                    final isNewSuccess = n.changeLanguageStatus.isSuccess;
+                    return changed&&isNewSuccess;
+                  },
+                  listener: (context, state) {
+                    context.read<FacilitiesBloc>().add(GetFacilitiesEvent());
+                  },
+                  child: BlocBuilder<MapBloc, MapState>(
+                    buildWhen: (o, n) {
+                      return o.selectedFacilities.length != n.selectedFacilities.length;
+                    },
+                    builder: (context, state) {
+                      final areFacilitiesActive = state.selectedFacilities.isNotEmpty;
+                      return QuickFilterWidget(
+                        title: LocaleKeys.facilities.tr(),
+                        icon: areFacilitiesActive ? AppIcons.wcActive : AppIcons.wc,
+                        onTap: () {
+                          final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            useRootNavigator: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (ctx) {
+                              return FacilitiesListSheet(
+                                selectedFacilityTypes: selectedFacilities,
+                                onFacilityTypesChanged: (facilities) {
+                                  context.read<MapBloc>().add(LocationsFilteredByFacilities(facilities: facilities));
+                                },
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
               ),
             ],

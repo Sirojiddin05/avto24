@@ -496,8 +496,14 @@ class CodegenLoader extends AssetLoader{
   "hours_ago": "час назад",
   "minutes_ago": "минута назад",
   "anonymously": "Анонимно",
+  "see_charging_stations": "Показать зарядные станции",
   "add_station": "Добавить станцию",
-  "see_charging_stations": "Показать зарядные станции"
+  "are_you_owner_company": "Вы владелец этой компании?",
+  "leave_request_owner": "Оставьте заявку, если вы являетесь владельцом",
+  "should_open_on_browser": "Придется открыть на компьютере",
+  "control_definition": "Для максимального раскрытия потенциала \"Sharh Business\", рекомендуется использовать ее на компьютере. Там вас ждут большие возможности для достижения успеха!",
+  "go": "Перейти",
+  "last_open_at": "Время последней активности"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -536,7 +542,7 @@ static const Map<String,dynamic> en = {
   "there_are_not_stations": "No stations",
   "there_is_nothing_here_yet": "There's nothing here yet",
   "failure_in_loading": "Error loading",
-  "filter_is_active": "The filter is activated",
+  "filter_is_active": "The filter is activated.",
   "station": {
     "singular": "station",
     "plural_nominative": "stations",
@@ -982,7 +988,13 @@ static const Map<String,dynamic> en = {
   "day_ago": " day ago",
   "hours_ago": "hour ago",
   "minutes_ago": "minute ago",
-  "see_charging_stations": "Show charging stations"
+  "see_charging_stations": "Show charging stations",
+  "are_you_owner_company": "Are you the owner of the company?",
+  "leave_request_owner": "Leave a request if you are the owner",
+  "should_open_on_browser": "Will have to open it on a computer",
+  "control_definition": "To maximize the potential of 'Sharh Business', it is recommended to use the application on a computer. There are great opportunities for you to achieve success!",
+  "go": "Go",
+  "last_open_at": "Last active time"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1466,8 +1478,14 @@ static const Map<String,dynamic> ka = {
   "day_ago": "kún aldın",
   "hours_ago": "saat aldın",
   "minutes_ago": "minuta aldın",
+  "see_charging_stations": "Show charging stations",
   "add_station": "Shaqapsha qosıw",
-  "see_charging_stations": "Show charging stations"
+  "are_you_owner_company": "Siz bul kompaniyanıń iyesimisiz?",
+  "leave_request_owner": "Eger siz kompaniya iyesi bolsańız, arza qaldıring",
+  "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
+  "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
+  "go": "Ótiw",
+  "last_open_at": "Sońǵı faollıq waqıtı"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1951,8 +1969,14 @@ static const Map<String,dynamic> ro = {
   "hours_ago": "соат аввал",
   "minutes_ago": "дақиқа аввал",
   "anonymously": "Аноним тарзда",
+  "see_charging_stations": "Электр шохобчаларини корсатиш",
   "add_station": "Станция қўшиш",
-  "see_charging_stations": "Электр шохобчаларини корсатиш"
+  "are_you_owner_company": "Сиз ушбу компаниянинг эгасимисиз?",
+  "leave_request_owner": "Агар сиз компания эгаси бўлсангиз, ариза қолдиринг",
+  "should_open_on_browser": "Компьютер орқали очиш керак",
+  "control_definition": "\"Sharh Business\" имкониятларини максимал даражада ошириш учун уни компьютерда ишлатиш тавсия этилади. У ерда сизни муваффақият учун ажойиб имкониятлар кутмоқда!",
+  "go": "Ўтиш",
+  "last_open_at": "Сўнгги фаоллик вақти"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2437,7 +2461,13 @@ static const Map<String,dynamic> uz = {
   "hours_ago": "soat avval",
   "minutes_ago": "daqiqa avval",
   "add_station": "Stansiya qo‘shish",
-  "see_charging_stations": "Elektr shoxobchalarini ko‘rsatish"
+  "see_charging_stations": "Elektr shoxobchalarini ko‘rsatish",
+  "are_you_owner_company": "Siz ushbu kompaniyaning egasimisiz?",
+  "leave_request_owner": "Agar siz kompaniya egasi bo‘lsangiz, ariza qoldiring",
+  "should_open_on_browser": "Kompyuter orqali ochish kerak",
+  "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
+  "go": "O‘tish",
+  "last_open_at": "So'ngi faollik vaqti"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

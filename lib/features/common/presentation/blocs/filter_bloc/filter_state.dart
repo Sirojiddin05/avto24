@@ -7,21 +7,25 @@ class FilterState extends Equatable {
     this.temporaryPetrolTypes = const [],
     this.connectorTypes = const [],
     this.temporaryConnectorTypes = const [],
+    this.temporaryOtherFuelTypes = const [],
     this.powerTypes = const [],
     this.temporaryPowerTypes = const [],
+    this.temporaryStatuses = const [],
     this.statuses = const [],
     this.page = 0,
     this.secondPageType = 0,
   });
 
   final List<int> temporaryConnectorTypes;
-  final List<int> connectorTypes;
   final List<int> temporaryPowerTypes;
-  final List<int> powerTypes;
-  final List<String> statuses;
   final List<String> temporaryPetrolTypes;
+  final List<String> temporaryOtherFuelTypes;
+  final List<String> temporaryStatuses;
+  final List<int> connectorTypes;
+  final List<int> powerTypes;
   final List<String> petrolTypes;
   final List<String> otherFuelTypes;
+  final List<String> statuses;
   final int page;
   final int secondPageType;
 
@@ -32,6 +36,8 @@ class FilterState extends Equatable {
     List<int>? powerTypes,
     List<String>? statuses,
     List<String>? temporaryPetrolTypes,
+    List<String>? temporaryOtherFuelTypes,
+    List<String>? temporaryStatuses,
     List<String>? petrolTypes,
     List<String>? otherFuelTypes,
     int? page,
@@ -39,35 +45,40 @@ class FilterState extends Equatable {
   }) {
     return FilterState(
       temporaryConnectorTypes: temporaryConnectorTypes ?? this.temporaryConnectorTypes,
-      connectorTypes: connectorTypes ?? this.connectorTypes,
       temporaryPowerTypes: temporaryPowerTypes ?? this.temporaryPowerTypes,
-      powerTypes: powerTypes ?? this.powerTypes,
-      statuses: statuses ?? this.statuses,
       temporaryPetrolTypes: temporaryPetrolTypes ?? this.temporaryPetrolTypes,
+      temporaryOtherFuelTypes: temporaryOtherFuelTypes ?? this.temporaryOtherFuelTypes,
+      temporaryStatuses: temporaryStatuses ?? this.temporaryStatuses,
+      connectorTypes: connectorTypes ?? this.connectorTypes,
+      powerTypes: powerTypes ?? this.powerTypes,
       petrolTypes: petrolTypes ?? this.petrolTypes,
       otherFuelTypes: otherFuelTypes ?? this.otherFuelTypes,
+      statuses: statuses ?? this.statuses,
       page: page ?? this.page,
       secondPageType: secondPageType ?? this.secondPageType,
     );
   }
 
   bool get isFilterActive {
-    print('connectorTypes.isNotEmpty ${connectorTypes.isNotEmpty}');
-    print('otherFuelTypes.isNotEmpty ${otherFuelTypes.isNotEmpty}');
     return powerTypes.isNotEmpty || connectorTypes.isNotEmpty || statuses.isNotEmpty || petrolTypes.isNotEmpty || otherFuelTypes.isNotEmpty;
+  }
 
+  bool get isTemporaryFilterActive {
+    return temporaryStatuses.isNotEmpty || temporaryPetrolTypes.isNotEmpty || temporaryOtherFuelTypes.isNotEmpty;
   }
 
   @override
   List<Object> get props => [
         temporaryConnectorTypes,
-        connectorTypes,
         temporaryPowerTypes,
-        powerTypes,
-        statuses,
         temporaryPetrolTypes,
+        temporaryOtherFuelTypes,
+        temporaryStatuses,
+        connectorTypes,
+        powerTypes,
         petrolTypes,
         otherFuelTypes,
+        statuses,
         page,
         secondPageType,
       ];

@@ -33,7 +33,6 @@ class FuelLocationCard extends StatefulWidget {
 }
 
 class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepAliveClientMixin {
-
   String getFirstThatNotEmpty(List<List<String>> stations) {
     for (final station in stations) {
       for (final power in station) {
@@ -58,6 +57,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return WCustomTappableButton(
       onTap: widget.onTap,
       rippleColor: context.theme.splashColor,
@@ -95,7 +95,8 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(6),
+                  height: 44,
+                  width: 44,
                   margin: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
                   alignment: Alignment.center,
                   decoration: ShapeDecoration(
@@ -110,8 +111,8 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   ),
                   child: SvgPicture.asset(
                     getIcon(),
-                    height: 24,
-                    width: 24,
+                    // height: 24,
+                    // width: 24,
                   ),
                 ),
                 const SizedBox(width: 12),

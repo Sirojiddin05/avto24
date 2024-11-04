@@ -9,9 +9,8 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappabl
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FacilitiesSheet extends StatelessWidget {
-  final VoidCallback onClose;
 
-  const FacilitiesSheet({super.key, required this.onClose});
+  const FacilitiesSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +42,7 @@ class FacilitiesSheet extends StatelessWidget {
                   ),
                   WCustomTappableButton(
                     rippleColor: Colors.white.withAlpha(50),
-                    onTap: onClose,
+                    onTap: ()=>Navigator.pop(context),
                     borderRadius: BorderRadius.zero,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(8, 17, 7, 11),

@@ -12,9 +12,9 @@ import 'package:i_watt_app/service_locator.dart';
 part 'change_language_event.dart';
 part 'change_language_state.dart';
 
-class ChangeLanguageBloc extends Bloc<ChangeLanguageEvent, ChangeLanguageState> {
+class LanguageBloc extends Bloc<ChangeLanguageEvent, ChangeLanguageState> {
   final ChangeLanguageUseCase changeLanguageUseCase;
-  ChangeLanguageBloc(this.changeLanguageUseCase) : super(const ChangeLanguageState()) {
+  LanguageBloc(this.changeLanguageUseCase) : super(const ChangeLanguageState()) {
     on<ChangeLanguage>((event, emit) async {
       emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.inProgress));
       await StorageRepository.putString(StorageKeys.previousLanguage, event.context.locale.languageCode);

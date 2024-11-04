@@ -32,7 +32,7 @@ class LanguageBottomSheet extends StatefulWidget {
 
 class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   late LanguageEnum language;
-  late final ChangeLanguageBloc changeLanguageBloc;
+  late final LanguageBloc changeLanguageBloc;
 
   @override
   void initState() {
@@ -40,7 +40,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
     language = LanguageEnum.values.firstWhere(
       (element) => element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
     );
-    changeLanguageBloc = ChangeLanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()));
+    changeLanguageBloc = context.read<LanguageBloc>();
   }
 
   @override
@@ -61,7 +61,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SheetHeaderWidget(title: LocaleKeys.language.tr()),
-                BlocConsumer<ChangeLanguageBloc, ChangeLanguageState>(
+                BlocConsumer<LanguageBloc, ChangeLanguageState>(
                   listenWhen: (o, n) => o.changeLanguageStatus != n.changeLanguageStatus,
                   listener: (context, state) {
                     if (state.changeLanguageStatus.isSuccess) {
@@ -83,7 +83,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                           return WRadioTile(
                             onChanged: (v) {
                               setState(() => language = v);
-                              context.read<ChangeLanguageBloc>().add(
+                              context.read<LanguageBloc>().add(
                                     ChangeLanguage(
                                       languageCode: language.locale.languageCode,
                                       context: context,

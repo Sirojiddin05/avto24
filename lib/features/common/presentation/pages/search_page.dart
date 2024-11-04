@@ -84,6 +84,7 @@ class _SearchPageState extends State<SearchPage> {
                               final location = state.locations[index];
                               if (location.type == LocationType.FUEL.name) {
                                 return FuelLocationCard(
+                                  key: ValueKey(location.commonStationId),
                                   location: location,
                                   highlightedTitle: state.searchPattern,
                                   onTap: () {

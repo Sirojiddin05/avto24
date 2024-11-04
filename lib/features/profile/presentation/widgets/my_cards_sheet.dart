@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -98,7 +99,7 @@ class _MyCardsSheetState extends State<MyCardsSheet> {
                       )
                     },
                     AnimatedCrossFade(
-                      duration: const Duration(milliseconds: 150),
+                      duration: AppConstants.animationDuration,
                       crossFadeState: editing ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                       alignment: Alignment.bottomCenter,
                       firstChild: AddCardButton(

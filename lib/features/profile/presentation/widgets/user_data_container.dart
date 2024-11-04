@@ -115,7 +115,7 @@ class UserDataContainer extends StatelessWidget {
                         )
                       } else ...{
                         Text(
-                          user.firstName.isEmpty ? 'User ${user.id}' : user.firstName,
+                          user.firstName.isEmpty ? 'User ${user.id}' : '${user.firstName} ${user.lastName}',
                           style: context.textTheme.headlineLarge?.copyWith(fontSize: 18),
                         ),
                         const SizedBox(height: 2),

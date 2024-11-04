@@ -160,7 +160,7 @@ Future<void> setupLocator() async {
   serviceLocator.registerLazySingleton(
       () => AboutUsRepositoryImpl(serviceLocator<AboutUsDataSourceImpl>()));
   serviceLocator.registerLazySingleton(
-      () => NotificationDataSourceImpl(serviceLocator<DioSettings>().iWattDio));
+      () => NotificationDataSourceImpl(serviceLocator<DioSettings>().dio));
   serviceLocator.registerLazySingleton(() => NotificationsRepositoryImpl(
       serviceLocator<NotificationDataSourceImpl>()));
   serviceLocator.registerLazySingleton(

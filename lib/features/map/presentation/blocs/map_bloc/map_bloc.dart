@@ -62,7 +62,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     this.getChargeLocations,
     this.getFuelLocations,
     this.getFuelLocationsFromLocal,
-  ) : super(const MapState()) {
+  ) : super( MapState(
+    selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+    selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+    selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e)=>int.parse(e)).toList(),
+    selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e)=>int.parse(e)).toList(),
+  )) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -100,7 +105,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
     await _addClusterImageToMap();
     mapController.onFeatureTapped.add(_onFeatureTapped);
-    add(const GeLocationsEvent());
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
   }
 
   Future<void> _addClusterImageToMap() async {
@@ -194,7 +199,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await mapController.addSymbolLayer(
       'earthquakes',
       'cluster-count',
-      SymbolLayerProperties.fromJson(MapSources.clusterCountLayer()),
+      SymbolLayerProperties.fromJson(
+        MapSources.clusterCountLayer(),
+      ),
     );
     await mapController.setFilter(
       'clusters',
@@ -236,7 +243,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _handlePointTap(int id, double lat, double lng, String type, Map<String, dynamic> locationData) async {
-    add(MapCameraMovedEvent(lat, lng, 18));
+    add(MapCameraMovedEvent(lat-0.0001, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
       // title: '${location.vendor.name} "${location.locationName}"',
@@ -271,12 +278,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _getLocations(GeLocationsEvent event, Emitter<MapState> emit) async {
     emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
-    final chargersResult = getChargeLocations.call( GetLocationParamEntity(
+    final chargersResult = getChargeLocations.call(GetLocationParamEntity(
       connectorType: state.selectedConnectorTypes,
       powerType: state.selectedPowerTypes,
       locationStatuses: state.selectedStatuses,
     ));
-    final fuelsResult = getFuelLocations.call( GetFuelLocationsParams(
+    final fuelsResult = getFuelLocations.call(GetFuelLocationsParams(
       locationStatuses: state.selectedStatuses,
       petrolTypes: state.selectedPetrolTypes,
       otherFuelTypes: state.selectedOtherFuelTypes,
@@ -355,17 +362,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _locationsFilteredByFuelTypes(
     LocationsFilteredByFuelTypes event,
     Emitter<MapState> emit,
-  ) {
+  ) async {
     emit(
       state.copyWith(
         selectedPetrolTypes: event.petrolTypes,
         selectedOtherFuelTypes: event.otherFuelTypes,
       ),
     );
-    final petrolTypes = event.petrolTypes;
-    final otherFuelTypes = event.otherFuelTypes;
+    await StorageRepository.putList(StorageKeys.filteredPetrolTypes, event.petrolTypes);
+    await StorageRepository.putList(StorageKeys.filteredOtherFuelTypes, event.otherFuelTypes);
+    getSpecificTypeOfLocations(event.petrolTypes, event.otherFuelTypes);
+  }
+
+  void getSpecificTypeOfLocations(List<String> petrolTypes,List<String> otherFuelTypes){
     final containsChargers = otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
-    if (event.petrolTypes.isEmpty && containsChargers && event.otherFuelTypes.length == 1) {
+    if (petrolTypes.isEmpty && containsChargers && otherFuelTypes.length == 1) {
       add(const GetOnlyChargersEvent());
     }
     if (!containsChargers && (otherFuelTypes.isNotEmpty || petrolTypes.isNotEmpty)) {
@@ -450,7 +461,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(const GeLocationsEvent());
   }
 
-  void _locationsFiltered(LocationsFiltered event, Emitter<MapState> emit) {
+  void _locationsFiltered(LocationsFiltered event, Emitter<MapState> emit) async {
     emit(state.copyWith(
       selectedConnectorTypes: event.connectorTypes,
       selectedPowerTypes: event.powerTypes,
@@ -460,18 +471,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     ));
     final petrolTypes = event.petrolTypes;
     final otherFuelTypes = event.otherFuelTypes;
-    final containsChargers = otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
-    if (event.petrolTypes.isEmpty && containsChargers && event.otherFuelTypes.length == 1) {
-      add(const GetOnlyChargersEvent());
-    }
-    if (!containsChargers && (otherFuelTypes.isNotEmpty || petrolTypes.isNotEmpty)) {
-      add(const GetOnlyFuelsEvent());
-    } else {
-      add(const GeLocationsEvent());
-    }
+    getSpecificTypeOfLocations(petrolTypes, otherFuelTypes);
   }
 
-  Future<void> clearMapLayers() async{
+  Future<void> clearMapLayers() async {
     await mapController.removeLayer('cluster-count');
     await mapController.removeLayer('clusters');
     await mapController.removeLayer('unclustered-point');

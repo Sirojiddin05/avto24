@@ -6,6 +6,7 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
@@ -63,7 +64,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
         BlocProvider<UserLocationBloc>.value(
           value: userLocationBloc,
         ),
-
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,
@@ -71,6 +71,28 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
           children: [
             MultiBlocListener(
               listeners: [
+                BlocListener<FilterBloc, FilterState>(
+                  listenWhen: (o,n){
+                    final isConnectorTypesChanged = o.connectorTypes != n.connectorTypes;
+                    final isPowerTypesChanged = o.powerTypes != n.powerTypes;
+                    final isStatusesChanged = o.statuses != n.statuses;
+                    final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
+                    final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
+                    return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+                  },
+                  listener: (ctx, state) {
+                    print('state is ${state.petrolTypes}');
+                    mapBloc.add(
+                      LocationsFiltered(
+                        connectorTypes: state.connectorTypes,
+                        powerTypes: state.powerTypes,
+                        locationStatuses: state.statuses,
+                        otherFuelTypes: state.otherFuelTypes,
+                        petrolTypes: state.petrolTypes,
+                      ),
+                    );
+                  },
+                ),
                 BlocListener<UserLocationBloc, UserLocationState>(
                   listener: (ctx, state) {
                     mapBloc.add(
@@ -103,7 +125,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final location = state.location;
                       final lat = double.tryParse(location.latitude) ?? 0;
                       final long = double.tryParse(location.longitude) ?? 0;
-                      mapBloc.add(MapCameraMovedEvent(lat, long, 18));
+                      mapBloc.add(MapCameraMovedEvent(lat-0.0001, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
                       if (location.type == LocationType.FUEL.name) {
                         await showFuelLocationSingle(context, state.location.id);

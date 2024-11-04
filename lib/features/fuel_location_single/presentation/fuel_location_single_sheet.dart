@@ -9,7 +9,6 @@ import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
@@ -89,8 +88,6 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   late final DraggableScrollableController draggableScrollableController;
   late final ValueNotifier<double> headerOpacity;
   late final ValueNotifier<double> dragStickTop;
-  late final AnimationController animationController;
-  late final Animation<double> animation;
   late final ValueNotifier<int> isStationsSheet;
   late final CarouselSliderController carouselController;
   late final FuelBloc fuelBloc;
@@ -100,24 +97,9 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   @override
   void initState() {
     super.initState();
-    print('FuelLocationSingleSheet ${widget.id}');
     tabController = TabController(length: 2, vsync: this);
     isStationsSheet = ValueNotifier(0);
-    animationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 400),
-      reverseDuration: const Duration(milliseconds: 400),
-    )..addStatusListener(
-        (status) {
-          if (status == AnimationStatus.completed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
-          } else if (status == AnimationStatus.dismissed) {
-            context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: false));
-          }
-        },
-      );
     carouselController = CarouselSliderController();
-    animation = CurvedAnimation(parent: animationController, curve: Curves.decelerate);
     headerOpacity = ValueNotifier(0);
     dragStickTop = ValueNotifier(0);
     draggableScrollableController = DraggableScrollableController()..addListener(draggableListener);
@@ -137,183 +119,129 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
       ),
       child: BlocProvider(
         create: (ctx) => fuelBloc,
-        child: AnimatedBuilder(
-          animation: animationController,
-          builder: (context, child) {
-            double scaleAnimation = 1 - (animationController.value * .1);
-            final h = context.sizeOf.height - context.padding.top - 8;
-            double transformY = context.sizeOf.height - (h * animationController.value);
-            double transformY2 = animationController.value;
-            double borderRadius = 12 * animationController.value;
-            return PopScope(
-              onPopInvoked: (isTrue) {
-                if (animationController.isCompleted) {
-                  onToggled();
-                }
+        child: WKeyboardDismisser(
+          child: Stack(children: [
+            BlocBuilder<FuelBloc, FuelSingleState>(
+              builder: (context, state) {
+                return FuelBackgroundImage(
+                  headerOpacity: headerOpacity,
+                  logo: state.fuelDetail.logo,
+                  fuelDetail: state.fuelDetail,
+                );
               },
-              canPop: animationController.isDismissed,
-              child: Stack(
-                children: [
-                  PresentSheetBackPageWrapper(
-                    transformY2: transformY2,
-                    scaleAnimation: scaleAnimation,
-                    borderRadius: borderRadius,
-                    child: child ?? const SizedBox.shrink(),
-                  ),
-                  ValueListenableBuilder(
-                    valueListenable: isStationsSheet,
-                    builder: (ctx, val, child) {
-                      return Transform.translate(
-                        offset: Offset(0, transformY),
-                        child: GestureDetector(
-                          onVerticalDragStart: _onDragStart,
-                          onVerticalDragUpdate: _onDragUpdate,
-                          onVerticalDragEnd: _onDragEnd,
-                          child: val == 1
-                              ? child
-                              : FuelFacilitiesSheet(
-                                  onClose: () {
-                                    onToggled();
-                                  },
-                                ),
-                        ),
-                      );
-                    },
-                    child: StationSingleSheet(
-                      carouselController: carouselController,
-                      onClose: onToggled,
-                    ),
-                  )
-                ],
-              ),
-            );
-          },
-          child: WKeyboardDismisser(
-            child: Stack(children: [
-              BlocBuilder<FuelBloc, FuelSingleState>(
-                builder: (context, state) {
-                  return FuelBackgroundImage(
-                    headerOpacity: headerOpacity,
-                    logo: state.fuelDetail.logo,
-                    fuelDetail: state.fuelDetail,
-                  );
-                },
-              ),
-              ValueListenableBuilder(
-                valueListenable: headerOpacity,
-                builder: (context, value, child) {
-                  return Positioned.fill(
-                    child: (value != 1)
-                        ? GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
-                            child: const ColoredBox(color: Colors.transparent),
-                          )
-                        : const SizedBox(),
-                  );
-                },
-              ),
-              Positioned.fill(
-                top: MediaQueryData.fromView(View.of(context)).padding.top,
-                child: DraggableScrollableSheet(
-                  snap: true,
-                  snapSizes: const [.5, .83, 1],
-                  minChildSize: .48,
-                  initialChildSize: .5,
-                  controller: draggableScrollableController,
-                  builder: (context, controller) {
-                    return SizedBox(
-                      height: context.sizeOf.height,
-                      child: NotificationListener(
-                        onNotification: (OverscrollIndicatorNotification notification) {
-                          notification.disallowIndicator();
-                          return false;
-                        },
-                        child: Stack(
-                          children: [
-                            FuelLocationSingleBodyWrapper(
-                              child: BlocBuilder<FuelBloc, FuelSingleState>(
-                                buildWhen: (o, n) => o.fuelDetailStatus != n.fuelDetailStatus,
-                                builder: (context, state) {
-                                  final fuelDetail = state.fuelDetail;
-                                  return CustomScrollView(
-                                    physics: const BouncingScrollPhysics(),
-                                    controller: controller,
-                                    slivers: [
-                                      SliverPersistentHeader(
-                                        pinned: true,
-                                        delegate: FuelLocationSingleHeaderTop(
-                                          locationName: fuelDetail.name,
+            ),
+            ValueListenableBuilder(
+              valueListenable: headerOpacity,
+              builder: (context, value, child) {
+                return Positioned.fill(
+                  child: (value != 1)
+                      ? GestureDetector(
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          child: const ColoredBox(color: Colors.transparent),
+                        )
+                      : const SizedBox(),
+                );
+              },
+            ),
+            Positioned.fill(
+              top: MediaQueryData.fromView(View.of(context)).padding.top,
+              child: DraggableScrollableSheet(
+                snap: true,
+                snapSizes: const [.5, .83, 1],
+                minChildSize: .48,
+                initialChildSize: .5,
+                controller: draggableScrollableController,
+                builder: (context, controller) {
+                  return SizedBox(
+                    height: context.sizeOf.height,
+                    child: NotificationListener(
+                      onNotification: (OverscrollIndicatorNotification notification) {
+                        notification.disallowIndicator();
+                        return false;
+                      },
+                      child: Stack(
+                        children: [
+                          FuelLocationSingleBodyWrapper(
+                            child: BlocBuilder<FuelBloc, FuelSingleState>(
+                              buildWhen: (o, n) => o.fuelDetailStatus != n.fuelDetailStatus,
+                              builder: (context, state) {
+                                final fuelDetail = state.fuelDetail;
+                                return CustomScrollView(
+                                  physics: const BouncingScrollPhysics(),
+                                  controller: controller,
+                                  slivers: [
+                                    SliverPersistentHeader(
+                                      pinned: true,
+                                      delegate: FuelLocationSingleHeaderTop(
+                                        locationName: fuelDetail.name,
+                                      ),
+                                    ),
+                                    SliverPersistentHeader(
+                                      delegate: FuelLocationSingleHeaderAddress(
+                                        locationAddress: fuelDetail.address,
+                                        fuelDetail: fuelDetail,
+                                      ),
+                                    ),
+                                    SliverPersistentHeader(
+                                      pinned: true,
+                                      delegate: FuelLocationSingleHeaderTabBar(
+                                        fuelDetail: fuelDetail,
+                                        tabController: tabController,
+                                      ),
+                                    ),
+                                    if (state.fuelDetailStatus.isInProgress) ...{
+                                      SliverList.list(
+                                        children: const [LocationSingleLoaderView()],
+                                      ),
+                                    } else ...{
+                                      SliverFillRemaining(
+                                        child: TabBarView(
+                                          controller: tabController,
+                                          children: [
+                                            AboutStationView(
+                                              fuelBloc: fuelBloc,
+                                              scrollControllerChanged: scrollControllerChanged,
+                                              scrollController: controller,
+                                            ),
+                                            FuelReviewScreen(
+                                              scrollControllerChanged: scrollControllerChanged,
+                                              scrollController: controller,
+                                              fuelDetail: fuelDetail,
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      SliverPersistentHeader(
-                                        delegate: FuelLocationSingleHeaderAddress(
-                                          locationAddress: fuelDetail.address,
-                                          fuelDetail: fuelDetail,
-                                        ),
-                                      ),
-                                      SliverPersistentHeader(
-                                        pinned: true,
-                                        delegate: FuelLocationSingleHeaderTabBar(
-                                          fuelDetail: fuelDetail,
-                                          tabController: tabController,
-                                        ),
-                                      ),
-                                      if (state.fuelDetailStatus.isInProgress) ...{
-                                        SliverList.list(
-                                          children: const [LocationSingleLoaderView()],
-                                        ),
-                                      } else ...{
-                                        SliverFillRemaining(
-                                          child: TabBarView(
-                                            controller: tabController,
-                                            children: [
-                                              AboutStationView(
-                                                onToggled: onToggled,
-                                                fuelBloc: fuelBloc,
-                                                scrollControllerChanged: scrollControllerChanged,
-                                                scrollController: controller,
-                                              ),
-                                              FuelReviewScreen(
-                                                scrollControllerChanged: scrollControllerChanged,
-                                                scrollController: controller,
-                                                fuelDetail: fuelDetail,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      }
-                                    ],
-                                  );
-                                },
-                              ),
+                                    }
+                                  ],
+                                );
+                              },
                             ),
-                            DraggableHead(dragStickTop: dragStickTop)
-                          ],
-                        ),
+                          ),
+                          DraggableHead(dragStickTop: dragStickTop)
+                        ],
                       ),
-                    );
-                  },
-                ),
+                    ),
+                  );
+                },
               ),
-              BlocBuilder<FuelBloc, FuelSingleState>(
-                builder: (context, state) => state.fuelDetailStatus.isSuccess
-                    ? FuelLocationSingleSheetBottomWidget(
-                        fuelBloc: fuelBloc,
-                        companyDetail: state.fuelDetail,
-                        tabController: tabController,
-                        distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
-                        onChargeTap: () {
-                          isStationsSheet.value = 1;
-                          context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: true));
-                          onToggled();
-                        },
-                      )
-                    : const SizedBox(),
-              )
-            ]),
-          ),
+            ),
+
+            BlocBuilder<FuelBloc, FuelSingleState>(
+              builder: (context, state) => state.fuelDetailStatus.isSuccess
+                  ? FuelLocationSingleSheetBottomWidget(
+                      fuelBloc: fuelBloc,
+                      companyDetail: state.fuelDetail,
+                      tabController: tabController,
+                      distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
+                      onChargeTap: () {
+
+                      },
+                    )
+                  : const SizedBox(),
+            )
+          ]),
         ),
       ),
     );
@@ -340,53 +268,6 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
         draggableScrollableController.animateTo(.83, duration: const Duration(milliseconds: 200), curve: Curves.linear);
         controller.animateTo(0, duration: const Duration(milliseconds: 200), curve: Curves.linear);
       }
-    }
-  }
-
-  @override
-  void dispose() {
-    animationController.dispose();
-    super.dispose();
-  }
-
-  onToggled() async {
-    if (animationController.isDismissed) {
-      animationController.forward();
-    } else {
-      animationController.reverse();
-    }
-  }
-
-  bool _canBeDragged = false;
-
-  void _onDragStart(DragStartDetails details) {
-    bool isDragOpenFromLeft = animationController.isDismissed && details.globalPosition.dy < stationSingleSheetHeight;
-    bool isDragCloseFromRight =
-        animationController.isCompleted && details.globalPosition.dy > context.sizeOf.height - stationSingleSheetHeight;
-    _canBeDragged = isDragOpenFromLeft || isDragCloseFromRight;
-  }
-
-  void _onDragUpdate(DragUpdateDetails details) {
-    if (_canBeDragged) {
-      double delta = details.primaryDelta! / (context.sizeOf.height * .5);
-      animationController.value -= delta;
-    }
-  }
-
-  void _onDragEnd(DragEndDetails details) {
-    if (animationController.isDismissed || animationController.isCompleted) {
-      return;
-    }
-    if (details.velocity.pixelsPerSecond.dy >= 365.0) {
-      animationController.fling(velocity: -1);
-    } else if (details.velocity.pixelsPerSecond.dy <= -365.0) {
-      animationController.fling(velocity: 1);
-    } else if (animationController.value < 0.7) {
-      // close();
-      animationController.reverse();
-    } else {
-      animationController.forward();
-      // open();
     }
   }
 

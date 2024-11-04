@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 
@@ -36,7 +37,7 @@ class QrButton extends StatelessWidget {
             ],
           ),
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 150),
+            duration: AppConstants.animationDuration,
             child: SvgPicture.asset(context.themedIcons.qrScan),
           ),
         ),

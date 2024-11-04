@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/aplly_filter_button.dart';
@@ -11,56 +12,43 @@ import 'package:i_watt_app/features/common/presentation/widgets/filter_third_pag
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FilterSheet extends StatefulWidget {
-  final Function({
-    required List<int> powerTypes,
-    required List<int> connectorType,
-    required List<String> locationStatuses,
-    required List<String> petrolTypes,
-    required List<String> otherFuelTypes,
-  }) onChanged;
-  final List<int> selectedPowerTypes;
-  final List<int> selectedConnectorTypes;
-  final List<String> locationStatuses;
-  final List<String> petrolTypes;
-  final List<String> otherFuelTypes;
-
   const FilterSheet({
     super.key,
-    required this.onChanged,
-    required this.selectedPowerTypes,
-    required this.selectedConnectorTypes,
-    required this.locationStatuses,
-    required this.petrolTypes,
-    required this.otherFuelTypes,
   });
 
   @override
   State<FilterSheet> createState() => _FilterSheetState();
 }
 
-class _FilterSheetState extends State<FilterSheet> {
+class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin {
   late final ScrollController firstPageController;
   late final ScrollController secondPageController;
   late final ScrollController thirdPageController;
   late final PageController pageController;
   late final ValueNotifier<bool> haShadow;
   late final FilterBloc filterBloc;
+  late final AnimationController buttonSizeController;
 
   @override
   void initState() {
     super.initState();
     haShadow = ValueNotifier<bool>(false);
-    filterBloc = FilterBloc(
-      defaultSelectedConnectorTypes: widget.selectedConnectorTypes,
-      defaultSelectedPowerTypes: widget.selectedPowerTypes,
-      defaultSelectedStatuses: widget.locationStatuses,
-      petrolTypes: widget.petrolTypes,
-      otherFuelTypes: widget.otherFuelTypes,
-    );
+    filterBloc = context.read<FilterBloc>();
     pageController = PageController();
+    buttonSizeController = AnimationController(
+      vsync: this,
+      duration: AppConstants.animationDuration,
+      value: 1,
+    );
     firstPageController = ScrollController()..addListener(firstPageControllerListener);
     secondPageController = ScrollController()..addListener(secondPageControllerListener);
     thirdPageController = ScrollController()..addListener(thirdPageControllerListener);
+  }
+
+  @override
+  void deactivate() {
+    filterBloc.add(SynchronizeActualWithTemporary());
+    super.deactivate();
   }
 
   void firstPageControllerListener() {
@@ -108,8 +96,7 @@ class _FilterSheetState extends State<FilterSheet> {
               duration: const Duration(milliseconds: 200),
               curve: Curves.decelerate,
             );
-            if(state.page==0){
-              filterBloc.add(const TemporaryStatesClearedEvent());
+            if (state.page == 0) {
               haShadow.value = false;
             }
           },
@@ -147,29 +134,26 @@ class _FilterSheetState extends State<FilterSheet> {
                     ],
                   ),
                 ),
-                BlocBuilder<FilterBloc, FilterState>(
-                  builder: (context, state) {
-                    return ApplyFilterButton(
-                      text: state.page == 0 ? LocaleKeys.apply.tr() : LocaleKeys.confirm.tr(),
-                      onTap: () {
-                        if (state.page == 0) {
-                          widget.onChanged(
-                            connectorType: state.connectorTypes,
-                            locationStatuses: state.statuses,
-                            otherFuelTypes: state.otherFuelTypes,
-                            petrolTypes: state.petrolTypes,
-                            powerTypes: state.powerTypes,
-                          );
-                          return;
-                        }
-                        if (state.secondPageType == 1) {
-                          context.read<FilterBloc>().add(SelectPetrolTypeEvent());
-                          return;
-                        }
-                        context.read<FilterBloc>().add(const SelectChargingTypeEvent());
-                      },
-                    );
+                BlocListener<FilterBloc, FilterState>(
+                  listenWhen: (o, n) => o.page != n.page,
+                  listener: (ctx, state) {
+                    if (state.page == 0) {
+                      buttonSizeController.forward();
+                    } else {
+                      buttonSizeController.reverse();
+                    }
                   },
+                  child: SizeTransition(
+                    sizeFactor: buttonSizeController,
+                    axisAlignment: -1,
+                    child: ApplyFilterButton(
+                      text: LocaleKeys.apply.tr(),
+                      onTap: () {
+                        context.read<FilterBloc>().add(SetFilterEvent());
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ),
                 ),
               ],
             ),

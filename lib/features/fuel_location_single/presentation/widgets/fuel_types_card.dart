@@ -1,10 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
@@ -17,8 +21,7 @@ class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
 
-  const FuelTypesCard(
-      {super.key, required this.fuelDetail, required this.fuelBloc});
+  const FuelTypesCard({super.key, required this.fuelDetail, required this.fuelBloc});
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +33,7 @@ class FuelTypesCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 6, 0, 0),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            separatorBuilder: (context, index) =>
-                const Divider(height: 1, indent: 44),
+            separatorBuilder: (context, index) => const Divider(height: 1, indent: 44),
             itemCount: fuelDetail.fuels.length,
             itemBuilder: (context, index) {
               return FuelTypeItem(
@@ -43,14 +45,28 @@ class FuelTypesCard extends StatelessWidget {
           ),
           WButton(
             onTap: () {
-              showCupertinoModalBottomSheet(
-                backgroundColor: AppColors.white,
-                context: context,
-                builder: (_) => SendFuelPriceBottomSheet(
-                  fuelDetail: fuelDetail,
-                  fuelBloc: fuelBloc,
-                ),
-              );
+              final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+              if (isAuthed) {
+                showCupertinoModalBottomSheet(
+                  backgroundColor: AppColors.white,
+                  context: context,
+                  builder: (_) => SendFuelPriceBottomSheet(
+                    fuelDetail: fuelDetail,
+                    fuelBloc: fuelBloc,
+                  ),
+                );
+              } else {
+                showLoginSheet(
+                  context,
+                  onConfirm: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const SignInPage(),
+                      ),
+                    );
+                  },
+                );
+              }
             },
             color: AppColors.solitude,
             rippleColor: AppColors.cyprusRipple30,
@@ -62,8 +78,7 @@ class FuelTypesCard extends StatelessWidget {
               children: [
                 SvgPicture.asset(AppIcons.send),
                 const SizedBox(width: 6),
-                Text(LocaleKeys.send_price.tr(),
-                    style: context.textTheme.bodySmall),
+                Text(LocaleKeys.send_price.tr(), style: context.textTheme.bodySmall),
               ],
             ),
           ),

@@ -6,8 +6,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -16,7 +14,6 @@ import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dar
 import 'package:i_watt_app/features/charge_location_single/domain/entities/connector_entity.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:i_watt_app/features/charging_processes/presentation/pages/charging_process_sheet.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/present_bottom_sheet/present_bottom_sheet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -27,7 +24,6 @@ class ConnectorCard extends StatelessWidget {
   final String price;
   final bool isNearToStation;
   final String locationName;
-  final VoidCallback onClose;
 
   const ConnectorCard({
     super.key,
@@ -35,7 +31,6 @@ class ConnectorCard extends StatelessWidget {
     required this.price,
     required this.isNearToStation,
     required this.locationName,
-    required this.onClose,
   });
 
   @override
@@ -147,9 +142,7 @@ class ConnectorCard extends StatelessWidget {
                         message: state.startProcessErrorMessage,
                       );
                     } else if (state.startProcessStatus.isSuccess) {
-                      onClose();
                       Navigator.popUntil(context, (route) => route.isFirst);
-                      context.read<PresentBottomSheetBloc>().add(ShowPresentBottomSheet(isPresented: false));
                       showCupertinoModalBottomSheet(
                         context: context,
                         backgroundColor: AppColors.white,
