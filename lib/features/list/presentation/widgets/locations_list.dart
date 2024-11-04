@@ -31,21 +31,15 @@ class LocationsList extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        BlocBuilder<LocationsBloc, LocationsState>(
+        BlocBuilder<FilterBloc, FilterState>(
           buildWhen: (o, n) {
-            final isPowersChanged = o.selectedPowerTypes != n.selectedPowerTypes;
-            final isTypesChanged = o.selectedConnectorTypes != n.selectedConnectorTypes;
-            final isStatusesChanged = o.selectedStatuses != n.selectedStatuses;
-            final isPetrolTypesChanged = o.selectedPetrolTypes != n.selectedPetrolTypes;
-            final isOtherFuelTypesChanged = o.selectedOtherFuelTypes != n.selectedOtherFuelTypes;
-            return isPowersChanged || isTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+            final isStatusesChanged = o.statuses != n.statuses;
+            final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
+            final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
+            return isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
           },
           builder: (context, state) {
-            final isActive = state.selectedPowerTypes.isNotEmpty ||
-                state.selectedConnectorTypes.isNotEmpty ||
-                state.selectedStatuses.isNotEmpty ||
-                state.selectedPetrolTypes.isNotEmpty ||
-                state.selectedOtherFuelTypes.isNotEmpty;
+            final isActive = state.isFilterActive;
             return AnimatedCrossFade(
               firstChild: InfoContainer(
                 infoText: LocaleKeys.filter_is_active.tr(),
@@ -60,9 +54,7 @@ class LocationsList extends StatelessWidget {
                   textStyle: context.textTheme.bodySmall!.copyWith(fontSize: 12),
                   color: context.colorScheme.primaryContainer,
                   onTap: () {
-                    context.read<FilterBloc>().add(
-                          FilterClearedEvent()
-                        );
+                    context.read<FilterBloc>().add(FilterClearedEvent());
                   },
                 ),
               ),

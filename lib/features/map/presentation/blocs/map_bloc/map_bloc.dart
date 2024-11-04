@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:cached_video_player_plus/cached_video_player_plus.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,27 +23,20 @@ import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_locat
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
 import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
 import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
 import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/save_fuel_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/save_location_list_usecase.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/charge_location_pin_widget.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_collection_pin.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
-import 'dart:developer' as dev;
 
 part 'map_event.dart';
-
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
@@ -62,12 +54,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     this.getChargeLocations,
     this.getFuelLocations,
     this.getFuelLocationsFromLocal,
-  ) : super( MapState(
-    selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
-    selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
-    selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e)=>int.parse(e)).toList(),
-    selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e)=>int.parse(e)).toList(),
-  )) {
+  ) : super(MapState(
+          selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+          selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+          selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+          selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+        )) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -243,7 +235,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _handlePointTap(int id, double lat, double lng, String type, Map<String, dynamic> locationData) async {
-    add(MapCameraMovedEvent(lat-0.0001, lng, 18));
+    add(MapCameraMovedEvent(lat - 0.0001, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
       // title: '${location.vendor.name} "${location.locationName}"',
@@ -374,7 +366,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     getSpecificTypeOfLocations(event.petrolTypes, event.otherFuelTypes);
   }
 
-  void getSpecificTypeOfLocations(List<String> petrolTypes,List<String> otherFuelTypes){
+  void getSpecificTypeOfLocations(List<String> petrolTypes, List<String> otherFuelTypes) {
     final containsChargers = otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
     if (petrolTypes.isEmpty && containsChargers && otherFuelTypes.length == 1) {
       add(const GetOnlyChargersEvent());
@@ -480,6 +472,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await mapController.removeLayer('unclustered-point');
     await mapController.removeSource("earthquakes");
     await mapController.removeSource("earthquakes");
+    print('MapLayers cleared');
   }
 
   Future<void> _addUnClusteredImageToMap(String id, Uint8List appearance) async {

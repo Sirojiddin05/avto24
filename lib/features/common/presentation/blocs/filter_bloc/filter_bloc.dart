@@ -3,10 +3,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
 
 part 'filter_event.dart';
-
 part 'filter_state.dart';
 
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
@@ -34,9 +32,21 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     on<FilterClearedEvent>(_filterCleared);
     on<TemporaryStatesClearedEvent>(_clearTemporaryStates);
     on<SynchronizeActualWithTemporary>(_synchronizeState);
+    on<SetFuelTypesEvent>(_setFuelTypes);
   }
 
-  void _synchronizeState(SynchronizeActualWithTemporary event,Emitter<FilterState> emit){
+  void _setFuelTypes(SetFuelTypesEvent event, Emitter<FilterState> emit) {
+    emit(
+      state.copyWith(
+        petrolTypes: event.petrolTypes,
+        temporaryPetrolTypes: event.petrolTypes,
+        otherFuelTypes: event.otherFuelTypes,
+        temporaryOtherFuelTypes: event.otherFuelTypes,
+      ),
+    );
+  }
+
+  void _synchronizeState(SynchronizeActualWithTemporary event, Emitter<FilterState> emit) {
     emit(state.copyWith(
       temporaryStatuses: state.statuses,
       temporaryOtherFuelTypes: state.otherFuelTypes,

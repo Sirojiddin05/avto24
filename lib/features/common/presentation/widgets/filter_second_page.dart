@@ -2,8 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/connector_types_list.dart';
@@ -33,109 +33,113 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const SizedBox(height: 16),
-        BlocConsumer<FilterBloc, FilterState>(
-          listener: (ctx, state) {
-            if (state.temporaryOtherFuelTypes.contains(chargers.key)) {
-              sizeController.forward();
-            } else {
-              sizeController.reverse();
-            }
-          },
-          buildWhen: (o, n) {
-            final chargersKey = chargers.key;
-            final oldStateContainsChargers = o.temporaryOtherFuelTypes.contains(chargersKey);
-            final newStateContainsChargers = n.temporaryOtherFuelTypes.contains(chargersKey);
-            return oldStateContainsChargers != newStateContainsChargers;
-          },
-          builder: (ctx, state) {
-            final isSelected = state.temporaryOtherFuelTypes.contains(chargers.key);
-            return WSwitchTile(
-              title: LocaleKeys.see_charging_stations.tr(),
-              isSelectedDefault: isSelected,
-              hasDivider: false,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              includeIcon: true,
-              icon: AnimatedCrossFade(
-                crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-                firstChild: SvgPicture.asset(chargers.selectedIcon, width: 40, height: 40),
-                secondChild: SvgPicture.asset(chargers.unselectedIcon, width: 40, height: 40),
-                duration: const Duration(milliseconds: 300),
-              ),
-              switchColor: chargers.selectedColor,
-              onSwitch: (val) {
-                context.read<FilterBloc>().add(
-                      SelectTemporaryOtherFuelTypeEvent(
-                        otherFuelKey: chargers.key,
-                      ),
-                    );
-              },
-            );
-          },
-        ),
-        SizeTransition(
-          axis: Axis.horizontal,
-          sizeFactor: sizeController,
-          axisAlignment: 2,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              BlocBuilder<FilterBloc, FilterState>(
-                buildWhen: (previous, current) => previous.temporaryConnectorTypes != current.temporaryConnectorTypes,
-                builder: (ctx, state) {
-                  final connectorTypes = state.temporaryConnectorTypes;
-                  return ConnectorTypesList(
-                    defaultSelectedTypes: connectorTypes,
-                    onChanged: (List<int> value) {
-                      context.read<FilterBloc>().add(SelectTemporaryConnectorTypeEvent(connectorTypes: value));
-                    },
-                  );
-                },
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 0, 6),
-                child: FilterCategoryTitle(title: LocaleKeys.power.tr()),
-              ),
-              BlocBuilder<PowerTypesBloc, PowerTypesState>(
-                builder: (ctx, state) {
-                  return BlocBuilder<FilterBloc, FilterState>(
-                    buildWhen: (previous, current) => previous.temporaryPowerTypes != current.temporaryPowerTypes,
-                    builder: (context, filterState) {
-                      final powerTypes = filterState.temporaryPowerTypes;
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: List.generate(
-                          state.powerTypes.length,
-                          (index) {
-                            final power = state.powerTypes[index];
-                            return WSwitchTile(
-                              icon: null,
-                              hasDivider: index != state.powerTypes.length - 1,
-                              title: '${power.maxElectricPower} ${LocaleKeys.kW.tr()}',
-                              includeIcon: false,
-                              isSelectedDefault: powerTypes.contains(power.maxElectricPower),
-                              onSwitch: (val) {
-                                context.read<FilterBloc>().add(
-                                      SelectTemporaryPowerTypeEvent(
-                                        powerType: power.maxElectricPower,
-                                      ),
-                                    );
-                              },
-                            );
-                          },
+    return SingleChildScrollView(
+      controller: widget.controller,
+      padding: EdgeInsets.only(bottom: context.padding.bottom + 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 16),
+          BlocConsumer<FilterBloc, FilterState>(
+            listener: (ctx, state) {
+              if (state.temporaryOtherFuelTypes.contains(chargers.key)) {
+                sizeController.forward();
+              } else {
+                sizeController.reverse();
+              }
+            },
+            buildWhen: (o, n) {
+              final chargersKey = chargers.key;
+              final oldStateContainsChargers = o.temporaryOtherFuelTypes.contains(chargersKey);
+              final newStateContainsChargers = n.temporaryOtherFuelTypes.contains(chargersKey);
+              return oldStateContainsChargers != newStateContainsChargers;
+            },
+            builder: (ctx, state) {
+              final isSelected = state.temporaryOtherFuelTypes.contains(chargers.key);
+              return WSwitchTile(
+                title: LocaleKeys.see_charging_stations.tr(),
+                isSelectedDefault: isSelected,
+                hasDivider: false,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                includeIcon: true,
+                icon: AnimatedCrossFade(
+                  crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                  firstChild: SvgPicture.asset(chargers.selectedIcon, width: 40, height: 40),
+                  secondChild: SvgPicture.asset(chargers.unselectedIcon, width: 40, height: 40),
+                  duration: const Duration(milliseconds: 300),
+                ),
+                switchColor: chargers.selectedColor,
+                onSwitch: (val) {
+                  context.read<FilterBloc>().add(
+                        SelectTemporaryOtherFuelTypeEvent(
+                          otherFuelKey: chargers.key,
                         ),
                       );
-                    },
-                  );
                 },
-              )
-            ],
+              );
+            },
           ),
-        ),
-      ],
+          SizeTransition(
+            axis: Axis.horizontal,
+            sizeFactor: sizeController,
+            axisAlignment: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BlocBuilder<FilterBloc, FilterState>(
+                  buildWhen: (previous, current) => previous.temporaryConnectorTypes != current.temporaryConnectorTypes,
+                  builder: (ctx, state) {
+                    final connectorTypes = state.temporaryConnectorTypes;
+                    return ConnectorTypesList(
+                      defaultSelectedTypes: connectorTypes,
+                      onChanged: (List<int> value) {
+                        context.read<FilterBloc>().add(SelectTemporaryConnectorTypeEvent(connectorTypes: value));
+                      },
+                    );
+                  },
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 0, 6),
+                  child: FilterCategoryTitle(title: LocaleKeys.power.tr()),
+                ),
+                BlocBuilder<PowerTypesBloc, PowerTypesState>(
+                  builder: (ctx, state) {
+                    return BlocBuilder<FilterBloc, FilterState>(
+                      buildWhen: (previous, current) => previous.temporaryPowerTypes != current.temporaryPowerTypes,
+                      builder: (context, filterState) {
+                        final powerTypes = filterState.temporaryPowerTypes;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: List.generate(
+                            state.powerTypes.length,
+                            (index) {
+                              final power = state.powerTypes[index];
+                              return WSwitchTile(
+                                icon: null,
+                                hasDivider: index != state.powerTypes.length - 1,
+                                title: '${power.maxElectricPower} ${LocaleKeys.kW.tr()}',
+                                includeIcon: false,
+                                isSelectedDefault: powerTypes.contains(power.maxElectricPower),
+                                onSwitch: (val) {
+                                  context.read<FilterBloc>().add(
+                                        SelectTemporaryPowerTypeEvent(
+                                          powerType: power.maxElectricPower,
+                                        ),
+                                      );
+                                },
+                              );
+                            },
+                          ),
+                        );
+                      },
+                    );
+                  },
+                )
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

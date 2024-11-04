@@ -45,14 +45,18 @@ class TemporaryStatesClearedEvent extends FilterEvent {
   const TemporaryStatesClearedEvent();
 }
 
-class FilterClearedEvent extends FilterEvent {
+class FilterClearedEvent extends FilterEvent {}
 
-}
+class SetFilterEvent extends FilterEvent {}
 
-class SetFilterEvent extends FilterEvent{
+class SynchronizeActualWithTemporary extends FilterEvent {}
 
-}
+class SetFuelTypesEvent extends FilterEvent {
+  final List<String> petrolTypes;
+  final List<String> otherFuelTypes;
 
-class SynchronizeActualWithTemporary extends FilterEvent{
-
+  const SetFuelTypesEvent({
+    required this.petrolTypes,
+    required this.otherFuelTypes,
+  });
 }

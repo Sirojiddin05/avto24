@@ -5,6 +5,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/facilities_sheet.dart';
 import 'package:i_watt_app/features/map/presentation/widgets/fuel_sheet.dart';
@@ -31,6 +32,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
     context.locale.languageCode;
     super.didChangeDependencies();
   }
+
   @override
   Widget build(BuildContext context) {
     return Positioned(
@@ -63,8 +65,8 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                           selectedPetrol: petrol,
                           selectedOtherFuelTypes: otherFuelTypes,
                           onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
-                            context.read<MapBloc>().add(
-                                  LocationsFilteredByFuelTypes(
+                            context.read<FilterBloc>().add(
+                                  SetFuelTypesEvent(
                                     petrolTypes: selectedPetrol,
                                     otherFuelTypes: selectedOtherFuelTypes,
                                   ),

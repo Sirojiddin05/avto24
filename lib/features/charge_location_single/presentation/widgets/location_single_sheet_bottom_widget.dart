@@ -40,13 +40,30 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
         builder: (context, state) {
           final isIntegrated = state.location.vendor.integrated;
           return Stack(
+            alignment: Alignment.bottomCenter,
             children: [
               Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
-                    height: context.padding.bottom + 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          AppColors.solitude.withOpacity(0),
+                          AppColors.solitude,
+                        ],
+                      ),
+                    ),
+                  ),
+                  Container(
+                    height: context.padding.bottom + 50,
                     color: AppColors.solitude,
-                  )
+                  ),
                 ],
               ),
               Container(
