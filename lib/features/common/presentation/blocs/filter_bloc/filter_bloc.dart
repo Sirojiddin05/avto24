@@ -35,7 +35,7 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
     on<SetFuelTypesEvent>(_setFuelTypes);
   }
 
-  void _setFuelTypes(SetFuelTypesEvent event, Emitter<FilterState> emit) {
+  Future<void> _setFuelTypes(SetFuelTypesEvent event, Emitter<FilterState> emit) async {
     emit(
       state.copyWith(
         petrolTypes: event.petrolTypes,
@@ -44,6 +44,8 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
         temporaryOtherFuelTypes: event.otherFuelTypes,
       ),
     );
+    await StorageRepository.putList(StorageKeys.filteredPetrolTypes, state.petrolTypes);
+    await StorageRepository.putList(StorageKeys.filteredOtherFuelTypes, state.otherFuelTypes);
   }
 
   void _synchronizeState(SynchronizeActualWithTemporary event, Emitter<FilterState> emit) {
