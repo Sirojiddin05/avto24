@@ -3,7 +3,7 @@ description: "I WATT"
 
 publish_to: 'none'
 
-version: 1.0.1+10
+version: 1.0.1+11
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
@@ -75,6 +75,7 @@ dependencies:
   flutter_widget_from_html_core: ^0.15.2
   linked_scroll_controller: ^0.2.0
   carousel_indicator: ^1.0.6
+  sentry_flutter: ^8.9.0
 
 
 dev_dependencies:
