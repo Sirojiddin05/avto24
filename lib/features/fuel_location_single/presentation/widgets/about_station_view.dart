@@ -70,8 +70,9 @@ class _AboutStationViewState extends State<AboutStationView> {
                       context: context,
                       isDismissible: true,
                       enableDrag: true,
+                      backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return const FuelFacilitiesSheet( );
+                        return BlocProvider<FuelBloc>.value(value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
                       },
                     );
                   },

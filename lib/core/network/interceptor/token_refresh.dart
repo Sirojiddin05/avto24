@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 
@@ -29,6 +28,7 @@ class TokenRefreshInterceptor implements Interceptor {
     if (accessToken.isNotEmpty) {
       options.headers['Authorization'] = accessToken;
     }
+    options.path = options.path.replaceAll('%2C+', ',');
     options.headers['Accept-Currency'] = 'UZS';
     options.headers['Accept-Language'] = StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz');
     if (options.headers['Accept-Language'] == 'ta') {

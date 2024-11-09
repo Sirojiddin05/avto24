@@ -62,7 +62,6 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
       child: BlocBuilder<FuelBloc, FuelSingleState>(
         buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
         builder: (context, state) {
-          // final isIntegrated = state.location.vendor.integrated;
           return Stack(
             children: [
               Column(
@@ -85,6 +84,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                   ),
                   Container(
                     height: context.padding.bottom + 50,
+                    width: double.infinity,
                     color: AppColors.solitude,
                   ),
                 ],
@@ -94,6 +94,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                 child: Row(
                   children: [
                     SavedUnSaveButton(
+                      size: 24,
                       location: LocationEntity(
                         type: LocationType.FUEL.name,
                         id: widget.companyDetail.id,
@@ -223,7 +224,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                         );
                       },
                       child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 20, 16, 20),
+                        padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
                         child: SvgPicture.asset(
                           AppIcons.dotsHorizontal,
                         ),

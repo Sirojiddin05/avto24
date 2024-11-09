@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:easy_localization/easy_localization.dart';
@@ -9,8 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/app_theme.dart';
@@ -46,21 +43,10 @@ class MyFunctions {
   }
 
   static String getFuelPinKey(List<Map<String, FuelEntity>> fuels, bool isOpen) {
-    if(fuels.isEmpty){
+    if (fuels.isEmpty) {
       return '';
     }
     final StringBuffer buffer = StringBuffer();
-    // if (fuels.length > 1) {
-    //   for (var e in fuels) {
-    //     buffer.write(fuels.first.keys.first);
-    //     buffer.write(fuels.first[fuels.first.keys.first]!.price);
-    //   }
-    //   if (isOpen) {
-    //     buffer.write('open');
-    //   }
-    //   print('types : ${buffer.toString()}');
-    //   return buffer.toString();
-    // }
     final fuelKey = fuels.first.keys.first;
     final fuelValue = fuels.first[fuelKey];
     buffer.write(fuelKey);
@@ -139,8 +125,7 @@ class MyFunctions {
           // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
       } else {
-        String formattedDate =
-            intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
+        String formattedDate = intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
         return formattedDate;
       }
       if (minutes > 0) {
@@ -163,21 +148,13 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes;
     if (years > 0) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
     } else if (days > 7) {
-      return DateFormat(MyFunctions.getFullDatePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getFullDatePattern(locale), locale).format(dateTime).toString();
     } else if (days > 1 && days <= 7) {
-      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getWeekDayTimePattern(locale), locale).format(dateTime).toString();
     } else if (days == 1) {
-      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale)
-          .format(dateTime)
-          .toString();
+      return DateFormat(MyFunctions.getYesterdayTimePattern(locale), locale).format(dateTime).toString();
     } else if (hours >= 1) {
       return MyFunctions.geHoursAgoPattern(locale, hours);
     } else if (minutes >= 1) {
@@ -261,8 +238,7 @@ class MyFunctions {
     }
   }
 
-  static List<int> getDifferenceBetweenTwoDates(
-      String firstDate, String secondDate) {
+  static List<int> getDifferenceBetweenTwoDates(String firstDate, String secondDate) {
     final time = List<int>.filled(5, 0);
     final first = DateTime.parse(firstDate);
     final second = DateTime.parse(secondDate);
@@ -271,10 +247,7 @@ class MyFunctions {
     final hours = difference.inHours;
     final minutes = difference.inMinutes - hours * 60;
     final seconds = difference.inSeconds - hours * 3600 - minutes * 60;
-    final milliseconds = difference.inMilliseconds -
-        hours * 3600000 -
-        minutes * 60000 -
-        seconds * 1000;
+    final milliseconds = difference.inMilliseconds - hours * 3600000 - minutes * 60000 - seconds * 1000;
     time[0] = days;
     time[1] = hours;
     time[2] = minutes;
@@ -292,8 +265,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.day_singular_genitive;
     }
     return LocaleKeys.day_plural_genitive;
@@ -308,8 +280,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.hour_singular_genitive;
     }
     return LocaleKeys.hour_plural_genitive;
@@ -339,8 +310,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.second_plural_nominative;
     }
     return LocaleKeys.second_plural_genitive;
@@ -358,13 +328,7 @@ class MyFunctions {
   }
 
   static String formatNumber(String number) {
-    final rNumber = number
-        .replaceAll(' ', '')
-        .replaceAll('.', '')
-        .replaceAll(',', '')
-        .split('')
-        .reversed
-        .join();
+    final rNumber = number.replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '').split('').reversed.join();
     String formatted = '';
     for (int i = 0; i < rNumber.length; i++) {
       if ((i + 1) % 3 == 0 && i != rNumber.length - 1) {
@@ -402,8 +366,7 @@ class MyFunctions {
     return 0;
   }
 
-  static String getCarNumberType(int type) =>
-      CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
+  static String getCarNumberType(int type) => CarNumberType.values.firstWhere((e) => e.type.contains(type)).value ?? '';
 
   static String getFormattedDate(DateTime dateTime) {
     return DateFormat("dd.MM.yyyy").format(dateTime).toString();
@@ -457,8 +420,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.station_plural_nominative;
     }
     return LocaleKeys.station_plural_genitive;
@@ -473,8 +435,7 @@ class MyFunctions {
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
-    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) &&
-        !isBetweenTenAndTwenty) {
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
       return LocaleKeys.station_plural_nominative;
     }
     return LocaleKeys.station_plural_genitive;
@@ -489,8 +450,7 @@ class MyFunctions {
     return isGreater;
   }
 
-  static bool isValidVersionNumber(String newVersion) =>
-      RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
+  static bool isValidVersionNumber(String newVersion) => RegExp('^[0-9].[0-9].[0-9]').hasMatch(newVersion);
 
   static Future<bool> isNewVersionGreater(String newVersion) async {
     final cV = await currentVersionAsync;
@@ -545,11 +505,9 @@ class MyFunctions {
     return AppTheme.light;
   }
 
-  static Future<ImageInfo> getImageInfo(
-      BuildContext context, String image) async {
+  static Future<ImageInfo> getImageInfo(BuildContext context, String image) async {
     AssetImage assetImage = AssetImage(image);
-    ImageStream stream =
-        assetImage.resolve(createLocalImageConfiguration(context));
+    ImageStream stream = assetImage.resolve(createLocalImageConfiguration(context));
     Completer<ImageInfo> completer = Completer();
     stream.addListener(ImageStreamListener((ImageInfo imageInfo, _) {
       return completer.complete(imageInfo);
@@ -558,10 +516,10 @@ class MyFunctions {
   }
 
   static Future<Uint8List?> createImageFromWidget(
-      Widget widget, {
-        Size? logicalSize,
-        Size? imageSize,
-      }) async {
+    Widget widget, {
+    Size? logicalSize,
+    Size? imageSize,
+  }) async {
     final repaintBoundary = RenderRepaintBoundary();
     logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
     imageSize ??= ui.window.physicalSize;
@@ -598,7 +556,6 @@ class MyFunctions {
     final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
     return byteData?.buffer.asUint8List();
   }
-
 
   // static ImageInfo getImage(String type,FuelEntity fuel,bool isOpenNow){
   //   if(type=='petrol'){

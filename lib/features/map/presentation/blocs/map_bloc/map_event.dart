@@ -53,8 +53,6 @@ class SetUserLocationEvent extends MapEvent {
   final double long;
 }
 
-
-
 class GeLocationsEvent extends MapEvent {
   const GeLocationsEvent();
 }
@@ -109,10 +107,14 @@ class SetVendorForMapEvent extends MapEvent {
   });
 }
 
-class GetOnlyChargersEvent extends MapEvent{
+class GetOnlyChargersEvent extends MapEvent {
   const GetOnlyChargersEvent();
 }
 
-class GetOnlyFuelsEvent extends MapEvent{
+class GetOnlyFuelsEvent extends MapEvent {
   const GetOnlyFuelsEvent();
+}
+
+class StyleLoadedEvent extends MapEvent {
+  const StyleLoadedEvent();
 }

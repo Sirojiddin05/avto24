@@ -117,7 +117,7 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
-    print('$error, $stack');
+    print('Caught $error, $stack');
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
@@ -169,7 +169,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetInstructionsUseCase(
               serviceLocator<IWattInstructionsRepositoryImpl>(),
             ),
-
           )..add(GetInstructionsEvent(InstructionsType.instruction.name)),
           lazy: false,
         ),
