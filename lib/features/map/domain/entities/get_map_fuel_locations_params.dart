@@ -23,13 +23,13 @@ class GetFuelLocationsParams {
       }
     }
     if (petrolTypes.isNotEmpty) {
-      String petrolType = petrolTypes.join(', ');
+      String petrolType = petrolTypes.join(',');
       params.putIfAbsent('fuel_types', () => petrolType);
     }
     if (otherFuelTypes.isNotEmpty) {
-      String otherFuelType = otherFuelTypes.join(', ');
+      String otherFuelType = otherFuelTypes.join(',');
       if (params.containsKey('fuel_types')) {
-        otherFuelType = params['fuel_types'] + ', ' + otherFuelType;
+        otherFuelType = params['fuel_types'] + ',' + otherFuelType;
       }
       params.remove('fuel_types');
       params.putIfAbsent('fuel_types', () => otherFuelType);
@@ -41,6 +41,18 @@ class GetFuelLocationsParams {
     if (facilities.isNotEmpty) {
       String facility = facilities.join(', ');
       params.putIfAbsent('facilities', () => facility);
+    }
+    return params;
+  }
+
+  String paramsAsString() {
+    final json = toJson();
+    final keys = json.keys.toList();
+    final values = json.values.toList();
+    String params = '';
+    for (int i = 0; i < keys.length; i++) {
+      if (i != 0) params += '&';
+      params += '${keys[i]}=${values[i]}';
     }
     return params;
   }

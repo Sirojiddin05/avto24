@@ -3,14 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facility_card_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelFacilitiesSheet extends StatelessWidget {
-
   const FuelFacilitiesSheet({super.key});
 
   @override
@@ -19,8 +17,7 @@ class FuelFacilitiesSheet extends StatelessWidget {
       builder: (context, state) {
         final facilities = state.fuelDetail.facilities;
         return Container(
-          margin: EdgeInsets.only(
-              top: MediaQueryData.fromView(View.of(context)).padding.top),
+          margin: EdgeInsets.only(top: MediaQueryData.fromView(View.of(context)).padding.top),
           decoration: BoxDecoration(
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(20),
@@ -38,14 +35,13 @@ class FuelFacilitiesSheet extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(17, 16, 0, 14),
                       child: Text(
                         LocaleKeys.facilities.tr(),
-                        style: context.textTheme.headlineLarge
-                            ?.copyWith(fontSize: 17),
+                        style: context.textTheme.headlineLarge?.copyWith(fontSize: 17),
                       ),
                     ),
                   ),
                   WCustomTappableButton(
                     rippleColor: Colors.white.withAlpha(50),
-                    onTap: (){
+                    onTap: () {
                       Navigator.pop(context);
                     },
                     borderRadius: BorderRadius.zero,
@@ -53,8 +49,7 @@ class FuelFacilitiesSheet extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(8, 17, 7, 11),
                       child: Text(
                         LocaleKeys.close.tr(),
-                        style: context.textTheme.titleLarge!.copyWith(
-                            fontSize: 17, color: context.theme.primaryColor),
+                        style: context.textTheme.titleLarge!.copyWith(fontSize: 17, color: context.theme.primaryColor),
                       ),
                     ),
                   ),
@@ -63,14 +58,16 @@ class FuelFacilitiesSheet extends StatelessWidget {
               Divider(height: 1, color: context.theme.dividerColor),
               Expanded(
                 child: NotificationListener(
-                  onNotification:
-                      (OverscrollIndicatorNotification notification) {
+                  onNotification: (OverscrollIndicatorNotification notification) {
                     notification.disallowIndicator();
                     return false;
                   },
                   child: ListView.separated(
-                    separatorBuilder: (context, index) =>
-                        const Divider(height: 1, color: AppColors.aliceBlue),
+                    separatorBuilder: (context, index) => const Divider(
+                      thickness: 1,
+                      color: AppColors.aliceBlue,
+                      height: 0,
+                    ),
                     itemCount: facilities.length,
                     itemBuilder: (context, index) {
                       return FacilityCardWidget(

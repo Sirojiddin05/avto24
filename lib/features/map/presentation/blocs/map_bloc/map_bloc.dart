@@ -76,6 +76,25 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     on<LocationsFilteredByWorkingModes>(_locationsFilteredByWorkingModes);
     on<GetOnlyChargersEvent>(_getOnlyChargers);
     on<GetOnlyFuelsEvent>(_getOnlyFuels);
+    on<StyleLoadedEvent>(_styleLoadedEvent);
+  }
+
+  void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
+    mapController = event.mapController;
+    context = event.context;
+    final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
+    final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    if (lastLat != -1 && lastLong != -1) {
+      add(MapCameraMovedEvent(lastLat, lastLong, 14));
+    }
+  }
+
+  void _styleLoadedEvent(StyleLoadedEvent event, Emitter<MapState> emit) async {
+    print('_styleLoadedEvent');
+    await _addClusterImageToMap();
+    mapController.onFeatureTapped.add(_onFeatureTapped);
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
+    emit(state.copyWith(isMapInitialized: true));
   }
 
   void _setUserLocationEvent(SetUserLocationEvent event, Emitter<MapState> emit) async {
@@ -84,54 +103,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     if (state.userCurrentLat != event.lat || state.userCurrentLong != event.long) _setUserLocationObject(lat, long);
     emit(state.copyWith(userCurrentLat: lat, userCurrentLong: long));
     add(MapCameraMovedEvent(lat, long, 16));
-  }
-
-  void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
-    mapController = event.mapController;
-    context = event.context;
-    final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
-    final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
-    emit(state.copyWith(isMapInitialized: true));
-    if (lastLat != -1 && lastLong != -1) {
-      add(MapCameraMovedEvent(lastLat, lastLong, 14));
-    }
-    await _addClusterImageToMap();
-    mapController.onFeatureTapped.add(_onFeatureTapped);
-    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
-  }
-
-  Future<void> _addClusterImageToMap() async {
-    final clusterImage = await rootBundle.load(AppImages.clusterMark);
-    final imageData = clusterImage.buffer.asUint8List();
-    await _addSingleImageToMap('cluster-icon', imageData);
-  }
-
-  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    print('_onFeatureTapped');
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
-    print('queryRenderedFeatures $res');
-    if (res.isEmpty) return;
-    if (res.first['properties'].containsKey('cluster')) {
-      final lat = res.first['geometry']['coordinates'][1];
-      final long = res.first['geometry']['coordinates'][0];
-      final pointCount = res.first['properties']['point_count'];
-      final coordinates = LatLng(lat, long);
-      _handleClusterTap(coordinates, pointCount);
-    } else if (res.first['properties']['id'] == 'user-location') {
-      _handleUserLocationTap();
-    } else {
-      final pointId = res.first['properties']['id'];
-      final type = res.first['properties']['type'];
-      final lat = res.first['geometry']['coordinates'][1];
-      final long = res.first['geometry']['coordinates'][0];
-      _handlePointTap(
-        pointId,
-        lat,
-        long,
-        type,
-        res.first['properties']['location-data'],
-      );
-    }
   }
 
   void _setCarOnMap(SetCarOnMapEvent event, Emitter<MapState> emit) async {
@@ -171,9 +142,42 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     mapController.animateCamera(CameraUpdate.zoomOut(), duration: AppConstants.animationDuration);
   }
 
+  Future<void> _addClusterImageToMap() async {
+    final clusterImage = await rootBundle.load(AppImages.clusterMark);
+    final imageData = clusterImage.buffer.asUint8List();
+    await _addSingleImageToMap('cluster-icon', imageData);
+  }
+
+  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    if (res.isEmpty) return;
+    if (res.first['properties'].containsKey('cluster')) {
+      final lat = res.first['geometry']['coordinates'][1];
+      final long = res.first['geometry']['coordinates'][0];
+      final pointCount = res.first['properties']['point_count'];
+      final coordinates = LatLng(lat, long);
+      _handleClusterTap(coordinates, pointCount);
+    } else if (res.first['properties']['id'] == 'user-location') {
+      _handleUserLocationTap();
+    } else {
+      final pointId = res.first['properties']['id'];
+      final type = res.first['properties']['type'];
+      final lat = res.first['geometry']['coordinates'][1];
+      final long = res.first['geometry']['coordinates'][0];
+      print('properties ${res.first['properties']}');
+      _handlePointTap(
+        pointId.toInt(),
+        lat,
+        long,
+        type,
+        res.first['properties']['location-data'],
+      );
+    }
+  }
+
   Future<void> _setLocations(List<MapLocationEntity> locations) async {
     await clearMapLayers();
-    mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(MapSources.clusterSource(locations)));
+    await mapController.addSource("earthquakes", GeojsonSourceProperties.fromJson(MapSources.clusterSource(locations)));
     await mapController.addSymbolLayer(
       'earthquakes',
       'unclustered-point',
@@ -245,11 +249,11 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       // id: location.id,
       // latitude: location.latitude,
       // longitude: location.longitude,
-      await showFuelLocationSingle(context, locationData['id']);
+      await showFuelLocationSingle(context, locationData['id'].toInt());
     } else {
       await showChargeLocationSingle(
         context,
-        id: locationData['id'],
+        id: locationData['id'].toInt(),
         latitude: lat,
         longitude: lng,
         title: locationData['title'],
@@ -269,6 +273,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _getLocations(GeLocationsEvent event, Emitter<MapState> emit) async {
+    print('_getLocations');
     emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
     final chargersResult = getChargeLocations.call(GetLocationParamEntity(
       connectorType: state.selectedConnectorTypes,
@@ -320,7 +325,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         ),
       );
     }
-    await clearMapLayers();
     final countOfBothTypesOfLocations = chargers.length > fuels.length ? chargers.length : fuels.length;
     for (int i = 0; i < countOfBothTypesOfLocations; i++) {
       if (i < chargers.length) {
@@ -348,7 +352,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _locationsFilteredByWorkingModes(LocationsFilteredByWorkingModes event, Emitter<MapState> emit) {
     emit(state.copyWith(selectedWorkingModes: event.workingModes));
-    add(const GeLocationsEvent());
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
   }
 
   void _locationsFilteredByFuelTypes(
@@ -363,18 +367,21 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     );
     await StorageRepository.putList(StorageKeys.filteredPetrolTypes, event.petrolTypes);
     await StorageRepository.putList(StorageKeys.filteredOtherFuelTypes, event.otherFuelTypes);
-    getSpecificTypeOfLocations(event.petrolTypes, event.otherFuelTypes);
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
   }
 
   void getSpecificTypeOfLocations(List<String> petrolTypes, List<String> otherFuelTypes) {
     final containsChargers = otherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
     if (petrolTypes.isEmpty && containsChargers && otherFuelTypes.length == 1) {
       add(const GetOnlyChargersEvent());
+      return;
     }
     if (!containsChargers && (otherFuelTypes.isNotEmpty || petrolTypes.isNotEmpty)) {
       add(const GetOnlyFuelsEvent());
+      return;
     } else {
       add(const GeLocationsEvent());
+      return;
     }
   }
 
@@ -386,7 +393,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       locationStatuses: state.selectedStatuses,
     ));
     if (result.isRight) {
-      await clearMapLayers();
       final chargers = <MapLocationEntity>[];
       chargers.addAll(List.generate(result.right.length, (index) {
         return MapLocationEntity(
@@ -422,7 +428,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       facilities: state.selectedFacilities,
     ));
     if (result.isRight) {
-      await clearMapLayers();
       final fuels = <MapLocationEntity>[];
       fuels.addAll(List.generate(result.right.length, (index) {
         return MapLocationEntity(
@@ -434,6 +439,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       for (int i = 0; i < result.right.length; i++) {
         final fuelList = MyFunctions.getFuelList(fuels[i].fuelLocation.fuels);
         final appearance = await _getFuelAppearance(fuelList, fuels[i].fuelLocation.isOpenNow);
+        if (fuelList.isEmpty) {
+          continue;
+        }
         fuels[i] = fuels[i].copyWith(
           fuelLocation: fuels[i].fuelLocation.copyWith(
                 locationAppearance: base64Encode(appearance.$2),
@@ -450,7 +458,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _locationsFilteredByFacilities(LocationsFilteredByFacilities event, Emitter<MapState> emit) {
     emit(state.copyWith(selectedFacilities: event.facilities));
-    add(const GeLocationsEvent());
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
   }
 
   void _locationsFiltered(LocationsFiltered event, Emitter<MapState> emit) async {
@@ -461,18 +469,18 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       selectedPetrolTypes: event.petrolTypes,
       selectedOtherFuelTypes: event.otherFuelTypes,
     ));
-    final petrolTypes = event.petrolTypes;
-    final otherFuelTypes = event.otherFuelTypes;
-    getSpecificTypeOfLocations(petrolTypes, otherFuelTypes);
+    getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
   }
 
   Future<void> clearMapLayers() async {
-    await mapController.removeLayer('cluster-count');
-    await mapController.removeLayer('clusters');
-    await mapController.removeLayer('unclustered-point');
-    await mapController.removeSource("earthquakes");
-    await mapController.removeSource("earthquakes");
-    print('MapLayers cleared');
+    await Future.wait([
+      mapController.clearSymbols(),
+      mapController.removeLayer('cluster-count'),
+      mapController.removeLayer('clusters'),
+      mapController.removeLayer('clusters'),
+      mapController.removeLayer('unclustered-point'),
+      mapController.removeSource("earthquakes")
+    ]);
   }
 
   Future<void> _addUnClusteredImageToMap(String id, Uint8List appearance) async {

@@ -113,9 +113,9 @@ void main() async {
       options.dsn = 'https://6ab2f0040e6b73e71674fea75d0b3cb7@o713327.ingest.us.sentry.io/4508244492419072';
       options.tracesSampleRate = 1.0;
     }, appRunner: () async {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-    await MyFunctions.currentVersionAsync;
-    return runApp(const App());
+      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+      await MyFunctions.currentVersionAsync;
+      return runApp(const App());
     });
   }, (error, stack) async {
     await Sentry.captureException(error, stackTrace: stack);
@@ -169,7 +169,6 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             GetInstructionsUseCase(
               serviceLocator<IWattInstructionsRepositoryImpl>(),
             ),
-
           )..add(GetInstructionsEvent(InstructionsType.instruction.name)),
           lazy: false,
         ),

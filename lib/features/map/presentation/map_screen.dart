@@ -1,9 +1,7 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
@@ -72,7 +70,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
             MultiBlocListener(
               listeners: [
                 BlocListener<FilterBloc, FilterState>(
-                  listenWhen: (o,n){
+                  listenWhen: (o, n) {
                     final isConnectorTypesChanged = o.connectorTypes != n.connectorTypes;
                     final isPowerTypesChanged = o.powerTypes != n.powerTypes;
                     final isStatusesChanged = o.statuses != n.statuses;
@@ -81,6 +79,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
+                    print('FilterBloc listener called');
                     mapBloc.add(
                       LocationsFiltered(
                         connectorTypes: state.connectorTypes,
@@ -118,13 +117,21 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     }
                   },
                 ),
+                BlocListener<MapBloc, MapState>(
+                  listenWhen: (o, n) => o.isMapInitialized != n.isMapInitialized,
+                  listener: (context, state) {
+                    if (state.isMapInitialized) {
+                      headerSizeController.forward();
+                    }
+                  },
+                ),
                 BlocListener<LocationTappedBloc, LocationTappedState>(
                   listener: (context, state) async {
                     Future.delayed(const Duration(milliseconds: 100), () async {
                       final location = state.location;
                       final lat = double.tryParse(location.latitude) ?? 0;
                       final long = double.tryParse(location.longitude) ?? 0;
-                      mapBloc.add(MapCameraMovedEvent(lat-0.0001, long, 18));
+                      mapBloc.add(MapCameraMovedEvent(lat - 0.0001, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
                       if (location.type == LocationType.FUEL.name) {
                         await showFuelLocationSingle(context, state.location.id);
@@ -154,8 +161,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                   zoom: 18,
                 ),
                 onMapCreated: _onMapCreated,
+                onStyleLoadedCallback: () {
+                  mapBloc.add(const StyleLoadedEvent());
+                },
                 compassEnabled: false,
-                rotateGesturesEnabled: false,
               ),
             ),
             const MapOpacityContainer(),
@@ -172,8 +181,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   void _onMapCreated(MapLibreMapController controller) async {
     mapController = controller;
     mapBloc.add(InitializeMapControllerEvent(mapController: controller, context: context));
-    await Future.delayed(const Duration(seconds: 1));
-    headerSizeController.forward();
   }
 
   @override

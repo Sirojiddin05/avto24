@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
@@ -112,7 +113,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
   Widget build(BuildContext context) {
     return AnnotatedRegion(
       value: SystemUiOverlayStyle.light.copyWith(
-        systemNavigationBarColor: context.themedColors.whiteToCyprus,
+        systemNavigationBarColor: AppColors.solitude,
       ),
       child: BlocProvider(
         create: (ctx) => fuelBloc,

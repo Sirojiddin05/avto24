@@ -69,8 +69,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.createdLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -102,8 +101,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.updatedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = GenericPagination<ChargeLocationModel>.fromJson(
             {'results': response.data}, (p0) => ChargeLocationModel.fromJson(p0 as Map<String, dynamic>)).results;
         return data;
@@ -135,8 +133,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
         queryParameters: {'created_at__gte': lastFetch},
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        await StorageRepository.putString(
-            StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
+        await StorageRepository.putString(StorageKeys.deletedLocationsLastFetch, DateTime.now().toLocal().toIso8601String());
         final data = List.generate((response.data as List).length, (index) => response.data[index] as int);
         return data;
       } else {
@@ -187,14 +184,16 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
 
   @override
   Future<List<FuelLocationModel>> getFuelLocationsList(GetFuelLocationsParams params) async {
+    const path = 'zapravka/MapStationList/';
+    final queryParams = params.paramsAsString();
+    final requestPath = queryParams.isEmpty ? path : '$path?$queryParams';
+    print('requestPath $requestPath');
     try {
       final response = await _dio.get(
-        'zapravka/MapStationList/',
-        queryParameters: params.toJson(),
+        requestPath,
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
-        final data = GenericPagination<FuelLocationModel>.fromJson(
-            {'results': response.data}, (p0){
+        final data = GenericPagination<FuelLocationModel>.fromJson({'results': response.data}, (p0) {
           return FuelLocationModel.fromJson(p0 as Map<String, dynamic>);
         }).results;
         return data;
