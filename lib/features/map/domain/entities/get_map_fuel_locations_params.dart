@@ -39,7 +39,7 @@ class GetFuelLocationsParams {
       if (isOpen_24_7) params.putIfAbsent('is_open_24_7', () => isOpen_24_7);
     }
     if (facilities.isNotEmpty) {
-      String facility = facilities.join(', ');
+      String facility = facilities.join(',');
       params.putIfAbsent('facilities', () => facility);
     }
     return params;

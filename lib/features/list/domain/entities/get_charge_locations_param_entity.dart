@@ -78,8 +78,20 @@ class GetLocationParamEntity {
       params.putIfAbsent('is_open_24_7', () => isOpen_24_7);
     }
     if (facilities.isNotEmpty) {
-      String facility = facilities.join(', ');
+      String facility = facilities.join(',');
       params.putIfAbsent('facilities', () => facility);
+    }
+    return params;
+  }
+
+  String paramsAsString() {
+    final json = toJson();
+    final keys = json.keys.toList();
+    final values = json.values.toList();
+    String params = '';
+    for (int i = 0; i < keys.length; i++) {
+      if (i != 0) params += '&';
+      params += '${keys[i]}=${values[i]}';
     }
     return params;
   }

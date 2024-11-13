@@ -279,6 +279,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       connectorType: state.selectedConnectorTypes,
       powerType: state.selectedPowerTypes,
       locationStatuses: state.selectedStatuses,
+      facilities: state.selectedFacilities,
     ));
     final fuelsResult = getFuelLocations.call(GetFuelLocationsParams(
       locationStatuses: state.selectedStatuses,
