@@ -35,6 +35,7 @@ ChargeLocationModel _$ChargeLocationModelFromJson(Map<String, dynamic> json) =>
           ? const VendorEntity()
           : const VendorConverter()
               .fromJson(json['vendor'] as Map<String, dynamic>),
+      commonStationId: (json['common_station_id'] as num?)?.toInt() ?? -1,
     );
 
 Map<String, dynamic> _$ChargeLocationModelToJson(
@@ -55,4 +56,5 @@ Map<String, dynamic> _$ChargeLocationModelToJson(
       'location_appearance': instance.locationAppearance,
       'status': instance.status,
       'vendor': const VendorConverter().toJson(instance.vendor),
+      'common_station_id': instance.commonStationId,
     };

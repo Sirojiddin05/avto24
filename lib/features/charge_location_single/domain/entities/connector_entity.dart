@@ -8,8 +8,8 @@ class ConnectorEntity {
     this.name = '',
     this.status = '',
     this.standard = const ConnectorStandardEntity(),
-    this.price = -1,
-    this.parkingPrice = -1,
+    this.price = '',
+    this.parkingPrice = '',
     this.maxElectricPower = -1,
   });
 
@@ -18,16 +18,16 @@ class ConnectorEntity {
   final String status;
   @ConnectorStandardConverter()
   final ConnectorStandardEntity standard;
-  final double price;
-  final double parkingPrice;
+  final String price;
+  final String parkingPrice;
   final int maxElectricPower;
 
   ConnectorEntity copyWith({
     String? name,
     String? status,
     ConnectorStandardEntity? standard,
-    double? price,
-    double? parkingPrice,
+    String? price,
+    String? parkingPrice,
     int? maxElectricPower,
   }) {
     return ConnectorEntity(

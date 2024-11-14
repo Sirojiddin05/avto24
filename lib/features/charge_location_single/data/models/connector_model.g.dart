@@ -15,8 +15,8 @@ ConnectorModel _$ConnectorModelFromJson(Map<String, dynamic> json) =>
           : const ConnectorStandardConverter()
               .fromJson(json['standard'] as Map<String, dynamic>),
       status: json['status'] as String? ?? '',
-      price: (json['price'] as num?)?.toDouble() ?? -1,
-      parkingPrice: (json['parking_price'] as num?)?.toDouble() ?? -1,
+      price: json['price'] as String? ?? '',
+      parkingPrice: json['parking_price'] as String? ?? '',
       maxElectricPower: (json['max_electric_power'] as num?)?.toInt() ?? -1,
     );
 

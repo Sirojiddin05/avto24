@@ -10,7 +10,8 @@ HelpModel _$HelpModelFromJson(Map<String, dynamic> json) => HelpModel(
       helpEmail: json['help_email'] as String? ?? '',
       helpPhoneNumber: json['help_phone_number'] as String? ?? '',
       helpTelegramLink: json['help_telegram_link'] as String? ?? '',
-      helpAddStationTelegramLink: json['help_add_station_telegram_link'] as String? ?? '',
+      helpAddStationTelegramLink:
+          json['help_add_station_telegram_link'] as String? ?? '',
     );
 
 Map<String, dynamic> _$HelpModelToJson(HelpModel instance) => <String, dynamic>{
