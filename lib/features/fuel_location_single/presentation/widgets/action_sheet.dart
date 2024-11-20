@@ -61,9 +61,7 @@ class FuelActionSheet extends StatelessWidget {
                 WButton(
                   onTap: () async {
                     Navigator.pop(context);
-                    await Share.share(""
-                        // '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}vendor/${location.vendor.id}/location/${location.id}'
-                        );
+                    await Share.share('${fuelDetail.name} \nhttps://map.avto-24.uz/en/${fuelDetail.id}');
                   },
                   color: AppColors.sun.withOpacity(0.18),
                   rippleColor: AppColors.sun.withAlpha(30),

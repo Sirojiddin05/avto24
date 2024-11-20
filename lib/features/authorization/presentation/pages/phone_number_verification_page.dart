@@ -62,31 +62,37 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
           },
         ),
         const SizedBox(height: 12),
-        BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
-          listenWhen: (o, n) => o.verifyCodeStatus != n.verifyCodeStatus,
-          listener: (context, state) {
-            if (state.verifyCodeStatus.isFailure) {
-              pinCodeError.value = true;
-            }
-          },
-          child: ValueListenableBuilder<bool>(
-            valueListenable: pinCodeError,
-            builder: (context, hasError, child) {
-              return WPinCodeTextField(
-                hasError: hasError,
-                pinCodeController: pinCodeController,
-                focusNode: focusNode,
-                onChanged: (val) {
-                  if (pinCodeError.value) {
-                    pinCodeError.value = false;
-                  }
-                  context.read<SignInWithPhoneNumberBloc>().add(ChangeOTP(otp: pinCodeController.text));
-                  if (val.length == 6) {
-                    context.read<SignInWithPhoneNumberBloc>().add(const VerifyPhoneNumber());
-                  }
+        FittedBox(
+          child: SizedBox(
+            height: 66,
+            width: context.sizeOf.width,
+            child: BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
+              listenWhen: (o, n) => o.verifyCodeStatus != n.verifyCodeStatus,
+              listener: (context, state) {
+                if (state.verifyCodeStatus.isFailure) {
+                  pinCodeError.value = true;
+                }
+              },
+              child: ValueListenableBuilder<bool>(
+                valueListenable: pinCodeError,
+                builder: (context, hasError, child) {
+                  return WPinCodeTextField(
+                    hasError: hasError,
+                    pinCodeController: pinCodeController,
+                    focusNode: focusNode,
+                    onChanged: (val) {
+                      if (pinCodeError.value) {
+                        pinCodeError.value = false;
+                      }
+                      context.read<SignInWithPhoneNumberBloc>().add(ChangeOTP(otp: pinCodeController.text));
+                      if (val.length == 6) {
+                        context.read<SignInWithPhoneNumberBloc>().add(const VerifyPhoneNumber());
+                      }
+                    },
+                  );
                 },
-              );
-            },
+              ),
+            ),
           ),
         ),
         SizedBox(

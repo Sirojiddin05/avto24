@@ -9,6 +9,7 @@ import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_radio_tile.dart';
@@ -68,6 +69,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                       context.setLocale(Locale(state.currentLanguage));
                       context.read<ProfileBloc>().add(UpdateProfileLocally(language: languageCode));
                       context.read<AboutUsBloc>().add(GetAboutUsEvent());
+                      context.read<LocationStatusesBloc>().add(GetLocationStatusesEvent());
                       Navigator.of(context, rootNavigator: true).pop();
                     } else if (state.changeLanguageStatus.isFailure) {
                       Navigator.of(context, rootNavigator: true).pop();

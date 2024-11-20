@@ -1,11 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/authentication_status.dart';
 import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/enums/social_auth_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -15,16 +13,13 @@ import 'package:i_watt_app/features/authorization/domain/usecases/login_with_pho
 import 'package:i_watt_app/features/authorization/domain/usecases/login_with_qr_usecase.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/login_with_telegram.dart';
 import 'package:i_watt_app/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_qr_bloc/sign_in_with_qr_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/sign_in_with_telegram_bloc/sign_in_with_telegram_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/pages/login_with_qr.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/phone_number_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/telegram_user_verification_page.dart';
 import 'package:i_watt_app/features/authorization/presentation/widgets/social_auth_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/phone_text_field.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -131,8 +126,7 @@ class _SignInPageState extends State<SignInPage> {
           BlocConsumer<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
             listenWhen: (o, n) {
               final isStatusChanged = o.signInStatus != n.signInStatus;
-              final isErrorMessageChanged =
-                  o.signInErrorMessage != n.signInErrorMessage;
+              final isErrorMessageChanged = o.signInErrorMessage != n.signInErrorMessage;
               return isStatusChanged || isErrorMessageChanged;
             },
             listener: (context, state) {
@@ -146,14 +140,12 @@ class _SignInPageState extends State<SignInPage> {
                 Navigator.push(
                   context,
                   MaterialWithModalsPageRoute(
-                    builder: (ctx) =>
-                        BlocProvider<SignInWithPhoneNumberBloc>.value(
+                    builder: (ctx) => BlocProvider<SignInWithPhoneNumberBloc>.value(
                       value: signInWithPhoneNumberBloc,
                       child: const CodeVerificationPage(),
                     ),
                   ),
-                ).then((value) =>
-                    signInWithPhoneNumberBloc.add(const ChangeOTP(otp: '')));
+                ).then((value) => signInWithPhoneNumberBloc.add(const ChangeOTP(otp: '')));
               }
             },
             buildWhen: (o, n) {
@@ -187,8 +179,7 @@ class _SignInPageState extends State<SignInPage> {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                           child: Text(
                             LocaleKeys.or_sign_in_with.tr(),
                             style: context.textTheme.titleMedium?.copyWith(
@@ -210,28 +201,21 @@ class _SignInPageState extends State<SignInPage> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: BlocConsumer<SignInWithTelegramBloc,
-                                SignInWithTelegramState>(
-                              listenWhen: (o, n) =>
-                                  o.getTelegramBotLinkStatus !=
-                                  n.getTelegramBotLinkStatus,
+                            child: BlocConsumer<SignInWithTelegramBloc, SignInWithTelegramState>(
+                              listenWhen: (o, n) => o.getTelegramBotLinkStatus != n.getTelegramBotLinkStatus,
                               listener: (ctx, state) async {
                                 if (state.getTelegramBotLinkStatus.isSuccess) {
-                                  await launchUrlString(state.telegramBotLink,
-                                      mode: LaunchMode.externalApplication);
+                                  await launchUrlString(state.telegramBotLink, mode: LaunchMode.externalApplication);
                                   Navigator.push(
                                     context,
                                     MaterialWithModalsPageRoute(
-                                      builder: (ctx) => BlocProvider<
-                                          SignInWithTelegramBloc>.value(
+                                      builder: (ctx) => BlocProvider<SignInWithTelegramBloc>.value(
                                         value: signInWithTelegramBloc,
-                                        child:
-                                            const TelegramUserVerificationPage(),
+                                        child: const TelegramUserVerificationPage(),
                                       ),
                                     ),
                                   );
-                                } else if (state
-                                    .getTelegramBotLinkStatus.isFailure) {
+                                } else if (state.getTelegramBotLinkStatus.isFailure) {
                                   context.showPopUp(
                                     context,
                                     PopUpStatus.failure,
@@ -243,11 +227,9 @@ class _SignInPageState extends State<SignInPage> {
                                 return SocialAuthWidget(
                                   socialAuthType: SocialAuthType.values[0],
                                   onTap: () async {
-                                    signInWithTelegramBloc
-                                        .add(GetTelegramBotLinkEvent());
+                                    signInWithTelegramBloc.add(GetTelegramBotLinkEvent());
                                   },
-                                  isLoading: state
-                                      .getTelegramBotLinkStatus.isInProgress,
+                                  isLoading: state.getTelegramBotLinkStatus.isInProgress,
                                 );
                               },
                             ),
@@ -313,8 +295,7 @@ class _SignInPageState extends State<SignInPage> {
                   ],
                 ),
                 secondChild: const SizedBox(height: 16, width: double.infinity),
-                crossFadeState:
-                    val ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                crossFadeState: val ? CrossFadeState.showSecond : CrossFadeState.showFirst,
               );
             },
           ),
