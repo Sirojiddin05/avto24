@@ -59,38 +59,40 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
           WhiteWrapperContainer(
             child: Column(
               children: [
-                IconTextButton(
-                  title: LocaleKeys.notifications.tr(),
-                  icon: AppIcons.notificationsBlue,
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-                  actions: [
-                    BlocBuilder<ProfileBloc, ProfileState>(
-                      buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
-                      builder: (ctx, state) {
-                        final count = state.user.notificationCount;
-                        if (count > 0) {
-                          return NotificationCountBadge(count: count);
-                        }
-                        return const SizedBox.shrink();
-                      },
-                    ),
-                  ],
-                  onTap: () => Navigator.of(context, rootNavigator: true).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => const NotificationsPage(),
-                    ),
-                  ),
-                ),
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: context.theme.dividerColor,
-                  indent: 48,
-                ),
+                // IconTextButton(
+                //   title: LocaleKeys.notifications.tr(),
+                //   icon: AppIcons.notificationsBlue,
+                //   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                //   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                //   actions: [
+                //     BlocBuilder<ProfileBloc, ProfileState>(
+                //       buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+                //       builder: (ctx, state) {
+                //         final count = state.user.notificationCount;
+                //         if (count > 0) {
+                //           return NotificationCountBadge(count: count);
+                //         }
+                //         return const SizedBox.shrink();
+                //       },
+                //     ),
+                //   ],
+                //   onTap: () => Navigator.of(context, rootNavigator: true).push(
+                //     MaterialWithModalsPageRoute(
+                //       builder: (ctx) => const NotificationsPage(),
+                //     ),
+                //   ),
+                // ),
+                // Divider(
+                //   height: 1,
+                //   thickness: 1,
+                //   color: context.theme.dividerColor,
+                //   indent: 48,
+                // ),
                 IconTextButton(
                   title: LocaleKeys.charge.tr(),
                   icon: AppIcons.chargings,
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => const ChargingProcessesScreen(),
