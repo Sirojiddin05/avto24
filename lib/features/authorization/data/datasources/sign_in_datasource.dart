@@ -5,7 +5,9 @@ import 'package:dio/dio.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
+import 'package:i_watt_app/service_locator.dart';
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});
@@ -19,10 +21,11 @@ abstract class SignInDataSource {
 
 class SignInDataSourceImpl extends SignInDataSource {
   final Dio _dio;
+  final ThirdPartySystemsAuthDataSource thirdPartyAuthService ;
   String accessToken = '';
   String refreshToken = '';
 
-  SignInDataSourceImpl(this._dio);
+  SignInDataSourceImpl(this._dio, this.thirdPartyAuthService);
 
   @override
   Future<String> loginWithPhoneNumber({required String phone}) async {
@@ -74,8 +77,10 @@ class SignInDataSourceImpl extends SignInDataSource {
         accessToken = 'Bearer ${response.data[StorageKeys.accessToken]}';
         refreshToken = '${response.data[StorageKeys.refreshToken]}';
         if (!isNew) {
-          await _getCommetaToken();
-          await _getIWattToken();
+          await thirdPartyAuthService.getCommetaToken(accessToken);
+          await thirdPartyAuthService.getIWattToken(accessToken);
+          await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+          await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
           return isNew;
         }
         return isNew;
@@ -108,8 +113,10 @@ class SignInDataSourceImpl extends SignInDataSource {
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         accessToken = 'Bearer ${response.data['access']}';
         refreshToken = '${response.data['refresh']}';
-        await _getCommetaToken();
-        await _getIWattToken();
+        await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+        await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
+        await thirdPartyAuthService.getCommetaToken(accessToken);
+        await thirdPartyAuthService.getIWattToken(accessToken);
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -179,8 +186,10 @@ class SignInDataSourceImpl extends SignInDataSource {
       accessToken = 'Bearer ${response.data[StorageKeys.accessToken]}';
       refreshToken = '${response.data[StorageKeys.refreshToken]}';
       if (!isNew) {
-        await _getCommetaToken();
-        await _getIWattToken();
+        await thirdPartyAuthService.getCommetaToken(accessToken);
+        await thirdPartyAuthService.getIWattToken(accessToken);
+        await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+        await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
         return isNew;
       }
       return isNew;
@@ -219,78 +228,10 @@ class SignInDataSourceImpl extends SignInDataSource {
           error: error.error,
         );
       }
-      await _getCommetaToken();
-      await _getIWattToken();
-      return;
-    } on ServerException {
-      rethrow;
-    } on DioException catch (e) {
-      final type = e.type;
-      final message = e.message ?? '';
-      throw CustomDioException(errorMessage: message, type: type);
-    } on Exception catch (e) {
-      throw ParsingException(errorMessage: e.toString());
-    }
-  }
-
-  Future<void> _getCommetaToken() async {
-    final data = await getDeviceInfo();
-    try {
-      final response = await _dio.post(
-        'users/token/obtain-commeta-token/',
-        options: Options(
-          headers: {
-            'Authorization': accessToken,
-          },
-        ),
-        data: data,
-      );
-      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
-      }
-      await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data['access']}');
-      await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data['refresh']}');
-      return;
-    } on ServerException {
-      rethrow;
-    } on DioException catch (e) {
-      final type = e.type;
-      final message = e.message ?? '';
-      throw CustomDioException(errorMessage: message, type: type);
-    } on Exception catch (e) {
-      throw ParsingException(errorMessage: e.toString());
-    }
-  }
-
-  Future<void> _getIWattToken() async {
-    final data = await getDeviceInfo();
-    try {
-      final response = await _dio.post(
-        'users/token/obtain-iwatt-token/',
-        options: Options(
-          headers: {
-            'Authorization': accessToken,
-          },
-        ),
-        data: data,
-      );
-      if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
-      }
+      await thirdPartyAuthService.getCommetaToken(accessToken);
+      await thirdPartyAuthService.getIWattToken(accessToken);
       await StorageRepository.putString(StorageKeys.accessToken, accessToken);
       await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
-      await StorageRepository.putString(StorageKeys.iWattAccessToken, 'Bearer ${response.data['access']}');
-      await StorageRepository.putString(StorageKeys.iWattRefreshToken, '${response.data['refresh']}');
       return;
     } on ServerException {
       rethrow;
@@ -301,23 +242,5 @@ class SignInDataSourceImpl extends SignInDataSource {
     } on Exception catch (e) {
       throw ParsingException(errorMessage: e.toString());
     }
-  }
-
-  Future<Map<String, dynamic>> getDeviceInfo() async {
-    late final String deviceId;
-    late final String deviceModel;
-    if (Platform.isAndroid) {
-      final deviceInfo = await DeviceInfoPlugin().androidInfo;
-      deviceId = deviceInfo.id;
-      deviceModel = deviceInfo.model;
-    } else {
-      final deviceInfo = await DeviceInfoPlugin().iosInfo;
-      deviceId = deviceInfo.identifierForVendor ?? '';
-      deviceModel = deviceInfo.model;
-    }
-    return {
-      "device_id": deviceId,
-      "device_model": deviceModel,
-    };
   }
 }

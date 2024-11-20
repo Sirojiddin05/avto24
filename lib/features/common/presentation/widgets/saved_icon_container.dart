@@ -40,6 +40,8 @@ class SavedUnSaveButton extends StatelessWidget {
         listener: (context, state) {
           if (state.status.isFailure) {
             context.showPopUp(context, PopUpStatus.failure, message: state.error);
+          }else if(state.status.isSuccess){
+            context.showPopUp(context, PopUpStatus.success, message: "state.message");
           }
         },
         builder: (context, state) {

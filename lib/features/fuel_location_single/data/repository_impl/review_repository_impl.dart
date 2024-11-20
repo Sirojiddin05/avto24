@@ -25,7 +25,7 @@ class ReviewRepositoryImpl extends ReviewRepository {
       final result = await dataSource.getReviewList(params: params);
       return Right(result);
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     }
@@ -38,7 +38,7 @@ class ReviewRepositoryImpl extends ReviewRepository {
       final result = await dataSource.addNewReview(params: params);
       return Right(result);
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     }
@@ -51,7 +51,7 @@ class ReviewRepositoryImpl extends ReviewRepository {
       var result = await dataSource.getStaticPageDetail(type: type);
       return Right(result);
     } on DioException catch (_) {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     } on ParsingException catch (e) {
@@ -65,7 +65,7 @@ class ReviewRepositoryImpl extends ReviewRepository {
       final result = await dataSource.uploadMedia(filePath: filePath);
       return Right(result);
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ServerException catch (error) {
       return Left(ServerFailure(errorMessage: error.errorMessage));
     } on ParsingException catch (e) {
@@ -81,7 +81,7 @@ class ReviewRepositoryImpl extends ReviewRepository {
           reviewId: reviewId, isLiked: isLiked);
       return Right(result);
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     }

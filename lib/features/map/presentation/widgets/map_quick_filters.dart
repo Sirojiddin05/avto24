@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:i_watt_app/core/util/enums/working_mode_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
@@ -79,25 +80,40 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                 ),
               ),
               Expanded(
-                child: QuickFilterWidget(
-                  title: LocaleKeys.all.tr(),
-                  icon: AppIcons.clock,
-                  onTap: () {
-                    final selectedWorkingModes = context.read<MapBloc>().state.selectedWorkingModes;
-                    showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      useRootNavigator: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (ctx) {
-                        return WorkingModeSheet(
-                          selectedWorkingModes: selectedWorkingModes,
-                          onWorkingModeChanged: (List<String> modes) {
-                            context.read<MapBloc>().add(
-                                  LocationsFilteredByWorkingModes(
-                                    workingModes: modes,
-                                  ),
-                                );
+                child: BlocBuilder<MapBloc, MapState>(
+                  buildWhen: (o, n) {
+                    return o.selectedWorkingModes != n.selectedWorkingModes;
+                  },
+                  builder: (context, state) {
+                    final selectedWorkingModes = state.selectedWorkingModes;
+                    final isAll =
+                        selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key) && selectedWorkingModes.contains(WorkingModeEnum.open.key);
+                    final is24_7 = selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key);
+                    final isOpen = selectedWorkingModes.contains(WorkingModeEnum.open.key);
+                    return QuickFilterWidget(
+                      title: isAll || selectedWorkingModes.isEmpty
+                          ? LocaleKeys.all.tr()
+                          : is24_7
+                              ? LocaleKeys.open_24.tr()
+                              : LocaleKeys.open.tr(),
+                      icon: AppIcons.clock,
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          useRootNavigator: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (ctx) {
+                            return WorkingModeSheet(
+                              selectedWorkingModes: selectedWorkingModes,
+                              onWorkingModeChanged: (List<String> modes) {
+                                context.read<MapBloc>().add(
+                                      LocationsFilteredByWorkingModes(
+                                        workingModes: modes,
+                                      ),
+                                    );
+                              },
+                            );
                           },
                         );
                       },

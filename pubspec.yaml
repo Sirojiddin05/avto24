@@ -3,7 +3,7 @@ description: "I WATT"
 
 publish_to: 'none'
 
-version: 1.0.2+12
+version: 1.0.3+13
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
@@ -12,7 +12,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
 
   cupertino_icons: ^1.0.6
   shared_preferences: ^2.2.3
@@ -39,16 +38,16 @@ dependencies:
   shimmer: ^3.0.0
   pin_code_fields: ^8.0.1
   url_launcher: ^6.2.6
-  share_plus: ^9.0.0
+  share_plus: ^10.1.2
   carousel_slider: ^5.0.0
-  web_socket_channel: ^2.4.5
+  web_socket_channel: ^3.0.1
   dotted_border: ^2.1.0
   highlight_text: ^1.7.0
   image_picker: ^1.1.2
   flutter_html: ^3.0.0-beta.2
   in_app_review: ^2.0.9
-  firebase_core: ^2.32.0
-  firebase_messaging: ^14.9.4
+  firebase_core: ^3.8.0
+  firebase_messaging: ^15.1.5
   flutter_local_notifications: ^17.1.2
   intl: ^0.19.0
   cached_video_player_plus: ^3.0.1
@@ -100,7 +99,6 @@ flutter:
     - assets/fonts/
     - assets/fonts/inter/
     - assets/translations/
-    - .env
   fonts:
     - family: Inter
       fonts:

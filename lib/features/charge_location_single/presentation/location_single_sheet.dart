@@ -233,9 +233,6 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                               ListView(
                                                 children: [
                                                   if (state.getSingleStatus.isSuccess) ...{
-                                                    if (vendor.integrated) ...{
-                                                      const IntegratedCard(),
-                                                    },
                                                     if (vendor.minimumBalance.isNotEmpty) ...{
                                                       MinBalanceCard(minBalance: vendor.minimumBalance),
                                                     },

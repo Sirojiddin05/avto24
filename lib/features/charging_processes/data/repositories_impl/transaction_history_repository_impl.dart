@@ -8,10 +8,10 @@ import 'package:i_watt_app/features/charging_processes/domain/repositories/trans
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
 
-class IWattTransactionHistoryRepositoryImpl implements IWattTransactionHistoryRepository {
+class TransactionHistoryRepositoryImpl implements IWattTransactionHistoryRepository {
   final TransactionHistoryDatasource dataSource;
 
-  IWattTransactionHistoryRepositoryImpl(this.dataSource);
+  TransactionHistoryRepositoryImpl(this.dataSource);
 
   @override
   Future<Either<Failure, TransactionMessageEntity>> getSingleTransaction({required int transactionId}) async {

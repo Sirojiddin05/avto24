@@ -26,7 +26,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     });
     on<AuthenticationStatusChanged>((event, emit) async {
       if (event.authenticationStatus.isAuthenticated) {
-        registerDeviceAndKey();
+        print('registerDeviceAndKey before');
+        await registerDeviceAndKey();
         await StorageRepository.putBool(key: StorageKeys.isRegisteredOnce, value: true);
         emit(AuthenticationState.authenticated(event.isRebuild));
       } else if (event.authenticationStatus.isUnAuthenticated) {
@@ -42,26 +43,32 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
   }
 
   Future<void> registerDeviceAndKey() async {
-    final fcmToken = await FirebaseMessaging.instance.getToken();
-    final device = DeviceInfoPlugin();
-    late final String? deviceId;
-    late final String type;
-    if (Platform.isAndroid) {
-      final info = await device.androidInfo;
-      deviceId = info.id;
-      type = 'android';
-    } else {
-      final info = await device.iosInfo;
-      deviceId = info.identifierForVendor;
-      type = 'ios';
+    late final String? fcmToken;
+    try{
+      fcmToken = await FirebaseMessaging.instance.getToken();
+      print("fcmToken $fcmToken");
+      final device = DeviceInfoPlugin();
+      late final String? deviceId;
+      late final String type;
+      if (Platform.isAndroid) {
+        final info = await device.androidInfo;
+        deviceId = info.id;
+        type = 'android';
+      } else {
+        final info = await device.iosInfo;
+        deviceId = info.identifierForVendor;
+        type = 'ios';
+      }
+      await registerDeviceUseCase.call(
+        RegisterDeviceIdAndKeyParamsEntity(
+          registrationId: fcmToken ?? '',
+          deviceId: deviceId,
+          deviceType: type,
+        ),
+      );
+    }catch(e){
+      print('getToken error: $e');
     }
-    await registerDeviceUseCase.call(
-      RegisterDeviceIdAndKeyParamsEntity(
-        registrationId: fcmToken ?? '',
-        deviceId: deviceId,
-        deviceType: type,
-      ),
-    );
   }
 
   @override

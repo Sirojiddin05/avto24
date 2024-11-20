@@ -1,5 +1,6 @@
 import UIKit
 import Flutter
+import FirebaseCore
 
 
 @main
@@ -12,6 +13,7 @@ import Flutter
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    FirebaseApp.configure()
     let controller = window.rootViewController as! FlutterViewController
     methodChannel = FlutterMethodChannel(name: "https://avto24.uicgroup.tech/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
     eventChannel = FlutterEventChannel(name: "https://avto24.uicgroup.tech/AppRedirect/events", binaryMessenger: controller.binaryMessenger)

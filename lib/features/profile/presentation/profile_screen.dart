@@ -55,12 +55,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: BlocBuilder<ProfileBloc, ProfileState>(
                         buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
                         builder: (ctx, state) {
-                          final count = state.user.notificationCount;
+                          final user = state.user;
+                          final unreadNotificationCount = user.notificationCount;
                           return Badge(
-                            isLabelVisible: count != 0,
+                            isLabelVisible: unreadNotificationCount != 0,
+                            smallSize: 10,
+                            alignment: const Alignment(0.8, -0.8),
                             child: SvgPicture.asset(
                               AppIcons.notificationsBlue,
-                              colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                              height: 26,
+                              width: 26,
+                              colorFilter: const ColorFilter.mode(
+                                AppColors.grey,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           );
                         },

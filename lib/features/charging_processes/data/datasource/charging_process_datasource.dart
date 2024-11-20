@@ -1,10 +1,15 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/charging_processes/data/models/in_progress_charging_model.dart';
 import 'package:i_watt_app/features/charging_processes/data/models/start_charging_process_response_model.dart';
 import 'package:i_watt_app/features/charging_processes/domain/entities/start_process_param_entity.dart';
+import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 abstract class ChargingProcessDataSource {
   Future<CommandResultResponseModel> startChargingProcess({required StartProcessParamEntity params});
@@ -14,9 +19,22 @@ abstract class ChargingProcessDataSource {
 
 class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
   final Dio _dio;
-  const ChargingProcessDataSourceImpl(this._dio);
+  final ThirdPartySystemsAuthDataSource thirdPartySystemsAuthService;
+  const ChargingProcessDataSourceImpl(this._dio, this.thirdPartySystemsAuthService);
   @override
   Future<CommandResultResponseModel> startChargingProcess({required StartProcessParamEntity params}) async {
+    final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
+    final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+    if (iWattAccessToken.isEmpty) {
+      final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
+      if (!result) {
+        throw ServerException(
+          statusCode: 400,
+          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          error: '',
+        );
+      }
+    }
     Map<String, dynamic> data = {};
     data.putIfAbsent('connector', () => params.connectionId);
     data.putIfAbsent('is_limited', () => params.isLimited);
@@ -45,6 +63,18 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
 
   @override
   Future<CommandResultResponseModel> stopChargingProcess({required int transactionId}) async {
+    final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
+    final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+    if (iWattAccessToken.isEmpty) {
+      final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
+      if (!result) {
+        throw ServerException(
+          statusCode: 400,
+          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          error: '',
+        );
+      }
+    }
     Map<String, dynamic> data = {};
     data.putIfAbsent('transaction', () => transactionId);
     try {
@@ -73,6 +103,18 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
   @override
   Future<GenericPagination<InProgressChargingModel>> getChargingProcesses() async {
     try {
+      final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
+      final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+      if (iWattAccessToken.isEmpty) {
+        final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
+        if (!result) {
+          throw ServerException(
+            statusCode: 400,
+            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            error: '',
+          );
+        }
+      }
       final response = await _dio.get('chargers/InProgressChargingTransactionList/');
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         final res = GenericPagination.fromJson(

@@ -50,19 +50,20 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyA6DxZMZptRn3WN2NPfBEm4KOAsy4oI2kc',
-    appId: '1:473069189351:android:913f666c88aee4a64a4a42',
-    messagingSenderId: '473069189351',
-    projectId: 'i-watt-4c001',
-    storageBucket: 'i-watt-4c001.appspot.com',
+    apiKey: 'AIzaSyCjHyatje9RNL0ZkrGGiW8PfedOj6ufGGY',
+    appId: '1:678967909743:android:1568ab2ca81f436789dc9a',
+    messagingSenderId: '678967909743',
+    projectId: 'avto24-5218d',
+    storageBucket: 'avto24-5218d.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyBsW4Z6U01a5nqlN0TIYDhxDAeO1oo3k0Q',
-    appId: '1:473069189351:ios:3559378618ae2f9b4a4a42',
-    messagingSenderId: '473069189351',
-    projectId: 'i-watt-4c001',
-    storageBucket: 'i-watt-4c001.appspot.com',
-    iosBundleId: 'org.uicgroup.iwatt',
+    apiKey: 'AIzaSyDDsBkpxVszYo_b61huRKseBoB9ehQaycE',
+    appId: '1:678967909743:ios:a15e73bce402978789dc9a',
+    messagingSenderId: '678967909743',
+    projectId: 'avto24-5218d',
+    storageBucket: 'avto24-5218d.firebasestorage.app',
+    iosBundleId: 'org.avto.avto24',
   );
+
 }

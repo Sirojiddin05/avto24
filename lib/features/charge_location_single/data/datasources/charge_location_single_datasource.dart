@@ -17,15 +17,15 @@ class ChargeLocationSingleDataSourceImpl implements ChargeLocationSingleDataSour
   @override
   Future<ChargeLocationSingleModel> getLocationSingle(int id) async {
     final Map<String, dynamic> params = {};
-    final lat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
-    final long = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    final lat = StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081);
+    final long = StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562);
     if (lat != -1 && long != -1) {
       params['user_latitude'] = lat;
       params['user_longitude'] = long;
     }
     try {
       final response = await _iWattDio.get(
-        'https://xn--ls8h.i-watt.uz/api/v1/chargers/LocationDetail/$id/',
+        'https://xn--ls8h.i-watt.uz/api/v2/chargers/LocationDetail/$id/',
         queryParameters: params,
       );
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {

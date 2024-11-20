@@ -21,7 +21,6 @@ class SaveUnSaveBloc extends Bloc<SaveUnSaveEvent, SaveUnSaveState> {
         ),
       );
       final result = await saveChargeLocationUseCase(location);
-
       if (result.isRight) {
         emit(const SaveUnSaveState(status: FormzSubmissionStatus.success));
       } else {

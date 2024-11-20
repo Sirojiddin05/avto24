@@ -1,8 +1,13 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/common/data/models/id_name_model.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 abstract class AppealDataSource {
   Future<GenericPagination<IdNameModel>> getAppeals({required String next, required String stationType});
@@ -13,14 +18,27 @@ abstract class AppealDataSource {
 class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
   final Dio dioAutoUz;
   final Dio dioIWatt;
+  final ThirdPartySystemsAuthDataSource thirdPartySystemsAuthService;
 
-  ChargeLocationAppealDataSourceImpl(this.dioAutoUz, this.dioIWatt);
+  ChargeLocationAppealDataSourceImpl(this.dioAutoUz, this.dioIWatt, this.thirdPartySystemsAuthService);
 
   @override
   Future<void> sendAppeal({required int location, required String appeal, required String stationType}) async {
     Map<String, dynamic> data = {};
     try {
       if (stationType == 'charger') {
+        final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
+        final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+        if (iWattAccessToken.isEmpty) {
+          final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
+          if(!result){
+            throw ServerException(
+              error: "",
+              statusCode: 400,
+              errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            );
+          }
+        }
         data.putIfAbsent('name', () => appeal);
         data.putIfAbsent('charge_point', () => location);
         final response = await dioIWatt.post('common/UserAppealCreate/', data: data);

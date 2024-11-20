@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "207819849279",
+    "project_id": "avto24-2d008",
+    "storage_bucket": "avto24-2d008.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:207819849279:android:02c1fe043045f3bca6028a",
+        "android_client_info": {
+          "package_name": "org.avto.avto24"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJVF1ebQh0PIVlk4i7edSoifPc_m9xZcs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

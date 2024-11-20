@@ -1,5 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/profile/data/models/user_model.dart';
 
@@ -14,8 +17,9 @@ abstract class ProfileDatasource {
 class ProfileDatasourceImpl implements ProfileDatasource {
   final Dio _dio;
   final Dio iWattDio;
+  final ThirdPartySystemsAuthDataSource thirdPartySystemsAuthService;
 
-  const ProfileDatasourceImpl(this._dio, this.iWattDio);
+  const ProfileDatasourceImpl(this._dio, this.iWattDio, this.thirdPartySystemsAuthService);
 
   @override
   Future<UserModel> getUserData() async {
@@ -26,7 +30,9 @@ class ProfileDatasourceImpl implements ProfileDatasource {
 
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         final iWattResponse = await getIWattUserData();
-        response.data['balance'] =iWattResponse.balance;
+        if (iWattResponse.id != -1) {
+          response.data['balance'] = iWattResponse.balance;
+        }
         return UserModel.fromJson(response.data);
       } else {
         final error = GenericErrorModel.fromJson(response.data);
@@ -52,15 +58,11 @@ class ProfileDatasourceImpl implements ProfileDatasource {
     final data = user.toJson()..remove('photo');
     data.removeWhere((key, value) => value == null || value == '');
     if (!user.photo.contains('https:')) {
-      data.putIfAbsent(
-          "photo",
-          () =>
-              user.photo.isEmpty ? '' : MultipartFile.fromFileSync(user.photo));
+      data.putIfAbsent("photo", () => user.photo.isEmpty ? '' : MultipartFile.fromFileSync(user.photo));
     }
     FormData formData = FormData.fromMap(data);
     try {
-      final response =
-          await _dio.patch('users/profile-update/', data: formData);
+      final response = await _dio.patch('users/profile-update/', data: formData);
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return UserModel.fromJson(response.data);
       } else {
@@ -109,25 +111,22 @@ class ProfileDatasourceImpl implements ProfileDatasource {
 
   Future<UserModel> getIWattUserData() async {
     try {
+      final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
+      final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+      if (iWattAccessToken.isEmpty) {
+        final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
+        if (!result) {
+          return const UserModel();
+        }
+      }
       final response = await iWattDio.get('users/profile-detail/');
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
         return UserModel.fromJson(response.data);
       } else {
-        final error = GenericErrorModel.fromJson(response.data);
-        throw ServerException(
-          statusCode: error.statusCode,
-          errorMessage: error.message,
-          error: error.error,
-        );
+        return const UserModel();
       }
-    } on ServerException {
-      rethrow;
-    } on DioException catch (e) {
-      final type = e.type;
-      final message = e.message ?? '';
-      throw CustomDioException(errorMessage: message, type: type);
-    } on Exception catch (e) {
-      throw ParsingException(errorMessage: e.toString());
+    } catch (e) {
+      return const UserModel();
     }
   }
 }

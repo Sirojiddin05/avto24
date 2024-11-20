@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyBsW4Z6U01a5nqlN0TIYDhxDAeO1oo3k0Q</string>
+	<string>AIzaSyDDsBkpxVszYo_b61huRKseBoB9ehQaycE</string>
 	<key>GCM_SENDER_ID</key>
-	<string>473069189351</string>
+	<string>678967909743</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>org.uicgroup.iwatt</string>
+	<string>org.avto.avto24</string>
 	<key>PROJECT_ID</key>
-	<string>i-watt-4c001</string>
+	<string>avto24-5218d</string>
 	<key>STORAGE_BUCKET</key>
-	<string>i-watt-4c001.appspot.com</string>
+	<string>avto24-5218d.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:473069189351:ios:3559378618ae2f9b4a4a42</string>
+	<string>1:678967909743:ios:a15e73bce402978789dc9a</string>
 </dict>
 </plist>

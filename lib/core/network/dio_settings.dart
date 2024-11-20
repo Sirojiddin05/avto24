@@ -9,6 +9,7 @@ import 'package:i_watt_app/core/network/interceptor/commeta_token_refresh.dart';
 import 'package:i_watt_app/core/network/interceptor/iwatt_refresh.dart';
 import 'package:i_watt_app/core/network/interceptor/token_refresh.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 
 class DioSettings {
   BaseOptions _dioBaseOptions = BaseOptions(
@@ -19,6 +20,7 @@ class DioSettings {
     headers: <String, dynamic>{
       'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
       'Accept-Currency': 'UZS',
+      'User-Agent': "Dart Dio v5.4.3+1 (navigator.avto24.app app v${StorageRepository.getString(StorageKeys.currentAppVersion)})",
     },
     validateStatus: (status) => status != null && status <= 500,
   );
@@ -41,6 +43,7 @@ class DioSettings {
         followRedirects: false,
         headers: <String, dynamic>{
           'Accept-Language': StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+          'User-Agent': "Dart Dio v5.4.3+1 (navigator.avto24.app app v${StorageRepository.getString(StorageKeys.currentAppVersion)})",
         },
         validateStatus: (status) => status != null && status <= 500,
       );
@@ -64,17 +67,17 @@ class DioSettings {
     );
     dio.interceptors.addAll(
       [
-        LogInterceptor(
-          responseBody: true,
-          requestBody: true,
-          request: true,
-          requestHeader: true,
-          logPrint: (object) {
-            if (kDebugMode) {
-              log(object.toString());
-            }
-          },
-        ),
+        // LogInterceptor(
+        //   responseBody: true,
+        //   requestBody: true,
+        //   request: true,
+        //   requestHeader: true,
+        //   logPrint: (object) {
+        //     if (kDebugMode) {
+        //       log(object.toString());
+        //     }
+        //   },
+        // ),
         CommetaTokenRefreshInterceptor(dio: dio)
       ],
     );
@@ -96,6 +99,7 @@ class DioSettings {
             if (kDebugMode) {
               log(object.toString());
             }
+            print(object.toString());
           },
         ),
         IWattTokenRefreshInterceptor(dio: dio)

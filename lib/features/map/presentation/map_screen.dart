@@ -79,7 +79,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
-                    print('FilterBloc listener called');
                     mapBloc.add(
                       LocationsFiltered(
                         connectorTypes: state.connectorTypes,
@@ -155,8 +154,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
-                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 41),
-                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 69),
+                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081),
+                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562),
                   ),
                   zoom: 18,
                 ),

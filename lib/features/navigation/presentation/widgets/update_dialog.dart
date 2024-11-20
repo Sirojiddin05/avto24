@@ -66,16 +66,10 @@ class UpdateDialog extends StatelessWidget {
                       height: 44,
                       text: LocaleKeys.update.tr(),
                       onTap: () {
-                        if (Platform.isAndroid) {
-                          launchUrlString(
-                            'https://play.google.com/store/apps/details?id=org.uicgroup.iwatt',
-                            mode: LaunchMode.externalApplication,
-                          );
-                        } else if (Platform.isIOS) {
-                          launchUrlString(
-                            'https://apps.apple.com/uz/app/i-watt/id6479287593',
-                            mode: LaunchMode.externalApplication,
-                          );
+                        if(Platform.isIOS){
+                          launchUrlString('https://apps.apple.com/ru/app/avto24/id6737540368',mode: LaunchMode.externalApplication);
+                        }else{
+                          launchUrlString('https://play.google.com/store/apps/details?id=org.avto.avto24&hl=ru',mode: LaunchMode.externalApplication);
                         }
                       },
                     ),

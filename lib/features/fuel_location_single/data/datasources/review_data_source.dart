@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/add_review_success_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/review_model.dart';
@@ -11,28 +13,30 @@ import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
 import 'package:dio/dio.dart' as dio;
+import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 abstract class ReviewDataSource {
-  Future<GenericPagination<ReviewModel>> getReviewList(
-      {required ReviewParams params});
+  Future<GenericPagination<ReviewModel>> getReviewList({required ReviewParams params});
+
   Future<StaticPageDetailModel> getStaticPageDetail({required String type});
+
   Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params});
+
   Future<UploadFileModel> uploadMedia({required String filePath});
 
-  Future<bool> addOrRemoveUserReviewReaction(
-      {required String reviewId, required bool isLiked});
+  Future<bool> addOrRemoveUserReviewReaction({required String reviewId, required bool isLiked});
 }
 
 class ReviewDataSourceImpl extends ReviewDataSource {
   final dio.Dio reviewDio;
   final dio.Dio _dioMediaImport;
   final dio.Dio _dioCommon;
+  final ThirdPartySystemsAuthDataSource thirdPartySystemsAuthService;
 
-  ReviewDataSourceImpl(this.reviewDio, this._dioMediaImport, this._dioCommon);
+  ReviewDataSourceImpl(this.reviewDio, this._dioMediaImport, this._dioCommon, this.thirdPartySystemsAuthService);
 
   @override
-  Future<GenericPagination<ReviewModel>> getReviewList(
-      {ReviewParams? params, String? next}) async {
+  Future<GenericPagination<ReviewModel>> getReviewList({ReviewParams? params, String? next}) async {
     Map<String, dynamic> qp = {};
     if (params != null) {
       if (params.id != null) {
@@ -72,8 +76,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.categories != null && params.categories!.isNotEmpty) {
         qp.addAll({'categories': params.categories});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none &&
-          !params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none && !params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
       }
       if (params.company != null && params.company!.isNotEmpty) {
@@ -85,13 +88,11 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (params.shareReview != null && params.shareReview!.isNotEmpty) {
         qp.addAll({'share_review': params.shareReview});
       }
-      if (params.sortingTypes != ReviewSortingTypes.none &&
-          params.sortingTypes.isMine) {
+      if (params.sortingTypes != ReviewSortingTypes.none && params.sortingTypes.isMine) {
         qp.addAll({'ordering': params.sortingTypes.toApi});
         qp.addAll({"user": params.user});
       }
-      if (params.startFromMyReview != null &&
-          params.startFromMyReview! == true) {
+      if (params.startFromMyReview != null && params.startFromMyReview! == true) {
         qp.addAll({'start_my_review': params.startFromMyReview});
       }
     }
@@ -109,20 +110,13 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         );
       }
 
-      if (response.statusCode != null &&
-          response.statusCode! >= 200 &&
-          response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data,
-            (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         if (response.data != null) {
-          return GenericPagination.fromJson(response.data,
-              (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
+          return GenericPagination.fromJson(response.data, (p0) => ReviewModel.fromJson(p0 as Map<String, dynamic>));
         } else {
-          throw ServerException(
-              statusCode: response.statusCode!,
-              errorMessage: response.data.toString(),
-              error: '');
+          throw ServerException(statusCode: response.statusCode!, errorMessage: response.data.toString(), error: '');
         }
       }
     } on DioException {
@@ -135,8 +129,19 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<AddReviewSuccessModel> addNewReview(
-      {required AddReviewParams params}) async {
+  Future<AddReviewSuccessModel> addNewReview({required AddReviewParams params}) async {
+    final commetaAccessToken = StorageRepository.getString(StorageKeys.commetaAccessToken);
+    final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+    if (commetaAccessToken.isEmpty) {
+      final result = await thirdPartySystemsAuthService.getCommetaToken(accessToken);
+      if (!result) {
+        throw ServerException(
+          statusCode: 400,
+          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          error: '',
+        );
+      }
+    }
     Map<String, dynamic> data = {};
     try {
       if (params.isCompany) {
@@ -152,8 +157,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         data.addAll({'medias': params.mediaIdList});
       }
 
-      final accessToken =
-          '${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
+      final accessToken = '${StorageRepository.getString(StorageKeys.commetaAccessToken)}';
       final response = await reviewDio.post(
         '/front_office/ReviewCreate/',
         data: data,
@@ -163,16 +167,10 @@ class ReviewDataSourceImpl extends ReviewDataSource {
           },
         ),
       );
-      if (response.statusCode != null &&
-          response.statusCode! >= 200 &&
-          response.statusCode! < 300) {
-        return AddReviewSuccessModel.fromJson(
-            response.data as Map<String, dynamic>);
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return AddReviewSuccessModel.fromJson(response.data as Map<String, dynamic>);
       } else {
-        throw ServerException(
-            statusCode: response.statusCode!,
-            errorMessage: (response.data['errors'] as List).first['error'],
-            error: '');
+        throw ServerException(statusCode: response.statusCode!, errorMessage: (response.data['errors'] as List).first['error'], error: '');
       }
     } on DioException {
       rethrow;
@@ -186,22 +184,30 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   @override
   Future<UploadFileModel> uploadMedia({required String filePath}) async {
     try {
+      final commetaAccessToken = StorageRepository.getString(StorageKeys.commetaAccessToken);
+      final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+      if (commetaAccessToken.isEmpty) {
+        final result = await thirdPartySystemsAuthService.getCommetaToken(accessToken);
+        if (!result) {
+          throw ServerException(
+            statusCode: 400,
+            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            error: '',
+          );
+        }
+      }
       var fileBody = await dio.MultipartFile.fromFile(filePath);
       final formData = dio.FormData.fromMap({"file": fileBody});
-      final accessToken =
-          StorageRepository.getString(StorageKeys.commetaAccessToken);
       final response = await _dioMediaImport.post(
         '/UploadFile/',
         data: formData,
         options: dio.Options(
           headers: {
-            'Authorization': accessToken,
+            'Authorization': StorageRepository.getString(StorageKeys.commetaAccessToken),
           },
         ),
       );
-      if (response.statusCode != null &&
-          response.statusCode! >= 200 &&
-          response.statusCode! < 300) {
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return UploadFileModel.fromJson(response.data);
       } else {
         throw ServerException(
@@ -218,17 +224,13 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<StaticPageDetailModel> getStaticPageDetail(
-      {required String type}) async {
+  Future<StaticPageDetailModel> getStaticPageDetail({required String type}) async {
     try {
       final response = await _dioCommon.get(
         '/StaticPageDetail/$type/',
       );
-      if (response.statusCode != null &&
-          response.statusCode! >= 200 &&
-          response.statusCode! < 300) {
-        return StaticPageDetailModel.fromJson(
-            response.data as Map<String, dynamic>);
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return StaticPageDetailModel.fromJson(response.data as Map<String, dynamic>);
       } else {
         throw ServerException(
           statusCode: response.statusCode ?? 400,
@@ -246,26 +248,29 @@ class ReviewDataSourceImpl extends ReviewDataSource {
   }
 
   @override
-  Future<bool> addOrRemoveUserReviewReaction(
-      {required String reviewId, required bool isLiked}) async {
+  Future<bool> addOrRemoveUserReviewReaction({required String reviewId, required bool isLiked}) async {
     try {
+      final commetaAccessToken = StorageRepository.getString(StorageKeys.commetaAccessToken);
+      final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+      if (commetaAccessToken.isEmpty) {
+        final result = await thirdPartySystemsAuthService.getCommetaToken(accessToken);
+        if (!result) {
+          throw ServerException(
+            statusCode: 400,
+            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            error: '',
+          );
+        }
+      }
       final response = await reviewDio.post(
         '/front_office/AddRemoveUserReviewReaction/',
         data: {"review": reviewId, "is_like": isLiked},
-        options: Options(headers: {
-          'Authorization':
-              StorageRepository.getString(StorageKeys.commetaAccessToken)
-        }),
+        options: Options(headers: {'Authorization': StorageRepository.getString(StorageKeys.commetaAccessToken)}),
       );
-      if (response.statusCode != null &&
-          response.statusCode! >= 200 &&
-          response.statusCode! < 300) {
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return response.data['is_like'];
       } else {
-        throw ServerException(
-            statusCode: response.statusCode!,
-            errorMessage: response.data.toString(),
-            error: '');
+        throw ServerException(statusCode: response.statusCode!, errorMessage: response.data.toString(), error: '');
       }
     } on DioException {
       rethrow;

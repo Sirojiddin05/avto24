@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/storage_keys.dart';
+import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:map_launcher/map_launcher.dart';
@@ -40,11 +42,10 @@ class AvailableMapsSheet extends StatelessWidget {
                   destination: coordinates,
                   destinationTitle: title,
                   directionsMode: DirectionsMode.driving,
-                  // origin: Coords(
-                  //   StorageRepository.getDouble(StorageKeys.latitude, defValue: 0),
-                  //   StorageRepository.getDouble(StorageKeys.longitude, defValue: 0),
-                  // ),
-                  // waypoints:
+                  origin: Coords(
+                    StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081),
+                    StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562),
+                  ),
                 );
               },
               child: Padding(

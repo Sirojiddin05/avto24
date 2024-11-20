@@ -84,15 +84,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   void _initializeController(InitializeMapControllerEvent event, Emitter<MapState> emit) async {
     mapController = event.mapController;
     context = event.context;
-    final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
-    final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    final lastLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081);
+    final lastLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562);
     if (lastLat != -1 && lastLong != -1) {
       add(MapCameraMovedEvent(lastLat, lastLong, 14));
     }
   }
 
   void _styleLoadedEvent(StyleLoadedEvent event, Emitter<MapState> emit) async {
-    print('_styleLoadedEvent');
     await _addClusterImageToMap();
     mapController.onFeatureTapped.add(_onFeatureTapped);
     getSpecificTypeOfLocations(state.selectedPetrolTypes, state.selectedOtherFuelTypes);
@@ -295,7 +294,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
         facilities: state.selectedFacilities,
       ));
       final results = await Future.wait([chargersResult, fuelsResult]);
-      if (!(results[0].isRight || results[1].isRight)) {
+      if (results[0].isLeft && results[1].isLeft) {
         emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
         return;
       }

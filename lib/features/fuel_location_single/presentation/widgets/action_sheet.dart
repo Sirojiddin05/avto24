@@ -118,7 +118,7 @@ class FuelActionSheet extends StatelessWidget {
                         enableDrag: true,
                         backgroundColor: Colors.transparent,
                         builder: (context) => FuelAppealsList(
-                          location: fuelDetail.id,
+                          location: fuelDetail.commonStationId,
                         ),
                       );
                     } else {

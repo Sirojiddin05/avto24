@@ -95,29 +95,28 @@ import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc
 import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/splash/presentation/splash_sreen.dart';
-import 'package:i_watt_app/firebase_options.dart';
 import 'package:i_watt_app/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
-// import 'package:sentry_flutter/sentry_flutter.dart';
 
 void main() async {
   runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
     await EasyLocalization.ensureInitialized();
     await setupLocator();
+    await MyFunctions.currentVersionAsync;
     serviceLocator<ChargeLocationsDbHelper>().init();
     serviceLocator<FuelLocationsDbHelper>().init();
     serviceLocator<PinImagesDbHelper>().init();
     await SentryFlutter.init((options) {
-      options.dsn = 'https://6ab2f0040e6b73e71674fea75d0b3cb7@o713327.ingest.us.sentry.io/4508244492419072';
+      options.dsn = '';
       options.tracesSampleRate = 1.0;
     }, appRunner: () async {
-      await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-      await MyFunctions.currentVersionAsync;
+      await Firebase.initializeApp();
       return runApp(const App());
     });
   }, (error, stack) async {
+    print('error $error stack $stack');
     await Sentry.captureException(error, stackTrace: stack);
   });
 }
@@ -388,8 +387,6 @@ class _MyAppState extends State<MyApp> {
                 child: child,
                 listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
                 listener: (context, state) async {
-                  await MapSources.setLocationImages();
-                  await Future.delayed(const Duration(seconds: 6));
                   if (!state.authenticationStatus.isUnKnown) {
                     _navigator.pushAndRemoveUntil(
                       MaterialWithModalsPageRoute(

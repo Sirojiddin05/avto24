@@ -26,7 +26,7 @@ class MapRemoteDataSourceImpl implements MapRemoteDataSource {
 
   @override
   Future<List<ChargeLocationModel>> getChargeLocationsList(GetLocationParamEntity params) async {
-    const path = 'chargers/MapLocationLists/';
+    const path = 'chargers/MapLocationList/';
     final queryParams = params.paramsAsString();
     final requestPath = queryParams.isEmpty ? path : '$path?$queryParams';
     try {
