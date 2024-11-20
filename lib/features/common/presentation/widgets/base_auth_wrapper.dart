@@ -55,38 +55,40 @@ class BaseAuthWrapper extends StatelessWidget {
                   } else ...{
                     const SizedBox(height: 60)
                   },
-                  Container(
-                    margin: const EdgeInsets.fromLTRB(16, 36, 0, 16),
-                    padding: const EdgeInsets.all(17),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColors.white.withOpacity(0.4),
-                        width: 1.5,
-                      ),
-                      shape: BoxShape.circle,
-                      gradient: const LinearGradient(
-                        begin: Alignment.topRight,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color(0xFF7EB5FC),
-                          Color(0xFF006EFC),
-                        ],
-                      ),
-                    ),
-                    child: SvgPicture.asset(icon),
-                  ),
-                  AuthPageTitle(title: title),
-                  if (subtitleWidget != null) ...{
-                    const SizedBox(height: 8),
-                    subtitleWidget!,
-                  },
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: bodyWidgets,
+                        children: [
+                          Container(
+                            margin: const EdgeInsets.fromLTRB(0, 36, 0, 16),
+                            padding: const EdgeInsets.all(17),
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: AppColors.white.withOpacity(0.4),
+                                width: 1.5,
+                              ),
+                              shape: BoxShape.circle,
+                              gradient: const LinearGradient(
+                                begin: Alignment.topRight,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  Color(0xFF7EB5FC),
+                                  Color(0xFF006EFC),
+                                ],
+                              ),
+                            ),
+                            child: SvgPicture.asset(icon),
+                          ),
+                          AuthPageTitle(title: title),
+                          if (subtitleWidget != null) ...{
+                            const SizedBox(height: 8),
+                            subtitleWidget!,
+                          },
+                          ...bodyWidgets
+                        ],
                       ),
                     ),
                   ),

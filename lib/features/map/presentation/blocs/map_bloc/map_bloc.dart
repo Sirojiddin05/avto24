@@ -57,8 +57,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   ) : super(MapState(
           selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
           selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
-          selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-          selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+          selectedConnectorTypes:
+              StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+          selectedPowerTypes:
+              StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
         )) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
@@ -149,7 +151,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    final res = await mapController.queryRenderedFeatures(
+        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
@@ -274,81 +277,86 @@ class MapBloc extends Bloc<MapEvent, MapState> {
 
   void _getLocations(GeLocationsEvent event, Emitter<MapState> emit) async {
     print('_getLocations');
-    emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
-    final chargersResult = getChargeLocations.call(GetLocationParamEntity(
-      connectorType: state.selectedConnectorTypes,
-      powerType: state.selectedPowerTypes,
-      locationStatuses: state.selectedStatuses,
-      facilities: state.selectedFacilities,
-    ));
-    final fuelsResult = getFuelLocations.call(GetFuelLocationsParams(
-      locationStatuses: state.selectedStatuses,
-      petrolTypes: state.selectedPetrolTypes,
-      otherFuelTypes: state.selectedOtherFuelTypes,
-      isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
-      isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
-      facilities: state.selectedFacilities,
-    ));
-    final results = await Future.wait([chargersResult, fuelsResult]);
-    if (!(results[0].isRight || results[1].isRight)) {
-      emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
-      return;
-    }
-    final List<MapLocationEntity> chargers = [];
-    final List<MapLocationEntity> fuels = [];
-    if (results.first.isRight) {
-      final locations = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
-      chargers.addAll(
-        List.generate(
-          locations.length,
-          (index) {
-            return MapLocationEntity(
-              type: LocationType.CHARGE,
-              id: index,
-              chargeLocation: locations[index],
-            );
-          },
-        ),
-      );
-    }
-    if (results[1].isRight) {
-      final locations = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
-      fuels.addAll(
-        List.generate(
-          locations.length,
-          (index) {
-            return MapLocationEntity(
-              type: LocationType.FUEL,
-              id: chargers.length + index,
-              fuelLocation: locations[index],
-            );
-          },
-        ),
-      );
-    }
-    final countOfBothTypesOfLocations = chargers.length > fuels.length ? chargers.length : fuels.length;
-    for (int i = 0; i < countOfBothTypesOfLocations; i++) {
-      if (i < chargers.length) {
-        final appearance = await _getChargerAppearance(chargers[i].chargeLocation);
-        chargers[i] = chargers[i].copyWith(
-          chargeLocation: chargers[i].chargeLocation.copyWith(locationAppearance: base64Encode(appearance.$2)),
-        );
-        await _addUnClusteredImageToMap(appearance.$1, appearance.$2);
+
+    try {
+      emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.inProgress));
+      final chargersResult = getChargeLocations.call(GetLocationParamEntity(
+        connectorType: state.selectedConnectorTypes,
+        powerType: state.selectedPowerTypes,
+        locationStatuses: state.selectedStatuses,
+        facilities: state.selectedFacilities,
+      ));
+      final fuelsResult = getFuelLocations.call(GetFuelLocationsParams(
+        locationStatuses: state.selectedStatuses,
+        petrolTypes: state.selectedPetrolTypes,
+        otherFuelTypes: state.selectedOtherFuelTypes,
+        isOpen_24_7: state.selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key),
+        isOpenNow: state.selectedWorkingModes.contains(WorkingModeEnum.open.key),
+        facilities: state.selectedFacilities,
+      ));
+      final results = await Future.wait([chargersResult, fuelsResult]);
+      if (!(results[0].isRight || results[1].isRight)) {
+        emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.failure));
+        return;
       }
-      if (i < fuels.length) {
-        final fuelList = MyFunctions.getFuelList(fuels[i].fuelLocation.fuels);
-        if (fuelList.isEmpty) {
-          continue;
+      final List<MapLocationEntity> chargers = [];
+      final List<MapLocationEntity> fuels = [];
+      if (results.first.isRight) {
+        final locations = <ChargeLocationEntity>[...(results[0].right as List<ChargeLocationEntity>)];
+        chargers.addAll(
+          List.generate(
+            locations.length,
+            (index) {
+              return MapLocationEntity(
+                type: LocationType.CHARGE,
+                id: index,
+                chargeLocation: locations[index],
+              );
+            },
+          ),
+        );
+      }
+      if (results[1].isRight) {
+        final locations = <FuelLocationEntity>[...(results[1].right as List<FuelLocationEntity>)];
+        fuels.addAll(
+          List.generate(
+            locations.length,
+            (index) {
+              return MapLocationEntity(
+                type: LocationType.FUEL,
+                id: chargers.length + index,
+                fuelLocation: locations[index],
+              );
+            },
+          ),
+        );
+      }
+      final countOfBothTypesOfLocations = chargers.length > fuels.length ? chargers.length : fuels.length;
+      for (int i = 0; i < countOfBothTypesOfLocations; i++) {
+        if (i < chargers.length) {
+          final appearance = await _getChargerAppearance(chargers[i].chargeLocation);
+          chargers[i] = chargers[i].copyWith(
+            chargeLocation: chargers[i].chargeLocation.copyWith(locationAppearance: base64Encode(appearance.$2)),
+          );
+          await _addUnClusteredImageToMap(appearance.$1, appearance.$2);
         }
-        final appearance = await _getFuelAppearance(fuelList, fuels[i].fuelLocation.isOpenNow);
-        fuels[i] = fuels[i].copyWith(
-          fuelLocation: fuels[i].fuelLocation.copyWith(locationAppearance: base64Encode(appearance.$2)),
-        );
-        await _addUnClusteredImageToMap(appearance.$1, appearance.$2);
+        if (i < fuels.length) {
+          final fuelList = MyFunctions.getFuelList(fuels[i].fuelLocation.fuels);
+          if (fuelList.isEmpty) {
+            continue;
+          }
+          final appearance = await _getFuelAppearance(fuelList, fuels[i].fuelLocation.isOpenNow);
+          fuels[i] = fuels[i].copyWith(
+            fuelLocation: fuels[i].fuelLocation.copyWith(locationAppearance: base64Encode(appearance.$2)),
+          );
+          await _addUnClusteredImageToMap(appearance.$1, appearance.$2);
+        }
       }
+      await _setLocations([...chargers, ...fuels]);
+      emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
+    } catch (e, stackTrace) {
+      print("#GetLocations  $e\n$stackTrace");
     }
-    await _setLocations([...chargers, ...fuels]);
-    emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
   }
 
   void _locationsFilteredByWorkingModes(LocationsFilteredByWorkingModes event, Emitter<MapState> emit) {
@@ -517,7 +525,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     return (chargerPinKey, newAppearance);
   }
 
-  Future<(String key, Uint8List appearance)> _getFuelAppearance(List<Map<String, FuelEntity>> fuels, bool isOpen) async {
+  Future<(String key, Uint8List appearance)> _getFuelAppearance(
+      List<Map<String, FuelEntity>> fuels, bool isOpen) async {
     final fuelPinKey = MyFunctions.getFuelPinKey(fuels, isOpen);
     final savedAppearance = await pinImagesDbHelper.getPinImageByKey(fuelPinKey);
     if (savedAppearance != null) {

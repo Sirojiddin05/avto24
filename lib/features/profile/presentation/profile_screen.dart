@@ -40,29 +40,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Image.asset(context.themedIcons.splashLogo, width: 80, height: 20),
             ),
             const Spacer(),
-            GestureDetector(
-              onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialWithModalsPageRoute(
-                  builder: (ctx) => const NotificationsPage(),
-                ),
-              ),
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                child: BlocBuilder<ProfileBloc, ProfileState>(
-                  buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
-                  builder: (ctx, state) {
-                    final count = state.user.notificationCount;
-                    return Badge(
-                      isLabelVisible: count != 0,
-                      child: SvgPicture.asset(
-                        AppIcons.notificationsBlue,
-                        colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+            BlocBuilder<AuthenticationBloc, AuthenticationState>(
+              builder: (ctx, state) {
+                if (state.authenticationStatus.isAuthenticated) {
+                  return GestureDetector(
+                    onTap: () => Navigator.of(context, rootNavigator: true).push(
+                      MaterialWithModalsPageRoute(
+                        builder: (ctx) => const NotificationsPage(),
                       ),
-                    );
-                  },
-                ),
-              ),
+                    ),
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                      child: BlocBuilder<ProfileBloc, ProfileState>(
+                        buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+                        builder: (ctx, state) {
+                          final count = state.user.notificationCount;
+                          return Badge(
+                            isLabelVisible: count != 0,
+                            child: SvgPicture.asset(
+                              AppIcons.notificationsBlue,
+                              colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  );
+                }
+                return const SizedBox();
+              },
             ),
           ],
         ),
