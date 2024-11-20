@@ -1,6 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
@@ -10,7 +8,6 @@ import 'package:i_watt_app/features/profile/domain/usecases/change_language_usec
 import 'package:i_watt_app/service_locator.dart';
 
 part 'change_language_event.dart';
-
 part 'change_language_state.dart';
 
 class LanguageBloc extends Bloc<ChangeLanguageEvent, LanguageState> {
@@ -27,7 +24,7 @@ class LanguageBloc extends Bloc<ChangeLanguageEvent, LanguageState> {
       await StorageRepository.putString(StorageKeys.currentLanguage, event.languageCode);
       serviceLocator<DioSettings>().setBaseOptions();
       await resetLocator();
-      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success,currentLanguage: event.languageCode));
+      emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success, currentLanguage: event.languageCode));
       await changeLanguageUseCase(event.languageCode);
     });
   }

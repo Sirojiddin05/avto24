@@ -50,7 +50,7 @@ class AboutUsPage extends StatelessWidget {
                     const SizedBox(height: 32),
                     BlocBuilder<AboutUsBloc, AboutUsState>(
                       builder: (context, state) {
-                        String data = "<p><span id=\"title\">Avto24</span> - ${state.aboutUs.content.replaceAll("<p>", '')}";
+                        String data = state.aboutUs.content.replaceAll("<p>", '');
                         return Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8),
                           decoration: BoxDecoration(
@@ -60,12 +60,6 @@ class AboutUsPage extends StatelessWidget {
                           child: Html(
                             data: data,
                             style: {
-                              "#title": Style(
-                                padding: HtmlPaddings.zero,
-                                fontSize: FontSize(14),
-                                color: AppColors.cyprus,
-                                fontWeight: FontWeight.w700,
-                              ),
                               "p": Style(
                                 padding: HtmlPaddings.zero,
                                 fontSize: FontSize(14),
@@ -82,7 +76,8 @@ class AboutUsPage extends StatelessWidget {
                     WCustomTappableButton(
                       onTap: _rateApp,
                       borderRadius: BorderRadius.circular(12),
-                      rippleColor: (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
+                      rippleColor:
+                          (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
                       child: Container(
                         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                         decoration: BoxDecoration(

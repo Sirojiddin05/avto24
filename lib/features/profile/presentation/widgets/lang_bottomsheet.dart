@@ -8,15 +8,13 @@ import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_radio_tile.dart';
-import 'package:i_watt_app/features/profile/data/repositories_impl/change_language_repository_impl.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/change_language_usecase.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
 
 class LanguageBottomSheet extends StatefulWidget {
   final VoidCallback? onConfirm;
@@ -38,7 +36,8 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   void initState() {
     super.initState();
     language = LanguageEnum.values.firstWhere(
-      (element) => element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
+      (element) =>
+          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
     );
     changeLanguageBloc = context.read<LanguageBloc>();
   }
@@ -68,6 +67,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                       final languageCode = state.currentLanguage;
                       context.setLocale(Locale(state.currentLanguage));
                       context.read<ProfileBloc>().add(UpdateProfileLocally(language: languageCode));
+                      context.read<AboutUsBloc>().add(GetAboutUsEvent());
                       Navigator.of(context, rootNavigator: true).pop();
                     } else if (state.changeLanguageStatus.isFailure) {
                       Navigator.of(context, rootNavigator: true).pop();
