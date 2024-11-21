@@ -147,9 +147,9 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
               top: MediaQueryData.fromView(View.of(context)).padding.top,
               child: DraggableScrollableSheet(
                 snap: true,
-                snapSizes: const [.5, .83, 1],
-                minChildSize: .48,
-                initialChildSize: .5,
+                snapSizes: const [.7, .83, 1],
+                minChildSize: .68,
+                initialChildSize: .7,
                 controller: draggableScrollableController,
                 builder: (context, controller) {
                   return SizedBox(

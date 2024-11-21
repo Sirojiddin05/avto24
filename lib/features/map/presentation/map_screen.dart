@@ -76,7 +76,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     final isStatusesChanged = o.statuses != n.statuses;
                     final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
                     final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-                    return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+                    return isConnectorTypesChanged ||
+                        isPowerTypesChanged ||
+                        isStatusesChanged ||
+                        isPetrolTypesChanged ||
+                        isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
                     mapBloc.add(
@@ -130,7 +134,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       final location = state.location;
                       final lat = double.tryParse(location.latitude) ?? 0;
                       final long = double.tryParse(location.longitude) ?? 0;
-                      mapBloc.add(MapCameraMovedEvent(lat - 0.0001, long, 18));
+                      mapBloc.add(MapCameraMovedEvent(lat - 0.00045, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
                       if (location.type == LocationType.FUEL.name) {
                         await showFuelLocationSingle(context, state.location.id);

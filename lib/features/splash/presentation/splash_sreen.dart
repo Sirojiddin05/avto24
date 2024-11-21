@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -33,14 +32,14 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with TickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   late final AnimationController circularProgressController;
   late final AnimationController scaleController;
   late final List<AnimationController> pointsScaleController;
   late final Animation<double> firstCircleScaleAnimation;
   late final Animation<double> secondCircleScaleAnimation;
   late final List<Animation<double>> _pointsScaleAnimation;
+  late final Timer timer;
   final List<Offset> _positions = [];
   final Random _random = Random();
   bool showCircles = false;
@@ -102,7 +101,7 @@ class _SplashScreenState extends State<SplashScreen>
         }
       });
 
-    pointsScaleController = List.generate(16, (index){
+    pointsScaleController = List.generate(16, (index) {
       return AnimationController(
         duration: const Duration(seconds: 2),
         vsync: this,
@@ -123,13 +122,13 @@ class _SplashScreenState extends State<SplashScreen>
       if (status == AnimationStatus.completed) {
         showCircles = true;
         setState(() {});
-       final timer = Timer.periodic(const Duration(milliseconds: 50), (ticks){
-          if(ticks.tick<12){
-            final neededIndex = ticks.tick.isOdd?ticks.tick:12-ticks.tick;
+        timer = Timer.periodic(const Duration(milliseconds: 50), (ticks) {
+          if (ticks.tick < 12) {
+            final neededIndex = ticks.tick.isOdd ? ticks.tick : 12 - ticks.tick;
             pointsScaleController[neededIndex]
               ..forward()
               ..repeat(reverse: true);
-          }else{
+          } else {
             ticks.cancel();
           }
         });
@@ -141,9 +140,10 @@ class _SplashScreenState extends State<SplashScreen>
   void dispose() {
     scaleController.dispose();
     circularProgressController.dispose();
-    for(final controller in pointsScaleController){
+    for (final controller in pointsScaleController) {
       controller.dispose();
     }
+    timer.cancel();
     super.dispose();
   }
 
@@ -155,10 +155,8 @@ class _SplashScreenState extends State<SplashScreen>
         return AnnotatedRegion(
           value: SystemUiOverlayStyle.dark.copyWith(
             statusBarColor: Colors.transparent,
-            statusBarBrightness:
-                themeState.appTheme.isDark ? Brightness.dark : null,
-            statusBarIconBrightness:
-                themeState.appTheme.isDark ? Brightness.light : null,
+            statusBarBrightness: themeState.appTheme.isDark ? Brightness.dark : null,
+            statusBarIconBrightness: themeState.appTheme.isDark ? Brightness.light : null,
             systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
           ),
           child: Stack(
@@ -222,8 +220,7 @@ class _SplashScreenState extends State<SplashScreen>
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: splashItems[index].color,
-                              border: Border.all(
-                                  width: 5.64, color: AppColors.white),
+                              border: Border.all(width: 5.64, color: AppColors.white),
                             ),
                             child: SvgPicture.asset(splashItems[index].icon),
                           ),
@@ -242,10 +239,10 @@ class _SplashScreenState extends State<SplashScreen>
                     left: left,
                     bottom: context.padding.bottom + bottom + 8,
                     child: AnimatedBuilder(
-                      animation: pointsScaleController[8+index],
+                      animation: pointsScaleController[8 + index],
                       builder: (context, child) {
                         return Transform.scale(
-                          scale: _pointsScaleAnimation[8+index].value,
+                          scale: _pointsScaleAnimation[8 + index].value,
                           child: Container(
                             width: 50,
                             height: 50,
@@ -253,8 +250,7 @@ class _SplashScreenState extends State<SplashScreen>
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: splashItems[index].color,
-                              border: Border.all(
-                                  width: 5.64, color: AppColors.white),
+                              border: Border.all(width: 5.64, color: AppColors.white),
                             ),
                             child: SvgPicture.asset(splashItems[index].icon),
                           ),

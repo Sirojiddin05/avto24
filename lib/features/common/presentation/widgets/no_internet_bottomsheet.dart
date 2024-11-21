@@ -46,7 +46,7 @@ class NoInternetBottomSheet extends StatelessWidget {
                 Lottie.asset(AppJsons.noConnection, width: 142, height: 142),
                 const SizedBox(height: 25),
                 Text(
-                  '🙈${LocaleKeys.no_connection.tr()}',
+                  LocaleKeys.no_connection.tr(),
                   style: context.textTheme.displayLarge,
                 ),
                 const SizedBox(height: 4),

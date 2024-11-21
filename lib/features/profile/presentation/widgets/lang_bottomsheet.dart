@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/core/util/enums/instructions_type.dart';
 import 'package:i_watt_app/core/util/enums/language_enum.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
@@ -13,6 +14,7 @@ import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_radio_tile.dart';
+import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -70,6 +72,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                       context.read<ProfileBloc>().add(UpdateProfileLocally(language: languageCode));
                       context.read<AboutUsBloc>().add(GetAboutUsEvent());
                       context.read<LocationStatusesBloc>().add(GetLocationStatusesEvent());
+                      context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
                       Navigator.of(context, rootNavigator: true).pop();
                     } else if (state.changeLanguageStatus.isFailure) {
                       Navigator.of(context, rootNavigator: true).pop();

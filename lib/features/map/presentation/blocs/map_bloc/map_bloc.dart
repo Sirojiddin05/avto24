@@ -241,7 +241,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _handlePointTap(int id, double lat, double lng, String type, Map<String, dynamic> locationData) async {
-    add(MapCameraMovedEvent(lat - 0.0001, lng, 18));
+    add(MapCameraMovedEvent(lat - 0.00045, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
       // title: '${location.vendor.name} "${location.locationName}"',
