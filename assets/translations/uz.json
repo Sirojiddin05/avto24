@@ -487,5 +487,7 @@
   "should_open_on_browser": "Kompyuter orqali ochish kerak",
   "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
   "go": "O‘tish",
-  "last_open_at": "So'ngi faollik vaqti"
+  "last_open_at": "So'ngi faollik vaqti",
+  "attention": "Diqqat!",
+  "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?"
 }

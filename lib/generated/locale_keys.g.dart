@@ -468,5 +468,7 @@ abstract class  LocaleKeys {
   static const control_definition = 'control_definition';
   static const go = 'go';
   static const last_open_at = 'last_open_at';
+  static const attention = 'attention';
+  static const balance_usage = 'balance_usage';
 
 }

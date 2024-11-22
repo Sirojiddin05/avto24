@@ -503,7 +503,9 @@ class CodegenLoader extends AssetLoader{
   "should_open_on_browser": "Придется открыть на компьютере",
   "control_definition": "Для максимального раскрытия потенциала \"Sharh Business\", рекомендуется использовать ее на компьютере. Там вас ждут большие возможности для достижения успеха!",
   "go": "Перейти",
-  "last_open_at": "Время последней активности"
+  "last_open_at": "Время последней активности",
+  "attention": "Внимание!",
+  "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -994,7 +996,9 @@ static const Map<String,dynamic> en = {
   "should_open_on_browser": "Will have to open it on a computer",
   "control_definition": "To maximize the potential of 'Sharh Business', it is recommended to use the application on a computer. There are great opportunities for you to achieve success!",
   "go": "Go",
-  "last_open_at": "Last active time"
+  "last_open_at": "Last active time",
+  "attention": "Attention!",
+  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1485,7 +1489,9 @@ static const Map<String,dynamic> ka = {
   "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
   "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
   "go": "Ótiw",
-  "last_open_at": "Sońǵı faollıq waqıtı"
+  "last_open_at": "Sońǵı faollıq waqıtı",
+  "attention": "Diqqat!",
+  "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1976,7 +1982,9 @@ static const Map<String,dynamic> ro = {
   "should_open_on_browser": "Компьютер орқали очиш керак",
   "control_definition": "\"Sharh Business\" имкониятларини максимал даражада ошириш учун уни компьютерда ишлатиш тавсия этилади. У ерда сизни муваффақият учун ажойиб имкониятлар кутмоқда!",
   "go": "Ўтиш",
-  "last_open_at": "Сўнгги фаоллик вақти"
+  "last_open_at": "Сўнгги фаоллик вақти",
+  "attention": "Диққат!",
+  "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2467,7 +2475,9 @@ static const Map<String,dynamic> uz = {
   "should_open_on_browser": "Kompyuter orqali ochish kerak",
   "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
   "go": "O‘tish",
-  "last_open_at": "So'ngi faollik vaqti"
+  "last_open_at": "So'ngi faollik vaqti",
+  "attention": "Diqqat!",
+  "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

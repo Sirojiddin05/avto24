@@ -10,7 +10,6 @@ import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/config/app_theme/dark.dart';
 import 'package:i_watt_app/core/config/app_theme/light.dart';
-import 'package:i_watt_app/core/config/map_sources.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
@@ -145,7 +144,8 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
         BlocProvider(create: (context) => LocationTappedBloc()),
         BlocProvider(create: (context) => ThemeSwitcherBloc()),
         BlocProvider(create: (context) => FilterBloc()),
-        BlocProvider(create: (context) => LanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()))),
+        BlocProvider(
+            create: (context) => LanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()))),
         BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => FacilitiesBloc(
