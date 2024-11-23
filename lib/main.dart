@@ -108,7 +108,7 @@ void main() async {
     serviceLocator<FuelLocationsDbHelper>().init();
     serviceLocator<PinImagesDbHelper>().init();
     await SentryFlutter.init((options) {
-      options.dsn = 'https://6ab2f0040e6b73e71674fea75d0b3cb7@o713327.ingest.us.sentry.io/4508244492419072';
+      options.dsn = '';
       options.tracesSampleRate = 1.0;
     }, appRunner: () async {
       await Firebase.initializeApp();
