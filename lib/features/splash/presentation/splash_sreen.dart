@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
@@ -39,8 +40,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   late final Animation<double> firstCircleScaleAnimation;
   late final Animation<double> secondCircleScaleAnimation;
   late final List<Animation<double>> _pointsScaleAnimation;
-  late final Timer timer;
-  final List<Offset> _positions = [];
   final Random _random = Random();
   bool showCircles = false;
 
@@ -122,7 +121,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       if (status == AnimationStatus.completed) {
         showCircles = true;
         setState(() {});
-        timer = Timer.periodic(const Duration(milliseconds: 50), (ticks) {
+        final timer = Timer.periodic(const Duration(milliseconds: 50), (ticks) {
           if (ticks.tick < 12) {
             final neededIndex = ticks.tick.isOdd ? ticks.tick : 12 - ticks.tick;
             pointsScaleController[neededIndex]
@@ -143,7 +142,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     for (final controller in pointsScaleController) {
       controller.dispose();
     }
-    timer.cancel();
     super.dispose();
   }
 
@@ -277,6 +275,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                           color: AppColors.dodgerBlue,
                           value: circularProgressController.value,
                           strokeWidth: 6,
+                          strokeCap: StrokeCap.square,
                         );
                       },
                     ),

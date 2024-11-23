@@ -48,7 +48,7 @@ class AboutUsPage extends StatelessWidget {
                   children: [
                     Hero(
                       tag: 'mainLogo',
-                      child: Image.asset(context.themedIcons.splashLogo, width: context.sizeOf.width * .5),
+                      child: SvgPicture.asset(AppIcons.splashLogo, width: context.sizeOf.width * .5),
                     ),
                     const SizedBox(height: 32),
                     BlocBuilder<AboutUsBloc, AboutUsState>(

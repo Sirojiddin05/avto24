@@ -166,7 +166,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final type = res.first['properties']['type'];
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
-      print('properties ${res.first['properties']}');
       _handlePointTap(
         pointId.toInt(),
         lat,

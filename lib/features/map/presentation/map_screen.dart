@@ -155,13 +155,14 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
               ],
               child: MapLibreMap(
-                styleString: 'https://maps-dev.commeta.io/styles/osm-liberty/style.json',
+                styleString: 'https://maps-dev.commeta.io/styles/streets/style.json',
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
                     StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081),
                     StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562),
                   ),
                   zoom: 18,
+
                 ),
                 onMapCreated: _onMapCreated,
                 onStyleLoadedCallback: () {
