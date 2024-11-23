@@ -408,7 +408,7 @@ class CodegenLoader extends AssetLoader{
   "or_sign_in_with": "Или войдите с помощью",
   "send_back": "Повторная отправка",
   "login_description": "Войдите в систему, чтобы получить полный доступ к возможностям приложения",
-  "no_connection": "Нет соединения",
+  "no_connection": "Сеть недоступна",
   "information_about_characters": "Информация о символах",
   "station_gasoline": "Станция бензинового топлива",
   "station_electric": "Станция зарядки электромобилей",
@@ -503,7 +503,9 @@ class CodegenLoader extends AssetLoader{
   "should_open_on_browser": "Придется открыть на компьютере",
   "control_definition": "Для максимального раскрытия потенциала \"Sharh Business\", рекомендуется использовать ее на компьютере. Там вас ждут большие возможности для достижения успеха!",
   "go": "Перейти",
-  "last_open_at": "Время последней активности"
+  "last_open_at": "Время последней активности",
+  "attention": "Внимание!",
+  "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -899,7 +901,7 @@ static const Map<String,dynamic> en = {
   "or_sign_in_with": "Or sign in with",
   "send_back": "Send back",
   "login_description": "Log in to fully utilize the app's features",
-  "no_connection": "No connection available",
+  "no_connection": "No network available",
   "information_about_characters": "Information about characters",
   "station_gasoline": "Gasoline fuel station",
   "station_electric": "EV charging station",
@@ -994,7 +996,9 @@ static const Map<String,dynamic> en = {
   "should_open_on_browser": "Will have to open it on a computer",
   "control_definition": "To maximize the potential of 'Sharh Business', it is recommended to use the application on a computer. There are great opportunities for you to achieve success!",
   "go": "Go",
-  "last_open_at": "Last active time"
+  "last_open_at": "Last active time",
+  "attention": "Attention!",
+  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1390,7 +1394,7 @@ static const Map<String,dynamic> ka = {
   "or_sign_in_with": "Yamasa quidagilar arqalı kiring",
   "send_back": "Повторная отправка",
   "login_description": "Qosımsha múmkinshiliklerinen tolıq paydalanıw ushın sistemaǵa kiring",
-  "no_connection": "Jalǵanıw joq",
+  "no_connection": "Tórmaq joq",
   "information_about_characters": "Belgiler haqqında maǵlıwmatlar",
   "station_gasoline": "Benzin janar may shaqapshası",
   "station_electric": "EV'larni zaryadlaw shaqapshası",
@@ -1485,7 +1489,9 @@ static const Map<String,dynamic> ka = {
   "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
   "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
   "go": "Ótiw",
-  "last_open_at": "Sońǵı faollıq waqıtı"
+  "last_open_at": "Sońǵı faollıq waqıtı",
+  "attention": "Diqqat!",
+  "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?"
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1508,7 +1514,7 @@ static const Map<String,dynamic> ro = {
   "refresh_the_page": "Саҳифани янгиланг",
   "server_problems": "Серверда хатолик",
   "request_canceled": "Сўров бекор қилинди",
-  "free": "Бош",
+  "free": "Бўш",
   "busy": "Банд",
   "does_not_work": "Ишламаяпти",
   "search": "Излаш",
@@ -1665,7 +1671,7 @@ static const Map<String,dynamic> ro = {
   "appeal_successfully_sent": "Шикоят муваффақиятли юборилди",
   "facilities": "Қўшимча қулайликлар",
   "all": "Барчаси",
-  "contacts": "Бог‘ланиш учун",
+  "contacts": "Боғланиш учун",
   "show_phone_number": "Телефон рақамини очиш",
   "show_email": "Электрон почта манзилини очиш",
   "show_web_address": "Веб-сайт манзилини очиш",
@@ -1881,7 +1887,7 @@ static const Map<String,dynamic> ro = {
   "or_sign_in_with": "Ёки қуйдагилар орқали киринг",
   "send_back": "Қайта юбориш",
   "login_description": "Иловадан тўлиқ фойдаланиш учун тизимга киринг",
-  "no_connection": "Уланиш мавжуд эмас",
+  "no_connection": "Тармоқ мавжуд эмас",
   "information_about_characters": "Белгилар ҳақида маълумотлар",
   "station_gasoline": "Бензин ёқилғи шохобчаси",
   "station_electric": "EV’ларни зарядлаш шохобчаси",
@@ -1976,7 +1982,9 @@ static const Map<String,dynamic> ro = {
   "should_open_on_browser": "Компьютер орқали очиш керак",
   "control_definition": "\"Sharh Business\" имкониятларини максимал даражада ошириш учун уни компьютерда ишлатиш тавсия этилади. У ерда сизни муваффақият учун ажойиб имкониятлар кутмоқда!",
   "go": "Ўтиш",
-  "last_open_at": "Сўнгги фаоллик вақти"
+  "last_open_at": "Сўнгги фаоллик вақти",
+  "attention": "Диққат!",
+  "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2372,7 +2380,7 @@ static const Map<String,dynamic> uz = {
   "working_mode": "Ishlash rejimi",
   "or_sign_in_with": "Yoki quidagilar orqali kiring",
   "send_back": "Qayta yuborish",
-  "no_connection": "Ulanish mavjud emas",
+  "no_connection": "Tarmoq mavjud emas",
   "information_about_characters": "Belgilar haqida ma'lumotlar",
   "station_gasoline": "Benzin yoqilg‘i shoxobchasi",
   "station_electric": "EV’larni zaryadlash shoxobchasi",
@@ -2467,7 +2475,9 @@ static const Map<String,dynamic> uz = {
   "should_open_on_browser": "Kompyuter orqali ochish kerak",
   "control_definition": "\"Sharh Business\" imkoniyatlarini maksimal darajada oshirish uchun uni kompyuterda ishlatish tavsiya etiladi. U yerda sizni muvaffaqiyat uchun ajoyib imkoniyatlar kutmoqda!",
   "go": "O‘tish",
-  "last_open_at": "So'ngi faollik vaqti"
+  "last_open_at": "So'ngi faollik vaqti",
+  "attention": "Diqqat!",
+  "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

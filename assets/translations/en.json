@@ -392,7 +392,7 @@
   "or_sign_in_with": "Or sign in with",
   "send_back": "Send back",
   "login_description": "Log in to fully utilize the app's features",
-  "no_connection": "No connection available",
+  "no_connection": "No network available",
   "information_about_characters": "Information about characters",
   "station_gasoline": "Gasoline fuel station",
   "station_electric": "EV charging station",
@@ -487,5 +487,7 @@
   "should_open_on_browser": "Will have to open it on a computer",
   "control_definition": "To maximize the potential of 'Sharh Business', it is recommended to use the application on a computer. There are great opportunities for you to achieve success!",
   "go": "Go",
-  "last_open_at": "Last active time"
+  "last_open_at": "Last active time",
+  "attention": "Attention!",
+  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?"
 }

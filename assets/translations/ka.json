@@ -392,7 +392,7 @@
   "or_sign_in_with": "Yamasa quidagilar arqalı kiring",
   "send_back": "Повторная отправка",
   "login_description": "Qosımsha múmkinshiliklerinen tolıq paydalanıw ushın sistemaǵa kiring",
-  "no_connection": "Jalǵanıw joq",
+  "no_connection": "Tórmaq joq",
   "information_about_characters": "Belgiler haqqında maǵlıwmatlar",
   "station_gasoline": "Benzin janar may shaqapshası",
   "station_electric": "EV'larni zaryadlaw shaqapshası",
@@ -487,5 +487,7 @@
   "should_open_on_browser": "Kompyuter arqalı ashıw kerek",
   "control_definition": "\"Sharh Business\" múmkinshiliklerin maksimal dárejede asırıw ushın onı kompyuterde isletiw usınıs etiledi. Onda sizdi tabıs ushın ájayıp múmkinshilikler kútip atır!",
   "go": "Ótiw",
-  "last_open_at": "Sońǵı faollıq waqıtı"
+  "last_open_at": "Sońǵı faollıq waqıtı",
+  "attention": "Diqqat!",
+  "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?"
 }

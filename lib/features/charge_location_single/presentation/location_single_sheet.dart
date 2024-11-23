@@ -21,7 +21,6 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_address.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_tab_bar.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_top.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/integrated_card.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_body_wrapper.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
@@ -168,9 +167,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                   top: MediaQueryData.fromView(View.of(context)).padding.top,
                   child: DraggableScrollableSheet(
                     snap: true,
-                    snapSizes: const [.5, .83, 1],
-                    minChildSize: .48,
-                    initialChildSize: widget.midSize ? .83 : .5,
+                    snapSizes: const [.7, .83, 1],
+                    minChildSize: .68,
+                    initialChildSize: widget.midSize ? .83 : .7,
                     controller: draggableScrollableController,
                     builder: (context, controller) {
                       return SizedBox(
@@ -192,7 +191,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                         widget.id != -1 &&
                                         !isOpened) {
                                       isOpened = true;
-                                      context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
+                                      context
+                                          .read<ChargeLocationSingleBloc>()
+                                          .add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
                                     }
                                   },
                                   buildWhen: (o, n) => o.getSingleStatus != n.getSingleStatus,
@@ -216,7 +217,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                         SliverPersistentHeader(
                                           delegate: LocationSingleHeaderAddress(
                                             locationAddress: widget.address.isEmpty ? location.address : widget.address,
-                                            distance: location.distance == -1 ? '' : MyFunctions.getDistanceValue(location.distance),
+                                            distance: location.distance == -1
+                                                ? ''
+                                                : MyFunctions.getDistanceValue(location.distance),
                                           ),
                                         ),
                                         SliverPersistentHeader(
@@ -305,7 +308,8 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                       IsMyCompanyComponent(
                                                         margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                                                         companyId: location.sharhId,
-                                                        isMyCompany: ValueNotifier(StorageRepository.getBool(location.sharhId)),
+                                                        isMyCompany:
+                                                            ValueNotifier(StorageRepository.getBool(location.sharhId)),
                                                       ),
                                                     },
                                                     SizedBox(height: context.padding.bottom + 56),

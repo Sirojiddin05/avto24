@@ -3,10 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/balance_info_item.dart';
@@ -40,20 +38,29 @@ class BalanceMessage extends StatelessWidget {
               balance: state.user.balance,
               isMain: isMain,
               onTap: () {
-                showCupertinoModalBottomSheet(
-                  context: context,
-                  useRootNavigator: true,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(12),
-                    ),
-                  ),
-                  overlayStyle: SystemUiOverlayStyle.dark.copyWith(
-                    statusBarIconBrightness: Brightness.light,
-                    statusBarBrightness: Brightness.dark,
-                    systemNavigationBarColor: AppColors.white,
-                  ),
-                  builder: (context) => const TopUpBottomSheet(),
+                showCustomAdaptiveDialog(
+                  context,
+                  title: LocaleKeys.attention.tr(),
+                  description: LocaleKeys.balance_usage.tr(),
+                  cancelText: LocaleKeys.cancel.tr(),
+                  confirmText: LocaleKeys.resume.tr(),
+                  onConfirm: () {
+                    showCupertinoModalBottomSheet(
+                      context: context,
+                      useRootNavigator: true,
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(12),
+                        ),
+                      ),
+                      overlayStyle: SystemUiOverlayStyle.dark.copyWith(
+                        statusBarIconBrightness: Brightness.light,
+                        statusBarBrightness: Brightness.dark,
+                        systemNavigationBarColor: AppColors.white,
+                      ),
+                      builder: (context) => const TopUpBottomSheet(),
+                    );
+                  },
                 );
               },
             ),

@@ -12,17 +12,13 @@ class DraggableHead extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: dragStickTop,
       builder: (context, value, child) {
-        return Positioned(
-          top: value + 8,
+        return const Positioned(
+          top: 20 + 8,
           left: 0,
           right: 0,
-          child: const Row(
+          child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SheetHeadContainer(
-                margin: EdgeInsets.zero,
-              ),
-            ],
+            children: [SheetHeadContainer(margin: EdgeInsets.zero)],
           ),
         );
       },
