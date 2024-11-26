@@ -39,10 +39,14 @@ class ChargingInfoCard extends StatelessWidget {
             children: [
               SvgPicture.asset(icon, color: iconColor, width: 16, height: 16),
               const SizedBox(width: 4),
-              Text(
-                getValue(),
-                style: valueTextStyle ??
-                    context.textTheme.headlineSmall!.copyWith(color: context.themedColors.cyprusToWhite),
+              Expanded(
+                child: Text(
+                  getValue(),
+                  style: valueTextStyle ??
+                      context.textTheme.headlineSmall!.copyWith(color: context.themedColors.cyprusToWhite),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           ),

@@ -25,6 +25,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 class MyFunctions {
   const MyFunctions._();
+
   static List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {
     final list = <Map<String, FuelEntity>>[];
     if (fuelList.petrol.price != -1) {
@@ -322,9 +323,13 @@ class MyFunctions {
     }
     final parsed = DateTime.parse(dateTime);
     DateFormat();
-    final time = DateFormat("hh:mm").format(parsed).toString();
+    final time = DateFormat("HH:mm").format(parsed).toString();
     final date = DateFormat("dd.MM.yyyy").format(parsed).toString();
     return '$time, $date';
+  }
+
+  static String formatCurrency(String value) {
+    return "${NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ")} UZS";
   }
 
   static String formatNumber(String number) {
