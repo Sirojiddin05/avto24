@@ -19,6 +19,8 @@ class StorageRepository {
     _preferences = await SharedPreferences.getInstance();
   }
 
+  static bool containsKey(String key) => _preferences?.containsKey(key) ?? false;
+
   static Future<bool>? putString(String key, String value) {
     if (_preferences == null) return null;
     return _preferences!.setString(key, value);

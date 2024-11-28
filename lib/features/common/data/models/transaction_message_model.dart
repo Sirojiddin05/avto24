@@ -18,6 +18,8 @@ class TransactionMessageModel extends TransactionMessageEntity {
     super.parkingPrice,
     super.parkingStartTime,
     super.vendorName,
+    super.freeParkingMinutes,
   });
+
   factory TransactionMessageModel.fromJson(Map<String, dynamic> json) => _$TransactionMessageModelFromJson(json);
 }

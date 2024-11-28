@@ -239,11 +239,8 @@ class MyFunctions {
     }
   }
 
-  static List<int> getDifferenceBetweenTwoDates(String firstDate, String secondDate) {
+  static List<int> getListOfIntFromDuration(Duration difference) {
     final time = List<int>.filled(5, 0);
-    final first = DateTime.parse(firstDate);
-    final second = DateTime.parse(secondDate);
-    final difference = second.difference(first);
     final days = difference.inDays;
     final hours = difference.inHours;
     final minutes = difference.inMinutes - hours * 60;
@@ -255,6 +252,38 @@ class MyFunctions {
     time[3] = seconds;
     time[4] = milliseconds;
     return time;
+  }
+
+  static Duration getDifferenceBetweenDatesInDuration(String firstDate, String secondDate) {
+    final first = DateTime.parse(firstDate);
+    final second = DateTime.parse(secondDate);
+    return second.difference(first);
+  }
+
+  static String getDifferenceBetweenDatesInString(Duration difference) {
+    StringBuffer sb = StringBuffer();
+    final time = MyFunctions.getListOfIntFromDuration(difference);
+    final days = time[0];
+    final hours = time[1];
+    final minutes = time[2];
+    final seconds = time[3];
+
+    if (days == 0 && hours == 0 && minutes == 0 && seconds == 0) {
+      return '-';
+    }
+    if (days != 0) {
+      sb.write("$days ${MyFunctions.getDaysDueToQuantity(days).tr()} ");
+    }
+    if (hours != 0) {
+      sb.write("$hours ${MyFunctions.getHoursDueToQuantity(hours).tr()} ");
+    }
+    if (minutes != 0) {
+      sb.write("$minutes ${MyFunctions.getMinutesDueToQuantity(minutes).tr()} ");
+    }
+    if (seconds != 0) {
+      sb.write("$seconds ${MyFunctions.getSecondsDueToQuantity(seconds).tr()} ");
+    }
+    return sb.toString();
   }
 
   static String getDaysDueToQuantity(int quantity) {
@@ -321,15 +350,17 @@ class MyFunctions {
     if (dateTime.isEmpty) {
       return '';
     }
-    final parsed = DateTime.parse(dateTime);
-    DateFormat();
+    final parsed = DateFormat('yyyy-MM-ddTHH:mm').parse(dateTime);
     final time = DateFormat("HH:mm").format(parsed).toString();
     final date = DateFormat("dd.MM.yyyy").format(parsed).toString();
     return '$time, $date';
   }
 
   static String formatCurrency(String value) {
-    return "${NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ")} UZS";
+    final String number =
+        NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ");
+    final parts = number.split('.');
+    return "${parts.last == '00' ? parts.first : number} UZS";
   }
 
   static String formatNumber(String number) {

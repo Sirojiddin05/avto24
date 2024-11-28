@@ -9,6 +9,7 @@ import 'package:particles_flutter/particles_engine.dart';
 
 class BatteryContainer extends StatefulWidget {
   final int percent;
+
   const BatteryContainer({super.key, required this.percent});
 
   @override
@@ -105,15 +106,25 @@ class _BatteryContainerState extends State<BatteryContainer> {
                     width: 65,
                     clipBehavior: Clip.hardEdge,
                     decoration: BoxDecoration(color: colorBackground),
-                    child: IgnorePointer(
-                      ignoring: true,
-                      child: Particles(
-                        key: UniqueKey(),
-                        particles: particles,
-                        height: 22,
-                        width: 65,
-                        onTapAnimation: false,
-                      ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 1.7,
+                left: 3,
+                child: Transform(
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.009)
+                    ..rotateX(-.1),
+                  alignment: FractionalOffset.center,
+                  child: IgnorePointer(
+                    ignoring: true,
+                    child: Particles(
+                      key: UniqueKey(),
+                      particles: particles,
+                      height: 22,
+                      width: 65,
+                      onTapAnimation: false,
                     ),
                   ),
                 ),
@@ -179,11 +190,13 @@ class _BatteryContainerState extends State<BatteryContainer> {
     var rng = Random();
     List<Particle> bubbles = [];
     for (int i = 0; i < 100; i++) {
-      bubbles.add(Particle(
-        color: colorForeground.withOpacity(rng.nextDouble() * .8),
-        size: 0.7,
-        velocity: Offset(rng.nextDouble() * 20, rng.nextDouble() * randomSign() * 20),
-      ));
+      bubbles.add(
+        Particle(
+          color: colorForeground.withOpacity(rng.nextDouble() * .8),
+          size: 0.7,
+          velocity: Offset(rng.nextDouble() * 20, rng.nextDouble() * randomSign() * 20),
+        ),
+      );
     }
     return bubbles;
   }

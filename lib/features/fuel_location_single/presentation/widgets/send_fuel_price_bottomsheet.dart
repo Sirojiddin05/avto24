@@ -7,6 +7,7 @@ import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/info_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fuel_price_card.dart';
@@ -15,13 +16,17 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
+  final List<ChangedFuelDataEntity> changedFuels;
 
-  const SendFuelPriceBottomSheet(
-      {super.key, required this.fuelDetail, required this.fuelBloc});
+  const SendFuelPriceBottomSheet({
+    super.key,
+    required this.fuelDetail,
+    required this.fuelBloc,
+    required this.changedFuels,
+  });
 
   @override
-  State<SendFuelPriceBottomSheet> createState() =>
-      _SendFuelPriceBottomSheetState();
+  State<SendFuelPriceBottomSheet> createState() => _SendFuelPriceBottomSheetState();
 }
 
 class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
@@ -36,12 +41,19 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
     super.initState();
     _originalPrices = [];
     _originalAvailabilityStatuses = [];
-
     for (var fuel in widget.fuelDetail.fuels) {
-      _fuelControllers.add(TextEditingController(text: fuel.price.toString()));
-      _availabilityStatuses.add(null);
-      _originalPrices.add(fuel.price);
-      _originalAvailabilityStatuses.add(null);
+      if (widget.changedFuels.any((e) => e.fuel == fuel.id)) {
+        final changedFuel = widget.changedFuels.firstWhere((e) => e.fuel == fuel.id);
+        _fuelControllers.add(TextEditingController(text: changedFuel.price.toString()));
+        _availabilityStatuses.add(changedFuel.available);
+        _originalPrices.add(changedFuel.price);
+        _originalAvailabilityStatuses.add(changedFuel.available);
+      } else {
+        _fuelControllers.add(TextEditingController(text: fuel.price.toString()));
+        _availabilityStatuses.add(null);
+        _originalPrices.add(fuel.price);
+        _originalAvailabilityStatuses.add(null);
+      }
     }
   }
 
@@ -56,11 +68,11 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
   void checkForChanges() {
     bool hasChanges = false;
     for (int index = 0; index < widget.fuelDetail.fuels.length; index++) {
-      final originalFuel = widget.fuelDetail.fuels[index];
+      final originalFuel = _originalPrices[index];
       final newPrice = int.tryParse(_fuelControllers[index].text) ?? 0;
       final newAvailability = _availabilityStatuses[index];
 
-      if (originalFuel.price != newPrice || newAvailability != null) {
+      if (originalFuel != newPrice || newAvailability != _originalAvailabilityStatuses[index]) {
         hasChanges = true;
         break;
       }
@@ -96,8 +108,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             _availabilityStatuses[index] = _originalAvailabilityStatuses[index];
           }
           // Show success popup
-          context.showPopUp(context, PopUpStatus.success,
-              message: LocaleKeys.fuel_has_been_sent.tr());
+          context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.fuel_has_been_sent.tr());
           Navigator.pop(context);
         },
       ));
@@ -117,11 +128,8 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
-                Text(LocaleKeys.send_fuel_price.tr(),
-                    style: context.textTheme.displayMedium),
-                GestureDetector(
-                    onTap: () => Navigator.pop(context),
-                    child: SvgPicture.asset(AppIcons.closeBoldGrey))
+                Text(LocaleKeys.send_fuel_price.tr(), style: context.textTheme.displayMedium),
+                GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
               ],
             ),
             const SizedBox(height: 16),
@@ -136,6 +144,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
               child: ListView.separated(
                 physics: const BouncingScrollPhysics(),
                 itemBuilder: (_, index) => FuelPriceCard(
+                  changedFuels: widget.changedFuels,
                   fuelsEntity: widget.fuelDetail.fuels[index],
                   fuelController: _fuelControllers[index],
                   isSelected: _availabilityStatuses[index],
@@ -144,6 +153,9 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
                       _availabilityStatuses[index] = isAvailable;
                       checkForChanges(); // Check for changes whenever availability changes
                     });
+                  },
+                  onValueChanged: (String value) {
+                    checkForChanges();
                   },
                 ),
                 separatorBuilder: (_, __) => const SizedBox(height: 16),

@@ -8,7 +8,9 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class BusinessBottomSheet extends StatelessWidget {
-  const BusinessBottomSheet({super.key});
+  final compaynId;
+
+  const BusinessBottomSheet({super.key, this.compaynId});
 
   @override
   Widget build(BuildContext context) => Material(
@@ -36,7 +38,10 @@ class BusinessBottomSheet extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
-              WButton(onTap: () => UrlLauncher.getUrl("https://business.commeta.uz/sharh/"), text: LocaleKeys.go.tr()),
+              WButton(
+                  onTap: () =>
+                      UrlLauncher.getUrl("https://business.commeta.uz/sharh/form?source=avto24&company_id=$compaynId"),
+                  text: LocaleKeys.go.tr()),
               const SizedBox(height: 24),
             ],
           ),

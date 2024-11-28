@@ -11,6 +11,7 @@ class TransactionMessageEntity {
   final String parkingPrice;
   final String totalPrice;
   final int chargingDurationInMinute;
+  final int freeParkingMinutes;
 
   const TransactionMessageEntity({
     this.transactionId = -1,
@@ -25,5 +26,6 @@ class TransactionMessageEntity {
     this.chargingPrice = '',
     this.parkingEndTime = '',
     this.parkingStartTime = '',
+    this.freeParkingMinutes = -1,
   });
 }

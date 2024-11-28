@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/domain/entities/transaction_entity.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -80,7 +81,7 @@ class TransactionHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '- ${transaction.totalPrice} UZS',
+                      MyFunctions.formatCurrency(transaction.totalPrice),
                       style: context.textTheme.headlineMedium!.copyWith(
                         color: AppColors.amaranth,
                       ),

@@ -505,7 +505,8 @@ class CodegenLoader extends AssetLoader{
   "go": "Перейти",
   "last_open_at": "Время последней активности",
   "attention": "Внимание!",
-  "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?"
+  "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?",
+  "free_parking_time": "Бесплатное время парковки"
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -998,7 +999,8 @@ static const Map<String,dynamic> en = {
   "go": "Go",
   "last_open_at": "Last active time",
   "attention": "Attention!",
-  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?"
+  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
+  "free_parking_time": "Free parking time"
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1491,7 +1493,8 @@ static const Map<String,dynamic> ka = {
   "go": "Ótiw",
   "last_open_at": "Sońǵı faollıq waqıtı",
   "attention": "Diqqat!",
-  "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?"
+  "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?",
+  "free_parking_time": "Biypul toqtap qalıw waqtı "
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1984,7 +1987,8 @@ static const Map<String,dynamic> ro = {
   "go": "Ўтиш",
   "last_open_at": "Сўнгги фаоллик вақти",
   "attention": "Диққат!",
-  "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?"
+  "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?",
+  "free_parking_time": "Бепул тўхташ вақти"
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2477,7 +2481,8 @@ static const Map<String,dynamic> uz = {
   "go": "O‘tish",
   "last_open_at": "So'ngi faollik vaqti",
   "attention": "Diqqat!",
-  "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?"
+  "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?",
+  "free_parking_time": "Bepul to'xtash vaqti"
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

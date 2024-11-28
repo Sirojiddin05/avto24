@@ -13,6 +13,12 @@ class GetFuelDetailsEvent extends FuelEvent {
   const GetFuelDetailsEvent({required this.id});
 }
 
+class GetChangedFuelsEvent extends FuelEvent {
+  final String id;
+
+  const GetChangedFuelsEvent(this.id);
+}
+
 class SendSaveEvent extends FuelEvent {
   final int id;
   final bool isSaved;

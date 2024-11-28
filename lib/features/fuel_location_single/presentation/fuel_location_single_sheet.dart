@@ -11,6 +11,7 @@ import 'package:i_watt_app/features/charge_location_single/presentation/widgets/
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
@@ -106,7 +107,10 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
       sendSaveUseCase: SendSaveUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
       sendFuelPriceUseCase: SendFuelPriceUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
       saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
-    )..add(GetFuelDetailsEvent(id: widget.id));
+      getChangedFuelsUseCase: GetChangedFuelsUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
+    )
+      ..add(GetFuelDetailsEvent(id: widget.id))
+      ..add(GetChangedFuelsEvent(widget.id.toString()));
   }
 
   @override

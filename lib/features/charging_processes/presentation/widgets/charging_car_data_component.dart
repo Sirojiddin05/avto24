@@ -4,8 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charging_processes/domain/entities/charging_process_entity.dart';
@@ -140,8 +138,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                     const SizedBox(height: 10),
                     IconDataRow(
                       icon: AppIcons.parking,
-                      value:
-                          '${widget.process.payedParkingPrice} UZS',
+                      value: '${widget.process.payedParkingPrice} UZS',
                     ),
                   ],
                 ),
@@ -174,7 +171,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
   }
 
   String getTitleText() {
-    if (widget.process.freeParkingMinutes != -1) {
+    if (widget.process.freeParkingMinutes != -1 && widget.process.freeParkingMinutes != 0) {
       return LocaleKeys.pause.tr();
     } else if (widget.process.batteryPercent == -1) {
       return LocaleKeys.charging_is_starting.tr();

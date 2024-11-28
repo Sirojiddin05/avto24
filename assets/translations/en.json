@@ -489,5 +489,6 @@
   "go": "Go",
   "last_open_at": "Last active time",
   "attention": "Attention!",
-  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?"
+  "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
+  "free_parking_time": "Free parking time"
 }

@@ -60,6 +60,7 @@ class _AboutStationViewState extends State<AboutStationView> {
             FuelTypesCard(
               fuelDetail: fuelDetail,
               fuelBloc: widget.fuelBloc,
+              changedFuels: state.changedFuels,
             ),
             if (state.fuelDetailStatus.isSuccess) ...{
               if (facilities.isNotEmpty) ...{
@@ -72,7 +73,8 @@ class _AboutStationViewState extends State<AboutStationView> {
                       enableDrag: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return BlocProvider<FuelBloc>.value(value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
+                        return BlocProvider<FuelBloc>.value(
+                            value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
                       },
                     );
                   },

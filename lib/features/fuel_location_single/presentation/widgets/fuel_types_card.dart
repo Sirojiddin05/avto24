@@ -10,6 +10,7 @@ import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dar
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/fuel_type_item.dart';
@@ -20,8 +21,14 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
+  final List<ChangedFuelDataEntity> changedFuels;
 
-  const FuelTypesCard({super.key, required this.fuelDetail, required this.fuelBloc});
+  const FuelTypesCard({
+    super.key,
+    required this.fuelDetail,
+    required this.fuelBloc,
+    required this.changedFuels,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +60,7 @@ class FuelTypesCard extends StatelessWidget {
                   builder: (_) => SendFuelPriceBottomSheet(
                     fuelDetail: fuelDetail,
                     fuelBloc: fuelBloc,
+                    changedFuels: changedFuels,
                   ),
                 );
               } else {

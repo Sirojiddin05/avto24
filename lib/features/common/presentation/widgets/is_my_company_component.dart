@@ -34,7 +34,9 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
   }
 
   void openControlBottomSheet() => showModalBottomSheet(
-      backgroundColor: Colors.transparent, context: context, builder: (context) => const BusinessBottomSheet());
+      backgroundColor: Colors.transparent,
+      context: context,
+      builder: (context) => BusinessBottomSheet(compaynId: widget.companyId));
 
   void onTapTes() async {
     openControlBottomSheet();

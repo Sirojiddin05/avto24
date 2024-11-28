@@ -8,9 +8,9 @@ part of 'work_times_model.dart';
 
 WorkTimesModel _$WorkTimesModelFromJson(Map<String, dynamic> json) =>
     WorkTimesModel(
-      day: (json['day'] as num?)?.toInt() ?? -1,
-      end: json['end'] as String? ?? '',
-      start: json['start'] as String? ?? '',
+      day: (json['day'] as num).toInt(),
+      end: json['end'] as String,
+      start: json['start'] as String,
     );
 
 Map<String, dynamic> _$WorkTimesModelToJson(WorkTimesModel instance) =>

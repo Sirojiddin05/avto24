@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/map_station_detail_model.dart';
 
 abstract class FuelDataSource {
@@ -13,6 +16,8 @@ abstract class FuelDataSource {
     required int id,
     required List<Map<String, dynamic>> fuels,
   });
+
+  Future<List<ChangedFuelDataModel>> getChangedFuels(String id);
 }
 
 class FuelLocationSingleDataSourceImpl extends FuelDataSource {
@@ -90,5 +95,26 @@ class FuelLocationSingleDataSourceImpl extends FuelDataSource {
     } on Exception catch (e) {
       throw ParsingException(errorMessage: e.toString());
     }
+  }
+
+  @override
+  Future<List<ChangedFuelDataModel>> getChangedFuels(String id) async {
+    final key = "${StorageKeys.changedFuelTypes}$id";
+    final hasKey = StorageRepository.containsKey(key);
+    if (!hasKey) {
+      return <ChangedFuelDataModel>[];
+    }
+    final result = json.decode(StorageRepository.getString(key));
+    final date = DateTime.fromMillisecondsSinceEpoch(result['date']);
+    final differenceInHours = DateTime.now().difference(date).inHours;
+    if (differenceInHours > 12) {
+      await StorageRepository.deleteString(key);
+      return [];
+    }
+    final List<ChangedFuelDataModel> list = [];
+    for (var i in result['changed_fuels']) {
+      list.add(ChangedFuelDataModel.fromJson(i));
+    }
+    return list;
   }
 }

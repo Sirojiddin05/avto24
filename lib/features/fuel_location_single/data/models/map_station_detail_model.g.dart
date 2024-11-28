@@ -6,7 +6,9 @@ part of 'map_station_detail_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-MapStationDetailModel _$MapStationDetailModelFromJson(Map<String, dynamic> json) => MapStationDetailModel(
+MapStationDetailModel _$MapStationDetailModelFromJson(
+        Map<String, dynamic> json) =>
+    MapStationDetailModel(
       id: (json['id'] as num?)?.toInt() ?? -1,
       address: json['address'] as String? ?? '',
       commonStationId: (json['common_station_id'] as num?)?.toInt() ?? -1,
@@ -27,16 +29,22 @@ MapStationDetailModel _$MapStationDetailModelFromJson(Map<String, dynamic> json)
       telegram: json['telegram'] as String? ?? '',
       website: json['website'] as String? ?? '',
       fuels: (json['fuels'] as List<dynamic>?)
-              ?.map((e) => const FuelsConverter().fromJson(e as Map<String, dynamic>?))
+              ?.map((e) =>
+                  const FuelsConverter().fromJson(e as Map<String, dynamic>?))
               .toList() ??
           const [],
-      galleries: (json['galleries'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
+      galleries: (json['galleries'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
       workTimes: (json['work_times'] as List<dynamic>?)
-              ?.map((e) => const WorkTimesConverter().fromJson(e as Map<String, dynamic>?))
+              ?.map((e) => const WorkTimesConverter()
+                  .fromJson(e as Map<String, dynamic>?))
               .toList() ??
           const [],
       facilities: (json['facilities'] as List<dynamic>?)
-              ?.map((e) => const FacilitiesConverter().fromJson(e as Map<String, dynamic>?))
+              ?.map((e) => const FacilitiesConverter()
+                  .fromJson(e as Map<String, dynamic>?))
               .toList() ??
           const [],
       rating: json['rating'] as String? ?? '',
@@ -47,7 +55,9 @@ MapStationDetailModel _$MapStationDetailModelFromJson(Map<String, dynamic> json)
       lastOpenInfoSource: json['last_open_info_source'] as String? ?? '',
     );
 
-Map<String, dynamic> _$MapStationDetailModelToJson(MapStationDetailModel instance) => <String, dynamic>{
+Map<String, dynamic> _$MapStationDetailModelToJson(
+        MapStationDetailModel instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
       'legal_name': instance.legalName,
@@ -61,7 +71,6 @@ Map<String, dynamic> _$MapStationDetailModelToJson(MapStationDetailModel instanc
       'email': instance.email,
       'website': instance.website,
       'logo': instance.logo,
-      'sharh_id': instance.sharhId,
       'common_station_id': instance.commonStationId,
       'is_favorite': instance.isFavorite,
       'distance': instance.distance,
@@ -70,8 +79,11 @@ Map<String, dynamic> _$MapStationDetailModelToJson(MapStationDetailModel instanc
       'youtube': instance.youtube,
       'galleries': instance.galleries,
       'fuels': instance.fuels.map(const FuelsConverter().toJson).toList(),
-      'work_times': instance.workTimes.map(const WorkTimesConverter().toJson).toList(),
-      'facilities': instance.facilities.map(const FacilitiesConverter().toJson).toList(),
+      'work_times':
+          instance.workTimes.map(const WorkTimesConverter().toJson).toList(),
+      'facilities':
+          instance.facilities.map(const FacilitiesConverter().toJson).toList(),
+      'sharh_id': instance.sharhId,
       'review_count': instance.reviewCount,
       'rating': instance.rating,
       'work_type': instance.workType,

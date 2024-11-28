@@ -50,7 +50,7 @@ dependencies:
   firebase_messaging: ^15.1.5
   flutter_local_notifications: ^17.1.2
   intl: ^0.19.0
-  cached_video_player_plus: ^3.0.1
+  cached_video_player_plus: ^3.0.3
   qr_code_scanner:
     git: https://github.com/Sirojiddin05/qr_code_scanner.git
   device_info_plus: ^10.1.0

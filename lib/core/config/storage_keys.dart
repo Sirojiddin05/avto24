@@ -23,6 +23,7 @@ class StorageKeys {
   static const currentAppVersion = 'current_app_version';
   static const carOnMap = 'car_on_map';
   static const versionFeatures = 'version_features';
+  static const changedFuelTypes = 'changed_fuel_types_';
 
   static const locationsLastFetch = 'locations_last_fetch';
   static const createdLocationsLastFetch = 'created_locations_last_fetch';

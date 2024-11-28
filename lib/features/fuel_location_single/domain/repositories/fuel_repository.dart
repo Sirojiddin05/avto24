@@ -1,5 +1,6 @@
 import 'package:i_watt_app/core/error/failure_handler.dart';
 import 'package:i_watt_app/core/util/either.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 
 abstract class FuelLocationRepository {
@@ -11,4 +12,6 @@ abstract class FuelLocationRepository {
   });
 
   Future<Either<Failure, void>> sendFuelPrice({required int id, required List<Map<String, dynamic>> fuels});
+
+  Future<Either<Failure, List<ChangedFuelDataEntity>>> getChangedFuels(String id);
 }

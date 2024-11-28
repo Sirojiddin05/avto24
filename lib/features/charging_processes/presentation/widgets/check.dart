@@ -48,10 +48,18 @@ class ChequeWidget extends StatelessWidget {
               ),
               Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
               CheckDataColumn(
-                title: "${LocaleKeys.paid_parking.tr()}:",
-                data: parkingTime,
+                title: "${LocaleKeys.free_parking_time.tr()}:",
+                data: hasPaidParking ? freeParkingTime : parkingTime,
                 padding: const EdgeInsets.only(top: 10),
               ),
+              if (hasPaidParking) ...{
+                Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
+                CheckDataColumn(
+                  title: "${LocaleKeys.paid_parking.tr()}:",
+                  data: parkingTime,
+                  padding: const EdgeInsets.only(top: 10),
+                ),
+              },
             ],
           ),
         ),
@@ -96,31 +104,36 @@ class ChequeWidget extends StatelessWidget {
     );
   }
 
+  bool get hasPaidParking {
+    final difference = MyFunctions.getDifferenceBetweenDatesInDuration(cheque.parkingStartTime, cheque.parkingEndTime);
+    final parkingTime = difference.inSeconds;
+    final freeParkingTime = Duration(minutes: cheque.freeParkingMinutes).inSeconds;
+    return parkingTime > freeParkingTime;
+  }
+
   String get parkingTime {
     if (cheque.parkingStartTime.isEmpty || cheque.parkingEndTime.isEmpty) {
       return '-';
     }
-    StringBuffer sb = StringBuffer();
-    final time = MyFunctions.getDifferenceBetweenTwoDates(cheque.parkingStartTime, cheque.parkingEndTime);
-    final days = time[0];
-    final hours = time[1];
-    final minutes = time[2];
-    final seconds = time[3];
-    if (days == 0 && hours == 0 && minutes == 0 && seconds == 0) {
-      return '-';
+    if (!hasPaidParking) {
+      final difference =
+          MyFunctions.getDifferenceBetweenDatesInDuration(cheque.parkingStartTime, cheque.parkingEndTime);
+      final time = MyFunctions.getDifferenceBetweenDatesInString(difference);
+      return time;
+    } else {
+      final difference =
+          MyFunctions.getDifferenceBetweenDatesInDuration(cheque.parkingStartTime, cheque.parkingEndTime);
+      final freeParkingTime = Duration(minutes: cheque.freeParkingMinutes).inSeconds;
+      final paidParkingTime = Duration(seconds: difference.inSeconds - freeParkingTime);
+      final time = MyFunctions.getDifferenceBetweenDatesInString(paidParkingTime);
+      return time;
     }
-    if (days != 0) {
-      sb.write("$days ${MyFunctions.getDaysDueToQuantity(days).tr()} ");
-    }
-    if (hours != 0) {
-      sb.write("$hours ${MyFunctions.getHoursDueToQuantity(hours).tr()} ");
-    }
-    if (minutes != 0) {
-      sb.write("$minutes ${MyFunctions.getMinutesDueToQuantity(minutes).tr()} ");
-    }
-    if (seconds != 0) {
-      sb.write("$seconds ${MyFunctions.getSecondsDueToQuantity(seconds).tr()} ");
-    }
-    return sb.toString();
+  }
+
+  String get freeParkingTime {
+    final freeParkingTime = Duration(minutes: cheque.freeParkingMinutes);
+
+    final time = MyFunctions.getDifferenceBetweenDatesInString(freeParkingTime);
+    return time;
   }
 }

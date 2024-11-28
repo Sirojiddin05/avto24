@@ -470,5 +470,6 @@ abstract class  LocaleKeys {
   static const last_open_at = 'last_open_at';
   static const attention = 'attention';
   static const balance_usage = 'balance_usage';
+  static const free_parking_time = 'free_parking_time';
 
 }

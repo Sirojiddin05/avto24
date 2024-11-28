@@ -9,13 +9,13 @@ part of 'add_review_success_model.dart';
 AddReviewSuccessModel _$AddReviewSuccessModelFromJson(
         Map<String, dynamic> json) =>
     AddReviewSuccessModel(
-      id: json['id'] as String? ?? '',
-      userReviewCount: (json['user_review_count'] as num?)?.toInt() ?? 0,
-      company: json['company'] as String? ?? '',
-      product: json['product'] as String? ?? '',
-      comment: json['comment'] as String? ?? '',
-      rating: json['rating'] as num? ?? 0,
-      isAnonymous: json['is_anonymous'] as bool? ?? false,
+      id: json['id'] as String,
+      userReviewCount: (json['user_review_count'] as num).toInt(),
+      company: json['company'] as String,
+      product: json['product'] as String,
+      comment: json['comment'] as String,
+      rating: json['rating'] as num,
+      isAnonymous: json['is_anonymous'] as bool,
     );
 
 Map<String, dynamic> _$AddReviewSuccessModelToJson(

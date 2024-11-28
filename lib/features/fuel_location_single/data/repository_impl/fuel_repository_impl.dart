@@ -3,6 +3,7 @@ import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/error/failure_handler.dart';
 import 'package:i_watt_app/core/util/either.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/datasources/data_source.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/repositories/fuel_repository.dart';
 import 'package:i_watt_app/service_locator.dart';
@@ -34,7 +35,7 @@ class FuelLocationSingleRepositoryImpl extends FuelLocationRepository {
       final result = await dataSource.sendSave(id: id, isSaved: isSaved);
       return Right(result);
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ParsingException catch (e) {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     } on ServerException catch (e) {
@@ -51,11 +52,15 @@ class FuelLocationSingleRepositoryImpl extends FuelLocationRepository {
       final result = await dataSource.sendFuelPrice(id: id, fuels: fuels);
       return Right('result');
     } on DioException {
-      return Left(DioFailure(errorMessage: ''));
+      return Left(const DioFailure(errorMessage: ''));
     } on ParsingException catch (e) {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, List<ChangedFuelDataEntity>>> getChangedFuels(String id) async =>
+      Right(await dataSource.getChangedFuels(id));
 }

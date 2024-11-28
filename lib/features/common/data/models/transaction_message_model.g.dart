@@ -22,6 +22,7 @@ TransactionMessageModel _$TransactionMessageModelFromJson(
       parkingPrice: json['parking_price'] as String? ?? '',
       parkingStartTime: json['parking_start_time'] as String? ?? '',
       vendorName: json['vendor_name'] as String? ?? '',
+      freeParkingMinutes: (json['free_parking_minutes'] as num?)?.toInt() ?? -1,
     );
 
 Map<String, dynamic> _$TransactionMessageModelToJson(
@@ -39,4 +40,5 @@ Map<String, dynamic> _$TransactionMessageModelToJson(
       'parking_price': instance.parkingPrice,
       'total_price': instance.totalPrice,
       'charging_duration_in_minute': instance.chargingDurationInMinute,
+      'free_parking_minutes': instance.freeParkingMinutes,
     };

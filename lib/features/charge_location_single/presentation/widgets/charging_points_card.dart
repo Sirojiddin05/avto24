@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/enums/connector_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
@@ -120,7 +118,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${allConnectors[index].standard.maxVoltage} ${LocaleKeys.kW.tr()}',
+                            '${allConnectors[index].maxElectricPower} ${LocaleKeys.kW.tr()}',
                             style: context.textTheme.labelMedium!.copyWith(
                               color: AppColors.blueBayoux,
                               fontSize: 12,

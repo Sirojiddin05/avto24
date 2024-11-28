@@ -9,13 +9,13 @@ part of 'static_page_detail_model.dart';
 StaticPageDetailModel _$StaticPageDetailModelFromJson(
         Map<String, dynamic> json) =>
     StaticPageDetailModel(
-      id: json['id'] as String? ?? '',
-      title: json['title'] as String? ?? '',
-      content: json['content'] as String? ?? '',
-      type: json['type'] as String? ?? '',
-      source: (json['source'] as num?)?.toInt() ?? -1,
-      updatedAt: json['updated_at'] as String? ?? '',
-      createdAt: json['created_at'] as String? ?? '',
+      id: json['id'] as String,
+      title: json['title'] as String,
+      content: json['content'] as String,
+      type: json['type'] as String,
+      source: (json['source'] as num).toInt(),
+      updatedAt: json['updated_at'] as String,
+      createdAt: json['created_at'] as String,
     );
 
 Map<String, dynamic> _$StaticPageDetailModelToJson(

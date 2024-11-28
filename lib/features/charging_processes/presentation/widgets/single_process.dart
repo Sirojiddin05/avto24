@@ -230,7 +230,7 @@ class _SingleProcessState extends State<SingleProcess> {
   }
 
   String getTitleText(ChargingProcessEntity process) {
-    if (process.freeParkingMinutes != -1) {
+    if (process.freeParkingMinutes != -1 && process.freeParkingMinutes != 0) {
       return LocaleKeys.pause.tr();
     } else if (process.batteryPercent == -1) {
       return LocaleKeys.charging_is_starting.tr();

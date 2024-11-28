@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -115,6 +116,9 @@ void main() async {
     return runApp(const App());
     // });
   }, (error, stack) async {
+    if (kDebugMode) {
+      print("#App\n$error\n$stack");
+    }
     // await Sentry.captureException(error, stackTrace: stack);
   });
 }
