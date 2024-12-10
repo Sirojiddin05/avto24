@@ -173,7 +173,7 @@ class _ChargingProcessSheetState extends State<ChargingProcessSheet> {
                                             timeLeft: process.estimatedTime,
                                             charged: "${process.consumedKwh} ${LocaleKeys.kW.tr()}",
                                             paid:
-                                                process.money.isEmpty ? '-' : "${process.money} ${LocaleKeys.sum.tr()}",
+                                                process.money.isEmpty ? '-' : MyFunctions.formatCurrency(process.money),
                                           ),
                                           const SizedBox(height: 12),
                                           if (process.status == ChargingProcessStatus.PARKING.name) ...{

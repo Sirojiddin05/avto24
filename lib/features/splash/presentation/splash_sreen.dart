@@ -1,16 +1,24 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:developer' as dev;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
+import 'package:i_watt_app/core/util/enums/instructions_type.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
+import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 
 class SplashItem {
   final String icon;
@@ -148,26 +156,55 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     final screenSize = MediaQuery.of(context).size;
-    return BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-      builder: (context, themeState) {
-        return AnnotatedRegion(
-          value: SystemUiOverlayStyle.dark.copyWith(
-            statusBarColor: Colors.transparent,
-            statusBarBrightness: themeState.appTheme.isDark ? Brightness.dark : null,
-            statusBarIconBrightness: themeState.appTheme.isDark ? Brightness.light : null,
-            systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Scaffold(
-                body: Image.asset(AppImages.splashBackground),
-              ),
-              Positioned(
-                left: -context.sizeOf.width * 0.32,
-                right: -context.sizeOf.width * 0.32,
-                child: ScaleTransition(
-                  scale: secondCircleScaleAnimation,
+    return BlocListener<InternetBloc, InternetState>(
+      listenWhen: (state1, state2) => state1.isConnected != state2.isConnected,
+      listener: (context, state) {
+        final isConnected = state.isConnected;
+        if (isConnected ?? false) {
+          context.read<FacilitiesBloc>().add(GetFacilitiesEvent());
+          context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
+          context.read<ConnectorTypesBloc>().add(GetConnectorTypesEvent());
+          context.read<PowerTypesBloc>().add(GetPowerTypesEvent());
+          context.read<LocationStatusesBloc>().add(GetLocationStatusesEvent());
+          context.read<AboutUsBloc>().add(GetHelpEvent());
+        }
+      },
+      child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
+        builder: (context, themeState) {
+          return AnnotatedRegion(
+            value: SystemUiOverlayStyle.dark.copyWith(
+              statusBarColor: Colors.transparent,
+              statusBarBrightness: themeState.appTheme.isDark ? Brightness.dark : null,
+              statusBarIconBrightness: themeState.appTheme.isDark ? Brightness.light : null,
+              systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Scaffold(
+                  body: Image.asset(AppImages.splashBackground),
+                ),
+                Positioned(
+                  left: -context.sizeOf.width * 0.32,
+                  right: -context.sizeOf.width * 0.32,
+                  child: ScaleTransition(
+                    scale: secondCircleScaleAnimation,
+                    child: Container(
+                      width: context.sizeOf.width * 0.555,
+                      height: context.sizeOf.width * 0.555,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: 2,
+                          color: AppColors.white.withOpacity(0.5),
+                        ),
+                        color: AppColors.dodgerBlue.withOpacity(0.09),
+                      ),
+                    ),
+                  ),
+                ),
+                ScaleTransition(
+                  scale: firstCircleScaleAnimation,
                   child: Container(
                     width: context.sizeOf.width * 0.555,
                     height: context.sizeOf.width * 0.555,
@@ -177,118 +214,103 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                         width: 2,
                         color: AppColors.white.withOpacity(0.5),
                       ),
-                      color: AppColors.dodgerBlue.withOpacity(0.09),
+                      color: AppColors.dodgerBlue.withOpacity(0.12),
                     ),
                   ),
                 ),
-              ),
-              ScaleTransition(
-                scale: firstCircleScaleAnimation,
-                child: Container(
-                  width: context.sizeOf.width * 0.555,
-                  height: context.sizeOf.width * 0.555,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      width: 2,
-                      color: AppColors.white.withOpacity(0.5),
-                    ),
-                    color: AppColors.dodgerBlue.withOpacity(0.12),
-                  ),
-                ),
-              ),
-              if (showCircles) ...[
-                ...List.generate(6, (index) {
-                  final halfWidth = screenSize.width;
-                  final halfHeight = screenSize.height / 4;
-                  final left = _random.nextDouble() * halfWidth;
-                  final top = _random.nextDouble() * halfHeight;
-                  return Positioned(
-                    left: left,
-                    top: context.padding.top + 8 + top,
-                    child: AnimatedBuilder(
-                      animation: pointsScaleController[index],
-                      builder: (context, child) {
-                        return Transform.scale(
-                          scale: _pointsScaleAnimation[index].value,
-                          child: Container(
-                            width: 50,
-                            height: 50,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: splashItems[index].color,
-                              border: Border.all(width: 5.64, color: AppColors.white),
+                if (showCircles) ...[
+                  ...List.generate(6, (index) {
+                    final halfWidth = screenSize.width;
+                    final halfHeight = screenSize.height / 4;
+                    final left = _random.nextDouble() * halfWidth;
+                    final top = _random.nextDouble() * halfHeight;
+                    return Positioned(
+                      left: left,
+                      top: context.padding.top + 8 + top,
+                      child: AnimatedBuilder(
+                        animation: pointsScaleController[index],
+                        builder: (context, child) {
+                          return Transform.scale(
+                            scale: _pointsScaleAnimation[index].value,
+                            child: Container(
+                              width: 50,
+                              height: 50,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: splashItems[index].color,
+                                border: Border.all(width: 5.64, color: AppColors.white),
+                              ),
+                              child: SvgPicture.asset(splashItems[index].icon),
                             ),
-                            child: SvgPicture.asset(splashItems[index].icon),
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                }),
-                ...List.generate(6, (index) {
-                  final width = screenSize.width;
-                  final halfHeight = screenSize.height / 4;
-                  final left = _random.nextDouble() * width;
-                  final bottom = _random.nextDouble() * halfHeight;
+                          );
+                        },
+                      ),
+                    );
+                  }),
+                  ...List.generate(6, (index) {
+                    final width = screenSize.width;
+                    final halfHeight = screenSize.height / 4;
+                    final left = _random.nextDouble() * width;
+                    final bottom = _random.nextDouble() * halfHeight;
 
-                  return Positioned(
-                    left: left,
-                    bottom: context.padding.bottom + bottom + 8,
-                    child: AnimatedBuilder(
-                      animation: pointsScaleController[8 + index],
-                      builder: (context, child) {
-                        return Transform.scale(
-                          scale: _pointsScaleAnimation[8 + index].value,
-                          child: Container(
-                            width: 50,
-                            height: 50,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: splashItems[index].color,
-                              border: Border.all(width: 5.64, color: AppColors.white),
+                    return Positioned(
+                      left: left,
+                      bottom: context.padding.bottom + bottom + 8,
+                      child: AnimatedBuilder(
+                        animation: pointsScaleController[8 + index],
+                        builder: (context, child) {
+                          return Transform.scale(
+                            scale: _pointsScaleAnimation[8 + index].value,
+                            child: Container(
+                              width: 50,
+                              height: 50,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: splashItems[index].color,
+                                border: Border.all(width: 5.64, color: AppColors.white),
+                              ),
+                              child: SvgPicture.asset(splashItems[index].icon),
                             ),
-                            child: SvgPicture.asset(splashItems[index].icon),
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                }),
-              ],
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  Container(
-                    width: context.sizeOf.width * 0.555,
-                    height: context.sizeOf.width * 0.555,
-                    decoration: const BoxDecoration(
-                      color: AppColors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: AnimatedBuilder(
-                      animation: circularProgressController,
-                      builder: (BuildContext context, Widget? child) {
-                        return CircularProgressIndicator(
-                          color: AppColors.dodgerBlue,
-                          value: circularProgressController.value,
-                          strokeWidth: 6,
-                          strokeCap: StrokeCap.square,
-                        );
-                      },
-                    ),
-                  ),
-                  SvgPicture.asset(
-                    AppIcons.splashLogo,
-                  )
+                          );
+                        },
+                      ),
+                    );
+                  }),
                 ],
-              ),
-            ],
-          ),
-        );
-      },
+                Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      width: context.sizeOf.width * 0.555,
+                      height: context.sizeOf.width * 0.555,
+                      decoration: const BoxDecoration(
+                        color: AppColors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: AnimatedBuilder(
+                        animation: circularProgressController,
+                        builder: (BuildContext context, Widget? child) {
+                          return CircularProgressIndicator(
+                            color: AppColors.dodgerBlue,
+                            value: circularProgressController.value,
+                            strokeWidth: 6,
+                            strokeCap: StrokeCap.square,
+                          );
+                        },
+                      ),
+                    ),
+                    SvgPicture.asset(
+                      AppIcons.splashLogo,
+                    )
+                  ],
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

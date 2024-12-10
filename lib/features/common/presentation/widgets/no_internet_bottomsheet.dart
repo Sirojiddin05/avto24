@@ -18,13 +18,13 @@ class NoInternetBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<InternetBloc, InternetState>(
       listener: (context, state) {
-        if (state.isConnected && Navigator.canPop(context)) {
+        if ((state.isConnected ?? false) && Navigator.canPop(context)) {
           Navigator.pop(context);
         }
       },
       builder: (context, state) {
         return PopScope(
-          canPop: state.isConnected,
+          canPop: state.isConnected ?? false,
           child: Container(
             padding: const EdgeInsets.only(
               left: 16,

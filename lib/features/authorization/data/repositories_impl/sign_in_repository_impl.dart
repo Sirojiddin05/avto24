@@ -38,7 +38,7 @@ class SignInRepositoryImpl implements SignInRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(errorMessage: e.errorMessage));
+      return Left(ServerFailure(errorMessage: e.errorMessage, error: e.error));
     } on CustomDioException catch (e) {
       final message = e.type.message;
       return Left(DioFailure(errorMessage: message));

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:equatable/equatable.dart';
@@ -8,6 +9,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/util/extensions/internet_connection.dart';
 
 part 'internet_event.dart';
+
 part 'internet_state.dart';
 
 class InternetBloc extends Bloc<InternetEvent, InternetState> {

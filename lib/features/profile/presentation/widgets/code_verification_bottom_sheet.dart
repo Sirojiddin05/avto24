@@ -7,24 +7,22 @@ import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/phone_edit_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/pin_code_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_code.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sheet_close_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:otp_autofill/otp_autofill.dart';
 
 class CodeVerificationBottomSheet extends StatefulWidget {
   const CodeVerificationBottomSheet({super.key});
 
   @override
-  State<CodeVerificationBottomSheet> createState() =>
-      _CodeVerificationBottomSheetState();
+  State<CodeVerificationBottomSheet> createState() => _CodeVerificationBottomSheetState();
 }
 
-class _CodeVerificationBottomSheetState
-    extends State<CodeVerificationBottomSheet> {
+class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomSheet> {
   late ValueNotifier<bool> valueListenable;
 
   late final TextEditingController pinCodeController;
@@ -34,7 +32,16 @@ class _CodeVerificationBottomSheetState
   @override
   void initState() {
     valueListenable = ValueNotifier<bool>(false);
-    pinCodeController = TextEditingController();
+    pinCodeController = OTPTextEditController(
+      codeLength: 6,
+      onCodeReceive: (code) => print('Your Application receive code - $code'),
+      otpInteractor: OTPInteractor(),
+    )..startListenUserConsent(
+        (code) {
+          final exp = RegExp(r'(\d{6})');
+          return exp.stringMatch(code ?? '') ?? '';
+        },
+      );
     pinCodeError = ValueNotifier<bool>(false);
     focusNode = FocusNode()..requestFocus();
     super.initState();
@@ -55,8 +62,7 @@ class _CodeVerificationBottomSheetState
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(width: 16),
-                Text(LocaleKeys.add_card.tr(),
-                    style: Theme.of(context).textTheme.displayMedium),
+                Text(LocaleKeys.add_card.tr(), style: Theme.of(context).textTheme.displayMedium),
                 const Spacer(),
                 SheetCloseButton(
                   onTap: () => Navigator.of(context).pop(),
@@ -67,8 +73,7 @@ class _CodeVerificationBottomSheetState
             centerTitle: true,
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(0),
-              child: Divider(
-                  height: 0, thickness: 1, color: context.theme.dividerColor),
+              child: Divider(height: 0, thickness: 1, color: context.theme.dividerColor),
             ),
           ),
           body: SingleChildScrollView(
@@ -99,8 +104,7 @@ class _CodeVerificationBottomSheetState
                 const SizedBox(height: 32),
                 Text(
                   LocaleKeys.input_code.tr(),
-                  style: context.textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w500),
+                  style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 8),
                 ValueListenableBuilder<bool>(
@@ -122,15 +126,12 @@ class _CodeVerificationBottomSheetState
                 SizedBox(
                   height: 26,
                   child: BlocBuilder<CreditCardsBloc, CreditCardsState>(
-                    buildWhen: (o, n) =>
-                        o.codeAvailableTime != n.codeAvailableTime,
+                    buildWhen: (o, n) => o.codeAvailableTime != n.codeAvailableTime,
                     builder: (ctx, state) {
                       return ResendOtpWidget(
                         leftSeconds: state.codeAvailableTime,
                         onResend: () {
-                          context
-                              .read<CreditCardsBloc>()
-                              .add(const ResendCode());
+                          context.read<CreditCardsBloc>().add(const ResendCode());
                         },
                       );
                     },
@@ -142,8 +143,7 @@ class _CodeVerificationBottomSheetState
           bottomNavigationBar: BlocBuilder<CreditCardsBloc, CreditCardsState>(
             builder: (context, state) {
               return WButton(
-                margin: EdgeInsets.fromLTRB(16, 0, 16,
-                    context.viewInsets.bottom + context.padding.bottom + 16),
+                margin: EdgeInsets.fromLTRB(16, 0, 16, context.viewInsets.bottom + context.padding.bottom + 16),
                 onTap: () async {
                   context.read<CreditCardsBloc>().add(
                         ConfirmCreditCardEvent(
@@ -155,11 +155,8 @@ class _CodeVerificationBottomSheetState
                             );
                           },
                           onSuccess: () {
-                            context
-                                .read<CreditCardsBloc>()
-                                .add(const GetCreditCards());
-                            context.showPopUp(context, PopUpStatus.success,
-                                message: LocaleKeys.card_is_added.tr());
+                            context.read<CreditCardsBloc>().add(const GetCreditCards());
+                            context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.card_is_added.tr());
                             Navigator.of(context)
                               ..pop()
                               ..pop();
