@@ -92,6 +92,7 @@ class _AboutStationViewState extends State<AboutStationView> {
                 LastActivityStation(
                   lastOpenAt: fuelDetail.lastOpenAt,
                   lastOpenInfoSource: fuelDetail.lastOpenInfoSource,
+                  warningAboutZapravkaInfo: fuelDetail.warningAboutZapravkaInfo,
                 ),
               },
               if (fuelDetail.sharhId.isNotEmpty) ...{

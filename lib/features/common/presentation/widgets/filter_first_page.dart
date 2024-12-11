@@ -50,8 +50,8 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
               buildWhen: (o, n) {
                 final oldStateCount = o.temporaryConnectorTypes.length + o.temporaryPowerTypes.length;
                 final newStateCount = n.temporaryConnectorTypes.length + n.temporaryPowerTypes.length;
-                final areChargersChanged =
-                    o.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key) != n.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
+                final areChargersChanged = o.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key) !=
+                    n.temporaryOtherFuelTypes.contains(OtherFuelTypes.chargingStations.key);
                 return oldStateCount != newStateCount || areChargersChanged;
               },
               builder: (context, state) {
@@ -66,11 +66,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                       child: child,
                     );
                   },
-                  child: areChargersActive
-                      ? FilterActiveBadge(
-                          count: count,
-                        )
-                      : const SizedBox(),
+                  child: areChargersActive ? FilterActiveBadge(count: count) : const SizedBox(),
                 );
               },
             ),
@@ -146,9 +142,9 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             },
           ),
           BlocBuilder<FilterBloc, FilterState>(
-            buildWhen: (previous, current) => previous.statuses != current.statuses,
+            buildWhen: (previous, current) => previous.temporaryStatuses != current.temporaryStatuses,
             builder: (ctx, state) {
-              final filterKeys = state.statuses;
+              final filterKeys = state.temporaryStatuses;
               return StationStatusSwitches(
                 defaultSelectedStatuses: filterKeys,
                 onChanged: (List<String> value) {

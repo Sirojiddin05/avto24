@@ -302,6 +302,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                       LastActivityStation(
                                                         lastOpenAt: location.lastOpenAt,
                                                         lastOpenInfoSource: location.lastOpenInfoSource,
+                                                        warningAboutZapravkaInfo: false,
                                                       ),
                                                     },
                                                     if (location.sharhId.isNotEmpty) ...{

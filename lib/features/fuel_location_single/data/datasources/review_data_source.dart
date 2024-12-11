@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
@@ -12,7 +13,6 @@ import 'package:i_watt_app/features/fuel_location_single/data/models/upload_file
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
-import 'package:dio/dio.dart' as dio;
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 abstract class ReviewDataSource {
@@ -170,7 +170,10 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return AddReviewSuccessModel.fromJson(response.data as Map<String, dynamic>);
       } else {
-        throw ServerException(statusCode: response.statusCode!, errorMessage: (response.data['errors'] as List).first['error'], error: '');
+        throw ServerException(
+            statusCode: response.statusCode!,
+            errorMessage: (response.data['errors'] as List).first['error'],
+            error: '');
       }
     } on DioException {
       rethrow;

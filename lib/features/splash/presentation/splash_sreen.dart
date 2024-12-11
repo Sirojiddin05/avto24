@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-import 'dart:developer' as dev;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +10,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/enums/instructions_type.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
@@ -161,6 +161,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       listener: (context, state) {
         final isConnected = state.isConnected;
         if (isConnected ?? false) {
+          context.read<AuthenticationBloc>().add(SubscribeAuthenticationStream());
           context.read<FacilitiesBloc>().add(GetFacilitiesEvent());
           context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
           context.read<ConnectorTypesBloc>().add(GetConnectorTypesEvent());

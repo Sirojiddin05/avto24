@@ -72,4 +72,5 @@ class AppImages {
   static const dieselLocationCheapest = 'assets/images/diesel_location_cheapest.png';
   static const dieselLocationInActive = 'assets/images/diesel_location_inactive.png';
   static const chargeLocation = 'assets/images/charge_location.png';
+  static const noInternet = 'assets/images/no_internet.png';
 }

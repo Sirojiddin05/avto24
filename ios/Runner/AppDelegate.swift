@@ -15,8 +15,8 @@ import FirebaseCore
   ) -> Bool {
     FirebaseApp.configure()
     let controller = window.rootViewController as! FlutterViewController
-    methodChannel = FlutterMethodChannel(name: "https://avto24.uicgroup.tech/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
-    eventChannel = FlutterEventChannel(name: "https://avto24.uicgroup.tech/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
+    methodChannel = FlutterMethodChannel(name: "https://navigator-api.avto-24.uz/AppRedirect/channel", binaryMessenger: controller.binaryMessenger)
+    eventChannel = FlutterEventChannel(name: "https://navigator-api.avto-24.uz/AppRedirect/events", binaryMessenger: controller.binaryMessenger)
     methodChannel?.setMethodCallHandler({(call: FlutterMethodCall, result: FlutterResult) in
       guard call.method == "deeplink" else {
         result(FlutterMethodNotImplemented)

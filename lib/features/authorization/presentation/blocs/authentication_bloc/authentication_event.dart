@@ -8,3 +8,5 @@ class AuthenticationStatusChanged extends AuthenticationEvent {
   final bool isRebuild;
   AuthenticationStatusChanged({required this.authenticationStatus, this.isRebuild = false});
 }
+
+class SubscribeAuthenticationStream extends AuthenticationEvent {}

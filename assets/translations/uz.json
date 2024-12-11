@@ -490,5 +490,7 @@
   "last_open_at": "So'ngi faollik vaqti",
   "attention": "Diqqat!",
   "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?",
-  "free_parking_time": "Bepul to'xtash vaqti"
+  "free_parking_time": "Bepul to'xtash vaqti",
+  "company_review_throttled_24h": "Bir kompaniya uchun kuniga bir martadan ko'proq sharh qoldira olmaysiz",
+  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi."
 }

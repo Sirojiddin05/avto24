@@ -506,7 +506,9 @@ class CodegenLoader extends AssetLoader{
   "last_open_at": "Время последней активности",
   "attention": "Внимание!",
   "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?",
-  "free_parking_time": "Бесплатное время парковки"
+  "free_parking_time": "Время бесплатной парковки",
+  "company_review_throttled_24h": "Вы не можете оставить больше одного отзыва в день для одной и той же компании",
+  "auto24_info_app": "Авто24 - информационное приложение. Данные о заправке предоставляются третьими лицами."
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -1000,7 +1002,9 @@ static const Map<String,dynamic> en = {
   "last_open_at": "Last active time",
   "attention": "Attention!",
   "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
-  "free_parking_time": "Free parking time"
+  "free_parking_time": "Free parking time",
+  "company_review_throttled_24h": "You can't post more than one review per day for the same company",
+  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties."
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1494,7 +1498,9 @@ static const Map<String,dynamic> ka = {
   "last_open_at": "Sońǵı faollıq waqıtı",
   "attention": "Diqqat!",
   "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?",
-  "free_parking_time": "Biypul toqtap qalıw waqtı "
+  "free_parking_time": "Biypul toqtap qalıw waqtı ",
+  "company_review_throttled_24h": "Bir kompaniya ushın kúnine bir retten artıq pikir qaldıra almaysız",
+  "auto24_info_app": "Avto24 - aqparat beriwshi qosıw. Jánar jázu turalı málimetter úshinshi jaqsılar menen táqdim etiledi."
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1988,7 +1994,9 @@ static const Map<String,dynamic> ro = {
   "last_open_at": "Сўнгги фаоллик вақти",
   "attention": "Диққат!",
   "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?",
-  "free_parking_time": "Бепул тўхташ вақти"
+  "free_parking_time": "Бепул тўхташ вақти",
+  "company_review_throttled_24h": "Бир компания учун кунига бир мартадан кўп шарҳ қолдира олмайсиз",
+  "auto24_info_app": "Авто24 - ахборот берувчи илова. Ёнилғи қуйиш тўғрисидаги маълумотлар учинчи шахслар томонидан тақдим этилади."
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2482,7 +2490,9 @@ static const Map<String,dynamic> uz = {
   "last_open_at": "So'ngi faollik vaqti",
   "attention": "Diqqat!",
   "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?",
-  "free_parking_time": "Bepul to'xtash vaqti"
+  "free_parking_time": "Bepul to'xtash vaqti",
+  "company_review_throttled_24h": "Bir kompaniya uchun kuniga bir martadan ko'proq sharh qoldira olmaysiz",
+  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi."
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

@@ -1,13 +1,9 @@
-import 'dart:io';
-
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
 import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/service_locator.dart';
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});
@@ -21,7 +17,7 @@ abstract class SignInDataSource {
 
 class SignInDataSourceImpl extends SignInDataSource {
   final Dio _dio;
-  final ThirdPartySystemsAuthDataSource thirdPartyAuthService ;
+  final ThirdPartySystemsAuthDataSource thirdPartyAuthService;
   String accessToken = '';
   String refreshToken = '';
 
@@ -139,7 +135,7 @@ class SignInDataSourceImpl extends SignInDataSource {
   @override
   Future<Map<String, String>> getTelegramBotLink() async {
     try {
-      final response = await _dio.getUri(Uri.parse("https://avto24.uicgroup.tech/telegram-auth/telegram-bot/"));
+      final response = await _dio.getUri(Uri.parse("https://navigator-api.avto-24.uz/telegram-auth/telegram-bot/"));
       if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
@@ -168,7 +164,7 @@ class SignInDataSourceImpl extends SignInDataSource {
   Future<bool> loginWithTelegram({required Map<String, String> code}) async {
     try {
       final response = await _dio.postUri(
-        Uri.parse("https://avto24.uicgroup.tech/telegram-auth/telegram-bot/"),
+        Uri.parse("https://navigator-api.avto-24.uz/telegram-auth/telegram-bot/"),
         data: {
           "code": code['code'],
           "session": code['session'],

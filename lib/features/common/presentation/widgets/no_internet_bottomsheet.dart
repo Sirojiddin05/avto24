@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_jsons.dart';
+import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:lottie/lottie.dart';
 // import 'package:lottie/lottie.dart';
 
 class NoInternetBottomSheet extends StatelessWidget {
@@ -43,7 +42,7 @@ class NoInternetBottomSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(height: 28),
-                Lottie.asset(AppJsons.noConnection, width: 142, height: 142),
+                Image.asset(AppImages.noInternet, width: 163, height: 163),
                 const SizedBox(height: 25),
                 Text(
                   LocaleKeys.no_connection.tr(),

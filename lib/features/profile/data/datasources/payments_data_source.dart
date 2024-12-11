@@ -5,10 +5,12 @@ import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
 import 'package:i_watt_app/features/profile/data/models/create_credit_card_model.dart';
 import 'package:i_watt_app/features/profile/data/models/credit_card_model.dart';
 import 'package:i_watt_app/features/profile/data/models/payment_status_model.dart';
+import 'package:i_watt_app/features/profile/data/models/static_page_model.dart';
 
 abstract class PaymentDataSource {
   Future<GenericPagination<CreditCardModel>> getCreditCards({String? next});
   Future<CreateCreditCardModel> createCreditCard({required String cardNumber, required String expireDate});
+  Future<StaticPageModel> getCardsOffersAndTerms();
   Future<void> confirmCreditCard({required String otp, required String cardToken});
   Future<void> deleteCreditCard({required int userCardId});
   Future<void> payWithCard({required int cardId, required String amount});
@@ -135,6 +137,31 @@ class PaymentDataSourceImpl extends PaymentDataSource {
         data: {"card": cardId, "amount": amount},
       );
       if (!(response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300)) {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<StaticPageModel> getCardsOffersAndTerms() async {
+    try {
+      final response = await dio.get('common/StaticPage/cards-offers-and-terms/');
+      if (response.statusCode! >= 200 && response.statusCode! < 300) {
+        return StaticPageModel.fromJson(response.data);
+      } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(
           statusCode: error.statusCode,

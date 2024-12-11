@@ -18,6 +18,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_widge
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:otp_autofill/otp_autofill.dart';
 
 class CodeVerificationPage extends StatefulWidget {
   const CodeVerificationPage({super.key});
@@ -27,14 +28,34 @@ class CodeVerificationPage extends StatefulWidget {
 }
 
 class _CodeVerificationPageState extends State<CodeVerificationPage> {
-  late final TextEditingController pinCodeController;
+  late final OTPTextEditController pinCodeController;
   late final ValueNotifier<bool> pinCodeError;
   late final FocusNode focusNode;
 
   @override
   void initState() {
     super.initState();
-    pinCodeController = TextEditingController();
+    pinCodeController = OTPTextEditController(
+        codeLength: 6,
+        onCodeReceive: (code) => print('Your Application receive code - $code'),
+        otpInteractor: OTPInteractor(),
+        onTimeOutException: () {
+          pinCodeController.startListenUserConsent(
+            (code) {
+              final exp = RegExp(r'(\d{6})');
+              return exp.stringMatch(code ?? '') ?? '';
+            },
+          );
+        },
+        errorHandler: (exception) {
+          print("#EEE $exception");
+        })
+      ..startListenUserConsent(
+        (code) {
+          final exp = RegExp(r'(\d{6})');
+          return exp.stringMatch(code ?? '') ?? '';
+        },
+      );
     pinCodeError = ValueNotifier<bool>(false);
     focusNode = FocusNode()..requestFocus();
   }

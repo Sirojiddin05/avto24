@@ -25,7 +25,7 @@ class CodeVerificationBottomSheet extends StatefulWidget {
 class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomSheet> {
   late ValueNotifier<bool> valueListenable;
 
-  late final TextEditingController pinCodeController;
+  late final OTPTextEditController pinCodeController;
   late final ValueNotifier<bool> pinCodeError;
   late final FocusNode focusNode;
 
@@ -33,10 +33,21 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
   void initState() {
     valueListenable = ValueNotifier<bool>(false);
     pinCodeController = OTPTextEditController(
-      codeLength: 6,
-      onCodeReceive: (code) => print('Your Application receive code - $code'),
-      otpInteractor: OTPInteractor(),
-    )..startListenUserConsent(
+        codeLength: 6,
+        onCodeReceive: (code) => print('Your Application receive code - $code'),
+        otpInteractor: OTPInteractor(),
+        onTimeOutException: () {
+          pinCodeController.startListenUserConsent(
+            (code) {
+              final exp = RegExp(r'(\d{6})');
+              return exp.stringMatch(code ?? '') ?? '';
+            },
+          );
+        },
+        errorHandler: (exception) {
+          print("#EEE $exception");
+        })
+      ..startListenUserConsent(
         (code) {
           final exp = RegExp(r'(\d{6})');
           return exp.stringMatch(code ?? '') ?? '';

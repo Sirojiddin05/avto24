@@ -25,13 +25,13 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="https" android:host="avto24.uicgroup.tech" android:pathPattern="/AppRedirect/.*" />
+        <data android:scheme="https" android:host="navigator-api.avto-24.uz" android:pathPattern="/AppRedirect/.*" />
       </intent-filter>
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data android:scheme="http" android:host="avto24.uicgroup.tech" android:pathPattern="/AppRedirect/.*" />
+        <data android:scheme="http" android:host="navigator-api.avto-24.uz" android:pathPattern="/AppRedirect/.*" />
       </intent-filter>
     </activity>
     <activity
@@ -42,8 +42,6 @@
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
 
     <meta-data android:name="flutterEmbedding" android:value="2"/>
-
-
   </application>
   <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility?hl=en and

@@ -23,9 +23,7 @@ class FuelTypeItem extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(0, 8, 16, 8),
       child: Row(
         children: [
-          SvgPicture.asset(
-            fuelIcon(fuelsEntity.type, isAvailable),
-          ),
+          SvgPicture.asset(fuelIcon(fuelsEntity.type, isAvailable)),
           const SizedBox(width: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,9 +40,7 @@ class FuelTypeItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  SvgPicture.asset(
-                    isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle,
-                  ),
+                  SvgPicture.asset(isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle),
                 ],
               ),
               const SizedBox(height: 2),

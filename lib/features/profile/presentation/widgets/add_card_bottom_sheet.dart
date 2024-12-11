@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +15,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/sheet_close_butt
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:i_watt_app/features/profile/presentation/pages/cards_offers_and_terms_page.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/code_verification_bottom_sheet.dart';
 import 'package:i_watt_app/features/profile/presentation/widgets/supported_cards.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
@@ -162,7 +161,21 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                             ? "Согласие на политику конфеденциальности"
                             : "agree to the privacy policy"): HighlightedWord(
                       onTap: () {
-                        log("termsAndUse");
+                        showCupertinoModalBottomSheet(
+                          context: context,
+                          enableDrag: true,
+                          isDismissible: true,
+                          useRootNavigator: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (__) => const CardsOffersAndTermsPage(),
+                        ).whenComplete(() {
+                          SystemChrome.setSystemUIOverlayStyle(
+                            const SystemUiOverlayStyle(
+                              statusBarBrightness: Brightness.light,
+                              statusBarIconBrightness: Brightness.dark,
+                            ),
+                          );
+                        });
                       },
                       textStyle: context.textTheme.labelLarge!.copyWith(
                         color: context.theme.primaryColor,
@@ -184,7 +197,8 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                   child: WButton(
                     margin: const EdgeInsets.fromLTRB(16, 16, 16, 12),
                     onTap: () async {
-                      final expireDate = "${expireDateController.text.substring(3, 5)}${expireDateController.text.substring(0, 2)}";
+                      final expireDate =
+                          "${expireDateController.text.substring(3, 5)}${expireDateController.text.substring(0, 2)}";
                       context.read<CreditCardsBloc>().add(
                             CreateCreditCard(
                               onSuccess: () async {

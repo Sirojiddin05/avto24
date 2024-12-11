@@ -490,5 +490,7 @@
   "last_open_at": "Last active time",
   "attention": "Attention!",
   "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
-  "free_parking_time": "Free parking time"
+  "free_parking_time": "Free parking time",
+  "company_review_throttled_24h": "You can't post more than one review per day for the same company",
+  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties."
 }

@@ -161,7 +161,8 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                 if (widget.location.spotsCount > 0) ...{
                   LocationCardDataRow(
                     icon: AppIcons.fuelStation,
-                    value: "${widget.location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount).tr()}",
+                    value:
+                        "${widget.location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount).tr()}",
                   ),
                 },
                 if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{

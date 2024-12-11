@@ -1,4 +1,5 @@
 enum StaticPagesEnum {
+  cardsOffersAndTerms("cards-offers-and-terms"),
   termsOfUse("terms-of-use"),
   commetaReels("commeta-reels"),
   commetaMedia("commeta-media"),

@@ -471,5 +471,7 @@ abstract class  LocaleKeys {
   static const attention = 'attention';
   static const balance_usage = 'balance_usage';
   static const free_parking_time = 'free_parking_time';
+  static const company_review_throttled_24h = 'company_review_throttled_24h';
+  static const auto24_info_app = 'auto24_info_app';
 
 }

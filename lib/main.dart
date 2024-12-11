@@ -86,6 +86,7 @@ import 'package:i_watt_app/features/profile/domain/usecases/confirm_credit_card_
 import 'package:i_watt_app/features/profile/domain/usecases/create_credit_card_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_account_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/delete_credit_card_usecase.dart';
+import 'package:i_watt_app/features/profile/domain/usecases/get_cards_offers_and_terms_use_case.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_credit_cards_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/get_user_data_usecase.dart';
 import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
@@ -291,6 +292,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
             PayWithCardUseCase(
               serviceLocator<PaymentRepositoryImpl>(),
             ),
+            GetCardsOffersAndTermsUseCase(serviceLocator<PaymentRepositoryImpl>()),
           ),
         ),
       ],

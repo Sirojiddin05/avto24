@@ -6,8 +6,8 @@ class AppConstants {
   static const BASE_URL_PROD_BUSINESS_PANEL = 'https://dev.commeta.uz/sharh-business';
   static const String baseUrl =
       // 'https://khodjiyev2o.jprq.site/api/v1/';
-      'https://avto24.uicgroup.tech/api/v1/';
-  static const String shareUrl = 'https://avto24.uicgroup.tech/AppRedirect/';
+      'https://navigator-api.avto-24.uz/api/v1/';
+  static const String shareUrl = 'https://navigator-api.avto-24.uz/AppRedirect/';
   static const String commetaCdnProd = 'https://cdn.commeta.uz';
   static const iWattBaseUrl = 'https://xn--ls8h.i-watt.uz/api/v1/';
   static const commetaBaseUrlProd = 'https://commeta.uz/review/api/v1';

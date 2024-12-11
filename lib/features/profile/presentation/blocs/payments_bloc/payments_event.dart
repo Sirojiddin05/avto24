@@ -26,3 +26,5 @@ class PayWithCard extends PaymentEvent {
   final String? amount;
   const PayWithCard({this.amount});
 }
+
+class GetCardsOffersAndTermsEvent extends PaymentEvent {}

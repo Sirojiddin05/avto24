@@ -34,7 +34,7 @@ class TokenRefreshInterceptor implements Interceptor {
     if (options.headers['Accept-Language'] == 'ta') {
       options.headers['Accept-Language'] = 'tg';
     } else if (options.headers['Accept-Language'] == 'ro') {
-      options.headers['Accept-Language'] = 'uz';
+      options.headers['Accept-Language'] = 'uzc';
     } else if (options.headers['Accept-Language'] == 'ka') {
       options.headers['Accept-Language'] = 'kaa';
     } else if (options.headers['Accept-Language'] == 'am') {

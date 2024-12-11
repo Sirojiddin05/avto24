@@ -36,6 +36,7 @@ class FuelLocationSingleEntity {
     this.fuels = const [],
     this.lastOpenAt = '',
     this.lastOpenInfoSource = '',
+    this.warningAboutZapravkaInfo = false,
   });
 
   final int id;
@@ -70,6 +71,7 @@ class FuelLocationSingleEntity {
   final int workType;
   final String lastOpenAt;
   final String lastOpenInfoSource;
+  final bool warningAboutZapravkaInfo;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -101,6 +103,7 @@ class FuelLocationSingleEntity {
     int? workType,
     String? lastOpenAt,
     String? lastOpenInfoSource,
+    bool? warningAboutZapravkaInfo,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -132,6 +135,7 @@ class FuelLocationSingleEntity {
       workType: workType ?? this.workType,
       lastOpenAt: lastOpenAt ?? this.lastOpenAt,
       lastOpenInfoSource: lastOpenInfoSource ?? this.lastOpenInfoSource,
+      warningAboutZapravkaInfo: warningAboutZapravkaInfo ?? this.warningAboutZapravkaInfo,
     );
   }
 }

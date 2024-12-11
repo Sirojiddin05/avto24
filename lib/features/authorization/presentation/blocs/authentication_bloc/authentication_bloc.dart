@@ -24,6 +24,11 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     _statusSubscription = _statusUseCase.call(NoParams()).listen((event) {
       add(AuthenticationStatusChanged(authenticationStatus: event, isRebuild: true));
     });
+    on<SubscribeAuthenticationStream>((event, emit) async {
+      _statusSubscription = _statusUseCase.call(NoParams()).listen((event) {
+        add(AuthenticationStatusChanged(authenticationStatus: event, isRebuild: true));
+      });
+    });
     on<AuthenticationStatusChanged>((event, emit) async {
       if (event.authenticationStatus.isAuthenticated) {
         print('registerDeviceAndKey before');
@@ -44,7 +49,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
   Future<void> registerDeviceAndKey() async {
     late final String? fcmToken;
-    try{
+    try {
       fcmToken = await FirebaseMessaging.instance.getToken();
       print("fcmToken $fcmToken");
       final device = DeviceInfoPlugin();
@@ -66,7 +71,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
           deviceType: type,
         ),
       );
-    }catch(e){
+    } catch (e) {
       print('getToken error: $e');
     }
   }
