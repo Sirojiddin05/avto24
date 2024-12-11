@@ -15,6 +15,7 @@ import 'package:i_watt_app/core/util/enums/car_number_type.dart';
 import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
 import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
 import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/your_reports_entity.dart';
 import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
@@ -704,6 +705,39 @@ class MyFunctions {
       }
     } on Exception {
       return LocationPermissionStatus.permissionDenied;
+    }
+  }
+
+  static String getFormattedLeftDate(DateTime dateTime) {
+    final durationDifference = dateTime.difference(DateTime.now());
+    final months = durationDifference.inDays ~/ 30;
+    final days = durationDifference.inDays % 30;
+    final hours = durationDifference.inHours % 24;
+    final minutes = durationDifference.inMinutes % 60;
+    final StringBuffer stringBuffer = StringBuffer();
+    if (months > 0) {
+      stringBuffer.write('$months oy ');
+    }
+    if (days > 0) {
+      stringBuffer.write('$days kun ');
+    }
+    if (hours > 0) {
+      stringBuffer.write('$hours soat ');
+    }
+    if (minutes > 0) {
+      stringBuffer.write('$minutes daqiqa');
+    }
+
+    return stringBuffer.toString();
+  }
+
+  static bool shouldDisableFuelPrice(List<YourReportsEntity>? fuelPrices) {
+    if (fuelPrices != null &&
+        fuelPrices.isNotEmpty &&
+        getFormattedLeftDate(DateTime.parse(fuelPrices.first.nextReportAt)).isNotEmpty) {
+      return true;
+    } else {
+      return false;
     }
   }
 }

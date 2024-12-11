@@ -23,12 +23,14 @@ class FuelTypesCard extends StatelessWidget {
   final FuelBloc fuelBloc;
   final List<ChangedFuelDataEntity> changedFuels;
   final bool isAllowedToVote;
+  final int stationId;
 
   const FuelTypesCard({
     super.key,
     required this.fuelDetail,
     required this.fuelBloc,
     required this.changedFuels,
+    required this.stationId,
     required this.isAllowedToVote,
   });
 
@@ -64,6 +66,7 @@ class FuelTypesCard extends StatelessWidget {
                       fuelDetail: fuelDetail,
                       fuelBloc: fuelBloc,
                       changedFuels: changedFuels,
+                      stationId: stationId,
                     ),
                   );
                 } else {

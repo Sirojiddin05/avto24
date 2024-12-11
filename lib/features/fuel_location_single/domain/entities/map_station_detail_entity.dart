@@ -1,9 +1,11 @@
 import 'package:i_watt_app/features/fuel_location_single/data/models/facilities_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/fuels_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/work_times_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/your_reports_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/facilities_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/your_reports_entity.dart';
 
 class FuelLocationSingleEntity {
   const FuelLocationSingleEntity({
@@ -41,6 +43,7 @@ class FuelLocationSingleEntity {
     this.closedStatusVotes = -1,
     this.totalOpenStatusVotesCount = -1,
     this.nextOpenStatusVoteAt = '',
+    this.yourReports = const [],
   });
 
   final int id;
@@ -80,6 +83,8 @@ class FuelLocationSingleEntity {
   final double closedStatusVotes;
   final int totalOpenStatusVotesCount;
   final String nextOpenStatusVoteAt;
+  @YourReportsConverter()
+  final List<YourReportsEntity> yourReports;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -116,6 +121,7 @@ class FuelLocationSingleEntity {
     double? closedStatusVotes,
     int? totalOpenStatusVotesCount,
     String? nextOpenStatusVoteAt,
+    List<YourReportsEntity>? yourReports,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -152,7 +158,7 @@ class FuelLocationSingleEntity {
       closedStatusVotes: closedStatusVotes ?? this.closedStatusVotes,
       totalOpenStatusVotesCount: totalOpenStatusVotesCount ?? this.totalOpenStatusVotesCount,
       nextOpenStatusVoteAt: nextOpenStatusVoteAt ?? this.nextOpenStatusVoteAt,
-
+      yourReports: yourReports ?? this.yourReports,
     );
   }
 }

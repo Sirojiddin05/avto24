@@ -69,6 +69,7 @@ class _AboutStationViewState extends State<AboutStationView> {
             FuelTypesCard(
               fuelDetail: fuelDetail,
               fuelBloc: widget.fuelBloc,
+              stationId: state.fuelDetail.id,
               changedFuels: state.changedFuels,
               isAllowedToVote: MyFunctions.isAllowedToVoteFunc(
                 state.fuelDetail.nextOpenStatusVoteAt,
