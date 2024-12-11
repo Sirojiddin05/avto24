@@ -1,9 +1,11 @@
 import 'package:i_watt_app/features/fuel_location_single/data/models/facilities_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/fuels_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/work_times_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/your_reports_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/facilities_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/entities/your_reports_entity.dart';
 
 class FuelLocationSingleEntity {
   const FuelLocationSingleEntity({
@@ -37,6 +39,7 @@ class FuelLocationSingleEntity {
     this.lastOpenAt = '',
     this.lastOpenInfoSource = '',
     this.warningAboutZapravkaInfo = false,
+    this.yourReports = const [],
   });
 
   final int id;
@@ -72,6 +75,8 @@ class FuelLocationSingleEntity {
   final String lastOpenAt;
   final String lastOpenInfoSource;
   final bool warningAboutZapravkaInfo;
+  @YourReportsConverter()
+  final List<YourReportsEntity> yourReports;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -104,6 +109,7 @@ class FuelLocationSingleEntity {
     String? lastOpenAt,
     String? lastOpenInfoSource,
     bool? warningAboutZapravkaInfo,
+    List<YourReportsEntity>? yourReports,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -136,6 +142,7 @@ class FuelLocationSingleEntity {
       lastOpenAt: lastOpenAt ?? this.lastOpenAt,
       lastOpenInfoSource: lastOpenInfoSource ?? this.lastOpenInfoSource,
       warningAboutZapravkaInfo: warningAboutZapravkaInfo ?? this.warningAboutZapravkaInfo,
+      yourReports: yourReports ?? this.yourReports,
     );
   }
 }

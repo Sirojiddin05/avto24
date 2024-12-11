@@ -53,6 +53,13 @@ MapStationDetailModel _$MapStationDetailModelFromJson(
       youtube: json['youtube'] as String? ?? '',
       lastOpenAt: json['last_open_at'] as String? ?? '',
       lastOpenInfoSource: json['last_open_info_source'] as String? ?? '',
+      yourReports: (json['your_reports'] as List<dynamic>?)
+              ?.map((e) => const YourReportsConverter()
+                  .fromJson(e as Map<String, dynamic>?))
+              .toList() ??
+          const [],
+      warningAboutZapravkaInfo:
+          json['warning_about_zapravka_info'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MapStationDetailModelToJson(
@@ -89,4 +96,8 @@ Map<String, dynamic> _$MapStationDetailModelToJson(
       'work_type': instance.workType,
       'last_open_at': instance.lastOpenAt,
       'last_open_info_source': instance.lastOpenInfoSource,
+      'warning_about_zapravka_info': instance.warningAboutZapravkaInfo,
+      'your_reports': instance.yourReports
+          .map(const YourReportsConverter().toJson)
+          .toList(),
     };
