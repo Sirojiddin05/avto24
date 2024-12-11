@@ -6,10 +6,16 @@ import 'package:i_watt_app/features/charge_location_single/domain/repositories/a
 
 class SendAppealsUseCase implements UseCase<void, SendAppealParams> {
   final AppealRepository repo;
+
   const SendAppealsUseCase(this.repo);
 
   @override
   Future<Either<Failure, void>> call(SendAppealParams params) async {
-    return await repo.sendAppeal(location: params.location, appeal: params.appeal, stationType: params.stationType);
+    return await repo.sendAppeal(
+      location: params.location,
+      appealId: params.appealId,
+      appeal: params.appeal,
+      stationType: params.stationType,
+    );
   }
 }

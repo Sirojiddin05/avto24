@@ -38,6 +38,10 @@ class MapStationDetailModel extends FuelLocationSingleEntity {
     super.youtube,
     super.lastOpenAt,
     super.lastOpenInfoSource,
+    super.openStatusVotes,
+    super.closedStatusVotes,
+    super.totalOpenStatusVotesCount,
+    super.nextOpenStatusVoteAt,
   });
 
   factory MapStationDetailModel.fromJson(Map<String, dynamic> json) => _$MapStationDetailModelFromJson(json);

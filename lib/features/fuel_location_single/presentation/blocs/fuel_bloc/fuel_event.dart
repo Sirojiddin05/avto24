@@ -44,3 +44,18 @@ class ChangeSavedStateOfLocation extends FuelEvent {
 
   const ChangeSavedStateOfLocation({required this.saved});
 }
+
+class SendOpenClosedStatusEvent extends FuelEvent {
+  final bool isOpen;
+  final int id;
+  final VoidCallback onSuccess;
+  final ValueChanged<String> onError;
+
+  const SendOpenClosedStatusEvent( {
+    required this.isOpen,
+    required this.id,
+    required this.onSuccess,
+    required this.onError,
+  });
+}
+

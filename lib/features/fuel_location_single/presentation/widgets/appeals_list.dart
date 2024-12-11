@@ -182,9 +182,8 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                             ctx.read<AppealBloc>().add(
                                   SendAppealEvent(
                                     location: widget.location,
-                                    text: appealNotifier.value == state.appeals.length - 1
-                                        ? appealController.text
-                                        : state.appeals[appealNotifier.value].name,
+                                    text: appealNotifier.value == state.appeals.length - 1 ? appealController.text : "",
+                                    appealType: appealNotifier.value == state.appeals.length - 1?0:state.appeals[appealNotifier.value].id,
                                   ),
                                 );
                           },

@@ -5,5 +5,11 @@ import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
 
 abstract class AppealRepository {
   Future<Either<Failure, GenericPagination<IdNameEntity>>> getAppeals({required String next, required String stationType});
-  Future<Either<Failure, void>> sendAppeal({required int location, required String appeal, required String stationType});
+
+  Future<Either<Failure, void>> sendAppeal({
+    required int location,
+    required int appealId,
+    required String appeal,
+    required String stationType,
+  });
 }

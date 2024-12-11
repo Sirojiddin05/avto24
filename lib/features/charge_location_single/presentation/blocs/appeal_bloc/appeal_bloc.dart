@@ -45,13 +45,18 @@ class AppealBloc extends Bloc<AppealEvent, AppealState> {
 
     on<SendAppealEvent>((event, emit) async {
       emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.inProgress));
-      final result = await chargerAppealUseCase
-          .call(SendAppealParams(location: event.location, appeal: event.text, stationType: stationType));
+      final result = await chargerAppealUseCase.call(
+        SendAppealParams(
+          location: event.location,
+          appeal: event.text,
+          appealId: event.appealType,
+          stationType: stationType,
+        ),
+      );
       if (result.isRight) {
         emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.success));
       } else {
-        emit(state.copyWith(
-            sendAppealStatus: FormzSubmissionStatus.failure, sendErrorMessage: result.left.errorMessage));
+        emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.failure, sendErrorMessage: result.left.errorMessage));
       }
     });
   }

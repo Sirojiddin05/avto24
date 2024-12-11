@@ -26,6 +26,18 @@ import 'package:package_info_plus/package_info_plus.dart';
 class MyFunctions {
   const MyFunctions._();
 
+  static bool isAllowedToVoteFunc(String untilTime) {
+    if (untilTime.isEmpty) {
+      return true;
+    }
+    final allowedToVoteTime = DateTime.tryParse(untilTime);
+    if (allowedToVoteTime == null) {
+      return true;
+    }
+    final now = DateTime.now();
+    return now.compareTo(allowedToVoteTime) >= 0;
+  }
+
   static List<Map<String, FuelEntity>> getFuelList(FuelListEntity fuelList) {
     final list = <Map<String, FuelEntity>>[];
     if (fuelList.petrol.price != -1) {
@@ -299,6 +311,20 @@ class MyFunctions {
       return LocaleKeys.day_singular_genitive;
     }
     return LocaleKeys.day_plural_genitive;
+  }
+  static String getVotesDueToQuantity(int quantity) {
+    final isLastDigitOne = quantity % 10 == 1;
+    if (isLastDigitOne && quantity != 11) {
+      return LocaleKeys.vote_singular_nominative;
+    }
+    final isLastDigitTwo = quantity % 10 == 2;
+    final isLastDigitThree = quantity % 10 == 3;
+    final isLastDigitFour = quantity % 10 == 4;
+    final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
+    if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
+      return LocaleKeys.vote_plural_nominative;
+    }
+    return LocaleKeys.vote_plural_genitive;
   }
 
   static String getHoursDueToQuantity(int quantity) {

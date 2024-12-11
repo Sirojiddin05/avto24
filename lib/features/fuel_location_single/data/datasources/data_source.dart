@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/error/exception_handler.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:i_watt_app/features/common/data/models/error_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/map_station_detail_model.dart';
 
@@ -15,6 +16,11 @@ abstract class FuelDataSource {
   Future<void> sendFuelPrice({
     required int id,
     required List<Map<String, dynamic>> fuels,
+  });
+
+  Future<void> sendOpenClosedStatus({
+    required int id,
+    required bool isOpen,
   });
 
   Future<List<ChangedFuelDataModel>> getChangedFuels(String id);
@@ -42,10 +48,7 @@ class FuelLocationSingleDataSourceImpl extends FuelDataSource {
       if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
         return MapStationDetailModel.fromJson(response.data);
       } else {
-        throw ServerException(
-            statusCode: response.statusCode!,
-            errorMessage: (response.data['errors'] as List).first['error'],
-            error: '');
+        throw ServerException(statusCode: response.statusCode!, errorMessage: (response.data['errors'] as List).first['error'], error: '');
       }
     } on ServerException {
       rethrow;
@@ -116,5 +119,41 @@ class FuelLocationSingleDataSourceImpl extends FuelDataSource {
       list.add(ChangedFuelDataModel.fromJson(i));
     }
     return list;
+  }
+
+  @override
+  Future<void> sendOpenClosedStatus({required int id, required bool isOpen}) async {
+    final Map<String,dynamic> data = {};
+    data.putIfAbsent('open', () => isOpen);
+    final userLat = StorageRepository.getDouble(StorageKeys.latitude, defValue: -1);
+    final userLong = StorageRepository.getDouble(StorageKeys.longitude, defValue: -1);
+    if (userLat != -1 && userLong != -1) {
+      data.putIfAbsent('user_latitude', () => userLat);
+      data.putIfAbsent('user_longitude', () => userLong);
+    }
+    try {
+      final response = await dio.patch(
+        'zapravka/StationReport/$id/',
+        data: data,
+      );
+      if (response.statusCode != null && response.statusCode! >= 200 && response.statusCode! < 300) {
+        return;
+      }else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: response.statusCode ?? 0,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
   }
 }

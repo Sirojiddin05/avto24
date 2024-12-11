@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/last_activity_station_widget.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/community_commitment_widget.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_card.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/facilities_sheet.dart';
@@ -57,10 +59,20 @@ class _AboutStationViewState extends State<AboutStationView> {
         return ListView(
           controller: _scrollController,
           children: [
+            CommunityCommitment(
+              openVotes: fuelDetail.openStatusVotes,
+              closeVotes: fuelDetail.closedStatusVotes,
+              allowedToVoteTime: fuelDetail.nextOpenStatusVoteAt,
+              totalVotesCount: fuelDetail.totalOpenStatusVotesCount,
+              id: fuelDetail.id, isOpenCloseLoading: state.sendOpenClosedStatus,
+            ),
             FuelTypesCard(
               fuelDetail: fuelDetail,
               fuelBloc: widget.fuelBloc,
               changedFuels: state.changedFuels,
+              isAllowedToVote: MyFunctions.isAllowedToVoteFunc(
+                state.fuelDetail.nextOpenStatusVoteAt,
+              ),
             ),
             if (state.fuelDetailStatus.isSuccess) ...{
               if (facilities.isNotEmpty) ...{
@@ -73,8 +85,7 @@ class _AboutStationViewState extends State<AboutStationView> {
                       enableDrag: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return BlocProvider<FuelBloc>.value(
-                            value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
+                        return BlocProvider<FuelBloc>.value(value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
                       },
                     );
                   },

@@ -22,12 +22,14 @@ class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
   final List<ChangedFuelDataEntity> changedFuels;
+  final bool isAllowedToVote;
 
   const FuelTypesCard({
     super.key,
     required this.fuelDetail,
     required this.fuelBloc,
     required this.changedFuels,
+    required this.isAllowedToVote,
   });
 
   @override
@@ -50,46 +52,49 @@ class FuelTypesCard extends StatelessWidget {
               );
             },
           ),
-          WButton(
-            onTap: () {
-              final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
-              if (isAuthed) {
-                showCupertinoModalBottomSheet(
-                  backgroundColor: AppColors.white,
-                  context: context,
-                  builder: (_) => SendFuelPriceBottomSheet(
-                    fuelDetail: fuelDetail,
-                    fuelBloc: fuelBloc,
-                    changedFuels: changedFuels,
-                  ),
-                );
-              } else {
-                showLoginSheet(
-                  context,
-                  onConfirm: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => const SignInPage(),
-                      ),
-                    );
-                  },
-                );
-              }
-            },
-            color: AppColors.solitude,
-            rippleColor: AppColors.cyprusRipple30,
-            borderRadius: 8,
-            margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-            padding: const EdgeInsets.all(10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SvgPicture.asset(AppIcons.send),
-                const SizedBox(width: 6),
-                Text(LocaleKeys.send_price.tr(), style: context.textTheme.bodySmall),
-              ],
+          if(isAllowedToVote)...{
+            WButton(
+              onTap: () {
+                final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                if (isAuthed) {
+                  showCupertinoModalBottomSheet(
+                    backgroundColor: AppColors.white,
+                    context: context,
+                    builder: (_) => SendFuelPriceBottomSheet(
+                      fuelDetail: fuelDetail,
+                      fuelBloc: fuelBloc,
+                      changedFuels: changedFuels,
+                    ),
+                  );
+                } else {
+                  showLoginSheet(
+                    context,
+                    onConfirm: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const SignInPage(),
+                        ),
+                      );
+                    },
+                  );
+                }
+              },
+              color: AppColors.solitude,
+              rippleColor: AppColors.cyprusRipple30,
+              borderRadius: 8,
+              margin: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+              padding: const EdgeInsets.all(10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(AppIcons.send),
+                  const SizedBox(width: 6),
+                  Text(LocaleKeys.send_price.tr(), style: context.textTheme.bodySmall),
+                ],
+              ),
             ),
-          ),
+
+          }
         ],
       ),
     );

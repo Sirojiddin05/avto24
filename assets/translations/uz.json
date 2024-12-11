@@ -492,5 +492,16 @@
   "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?",
   "free_parking_time": "Bepul to'xtash vaqti",
   "company_review_throttled_24h": "Bir kompaniya uchun kuniga bir martadan ko'proq sharh qoldira olmaysiz",
-  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi."
+  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi.",
+  "community_commitment": "Jamoatchilik nazorati",
+  "vote": {
+    "singular_nominative": "ta ovoz",
+    "plural_nominative": "ta ovoz",
+    "plural_genitive": "ta ovoz"
+  },
+  "participate_in_voting": "Ovoz bering va ushbu shoxobcha ochiq yoki yopiqligi haqida boshqa foydalanuvchilarga ma’lumotlar yetkazishda o‘z hissangizni qo‘shing",
+  "you_can_vote_after": "Siz ovoz bergansiz, {} keyin ovoz yubora olasiz",
+  "successfully_sent": "Muvaffaqiyatli yuborildi",
+  "do_you_confirm": "Tasdiqlaysizmi?",
+  "dont_forget_others_will_be_affected": "Unutmang, Siz yuborayotgan ma’lumotlarga boshqa foydalanuvchilar ishongan holda qaror qabul qiladi."
 }

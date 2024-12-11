@@ -473,5 +473,15 @@ abstract class  LocaleKeys {
   static const free_parking_time = 'free_parking_time';
   static const company_review_throttled_24h = 'company_review_throttled_24h';
   static const auto24_info_app = 'auto24_info_app';
+  static const community_commitment = 'community_commitment';
+  static const vote_singular_nominative = 'vote.singular_nominative';
+  static const vote_plural_nominative = 'vote.plural_nominative';
+  static const vote_plural_genitive = 'vote.plural_genitive';
+  static const vote = 'vote';
+  static const participate_in_voting = 'participate_in_voting';
+  static const you_can_vote_after = 'you_can_vote_after';
+  static const successfully_sent = 'successfully_sent';
+  static const do_you_confirm = 'do_you_confirm';
+  static const dont_forget_others_will_be_affected = 'dont_forget_others_will_be_affected';
 
 }

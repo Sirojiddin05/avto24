@@ -492,5 +492,16 @@
   "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
   "free_parking_time": "Free parking time",
   "company_review_throttled_24h": "You can't post more than one review per day for the same company",
-  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties."
+  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties.",
+  "community_commitment": "Community commitment",
+  "vote": {
+    "singular_nominative": "vote",
+    "plural_nominative": "votes",
+    "plural_genitive": "votes"
+  },
+  "participate_in_voting": "Vote and help inform other users about whether this branch is open or closed",
+  "you_can_vote_after": "You voted, you'll be able to vote in {}",
+  "successfully_sent": "Successfully sent",
+  "do_you_confirm": "Dou you confirm?",
+  "dont_forget_others_will_be_affected": "Please note that decisions are made based on the trust of other users to the information you submit."
 }

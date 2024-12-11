@@ -37,6 +37,10 @@ class FuelLocationSingleEntity {
     this.lastOpenAt = '',
     this.lastOpenInfoSource = '',
     this.warningAboutZapravkaInfo = false,
+    this.openStatusVotes = -1,
+    this.closedStatusVotes = -1,
+    this.totalOpenStatusVotesCount = -1,
+    this.nextOpenStatusVoteAt = '',
   });
 
   final int id;
@@ -72,6 +76,10 @@ class FuelLocationSingleEntity {
   final String lastOpenAt;
   final String lastOpenInfoSource;
   final bool warningAboutZapravkaInfo;
+  final double openStatusVotes;
+  final double closedStatusVotes;
+  final int totalOpenStatusVotesCount;
+  final String nextOpenStatusVoteAt;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -104,6 +112,10 @@ class FuelLocationSingleEntity {
     String? lastOpenAt,
     String? lastOpenInfoSource,
     bool? warningAboutZapravkaInfo,
+    double? openStatusVotes,
+    double? closedStatusVotes,
+    int? totalOpenStatusVotesCount,
+    String? nextOpenStatusVoteAt,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -136,6 +148,11 @@ class FuelLocationSingleEntity {
       lastOpenAt: lastOpenAt ?? this.lastOpenAt,
       lastOpenInfoSource: lastOpenInfoSource ?? this.lastOpenInfoSource,
       warningAboutZapravkaInfo: warningAboutZapravkaInfo ?? this.warningAboutZapravkaInfo,
+      openStatusVotes: openStatusVotes ?? this.openStatusVotes,
+      closedStatusVotes: closedStatusVotes ?? this.closedStatusVotes,
+      totalOpenStatusVotesCount: totalOpenStatusVotesCount ?? this.totalOpenStatusVotesCount,
+      nextOpenStatusVoteAt: nextOpenStatusVoteAt ?? this.nextOpenStatusVoteAt,
+
     );
   }
 }

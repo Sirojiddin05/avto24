@@ -47,7 +47,6 @@ class _AppealsListState extends State<AppealsList> {
     appealNotifier = ValueNotifier<int>(0);
     appealBloc = AppealBloc(
       stationType: widget.stationType,
-
       chargerAppealUseCase: SendAppealsUseCase(
         serviceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
@@ -86,9 +85,7 @@ class _AppealsListState extends State<AppealsList> {
               margin: EdgeInsets.only(
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
-              decoration: BoxDecoration(
-                  color: context.colorScheme.background,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+              decoration: BoxDecoration(color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -152,9 +149,7 @@ class _AppealsListState extends State<AppealsList> {
                                           ),
                                         ),
                                         secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-                                        crossFadeState: value == state.appeals.length - 1
-                                            ? CrossFadeState.showFirst
-                                            : CrossFadeState.showSecond,
+                                        crossFadeState: value == state.appeals.length - 1 ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                                         duration: AppConstants.animationDuration,
                                       ),
                                       const SizedBox(height: 8)
@@ -197,6 +192,7 @@ class _AppealsListState extends State<AppealsList> {
                                     text: appealNotifier.value == state.appeals.length - 1
                                         ? appealController.text
                                         : state.appeals[appealNotifier.value].name,
+                                    appealType: appealNotifier.value == state.appeals.length - 1 ? 0 : state.appeals[appealNotifier.value].id,
                                   ),
                                 );
                           },

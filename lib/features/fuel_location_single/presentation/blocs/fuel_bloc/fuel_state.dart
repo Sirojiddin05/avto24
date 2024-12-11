@@ -6,23 +6,27 @@ class FuelSingleState extends Equatable {
   final FormzSubmissionStatus sendFuelStatus;
   final FuelLocationSingleEntity fuelDetail;
   final List<ChangedFuelDataEntity> changedFuels;
+  final FormzSubmissionStatus sendOpenClosedStatus;
 
   const FuelSingleState({
     this.fuelDetailStatus = FormzSubmissionStatus.initial,
     this.sendSaveStatus = FormzSubmissionStatus.initial,
     this.fuelDetail = const FuelLocationSingleEntity(),
     this.sendFuelStatus = FormzSubmissionStatus.initial,
+    this.sendOpenClosedStatus = FormzSubmissionStatus.initial,
     this.changedFuels = const [],
   });
 
   FuelSingleState copyWith({
     FormzSubmissionStatus? fuelDetailStatus,
+    FormzSubmissionStatus? sendOpenClosedStatus,
     FormzSubmissionStatus? sendSaveStatus,
     FormzSubmissionStatus? sendFuelStatus,
     FuelLocationSingleEntity? fuelDetail,
     List<ChangedFuelDataEntity>? changedFuels,
   }) {
     return FuelSingleState(
+      sendOpenClosedStatus: sendOpenClosedStatus ?? this.sendOpenClosedStatus,
       fuelDetailStatus: fuelDetailStatus ?? this.fuelDetailStatus,
       sendSaveStatus: sendSaveStatus ?? this.sendSaveStatus,
       sendFuelStatus: sendFuelStatus ?? this.sendFuelStatus,
@@ -38,5 +42,6 @@ class FuelSingleState extends Equatable {
         sendSaveStatus,
         sendFuelStatus,
         changedFuels,
+    sendOpenClosedStatus,
       ];
 }

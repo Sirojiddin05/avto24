@@ -492,5 +492,16 @@
   "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?",
   "free_parking_time": "Biypul toqtap qalıw waqtı ",
   "company_review_throttled_24h": "Bir kompaniya ushın kúnine bir retten artıq pikir qaldıra almaysız",
-  "auto24_info_app": "Avto24 - aqparat beriwshi qosıw. Jánar jázu turalı málimetter úshinshi jaqsılar menen táqdim etiledi."
+  "auto24_info_app": "Avto24 - aqparat beriwshi qosıw. Jánar jázu turalı málimetter úshinshi jaqsılar menen táqdim etiledi.",
+  "community_commitment": "Jámiechiliktiń minnetlemesi",
+  "vote": {
+    "singular_nominative": "dawıs",
+    "plural_nominative": "dawıs",
+    "plural_genitive": "dawıs"
+  },
+  "participate_in_voting": "Ovoz beriń hám basqa paydalanıwshılarǵa bul noqat ashıq yamasa jabıq ekenligin málim etiwge járdemlesiń",
+  "you_can_vote_after": "Siz dawıs bergensiz, {} keyin dawıs jibere alasız",
+  "successfully_sent": "Jiberildi",
+  "do_you_confirm": "Tasıyıqlaysız ba?",
+  "dont_forget_others_will_be_affected": "Este saqlań, Siz jiberip atırgan magliwmatlarga basqa paydalanıwshılar isengen halda qarar qabil etedi."
 }

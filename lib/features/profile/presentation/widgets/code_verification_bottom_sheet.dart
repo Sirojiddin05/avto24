@@ -34,7 +34,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
     valueListenable = ValueNotifier<bool>(false);
     pinCodeController = OTPTextEditController(
         codeLength: 6,
-        onCodeReceive: (code) => print('Your Application receive code - $code'),
+        onCodeReceive: (code) {},
         otpInteractor: OTPInteractor(),
         onTimeOutException: () {
           pinCodeController.startListenUserConsent(
@@ -45,7 +45,6 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
           );
         },
         errorHandler: (exception) {
-          print("#EEE $exception");
         })
       ..startListenUserConsent(
         (code) {

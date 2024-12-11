@@ -13,5 +13,7 @@ abstract class FuelLocationRepository {
 
   Future<Either<Failure, void>> sendFuelPrice({required int id, required List<Map<String, dynamic>> fuels});
 
+  Future<Either<Failure, void>> sendOpenClosedStatus({required int id, required bool isOpen});
+
   Future<Either<Failure, List<ChangedFuelDataEntity>>> getChangedFuels(String id);
 }

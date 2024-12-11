@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
@@ -13,6 +15,7 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
+import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -27,6 +30,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
   final SendFuelPriceUseCase sendFuelPriceUseCase;
   final SaveUnSaveStreamUseCase saveStreamUseCase;
   final GetChangedFuelsUseCase getChangedFuelsUseCase;
+  final SendOpenClosedUseCase sendOpenClosedUseCase;
   late final StreamSubscription<LocationEntity> chargeLocationSaveSubscription;
 
   FuelBloc({
@@ -35,6 +39,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
     required this.sendFuelPriceUseCase,
     required this.saveStreamUseCase,
     required this.getChangedFuelsUseCase,
+    required this.sendOpenClosedUseCase,
   }) : super(const FuelSingleState()) {
     chargeLocationSaveSubscription = saveStreamUseCase.call(NoParams()).listen((location) {
       if (!isClosed && location.id == state.fuelDetail.id) {
@@ -45,6 +50,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
     on<GetChangedFuelsEvent>(_getChangedFuels);
     on<SendSaveEvent>(_sendSave);
     on<SendFuelPriceEvent>(_sendFuelPrice);
+    on<SendOpenClosedStatusEvent>(_sendOpenClosed);
     on<ChangeSavedStateOfLocation>(_changeSavedStateOfLocation);
   }
 
@@ -55,9 +61,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
 
   _getCompanyDetails(GetFuelDetailsEvent event, emit) async {
     emit(state.copyWith(fuelDetailStatus: FormzSubmissionStatus.inProgress));
-    print('_getCompanyDetails before');
     final result = await getFuelDetailUseCase.call(event.id);
-    print('getFuelDetailUseCase befafterore');
 
     if (result.isRight) {
       emit(state.copyWith(
@@ -114,5 +118,23 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
 
   void _changeSavedStateOfLocation(ChangeSavedStateOfLocation event, emit) {
     emit(state.copyWith(fuelDetail: state.fuelDetail.copyWith(isFavorite: event.saved)));
+  }
+
+  void _sendOpenClosed(SendOpenClosedStatusEvent event, emit) async {
+    emit(state.copyWith(sendOpenClosedStatus: FormzSubmissionStatus.inProgress));
+    final result = await sendOpenClosedUseCase.call(
+      SendOpenClosedParams(
+        location: event.id,
+        isOpen: event.isOpen,
+      ),
+    );
+    if (result.isRight) {
+      event.onSuccess();
+      final fuelSingle = await getFuelDetailUseCase.call(event.id);
+      emit(state.copyWith(fuelDetail: fuelSingle.right,sendOpenClosedStatus: FormzSubmissionStatus.success));
+    } else {
+      emit(state.copyWith(sendOpenClosedStatus: FormzSubmissionStatus.failure));
+      event.onError(result.left.errorMessage);
+    }
   }
 }

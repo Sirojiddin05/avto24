@@ -20,9 +20,11 @@ class AddAppeal extends AppealEvent {
 class SendAppealEvent extends AppealEvent {
   final int location;
   final String text;
+  final int appealType;
 
-  const SendAppealEvent({
+  const SendAppealEvent( {
     required this.location,
     this.text = '',
+    required this.appealType,
   });
 }

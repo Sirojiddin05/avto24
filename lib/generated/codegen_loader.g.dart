@@ -508,7 +508,18 @@ class CodegenLoader extends AssetLoader{
   "balance_usage": "В настоящее время вы можете использовать сумму баланса только для зарядки электромобилей. Хотите продолжить?",
   "free_parking_time": "Время бесплатной парковки",
   "company_review_throttled_24h": "Вы не можете оставить больше одного отзыва в день для одной и той же компании",
-  "auto24_info_app": "Авто24 - информационное приложение. Данные о заправке предоставляются третьими лицами."
+  "auto24_info_app": "Авто24 - информационное приложение. Данные о заправке предоставляются третьими лицами.",
+  "community_commitment": "Приверженность обществу",
+  "vote": {
+    "singular_nominative": "голос",
+    "plural_nominative": "голоса",
+    "plural_genitive": "голосов"
+  },
+  "participate_in_voting": "Проголосуйте и помогите сообщить другим пользователям, открыта или закрыта эта точка",
+  "you_can_vote_after": "Вы проголосовали, проголосовать можно будет через {}",
+  "successfully_sent": "Успешно отправлено",
+  "do_you_confirm": "Подтверждаете?",
+  "dont_forget_others_will_be_affected": "Помните, что другие пользователи при принятии решений полагаются на отправляемую вами информацию."
 };
 static const Map<String,dynamic> en = {
   "other": {
@@ -1004,7 +1015,18 @@ static const Map<String,dynamic> en = {
   "balance_usage": "Currently, you can only use the balance amount for charging electric vehicles. Do you want to proceed?",
   "free_parking_time": "Free parking time",
   "company_review_throttled_24h": "You can't post more than one review per day for the same company",
-  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties."
+  "auto24_info_app": "Auto24 - an information-providing application. Fueling data is provided by third parties.",
+  "community_commitment": "Community commitment",
+  "vote": {
+    "singular_nominative": "vote",
+    "plural_nominative": "votes",
+    "plural_genitive": "votes"
+  },
+  "participate_in_voting": "Vote and help inform other users about whether this branch is open or closed",
+  "you_can_vote_after": "You voted, you'll be able to vote in {}",
+  "successfully_sent": "Successfully sent",
+  "do_you_confirm": "Dou you confirm?",
+  "dont_forget_others_will_be_affected": "Please note that decisions are made based on the trust of other users to the information you submit."
 };
 static const Map<String,dynamic> ka = {
   "other": {
@@ -1500,7 +1522,18 @@ static const Map<String,dynamic> ka = {
   "balance_usage": "Hámiyatta balans miqdarıńızdı tek elektr avtomobillerin qúwatlaw ushını hárjetley alasız, jalǵastırasız ba?",
   "free_parking_time": "Biypul toqtap qalıw waqtı ",
   "company_review_throttled_24h": "Bir kompaniya ushın kúnine bir retten artıq pikir qaldıra almaysız",
-  "auto24_info_app": "Avto24 - aqparat beriwshi qosıw. Jánar jázu turalı málimetter úshinshi jaqsılar menen táqdim etiledi."
+  "auto24_info_app": "Avto24 - aqparat beriwshi qosıw. Jánar jázu turalı málimetter úshinshi jaqsılar menen táqdim etiledi.",
+  "community_commitment": "Jámiechiliktiń minnetlemesi",
+  "vote": {
+    "singular_nominative": "dawıs",
+    "plural_nominative": "dawıs",
+    "plural_genitive": "dawıs"
+  },
+  "participate_in_voting": "Ovoz beriń hám basqa paydalanıwshılarǵa bul noqat ashıq yamasa jabıq ekenligin málim etiwge járdemlesiń",
+  "you_can_vote_after": "Siz dawıs bergensiz, {} keyin dawıs jibere alasız",
+  "successfully_sent": "Jiberildi",
+  "do_you_confirm": "Tasıyıqlaysız ba?",
+  "dont_forget_others_will_be_affected": "Este saqlań, Siz jiberip atırgan magliwmatlarga basqa paydalanıwshılar isengen halda qarar qabil etedi."
 };
 static const Map<String,dynamic> ro = {
   "other": {
@@ -1996,7 +2029,18 @@ static const Map<String,dynamic> ro = {
   "balance_usage": "Ҳозирда баланс суммасини фақатгина электромобилларни зарядлаш учун сарфлай оласиз, давом этасизми?",
   "free_parking_time": "Бепул тўхташ вақти",
   "company_review_throttled_24h": "Бир компания учун кунига бир мартадан кўп шарҳ қолдира олмайсиз",
-  "auto24_info_app": "Авто24 - ахборот берувчи илова. Ёнилғи қуйиш тўғрисидаги маълумотлар учинчи шахслар томонидан тақдим этилади."
+  "auto24_info_app": "Авто24 - ахборот берувчи илова. Ёнилғи қуйиш тўғрисидаги маълумотлар учинчи шахслар томонидан тақдим этилади.",
+  "community_commitment": "Жамоатчилик назорати",
+  "vote": {
+    "singular_nominative": "та овоз",
+    "plural_nominative": "та овоз",
+    "plural_genitive": "та овоз"
+  },
+  "participate_in_voting": "Овоз беринг ва ушбу шохобча очиқ ёки епиқлиги хақида бошқа фойдаланувчиларга ма’лумот етказишда ўз ҳиссангизни қўшинг",
+  "you_can_vote_after": "Сиз овоз бергансиз, {} кейин овоз юбора оласиз",
+  "successfully_sent": "Муваффақиятли юборилди",
+  "do_you_confirm": "Тасдиклайсизми?",
+  "dont_forget_others_will_be_affected": "Унутманг, Сиз юбораётган маълумотларга бошқа фойдаланувчилар ишонган ҳолда қарор қабул қилади."
 };
 static const Map<String,dynamic> uz = {
   "other": {
@@ -2492,7 +2536,18 @@ static const Map<String,dynamic> uz = {
   "balance_usage": "Hozirda balans summasini faqatgina elektromobillarni zaryadlash uchun sarflay olasiz, davom etasizmi?",
   "free_parking_time": "Bepul to'xtash vaqti",
   "company_review_throttled_24h": "Bir kompaniya uchun kuniga bir martadan ko'proq sharh qoldira olmaysiz",
-  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi."
+  "auto24_info_app": "Avto24 - axborot beruvchi ilova. Yonilg‘i quyish to‘g‘risidagi ma’lumotlar uchinchi shaxslar tomonidan taqdim etiladi.",
+  "community_commitment": "Jamoatchilik nazorati",
+  "vote": {
+    "singular_nominative": "ta ovoz",
+    "plural_nominative": "ta ovoz",
+    "plural_genitive": "ta ovoz"
+  },
+  "participate_in_voting": "Ovoz bering va ushbu shoxobcha ochiq yoki yopiqligi haqida boshqa foydalanuvchilarga ma’lumotlar yetkazishda o‘z hissangizni qo‘shing",
+  "you_can_vote_after": "Siz ovoz bergansiz, {} keyin ovoz yubora olasiz",
+  "successfully_sent": "Muvaffaqiyatli yuborildi",
+  "do_you_confirm": "Tasdiqlaysizmi?",
+  "dont_forget_others_will_be_affected": "Unutmang, Siz yuborayotgan ma’lumotlarga boshqa foydalanuvchilar ishongan holda qaror qabul qiladi."
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ru": ru, "en": en, "ka": ka, "ro": ro, "uz": uz};
 }

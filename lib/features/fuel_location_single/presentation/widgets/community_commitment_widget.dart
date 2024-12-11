@@ -1,0 +1,315 @@
+import 'dart:async';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
+import 'package:i_watt_app/generated/locale_keys.g.dart';
+
+class CommunityCommitment extends StatefulWidget {
+  final double openVotes;
+  final double closeVotes;
+  final int totalVotesCount;
+  final String allowedToVoteTime;
+  final int id;
+  final FormzSubmissionStatus isOpenCloseLoading;
+
+  const CommunityCommitment({
+    super.key,
+    required this.openVotes,
+    required this.closeVotes,
+    required this.allowedToVoteTime,
+    required this.totalVotesCount,
+    required this.id,
+    required this.isOpenCloseLoading,
+  });
+
+  @override
+  State<CommunityCommitment> createState() => _CommunityCommitmentState();
+}
+
+class _CommunityCommitmentState extends State<CommunityCommitment> {
+  bool isAllowedToVote = false;
+  Timer timer = Timer(Duration.zero, () {});
+  int leftSeconds = 0;
+  int tappedButton = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    setIsAllowedToVote();
+  }
+
+  void setIsAllowedToVote() {
+    isAllowedToVote = MyFunctions.isAllowedToVoteFunc(widget.allowedToVoteTime);
+    if (!isAllowedToVote) {
+      leftSeconds = leftSecondsFunc();
+      timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+        leftSeconds--;
+        isAllowedToVote = MyFunctions.isAllowedToVoteFunc(widget.allowedToVoteTime);
+        setState(() {});
+        if (leftSeconds == 0) {
+          timer.cancel();
+        }
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant CommunityCommitment oldWidget) {
+    setIsAllowedToVote();
+    super.didUpdateWidget(oldWidget);
+  }
+
+  int leftSecondsFunc() {
+    final allowedToVoteTime = DateTime.tryParse(widget.allowedToVoteTime);
+    if (allowedToVoteTime == null) {
+      return 0;
+    }
+    final now = DateTime.now();
+    return allowedToVoteTime.difference(now).inSeconds;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final sliderWidth = context.sizeOf.width - 120;
+    final totalVotes = widget.openVotes + widget.closeVotes;
+    final openVotesPercent = totalVotes == 0 ? 0 : (widget.openVotes / totalVotes) * 100;
+    final closeVotesPercent = totalVotes == 0 ? 0 : (widget.closeVotes / totalVotes) * 100;
+    return WhiteWrapperContainer(
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      child: AnimatedSize(
+        duration: AppConstants.animationDuration,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  flex: 2,
+                  child: Text(
+                    LocaleKeys.community_commitment.tr(),
+                    maxLines: 1,
+                    style: context.textTheme.headlineLarge?.copyWith(color: AppColors.tangaroa),
+                  ),
+                ),
+                if (totalVotes > 0) ...{
+                  Flexible(
+                    child: Container(
+                      margin: const EdgeInsets.only(left: 4),
+                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.solitude2,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                      child: Text(
+                        '${widget.totalVotesCount} ${MyFunctions.getVotesDueToQuantity(widget.totalVotesCount).tr()}',
+                        style: context.textTheme.labelMedium?.copyWith(
+                          color: AppColors.eastBay,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
+                }
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isAllowedToVote ? LocaleKeys.participate_in_voting.tr() : LocaleKeys.you_can_vote_after.tr(args: [remainingTime()]),
+              style: context.textTheme.labelMedium?.copyWith(
+                color: AppColors.eastBay,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            if (totalVotes > 0) ...{
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "${closeVotesPercent.toStringAsFixed(0)}%",
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.amaranth,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Stack(
+                    children: [
+                      Container(
+                        height: 12,
+                        width: sliderWidth,
+                        clipBehavior: Clip.hardEdge,
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(12)),
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 12,
+                              color: AppColors.amaranth,
+                              width: (sliderWidth * closeVotesPercent) / 100,
+                            ),
+                            Container(
+                              height: 12,
+                              color: AppColors.limeGreen,
+                              width: (sliderWidth * openVotesPercent) / 100,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (openVotesPercent > 0 && closeVotesPercent > 0) ...{
+                        Positioned(
+                          left: (sliderWidth * closeVotesPercent / 100) - 1,
+                          child: Container(
+                            color: AppColors.white,
+                            width: 2,
+                            height: 12,
+                          ),
+                        )
+                      }
+                    ],
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    "${openVotesPercent.toStringAsFixed(0)}%",
+                    style: context.textTheme.labelLarge?.copyWith(
+                      color: AppColors.limeGreen,
+                    ),
+                  ),
+                ],
+              ),
+            },
+            if (isAllowedToVote) ...{
+              Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: WButton(
+                        loadingWidget: const CupertinoActivityIndicator(color: AppColors.amaranth),
+                        onTap: () {
+                          showCustomAdaptiveDialog(
+                            context,
+                            title: LocaleKeys.do_you_confirm.tr(),
+                            description: LocaleKeys.dont_forget_others_will_be_affected.tr(),
+                            confirmText: LocaleKeys.confirm.tr(),
+                            onConfirm: () {
+                              tappedButton = 0;
+                              context.read<FuelBloc>().add(
+                                    SendOpenClosedStatusEvent(
+                                      isOpen: false,
+                                      id: widget.id,
+                                      onSuccess: () {
+                                        context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.successfully_sent.tr());
+                                        tappedButton = -1;
+                                      },
+                                      onError: (String value) {
+                                        context.showPopUp(context, PopUpStatus.failure, message: value);
+                                        tappedButton = -1;
+                                      },
+                                    ),
+                                  );
+
+                            },
+                          );
+                        },
+                        height: 32,
+                        isLoading: tappedButton==0&&widget.isOpenCloseLoading.isInProgress,
+                        margin: const EdgeInsets.only(right: 8),
+                        text: LocaleKeys.closed.tr(),
+                        textColor: AppColors.amaranth,
+                        color: AppColors.amaranth.withOpacity(0.12),
+                        rippleColor: AppColors.amaranth.withAlpha(30),
+                      ),
+                    ),
+                    Expanded(
+                      child: WButton(
+                        loadingWidget: const CupertinoActivityIndicator(color: AppColors.limeGreen),
+
+                        onTap: () {
+                          showCustomAdaptiveDialog(
+                            context,
+                            title: LocaleKeys.do_you_confirm.tr(),
+                            description: LocaleKeys.dont_forget_others_will_be_affected.tr(),
+                            confirmText: LocaleKeys.confirm.tr(),
+                            onConfirm: () {
+                              tappedButton = 1;
+                              context.read<FuelBloc>().add(
+                                    SendOpenClosedStatusEvent(
+                                      isOpen: true,
+                                      id: widget.id,
+                                      onSuccess: () {
+                                        context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.successfully_sent.tr());
+                                        tappedButton = -1;
+                                      },
+                                      onError: (String value) {
+                                        context.showPopUp(context, PopUpStatus.failure, message: value);
+                                        tappedButton = -1;
+                                      },
+                                    ),
+                                  );
+                            },
+                          );
+                        },
+                        height: 32,
+                        isLoading: tappedButton==1&&widget.isOpenCloseLoading.isInProgress,
+                        margin: const EdgeInsets.only(right: 8),
+                        text: LocaleKeys.open.tr(),
+                        textColor: AppColors.limeGreen,
+                        color: AppColors.limeGreen.withOpacity(0.12),
+                        rippleColor: AppColors.limeGreen.withAlpha(30),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            }
+          ],
+        ),
+      ),
+    );
+  }
+
+  String remainingTime() {
+    final seconds = leftSeconds;
+    if (seconds <= 0) return "0 ${MyFunctions.getMinutesDueToQuantity(0).tr()}";
+    int minutes = seconds ~/ 60;
+    if (minutes < 60) {
+      return "$minutes ${MyFunctions.getMinutesDueToQuantity(minutes).tr()}";
+    } else {
+      int hours = minutes ~/ 60;
+      return "$hours ${MyFunctions.getMinutesDueToQuantity(hours).tr()}";
+    }
+  }
+
+  String formatNumber(int number) {
+    if (number >= 1000000) {
+      return '${(number ~/ 1000000)}M';
+    } else if (number >= 1000) {
+      return '${(number ~/ 1000)}K';
+    } else if (number >= 100) {
+      return '$number';
+    } else {
+      return number.toString();
+    }
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+}

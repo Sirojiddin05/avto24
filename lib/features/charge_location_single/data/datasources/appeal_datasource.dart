@@ -12,7 +12,12 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 abstract class AppealDataSource {
   Future<GenericPagination<IdNameModel>> getAppeals({required String next, required String stationType});
 
-  Future<void> sendAppeal({required int location, required String appeal, required String stationType});
+  Future<void> sendAppeal({
+    required int location,
+    required String appeal,
+    required String stationType,
+    required int appealId,
+  });
 }
 
 class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
@@ -23,7 +28,12 @@ class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
   ChargeLocationAppealDataSourceImpl(this.dioAutoUz, this.dioIWatt, this.thirdPartySystemsAuthService);
 
   @override
-  Future<void> sendAppeal({required int location, required String appeal, required String stationType}) async {
+  Future<void> sendAppeal({
+    required int location,
+    required int appealId,
+    required String appeal,
+    required String stationType,
+  }) async {
     Map<String, dynamic> data = {};
     try {
       if (stationType == 'charger') {
@@ -31,7 +41,7 @@ class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
         final accessToken = StorageRepository.getString(StorageKeys.accessToken);
         if (iWattAccessToken.isEmpty) {
           final result = await thirdPartySystemsAuthService.getIWattToken(accessToken);
-          if(!result){
+          if (!result) {
             throw ServerException(
               error: "",
               statusCode: 400,
@@ -51,8 +61,13 @@ class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
           );
         }
       } else {
-        data.putIfAbsent('text', () => appeal);
         data.putIfAbsent('station', () => location);
+        if (appealId == 0) {
+          data.putIfAbsent('text', () => appeal);
+        } else {
+          data.putIfAbsent('type', () => appealId);
+        }
+
         final response = await dioAutoUz.post('common/UserAppealCreate/', data: data);
         if (!(response.statusCode! >= 200 && response.statusCode! < 300)) {
           final error = GenericErrorModel.fromJson(response.data);
