@@ -12,6 +12,11 @@ class GetFuelDetailsEvent extends FuelEvent {
 
   const GetFuelDetailsEvent({required this.id});
 }
+class GetFuelDetailsWithoutLoadingEvent extends FuelEvent {
+  final int id;
+
+  const GetFuelDetailsWithoutLoadingEvent({required this.id});
+}
 
 class GetChangedFuelsEvent extends FuelEvent {
   final String id;

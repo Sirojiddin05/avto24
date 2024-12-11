@@ -47,6 +47,14 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
       }
     });
     on<GetFuelDetailsEvent>(_getCompanyDetails);
+    on<GetFuelDetailsWithoutLoadingEvent>((event,emit) async {
+      final result = await getFuelDetailUseCase.call(event.id);
+      if (result.isRight) {
+        emit(state.copyWith(
+          fuelDetail: result.right,
+        ));
+      }
+    });
     on<GetChangedFuelsEvent>(_getChangedFuels);
     on<SendSaveEvent>(_sendSave);
     on<SendFuelPriceEvent>(_sendFuelPrice);

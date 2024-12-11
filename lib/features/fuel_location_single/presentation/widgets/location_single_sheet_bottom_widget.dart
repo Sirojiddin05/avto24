@@ -8,6 +8,7 @@ import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
 import 'package:i_watt_app/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
@@ -15,6 +16,7 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animatio
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/action_sheet.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/appeals_list.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
 import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
@@ -211,17 +213,21 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                     ),
                     WScaleAnimation(
                       onTap: () async {
-                        await showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          barrierColor: Colors.black.withOpacity(.52),
-                          builder: (context) {
-                            return FuelActionSheet(
-                              fuelDetail: state.fuelDetail,
-                            );
-                          },
-                        );
+                        if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            enableDrag: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) => FuelAppealsList(
+                              location: state.fuelDetail.commonStationId,
+                            ),
+                          );
+                        } else {
+                          showLoginSheet(context, onConfirm: () {
+                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
+                          });
+                        }
                       },
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
