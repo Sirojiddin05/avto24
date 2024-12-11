@@ -1,6 +1,7 @@
 import 'package:i_watt_app/features/fuel_location_single/data/models/facilities_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/fuels_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/data/models/work_times_model.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/your_reports_model.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 

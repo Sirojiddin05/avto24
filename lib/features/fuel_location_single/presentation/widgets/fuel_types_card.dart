@@ -22,12 +22,14 @@ class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
   final List<ChangedFuelDataEntity> changedFuels;
+  final int stationId;
 
   const FuelTypesCard({
     super.key,
     required this.fuelDetail,
     required this.fuelBloc,
     required this.changedFuels,
+    required this.stationId,
   });
 
   @override
@@ -61,6 +63,7 @@ class FuelTypesCard extends StatelessWidget {
                     fuelDetail: fuelDetail,
                     fuelBloc: fuelBloc,
                     changedFuels: changedFuels,
+                    stationId: stationId,
                   ),
                 );
               } else {

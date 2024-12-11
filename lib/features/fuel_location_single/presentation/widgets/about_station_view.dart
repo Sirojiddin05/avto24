@@ -60,6 +60,7 @@ class _AboutStationViewState extends State<AboutStationView> {
             FuelTypesCard(
               fuelDetail: fuelDetail,
               fuelBloc: widget.fuelBloc,
+              stationId: state.fuelDetail.id,
               changedFuels: state.changedFuels,
             ),
             if (state.fuelDetailStatus.isSuccess) ...{

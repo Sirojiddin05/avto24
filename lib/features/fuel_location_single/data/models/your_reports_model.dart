@@ -6,10 +6,10 @@ part 'your_reports_model.g.dart';
 @JsonSerializable(fieldRename: FieldRename.snake)
 class YourReportsModel extends YourReportsEntity {
   const YourReportsModel({
-    super.id,
+    super.fuel,
     super.available,
     super.createdAt,
-    super.nextOpenStatusVoteAt,
+    super.nextReportAt,
     super.price,
   });
 

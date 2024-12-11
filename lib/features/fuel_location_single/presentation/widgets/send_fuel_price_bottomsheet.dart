@@ -16,6 +16,7 @@ import 'package:i_watt_app/generated/locale_keys.g.dart';
 class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
   final FuelBloc fuelBloc;
+  final int stationId;
   final List<ChangedFuelDataEntity> changedFuels;
 
   const SendFuelPriceBottomSheet({
@@ -23,6 +24,7 @@ class SendFuelPriceBottomSheet extends StatefulWidget {
     required this.fuelDetail,
     required this.fuelBloc,
     required this.changedFuels,
+    required this.stationId,
   });
 
   @override
@@ -109,6 +111,8 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
           }
           // Show success popup
           context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.fuel_has_been_sent.tr());
+          widget.fuelBloc.add(GetFuelDetailsEvent(id: widget.stationId));
+          widget.fuelBloc.add(GetChangedFuelsEvent(widget.stationId.toString()));
           Navigator.pop(context);
         },
       ));
@@ -148,6 +152,9 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
                   fuelsEntity: widget.fuelDetail.fuels[index],
                   fuelController: _fuelControllers[index],
                   isSelected: _availabilityStatuses[index],
+                  yourReportsEntity: widget.fuelDetail.yourReports
+                      .where((element) => element.fuel == widget.fuelDetail.fuels[index].id)
+                      .toList(),
                   onAvailabilityChanged: (bool? isAvailable) {
                     setState(() {
                       _availabilityStatuses[index] = isAvailable;
