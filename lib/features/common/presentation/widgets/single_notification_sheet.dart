@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
@@ -44,6 +45,7 @@ class _SingleNotificationSheetState extends State<SingleNotificationSheet> {
       children: [
         SizedBox(height: MediaQueryData.fromView(View.of(context)).padding.top + 16),
         const SheetHeadContainer(
+          color: AppColors.solitude1,
           margin: EdgeInsets.only(bottom: 8),
         ),
         Flexible(

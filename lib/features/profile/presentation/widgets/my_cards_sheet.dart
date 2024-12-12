@@ -46,6 +46,9 @@ class _MyCardsSheetState extends State<MyCardsSheet> {
   Widget build(BuildContext context) {
     return BlocBuilder<CreditCardsBloc, CreditCardsState>(
       builder: (context, state) {
+        if (state.getCreditCardsStatus.isFailure) {
+          context.read<CreditCardsBloc>().add(const GetCreditCards());
+        }
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [

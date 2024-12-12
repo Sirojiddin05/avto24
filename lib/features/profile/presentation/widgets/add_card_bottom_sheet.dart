@@ -146,43 +146,49 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
         ),
         bottomNavigationBar: BlocBuilder<CreditCardsBloc, CreditCardsState>(
           builder: (context, state) {
+            Map<String, String> highlightedWords = {
+              "uz": "maxfiylik siyosatiga rozilik bildirasiz",
+              "ru": "Согласие на политику конфеденциальности",
+              "en": "agree to the privacy policy",
+              "ro": "махфийлик сиёсатига розилик билдиряпсиз",
+              "ka": "jasırınlıq siyasatina razılıq bildiresiz",
+            };
             return Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                TextHighlight(
-                  text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
-                  textAlign: TextAlign.center,
-                  textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
-                  words: {
-                    (context.locale.languageCode == 'uz'
-                        ? "maxfiylik siyosatiga rozilik bildirasiz"
-                        : context.locale.languageCode == 'ru'
-                            ? "Согласие на политику конфеденциальности"
-                            : "agree to the privacy policy"): HighlightedWord(
-                      onTap: () {
-                        showCupertinoModalBottomSheet(
-                          context: context,
-                          enableDrag: true,
-                          isDismissible: true,
-                          useRootNavigator: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (__) => const CardsOffersAndTermsPage(),
-                        ).whenComplete(() {
-                          SystemChrome.setSystemUIOverlayStyle(
-                            const SystemUiOverlayStyle(
-                              statusBarBrightness: Brightness.light,
-                              statusBarIconBrightness: Brightness.dark,
-                            ),
-                          );
-                        });
-                      },
-                      textStyle: context.textTheme.labelLarge!.copyWith(
-                        color: context.theme.primaryColor,
-                        fontWeight: FontWeight.w400,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                  child: TextHighlight(
+                    text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
+                    textAlign: TextAlign.center,
+                    textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
+                    words: {
+                      highlightedWords[context.locale.languageCode] ?? 'agree to the privacy policy': HighlightedWord(
+                        onTap: () {
+                          showCupertinoModalBottomSheet(
+                            context: context,
+                            enableDrag: true,
+                            isDismissible: true,
+                            useRootNavigator: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (__) => const CardsOffersAndTermsPage(),
+                          ).whenComplete(() {
+                            SystemChrome.setSystemUIOverlayStyle(
+                              const SystemUiOverlayStyle(
+                                statusBarBrightness: Brightness.light,
+                                statusBarIconBrightness: Brightness.dark,
+                              ),
+                            );
+                          });
+                        },
+                        textStyle: context.textTheme.labelLarge!.copyWith(
+                          color: context.theme.primaryColor,
+                          fontWeight: FontWeight.w400,
+                        ),
                       ),
-                    ),
-                  },
+                    },
+                  ),
                 ),
                 BlocListener<CreditCardsBloc, CreditCardsState>(
                   listener: (context, state) {

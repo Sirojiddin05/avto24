@@ -86,7 +86,17 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           state.copyWith(
             updateProfileStatus: FormzSubmissionStatus.success,
             getUserDataStatus: FormzSubmissionStatus.success,
-            user: result.right,
+            user: state.user.copyWith(
+              firstName: result.right.firstName,
+              lastName: result.right.lastName,
+              phone: result.right.phone,
+              photo: result.right.photo,
+              gender: result.right.gender,
+              dateOfBirth: result.right.dateOfBirth,
+              language: result.right.language,
+              notificationCount: result.right.notificationCount,
+              isNotificationEnabled: result.right.isNotificationEnabled,
+            ),
           ),
         );
       } else {

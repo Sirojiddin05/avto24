@@ -40,7 +40,14 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     Permission.notification.isGranted.then((value) {
-      isNotificationEnabled = value;
+      setState(() {
+        isNotificationEnabled = value;
+      });
+      if (value) {
+        context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: true));
+      } else {
+        context.read<ProfileBloc>().add(UpdateProfile(isNotificationEnabled: false));
+      }
     });
   }
 
@@ -271,7 +278,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                         bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                                     actions: [
                                       WCupertinoSwitch(
-                                        isSwitched: isNotificationEnabled && areNotificationsOn,
+                                        isSwitched: isNotificationEnabled,
                                         onChange: (v) async {
                                           areAppSettingsOpened = await openAppSettings();
                                         },
