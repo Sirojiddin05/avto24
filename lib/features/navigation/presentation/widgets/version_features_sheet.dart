@@ -18,15 +18,13 @@ class VersionFeaturesSheet extends StatefulWidget {
   final bool hasLanguageSelector;
   final List<SliderDataEntity> list;
 
-  const VersionFeaturesSheet(
-      {super.key, required this.list, this.hasLanguageSelector = false});
+  const VersionFeaturesSheet({super.key, required this.list, this.hasLanguageSelector = false});
 
   @override
   State<VersionFeaturesSheet> createState() => _VersionFeaturesSheetState();
 }
 
-class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
-    with SingleTickerProviderStateMixin {
+class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with SingleTickerProviderStateMixin {
   late final PageController pageController;
   late final ValueNotifier<int> currentPageIndex;
 
@@ -47,13 +45,6 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
       decoration: BoxDecoration(
         color: context.theme.appBarTheme.backgroundColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 16,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       child: Stack(
         children: [
@@ -65,12 +56,10 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: context.theme.appBarTheme.backgroundColor,
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(10)),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(10)),
                 ),
                 child: NotificationListener(
-                  onNotification:
-                      (OverscrollIndicatorNotification notification) {
+                  onNotification: (OverscrollIndicatorNotification notification) {
                     notification.disallowIndicator();
                     return false;
                   },
@@ -93,16 +82,14 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
               const SizedBox(height: 16),
               LinesIndicator(
                 length: widget.list.length,
-                offset:
-                    pageController.hasClients ? pageController.page ?? 0 : 0,
+                offset: pageController.hasClients ? pageController.page ?? 0 : 0,
               ),
               Row(
                 children: [
                   Expanded(
                     child: WButton(
                       onTap: () async {
-                        if (currentPageIndex.value == 0 &&
-                            widget.hasLanguageSelector) {
+                        if (currentPageIndex.value == 0 && widget.hasLanguageSelector) {
                           await showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -127,20 +114,17 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
                       },
                       color: AppColors.solitude,
                       borderRadius: 8,
-                      margin: EdgeInsets.fromLTRB(
-                          16, 12, 5.5, context.padding.bottom + 10),
+                      margin: EdgeInsets.fromLTRB(16, 12, 5.5, context.padding.bottom + 10),
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
-                        child: currentPageIndex.value == 0 &&
-                                widget.hasLanguageSelector
+                        child: currentPageIndex.value == 0 && widget.hasLanguageSelector
                             ? Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   SvgPicture.asset(
                                     LanguageEnum.values
-                                        .firstWhere((element) =>
-                                            element.locale.languageCode ==
-                                            context.locale.languageCode)
+                                        .firstWhere(
+                                            (element) => element.locale.languageCode == context.locale.languageCode)
                                         .icon,
                                     width: 24,
                                     height: 24,
@@ -148,32 +132,28 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
                                   const SizedBox(width: 8),
                                   Text(
                                     LanguageEnum.values
-                                        .firstWhere((element) =>
-                                            element.locale.languageCode ==
-                                            context.locale.languageCode)
+                                        .firstWhere(
+                                            (element) => element.locale.languageCode == context.locale.languageCode)
                                         .title,
                                     style: context.theme.textTheme.bodySmall,
                                   ),
                                   const SizedBox(width: 4),
                                   SvgPicture.asset(
                                     AppIcons.chevronDown,
-                                    colorFilter: const ColorFilter.mode(
-                                        AppColors.cyprus, BlendMode.srcIn),
+                                    colorFilter: const ColorFilter.mode(AppColors.cyprus, BlendMode.srcIn),
                                     height: 20,
                                     width: 20,
                                   ),
                                 ],
                               )
-                            : Text(LocaleKeys.to_back.tr(),
-                                style: context.textTheme.bodySmall),
+                            : Text(LocaleKeys.to_back.tr(), style: context.textTheme.bodySmall),
                       ),
                     ),
                   ),
                   Expanded(
                     child: WButton(
                       onTap: () {
-                        if (currentPageIndex.value !=
-                            (widget.list.length - 1)) {
+                        if (currentPageIndex.value != (widget.list.length - 1)) {
                           pageController.nextPage(
                             duration: const Duration(milliseconds: 240),
                             curve: Curves.easeInOutQuad,
@@ -184,8 +164,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet>
                       },
                       text: LocaleKeys.next.tr(),
                       borderRadius: 8,
-                      margin: EdgeInsets.fromLTRB(
-                          5.5, 12, 16, context.padding.bottom + 10),
+                      margin: EdgeInsets.fromLTRB(5.5, 12, 16, context.padding.bottom + 10),
                     ),
                   ),
                 ],

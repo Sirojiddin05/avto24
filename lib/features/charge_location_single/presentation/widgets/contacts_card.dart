@@ -36,8 +36,8 @@ class ContactsCard extends StatelessWidget {
             LocaleKeys.contacts.tr(),
             style: context.textTheme.headlineLarge,
           ),
-          const SizedBox(height: 8),
           if (phone.isNotEmpty) ...{
+            const SizedBox(height: 8),
             ContactsCardRow(
               icon: AppIcons.phoneFill,
               value: phone,
@@ -49,9 +49,9 @@ class ContactsCard extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
           },
           if (website.isNotEmpty) ...{
+            const SizedBox(height: 16),
             ContactsCardRow(
               icon: AppIcons.globe,
               value: website,
@@ -65,9 +65,9 @@ class ContactsCard extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(height: 16),
           },
           if (email.isNotEmpty) ...{
+            const SizedBox(height: 16),
             ContactsCardRow(
               icon: AppIcons.sms,
               value: email,

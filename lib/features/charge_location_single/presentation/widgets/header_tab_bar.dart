@@ -7,17 +7,19 @@ import 'package:i_watt_app/features/common/presentation/widgets/custom_tab_indic
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class ChargerLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
-  final TabController tabController;
+  final ValueNotifier<int> tabIndex;
+  final ValueChanged<int> onTab;
   final ChargeLocationSingleEntity chargerDetail;
 
   const ChargerLocationSingleHeaderTabBar({
-    required this.tabController,
+    required this.tabIndex,
+    required this.onTab,
     required this.chargerDetail,
   });
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return _HeaderTabBar(tabController: tabController, chargerDetail: chargerDetail);
+    return _HeaderTabBar(tabIndex: tabIndex, onTab: onTab, chargerDetail: chargerDetail);
   }
 
   @override
@@ -31,22 +33,26 @@ class ChargerLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
 }
 
 class _HeaderTabBar extends StatefulWidget {
-  final TabController tabController;
+  final ValueChanged<int> onTab;
+  final ValueNotifier<int> tabIndex;
   final ChargeLocationSingleEntity chargerDetail;
 
-  const _HeaderTabBar({super.key, required this.tabController, required this.chargerDetail});
+  const _HeaderTabBar({super.key, required this.tabIndex, required this.onTab, required this.chargerDetail});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
 }
 
-class _HeaderTabBarState extends State<_HeaderTabBar> {
+class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMixin {
+  late final TabController tabController;
+
   @override
   void initState() {
     super.initState();
-    widget.tabController.addListener(() {
-      setState(() {});
-    });
+    tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        widget.onTab(tabController.index);
+      });
   }
 
   @override
@@ -64,7 +70,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         ],
       ),
       child: TabBar(
-        controller: widget.tabController,
+        controller: tabController,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
         indicatorSize: TabBarIndicatorSize.label,
@@ -75,17 +81,24 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         tabs: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge
-                  ?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
-            ),
+            child: ValueListenableBuilder(
+                valueListenable: widget.tabIndex,
+                builder: (context, index, child) {
+                  return Text(
+                    LocaleKeys.about_station.tr(),
+                    style: context.textTheme.bodyLarge?.copyWith(color: index == 0 ? null : AppColors.eastBay),
+                  );
+                }),
           ),
           Row(
             children: [
-              Text(LocaleKeys.review.tr(),
-                  style: context.textTheme.bodyLarge
-                      ?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
+              ValueListenableBuilder(
+                valueListenable: widget.tabIndex,
+                builder: (context, index, child) {
+                  return Text(LocaleKeys.review.tr(),
+                      style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay));
+                },
+              ),
               const SizedBox(width: 4),
               // if (widget.fuelDetail.reviewCount != 0) ...[
               //   SvgPicture.asset(AppIcons.reviewStar),

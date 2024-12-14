@@ -30,6 +30,7 @@ import 'package:i_watt_app/features/common/domain/usecases/connector_status_stre
 import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/last_activity_station_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:i_watt_app/service_locator.dart';
@@ -93,18 +94,19 @@ class ChargeLocationSingleSheet extends StatefulWidget {
 }
 
 class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> with TickerProviderStateMixin {
-  late final TabController tabController;
+  late final ValueNotifier<int> tabIndex;
   late final DraggableScrollableController draggableScrollableController;
   late final ValueNotifier<double> headerOpacity;
   late final ValueNotifier<double> dragStickTop;
   late final ChargeLocationSingleBloc chargeLocationSingleBloc;
   late final CarouselSliderController carouselController;
+  late final ReviewBloc reviewBloc;
   bool isOpened = false;
 
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this);
+    tabIndex = ValueNotifier<int>(0);
     carouselController = CarouselSliderController();
     headerOpacity = ValueNotifier(widget.midSize ? 1 : 0);
     dragStickTop = ValueNotifier(widget.midSize ? 20 : 0);
@@ -122,6 +124,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
       latitude: widget.latitude,
       longitude: widget.longitude,
     )..add(GetLocationSingle(widget.id));
+    reviewBloc = ReviewBloc();
   }
 
   @override
@@ -130,8 +133,11 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
       value: SystemUiOverlayStyle.light.copyWith(
         systemNavigationBarColor: context.themedColors.whiteToCyprus,
       ),
-      child: BlocProvider(
-        create: (ctx) => chargeLocationSingleBloc,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: chargeLocationSingleBloc),
+          BlocProvider.value(value: reviewBloc),
+        ],
         child: BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
           listenWhen: (o, n) => o.selectedStationIndex != n.selectedStationIndex,
           listener: (context, state) {
@@ -195,6 +201,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           .read<ChargeLocationSingleBloc>()
                                           .add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
                                     }
+                                    if (state.getSingleStatus.isSuccess && state.location.sharhId.isNotEmpty) {
+                                      reviewBloc.add(GetReviewListEvent(companyId: state.location.sharhId));
+                                    }
                                   },
                                   buildWhen: (o, n) => o.getSingleStatus != n.getSingleStatus,
                                   builder: (context, state) {
@@ -226,52 +235,36 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           pinned: true,
                                           delegate: ChargerLocationSingleHeaderTabBar(
                                             chargerDetail: state.location,
-                                            tabController: tabController,
+                                            tabIndex: tabIndex,
+                                            onTab: (index) {
+                                              tabIndex.value = index;
+                                            },
                                           ),
                                         ),
-                                        SliverFillRemaining(
-                                          child: TabBarView(
-                                            controller: tabController,
-                                            children: [
-                                              ListView(
-                                                children: [
-                                                  if (state.getSingleStatus.isSuccess) ...{
-                                                    if (vendor.minimumBalance.isNotEmpty) ...{
-                                                      MinBalanceCard(minBalance: vendor.minimumBalance),
-                                                    },
-                                                    ConnectorsCard(
-                                                      chargers: chargers,
-                                                      isIntegrated: vendor.integrated,
-                                                      locationName: '${location.vendor.name} "${location.name}"',
-                                                      locationAddress: location.address,
-                                                      distance: location.distance.toString(),
-                                                      vendorLogo: state.location.vendor.logo,
-                                                      vendorName: state.location.vendor.name,
-                                                      organizationName: state.location.vendor.organizationName,
-                                                      appStoreUrl: state.location.vendor.appStoreUrl,
-                                                      playMarketUrl: state.location.vendor.playMarketUrl,
-                                                      appName: state.location.vendor.appName,
-                                                      onTap: () {
-                                                        showMaterialModalBottomSheet(
-                                                          context: context,
-                                                          isDismissible: true,
-                                                          enableDrag: true,
-                                                          backgroundColor: Colors.transparent,
-                                                          builder: (ctx) {
-                                                            return BlocProvider.value(
-                                                              value: chargeLocationSingleBloc,
-                                                              child: StationSingleSheet(
-                                                                carouselController: carouselController,
-                                                              ),
-                                                            );
-                                                          },
-                                                        );
+                                        ValueListenableBuilder(
+                                          valueListenable: tabIndex,
+                                          builder: (context, value, child) {
+                                            if (value == 0) {
+                                              return SliverToBoxAdapter(
+                                                child: Column(
+                                                  children: [
+                                                    if (state.getSingleStatus.isSuccess) ...{
+                                                      if (vendor.minimumBalance.isNotEmpty) ...{
+                                                        MinBalanceCard(minBalance: vendor.minimumBalance),
                                                       },
-                                                    ),
-                                                    if (facilities.isNotEmpty) ...{
-                                                      FacilitiesCard(
-                                                        facilities: facilities,
-                                                        onAll: () {
+                                                      ConnectorsCard(
+                                                        chargers: chargers,
+                                                        isIntegrated: vendor.integrated,
+                                                        locationName: '${location.vendor.name} "${location.name}"',
+                                                        locationAddress: location.address,
+                                                        distance: location.distance.toString(),
+                                                        vendorLogo: state.location.vendor.logo,
+                                                        vendorName: state.location.vendor.name,
+                                                        organizationName: state.location.vendor.organizationName,
+                                                        appStoreUrl: state.location.vendor.appStoreUrl,
+                                                        playMarketUrl: state.location.vendor.playMarketUrl,
+                                                        appName: state.location.vendor.appName,
+                                                        onTap: () {
                                                           showMaterialModalBottomSheet(
                                                             context: context,
                                                             isDismissible: true,
@@ -280,52 +273,74 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                             builder: (ctx) {
                                                               return BlocProvider.value(
                                                                 value: chargeLocationSingleBloc,
-                                                                child: const FacilitiesSheet(),
+                                                                child: StationSingleSheet(
+                                                                  carouselController: carouselController,
+                                                                ),
                                                               );
                                                             },
                                                           );
                                                         },
                                                       ),
-                                                    },
-                                                    if (vendor.name.isNotEmpty ||
-                                                        vendor.phone.isNotEmpty ||
-                                                        vendor.website.isNotEmpty ||
-                                                        vendor.socialMedia.isNotEmpty) ...{
-                                                      ContactsCard(
-                                                        email: vendor.name,
-                                                        phone: vendor.phone,
-                                                        website: vendor.website,
-                                                        socialMedia: vendor.socialMedia,
-                                                      ),
-                                                    },
-                                                    if (location.lastOpenAt.isNotEmpty) ...{
-                                                      LastActivityStation(
-                                                        lastOpenAt: location.lastOpenAt,
-                                                        lastOpenInfoSource: location.lastOpenInfoSource,
-                                                        warningAboutZapravkaInfo: false,
-                                                      ),
-                                                    },
-                                                    if (location.sharhId.isNotEmpty) ...{
-                                                      IsMyCompanyComponent(
-                                                        margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                                                        companyId: location.sharhId,
-                                                        isMyCompany:
-                                                            ValueNotifier(StorageRepository.getBool(location.sharhId)),
-                                                      ),
-                                                    },
-                                                    SizedBox(height: context.padding.bottom + 56),
-                                                  } else if (state.getSingleStatus.isInProgress) ...{
-                                                    const LocationSingleLoaderView()
-                                                  }
-                                                ],
-                                              ),
-                                              ChargerReviewScreen(
+                                                      if (facilities.isNotEmpty) ...{
+                                                        FacilitiesCard(
+                                                          facilities: facilities,
+                                                          onAll: () {
+                                                            showMaterialModalBottomSheet(
+                                                              context: context,
+                                                              isDismissible: true,
+                                                              enableDrag: true,
+                                                              backgroundColor: Colors.transparent,
+                                                              builder: (ctx) {
+                                                                return BlocProvider.value(
+                                                                  value: chargeLocationSingleBloc,
+                                                                  child: const FacilitiesSheet(),
+                                                                );
+                                                              },
+                                                            );
+                                                          },
+                                                        ),
+                                                      },
+                                                      if (vendor.name.isNotEmpty ||
+                                                          vendor.phone.isNotEmpty ||
+                                                          vendor.website.isNotEmpty ||
+                                                          vendor.socialMedia.isNotEmpty) ...{
+                                                        ContactsCard(
+                                                          email: vendor.name,
+                                                          phone: vendor.phone,
+                                                          website: vendor.website,
+                                                          socialMedia: vendor.socialMedia,
+                                                        ),
+                                                      },
+                                                      if (location.lastOpenAt.isNotEmpty) ...{
+                                                        LastActivityStation(
+                                                          lastOpenAt: location.lastOpenAt,
+                                                          lastOpenInfoSource: location.lastOpenInfoSource,
+                                                          warningAboutZapravkaInfo: false,
+                                                        ),
+                                                      },
+                                                      if (location.sharhId.isNotEmpty) ...{
+                                                        IsMyCompanyComponent(
+                                                          margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                                                          companyId: location.sharhId,
+                                                          isMyCompany: ValueNotifier(
+                                                              StorageRepository.getBool(location.sharhId)),
+                                                        ),
+                                                      },
+                                                      SizedBox(height: context.padding.bottom + 56),
+                                                    } else if (state.getSingleStatus.isInProgress) ...{
+                                                      const LocationSingleLoaderView()
+                                                    }
+                                                  ],
+                                                ),
+                                              );
+                                            } else {
+                                              return ChargerReviewScreen(
                                                 scrollControllerChanged: scrollControllerChanged,
                                                 scrollController: controller,
                                                 chargerDetail: location,
-                                              ),
-                                            ],
-                                          ),
+                                              );
+                                            }
+                                          },
                                         ),
                                       ],
                                     );

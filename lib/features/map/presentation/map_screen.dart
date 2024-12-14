@@ -137,7 +137,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                       mapBloc.add(MapCameraMovedEvent(lat - 0.00045, long, 18));
                       mapBloc.add(const SetLocationSingleOpened(isOpened: true));
                       if (location.type == LocationType.FUEL.name) {
-                        await showFuelLocationSingle(context, state.location.id);
+                        await showFuelLocationSingle(
+                          context,
+                          state.location.id,
+                          title: state.location.name,
+                          address: location.address,
+                        );
                       } else {
                         await showChargeLocationSingle(
                           context,
@@ -162,7 +167,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     StorageRepository.getDouble(StorageKeys.longitude, defValue: 69.240562),
                   ),
                   zoom: 18,
-
                 ),
                 onMapCreated: _onMapCreated,
                 onStyleLoadedCallback: () {

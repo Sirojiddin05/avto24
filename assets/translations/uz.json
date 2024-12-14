@@ -251,8 +251,8 @@
   "hour": {
     "singular_nominative": "soat",
     "singular_genitive": "soat",
-    "plural_nominative": "soatlar",
-    "plural_genitive": "soatlar",
+    "plural_nominative": "soat",
+    "plural_genitive": "soat",
     "short": "s.",
     "ago": "soat avval"
   },

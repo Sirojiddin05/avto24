@@ -157,6 +157,9 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final lat = res.first['geometry']['coordinates'][1];
       final long = res.first['geometry']['coordinates'][0];
       final pointCount = res.first['properties']['point_count'];
+      print("#PC $pointCount");
+      print("#PC $lat");
+      print("#PC $long");
       final coordinates = LatLng(lat, long);
       _handleClusterTap(coordinates, pointCount);
     } else if (res.first['properties']['id'] == 'user-location') {
@@ -213,12 +216,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _setUserLocationObject(double latitude, double longitude) async {
-    await mapController.removeLayer('user-location-layer');
-    await mapController.removeSource('user-location');
+    await Future.wait([
+      mapController.removeLayer('user-location-layer'),
+      mapController.removeSource('user-location'),
+    ]);
     final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
     final image = await rootBundle.load(imagePath);
     final uInt = image.buffer.asUint8List();
-    _addSingleImageToMap('user-location', uInt);
+    await mapController.addImage('user-location', uInt);
     await mapController.addSource(
       'user-location',
       GeojsonSourceProperties.fromJson(
@@ -250,7 +255,12 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       // id: location.id,
       // latitude: location.latitude,
       // longitude: location.longitude,
-      await showFuelLocationSingle(context, locationData['id'].toInt());
+      await showFuelLocationSingle(
+        context,
+        locationData['id'].toInt(),
+        title: locationData['title'],
+        address: locationData['address'],
+      );
     } else {
       await showChargeLocationSingle(
         context,

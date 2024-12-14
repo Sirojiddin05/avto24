@@ -4,14 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/activity_indicator.dart';
-import 'package:i_watt_app/core/util/paginator_new.dart';
-import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
+import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/sliver_paginator.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_card.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -41,12 +40,10 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
     _scrollController = ScrollController()
       ..addListener(() {
         if (mounted) {
-          widget.scrollControllerChanged(
-              _scrollController, widget.scrollController);
+          widget.scrollControllerChanged(_scrollController, widget.scrollController);
         }
       });
-    _reviewBloc = ReviewBloc()
-      ..add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+    _reviewBloc = context.read<ReviewBloc>();
   }
 
   @override
@@ -58,8 +55,7 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
 
   /// --- Methods ---
 
-  void getReviewList() =>
-      _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
+  void getReviewList() => _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
 
   /// --- Widgets ---
   Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
@@ -78,17 +74,20 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
   //       fetchMoreListStatus: state.reviewFetchMoreListStatus,
   //     );
 
-  Widget paginatedReviewList(ReviewState state) => PaginatorNew(
-        scrollController: _scrollController,
+  Widget paginatedReviewList(ReviewState state) => SliverPaginator(
+        // scrollController: _scrollController,
         itemCount: state.reviewsList.length,
         paginatorStatus: state.reviewListStatus,
-        fetchMoreListStatus: state.reviewFetchMoreListStatus,
+        // fetchMoreListStatus: state.reviewFetchMoreListStatus,
         padding: const EdgeInsets.all(16),
         loadingWidget: const ActivityIndicator(),
         hasMoreToFetch: state.reviewsFetchMore,
-        itemBuilder: (_,      i){
+        itemBuilder: (_, i) {
           return ReviewCard(
             review: state.reviewsList[i],
+            margin: const EdgeInsets.symmetric(horizontal: 16).copyWith(
+                top: i == 0 ? 16 : null,
+                bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
             whenEdited: (updated) {
               _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
             },
@@ -101,41 +100,29 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: _reviewBloc,
-      child: BlocConsumer<ReviewBloc, ReviewState>(
-        listener: (_, state) {
-          if (state.reviewListStatus.isFailure) {}
-        },
-        builder: (context, state) {
-          if (state.reviewListStatus.isSuccess) {
-            if (state.reviewsList.isNotEmpty) {
-              return RefreshIndicator.adaptive(
-                onRefresh: () async {
-                  getReviewList();
-                },
-                child: paginatedReviewList(state),
-              );
-            } else {
-              return Center(
-                child: EmptyStateWidget(
-                  icon: AppImages.reviewEmpty,
-                  title: LocaleKeys.there_is_no_comments.tr(),
-                  subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
-                )
-              );
-            }
-          } else if (state.reviewListStatus.isFailure) {
-            return SliverErrorCaseWidget(
-              onRefresh: () async {
-                _reviewBloc.add(const GetReviewListEvent());
-              },
-            );
+    return BlocBuilder<ReviewBloc, ReviewState>(
+      builder: (context, state) {
+        if (state.reviewListStatus.isSuccess) {
+          if (state.reviewsList.isNotEmpty) {
+            return paginatedReviewList(state);
           } else {
-            return const ReviewListShimmer();
+            return SliverToBoxAdapter(
+              child: SizedBox(
+                height: context.sizeOf.height * .6,
+                child: Center(
+                  child: EmptyStateWidget(
+                    icon: AppImages.reviewEmpty,
+                    title: LocaleKeys.there_is_no_comments.tr(),
+                    subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
+                  ),
+                ),
+              ),
+            );
           }
-        },
-      ),
+        } else {
+          return const SliverToBoxAdapter(child: ReviewListShimmer());
+        }
+      },
     );
   }
 }

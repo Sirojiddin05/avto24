@@ -48,8 +48,8 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               LocaleKeys.contacts.tr(),
               style: context.textTheme.headlineLarge,
             ),
-            const SizedBox(height: 8),
             if (widget.fuelDetail.phone.isNotEmpty) ...{
+              const SizedBox(height: 8),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 icon: AppIcons.phoneFill,
@@ -65,9 +65,9 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 fuelDetail: widget.fuelDetail,
                 type: 'PHONE_NUMBER',
               ),
-              const SizedBox(height: 16),
             },
             if (widget.fuelDetail.website.isNotEmpty) ...{
+              const SizedBox(height: 16),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
@@ -87,9 +87,9 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 },
                 type: 'WEBSITE',
               ),
-              const SizedBox(height: 16),
             },
             if (widget.fuelDetail.email.isNotEmpty) ...{
+              const SizedBox(height: 16),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
@@ -100,15 +100,14 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                   launchUrlString(
                     "mailto:${widget.fuelDetail.email}",
                     mode: LaunchMode.externalApplication,
-
                   );
                   sendContact("EMAIL");
                 },
                 type: 'EMAIL',
               ),
             },
-            SizedBox(height: 12),
-            if (widget.fuelDetail.telegram.isNotEmpty)
+            if (widget.fuelDetail.telegram.isNotEmpty) ...{
+              const SizedBox(height: 16),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
@@ -124,8 +123,9 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 },
                 type: 'TELEGRAM',
               ),
+            },
             if (widget.fuelDetail.instagram.isNotEmpty) ...{
-              SizedBox(height: 12),
+              const SizedBox(height: 16),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
@@ -144,7 +144,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               ),
             },
             if (widget.fuelDetail.youtube.isNotEmpty) ...{
-              SizedBox(height: 12),
+              const SizedBox(height: 16),
               FuelContactsCardRow(
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
@@ -160,7 +160,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 },
                 type: 'YOUTUBE',
               ),
-            }
+            },
           ],
         ),
       ),

@@ -2,42 +2,57 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 
 class FuelLocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
   final String locationName;
+  final bool isLoading;
 
-  const FuelLocationSingleHeaderTop({required this.locationName});
+  const FuelLocationSingleHeaderTop({
+    required this.locationName,
+    this.isLoading = false,
+  });
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Container(
-      height: 70,
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-      color: context.colorScheme.primaryContainer,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              locationName,
-              style: context.textTheme.displayMedium,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return Shimmer(
+      child: Container(
+        height: 70,
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
+        color: context.colorScheme.primaryContainer,
+        child: ShimmerLoading(
+          isLoading: isLoading,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: isLoading
+                    ? ShimmerContainer(
+                        height: 20,
+                        width: context.sizeOf.width * .4,
+                        borderRadius: 4,
+                      )
+                    : Text(
+                        locationName,
+                        style: context.textTheme.displayMedium,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+              ),
+              const SizedBox(width: 12),
+              WScaleAnimation(
+                onTap: () => Navigator.pop(context),
+                child: SvgPicture.asset(
+                  AppIcons.clearRounded,
+                  height: 28,
+                  width: 28,
+                  // color: AppColors.dodgerBlue,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          WScaleAnimation(
-            onTap: () => Navigator.pop(context),
-            child: SvgPicture.asset(
-              AppIcons.clearRounded,
-              height: 28,
-              width: 28,
-              // color: AppColors.dodgerBlue,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -49,6 +64,5 @@ class FuelLocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
   double get minExtent => 70;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
-      this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
 }

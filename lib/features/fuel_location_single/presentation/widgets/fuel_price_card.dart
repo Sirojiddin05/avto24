@@ -4,9 +4,7 @@ import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
 import 'package:i_watt_app/core/util/my_functions.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/present_sheet_header.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:i_watt_app/features/fuel_location_single/data/models/change_price_bottom_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/your_reports_entity.dart';
@@ -91,42 +89,11 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        builder: (_) => SafeArea(
-                          minimum: EdgeInsets.only(
-                              left: 0, right: 0, top: 0, bottom: MediaQuery.of(context).viewInsets.bottom),
-                          child: Column(
-                            children: [
-                              PresentSheetHeader(
-                                isTitleCentered: false,
-                                title: widget.fuelsEntity.type,
-                                titleFotSize: 18,
-                                paddingOfCloseIcon: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                                onCloseTap: () {
-                                  Navigator.pop(context);
-                                },
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: DefaultTextField(
-                                  autoFocus: true,
-                                  keyboardType: TextInputType.number,
-                                  hintText: LocaleKeys.input_price.tr(),
-                                  controller: widget.fuelController,
-                                  onChanged: widget.onValueChanged,
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              WButton(
-                                margin: const EdgeInsets.symmetric(horizontal: 16),
-                                onTap: () {
-                                  Navigator.pop(context);
-                                  setState(() {});
-                                },
-                                text: LocaleKeys.save.tr(),
-                              ),
-                              const SizedBox(height: 22),
-                            ],
-                          ),
+                        isScrollControlled: true,
+                        builder: (_) => ChangePriceBottomSheet(
+                          title: MyFunctions.fuelType(widget.fuelsEntity.type),
+                          fuelController: widget.fuelController,
+                          onValueChanged: widget.onValueChanged,
                         ),
                       );
                     },

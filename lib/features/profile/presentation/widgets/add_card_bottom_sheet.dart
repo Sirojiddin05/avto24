@@ -111,10 +111,10 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
               DefaultTextField(
                 controller: cardController,
                 inputFormatters: [
-                  FilteringTextInputFormatter.digitsOnly,
                   Formatters.cardNumberFormatter,
                 ],
                 onChanged: (value) {},
+                maxLength: 19,
                 keyboardType: TextInputType.number,
                 contentPadding: const EdgeInsets.all(12),
                 title: LocaleKeys.card_number.tr(),
@@ -162,6 +162,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                   child: TextHighlight(
                     text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
                     textAlign: TextAlign.center,
+                    spanAlignment: PlaceholderAlignment.bottom,
                     textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
                     words: {
                       highlightedWords[context.locale.languageCode] ?? 'agree to the privacy policy': HighlightedWord(
@@ -182,10 +183,8 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                             );
                           });
                         },
-                        textStyle: context.textTheme.labelLarge!.copyWith(
-                          color: context.theme.primaryColor,
-                          fontWeight: FontWeight.w400,
-                        ),
+                        textStyle: context.textTheme.labelMedium!.copyWith(color: context.theme.primaryColor),
+                        padding: EdgeInsets.zero,
                       ),
                     },
                   ),

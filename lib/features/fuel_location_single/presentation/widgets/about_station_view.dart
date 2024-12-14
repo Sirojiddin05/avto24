@@ -17,7 +17,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class AboutStationView extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
-  final ScrollController scrollController;
+  final ScrollController? scrollController;
   final FuelBloc fuelBloc;
 
   const AboutStationView({
@@ -37,10 +37,10 @@ class _AboutStationViewState extends State<AboutStationView> {
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController()
-      ..addListener(() {
-        widget.scrollControllerChanged(_scrollController, widget.scrollController);
-      });
+    _scrollController = widget.scrollController ?? ScrollController();
+    // ..addListener(() {
+    //   widget.scrollControllerChanged(_scrollController, widget.scrollController);
+    // });
   }
 
   @override
@@ -56,15 +56,16 @@ class _AboutStationViewState extends State<AboutStationView> {
         final fuelDetail = state.fuelDetail;
         // final vendor = location.vendor;
         final facilities = fuelDetail.facilities;
-        return ListView(
-          controller: _scrollController,
+        return Column(
+          // controller: _scrollController,
           children: [
             CommunityCommitment(
               openVotes: fuelDetail.openStatusVotes,
               closeVotes: fuelDetail.closedStatusVotes,
               allowedToVoteTime: fuelDetail.nextOpenStatusVoteAt,
               totalVotesCount: fuelDetail.totalOpenStatusVotesCount,
-              id: fuelDetail.id, isOpenCloseLoading: state.sendOpenClosedStatus,
+              id: fuelDetail.id,
+              isOpenCloseLoading: state.sendOpenClosedStatus,
             ),
             FuelTypesCard(
               fuelDetail: fuelDetail,
@@ -86,7 +87,8 @@ class _AboutStationViewState extends State<AboutStationView> {
                       enableDrag: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return BlocProvider<FuelBloc>.value(value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
+                        return BlocProvider<FuelBloc>.value(
+                            value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
                       },
                     );
                   },

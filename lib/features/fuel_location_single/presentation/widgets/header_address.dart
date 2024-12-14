@@ -6,6 +6,7 @@ import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/config/storage_keys.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
@@ -16,8 +17,14 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String locationAddress;
   final String distance;
   final FuelLocationSingleEntity fuelDetail;
+  final bool isLoading;
 
-  const FuelLocationSingleHeaderAddress({required this.locationAddress, this.distance = '', required this.fuelDetail});
+  const FuelLocationSingleHeaderAddress({
+    required this.locationAddress,
+    this.distance = '',
+    required this.fuelDetail,
+    this.isLoading = false,
+  });
 
   @override
   Widget build(
@@ -25,87 +32,92 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return Container(
-      height: 76,
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      decoration: BoxDecoration(
-        color: context.colorScheme.primaryContainer,
-        border: const Border(
-          bottom: BorderSide(
-            color: AppColors.solitude,
-            width: 1,
+    return Shimmer(
+      child: Container(
+        height: 76,
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        decoration: BoxDecoration(
+          color: context.colorScheme.primaryContainer,
+          border: const Border(
+            bottom: BorderSide(
+              color: AppColors.solitude,
+              width: 1,
+            ),
           ),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 16, right: 16),
-            child: Text(
-              locationAddress,
-              maxLines: 1,
-              style: context.textTheme.titleMedium!.copyWith(
-                fontSize: 12,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          WScaleAnimation(
-            isDisabled: !(fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty),
-            onTap: () {
-              if (fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty) {
-                showModalBottomSheet(
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(24),
-                      topLeft: Radius.circular(24),
-                    ),
-                  ),
-                  context: context,
-                  builder: (_) {
-                    return WorkTimeDialog(workingDays: fuelDetail.workTimes);
-                  },
-                );
-              }
-            },
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.only(
-                      left: 4,
-                      right: 4,
-                      bottom: 2,
-                      top: 2,
-                    ),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: fuelDetail.isOpenNow ? AppColors.moderationApproved : AppColors.errorText),
-                    child: Text(
-                      fuelDetail.isOpenNow ? LocaleKeys.open.tr() : LocaleKeys.closed.tr(),
-                      style: context.textTheme.bodySmall!.copyWith(
-                        color: AppColors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        fontFamily: 'Roboto',
+        child: ShimmerLoading(
+          isLoading: isLoading,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 16, right: 16),
+                child: isLoading
+                    ? ShimmerContainer(height: 14, width: context.sizeOf.width * .4, borderRadius: 4)
+                    : Text(
+                        locationAddress,
+                        maxLines: 1,
+                        style: context.textTheme.titleMedium!.copyWith(fontSize: 12),
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  workingNow(
-                    context,
-                    workDays: fuelDetail.workTimes,
-                    workType: fuelDetail.workType,
-                  ),
-                ],
               ),
-            ),
+              WScaleAnimation(
+                isDisabled: !(fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty),
+                onTap: () {
+                  if (fuelDetail.workType != 1 && fuelDetail.workTimes.isNotEmpty) {
+                    showModalBottomSheet(
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(24),
+                          topLeft: Radius.circular(24),
+                        ),
+                      ),
+                      context: context,
+                      builder: (_) {
+                        return WorkTimeDialog(workingDays: fuelDetail.workTimes);
+                      },
+                    );
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.only(
+                          left: 4,
+                          right: 4,
+                          bottom: 2,
+                          top: 2,
+                        ),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(4),
+                            color: fuelDetail.isOpenNow ? AppColors.moderationApproved : AppColors.errorText),
+                        child: Text(
+                          fuelDetail.isOpenNow ? LocaleKeys.open.tr() : LocaleKeys.closed.tr(),
+                          style: context.textTheme.bodySmall!.copyWith(
+                            color: AppColors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                            fontFamily: 'Roboto',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      workingNow(
+                        context,
+                        workDays: fuelDetail.workTimes,
+                        workType: fuelDetail.workType,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

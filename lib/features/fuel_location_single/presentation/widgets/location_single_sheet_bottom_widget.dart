@@ -15,7 +15,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/action_sheet.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/appeals_list.dart';
 import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
 import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
@@ -26,13 +25,13 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   final String? distance;
-  final TabController? tabController;
+  final ValueNotifier<int> tabIndex;
   final FuelLocationSingleEntity companyDetail;
   final FuelBloc fuelBloc;
   const FuelLocationSingleSheetBottomWidget({
     super.key,
     this.distance,
-    this.tabController,
+    required this.tabIndex,
     required this.fuelBloc,
     required this.companyDetail,
   });
@@ -48,11 +47,9 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
   void initState() {
     super.initState();
     buttonState = ValueNotifier(0);
-    if (widget.tabController != null) {
-      widget.tabController!.addListener(() {
-        buttonState.value = widget.tabController!.index;
-      });
-    }
+    widget.tabIndex.addListener(() {
+      buttonState.value = widget.tabIndex.value;
+    });
   }
 
   @override
@@ -141,13 +138,17 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             useRootNavigator: true,
                                             context: context,
                                             builder: (__) => AddReviewToCompanyProductPage(
-                                                companyDetail: widget.companyDetail, parentContext: context, isCompany: true, whenAdded: (review) {}))
+                                                companyDetail: widget.companyDetail,
+                                                parentContext: context,
+                                                isCompany: true,
+                                                whenAdded: (review) {}))
                                         : showModalBottomSheet(
                                             context: context,
                                             builder: (ctx) => NoAuthSheet(
                                                   ctx,
                                                   onConfirm: () {
-                                                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
+                                                    Navigator.of(context)
+                                                        .push(MaterialPageRoute(builder: (_) => SignInPage()));
                                                   },
                                                 ))
                                     : showModalBottomSheet(
@@ -200,7 +201,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           const SizedBox(width: 2),
                                           Text(
                                             widget.distance ?? '',
-                                            style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
+                                            style: context.textTheme.titleMedium
+                                                ?.copyWith(fontSize: 12, color: AppColors.white),
                                           ),
                                         ],
                                       ),

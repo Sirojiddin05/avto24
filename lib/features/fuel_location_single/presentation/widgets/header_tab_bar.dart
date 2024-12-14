@@ -9,17 +9,18 @@ import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_sta
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
-  final TabController tabController;
+  final ValueNotifier<int> tabIndex;
+  final ValueChanged<int> onTab;
   final FuelLocationSingleEntity fuelDetail;
   const FuelLocationSingleHeaderTabBar({
-    required this.tabController,
+    required this.tabIndex,
+    required this.onTab,
     required this.fuelDetail,
   });
 
   @override
-  Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return _HeaderTabBar(tabController: tabController, fuelDetail: fuelDetail);
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return _HeaderTabBar(tabIndex: tabIndex, fuelDetail: fuelDetail, onTab: onTab);
   }
 
   @override
@@ -29,27 +30,29 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   double get minExtent => 39;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
-      this != oldDelegate;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => this != oldDelegate;
 }
 
 class _HeaderTabBar extends StatefulWidget {
-  final TabController tabController;
+  final ValueChanged<int> onTab;
+  final ValueNotifier<int> tabIndex;
   final FuelLocationSingleEntity fuelDetail;
-  const _HeaderTabBar(
-      {super.key, required this.tabController, required this.fuelDetail});
+  const _HeaderTabBar({required this.tabIndex, required this.fuelDetail, required this.onTab});
 
   @override
   State<_HeaderTabBar> createState() => _HeaderTabBarState();
 }
 
-class _HeaderTabBarState extends State<_HeaderTabBar> {
+class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMixin {
+  late final TabController tabController;
+
   @override
   void initState() {
     super.initState();
-    widget.tabController.addListener(() {
-      setState(() {});
-    });
+    tabController = TabController(length: 2, vsync: this)
+      ..addListener(() {
+        widget.onTab(tabController.index);
+      });
   }
 
   @override
@@ -67,7 +70,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         ],
       ),
       child: TabBar(
-        controller: widget.tabController,
+        controller: tabController,
         isScrollable: true,
         tabAlignment: TabAlignment.start,
         indicatorSize: TabBarIndicatorSize.label,
@@ -78,14 +81,27 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
         tabs: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              LocaleKeys.about_station.tr(),
-              style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 0 ? null : AppColors.eastBay),
+            child: ValueListenableBuilder(
+              valueListenable: widget.tabIndex,
+              builder: (context, index, child) {
+                return Text(
+                  LocaleKeys.about_station.tr(),
+                  style: context.textTheme.bodyLarge?.copyWith(color: index == 0 ? null : AppColors.eastBay),
+                );
+              },
             ),
           ),
           Row(
             children: [
-              Text(LocaleKeys.review.tr(), style: context.textTheme.bodyLarge?.copyWith(color: widget.tabController.index == 1 ? null : AppColors.eastBay)),
+              ValueListenableBuilder(
+                valueListenable: widget.tabIndex,
+                builder: (context, index, child) {
+                  return Text(
+                    LocaleKeys.review.tr(),
+                    style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay),
+                  );
+                },
+              ),
               const SizedBox(width: 4),
               if (widget.fuelDetail.reviewCount != 0) ...[
                 SvgPicture.asset(AppIcons.reviewStar),
@@ -100,8 +116,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> {
                 ),
                 const SizedBox(width: 4),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                  padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
                   decoration: BoxDecoration(
                     color: AppColors.whiteSmoke,
                     borderRadius: BorderRadius.circular(4),
