@@ -9,7 +9,6 @@ import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappabl
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class FacilitiesSheet extends StatelessWidget {
-
   const FacilitiesSheet({super.key});
 
   @override
@@ -42,7 +41,7 @@ class FacilitiesSheet extends StatelessWidget {
                   ),
                   WCustomTappableButton(
                     rippleColor: Colors.white.withAlpha(50),
-                    onTap: ()=>Navigator.pop(context),
+                    onTap: () => Navigator.pop(context),
                     borderRadius: BorderRadius.zero,
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(8, 17, 7, 11),
@@ -62,6 +61,7 @@ class FacilitiesSheet extends StatelessWidget {
                     return false;
                   },
                   child: ListView.separated(
+                    padding: EdgeInsets.only(bottom: context.padding.bottom),
                     separatorBuilder: (context, index) => const Divider(height: 1, color: AppColors.aliceBlue),
                     itemCount: facilities.length,
                     itemBuilder: (context, index) {

@@ -5,17 +5,25 @@ import 'package:i_watt_app/features/common/presentation/widgets/present_sheet_he
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
-class ChangePriceBottomSheet extends StatelessWidget {
+class ChangePriceBottomSheet extends StatefulWidget {
   final String title;
+  final String initialValue;
   final TextEditingController fuelController;
   final ValueChanged<String> onValueChanged;
+
   const ChangePriceBottomSheet({
     super.key,
     required this.title,
+    required this.initialValue,
     required this.fuelController,
     required this.onValueChanged,
   });
 
+  @override
+  State<ChangePriceBottomSheet> createState() => _ChangePriceBottomSheetState();
+}
+
+class _ChangePriceBottomSheetState extends State<ChangePriceBottomSheet> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -24,7 +32,7 @@ class ChangePriceBottomSheet extends StatelessWidget {
         children: [
           PresentSheetHeader(
             isTitleCentered: false,
-            title: title,
+            title: widget.title,
             titleFotSize: 18,
             paddingOfCloseIcon: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             onCloseTap: () {
@@ -37,15 +45,19 @@ class ChangePriceBottomSheet extends StatelessWidget {
               autoFocus: true,
               keyboardType: TextInputType.number,
               hintText: LocaleKeys.input_price.tr(),
-              controller: fuelController,
-              onChanged: onValueChanged,
+              controller: widget.fuelController,
+              onChanged: (value) {
+                setState(() {});
+              },
             ),
           ),
           const SizedBox(height: 16),
           WButton(
             margin: const EdgeInsets.symmetric(horizontal: 16),
+            isDisabled: widget.fuelController.text == widget.initialValue,
             onTap: () {
               Navigator.pop(context);
+              widget.onValueChanged(widget.fuelController.text);
             },
             text: LocaleKeys.save.tr(),
           ),

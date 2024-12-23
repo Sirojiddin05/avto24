@@ -94,6 +94,7 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                           title: MyFunctions.fuelType(widget.fuelsEntity.type),
                           fuelController: widget.fuelController,
                           onValueChanged: widget.onValueChanged,
+                          initialValue: widget.fuelController.text,
                         ),
                       );
                     },

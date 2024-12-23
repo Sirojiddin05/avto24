@@ -68,6 +68,7 @@ class FuelFacilitiesSheet extends StatelessWidget {
                       color: AppColors.aliceBlue,
                       height: 0,
                     ),
+                    padding: EdgeInsets.only(bottom: context.padding.bottom),
                     itemCount: facilities.length,
                     itemBuilder: (context, index) {
                       return FacilityCardWidget(

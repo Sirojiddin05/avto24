@@ -155,6 +155,12 @@ class MyFunctions {
   }
 
   static String getNotificationCreatedTime(String locale, String createdAt) {
+    if (locale == 'ro') {
+      locale = 'uz';
+    }
+    if (locale == 'ka') {
+      locale = 'uz';
+    }
     final dateTime = DateTime.parse(createdAt).toLocal();
     Duration difference = DateTime.now().difference(dateTime);
     final years = difference.inDays ~/ 365;
@@ -313,6 +319,7 @@ class MyFunctions {
     }
     return LocaleKeys.day_plural_genitive;
   }
+
   static String getVotesDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
