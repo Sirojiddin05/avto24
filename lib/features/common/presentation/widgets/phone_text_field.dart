@@ -1,11 +1,11 @@
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/custom_phone_formatter.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/formatter.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/text_formatters/custom_phone_formatter.dart';
-import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class PhoneTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -13,7 +13,6 @@ class PhoneTextField extends StatelessWidget {
   final ValueChanged<String> onSubmitted;
   final bool hasError;
   final FocusNode? focusNode;
-
   const PhoneTextField({
     super.key,
     required this.controller,
@@ -27,7 +26,7 @@ class PhoneTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return DefaultTextField(
       maxLines: 1,
-      prefixMaxWidth: 70,
+      prefixMaxWidth: 80,
       hintText: '00 000 00 00',
       title: LocaleKeys.your_phone_number.tr(),
       titleStyle: context.textTheme.headlineSmall?.copyWith(color: AppColors.eastBay),

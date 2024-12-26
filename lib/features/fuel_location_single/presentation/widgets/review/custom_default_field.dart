@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -93,8 +93,7 @@ class CustomTextField extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (title.isNotEmpty) ...[
-          Text(title,
-              style: titleStyle ?? Theme.of(context).textTheme.bodyMedium),
+          Text(title, style: titleStyle ?? Theme.of(context).textTheme.bodyMedium),
           const SizedBox(height: 8),
         ],
         SizedBox(
@@ -114,8 +113,7 @@ class CustomTextField extends StatelessWidget {
             onChanged: onChanged,
             validator: validator,
             textInputAction: textInputAction,
-            style: style ??
-                Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 14),
+            style: style ?? Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 14),
             inputFormatters: inputFormatters,
             obscureText: isObscure,
             keyboardType: keyboardType,
@@ -141,29 +139,22 @@ class CustomTextField extends StatelessWidget {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(borderRadius),
-                    borderSide: BorderSide(
-                        color: hasError ? AppColors.dodgerBlue1 : focusColor),
+                    borderSide: BorderSide(color: hasError ? AppColors.dodgerBlue1 : focusColor),
                   ),
                   hintText: hintText,
-                  hintStyle: hintStyle ??
-                      Theme.of(context)
-                          .textTheme
-                          .bodyMedium!
-                          .copyWith(color: AppColors.secondaryText),
+                  hintStyle:
+                      hintStyle ?? Theme.of(context).textTheme.bodyMedium!.copyWith(color: AppColors.secondaryText),
                   contentPadding: contentPadding,
-                  suffixIconConstraints:
-                      BoxConstraints(maxWidth: suffixMaxWidth),
+                  suffixIconConstraints: BoxConstraints(maxWidth: suffixMaxWidth),
                   suffixIcon: hasSuffixIcon
                       ? const SizedBox()
                       : Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: suffix,
                         ),
-                  fillColor:
-                      hasError ? AppColors.negativeButton : AppColors.solitude2,
+                  fillColor: hasError ? AppColors.negativeButton : AppColors.solitude2,
                   filled: true,
-                  prefixIconConstraints:
-                      BoxConstraints(maxWidth: prefixMaxWidth),
+                  prefixIconConstraints: BoxConstraints(maxWidth: prefixMaxWidth),
                   prefixIcon: prefix,
                   counterText: counterText,
                 ),

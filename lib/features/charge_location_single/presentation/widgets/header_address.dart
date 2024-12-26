@@ -1,8 +1,9 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
   final String locationAddress;
@@ -40,7 +41,7 @@ class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               ),
               if (distance.isNotEmpty && distance != '-1.0') ...{
                 const SizedBox(width: 16),
-                SvgPicture.asset(AppIcons.runner),
+                AssetBundleWrapper(child: SvgPicture.asset(AppIcons.runner)),
                 const SizedBox(width: 4),
                 Text(
                   distance,

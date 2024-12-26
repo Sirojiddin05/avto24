@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/common/domain/entities/about_us_entity.dart';
-import 'package:i_watt_app/features/common/domain/entities/help_entity.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_about_us_usecase.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_help_usecase.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/about_us_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/help_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_about_us_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_help_usecase.dart';
 
 part 'about_us_event.dart';
 part 'about_us_state.dart';

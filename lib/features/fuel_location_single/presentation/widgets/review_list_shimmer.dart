@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review_card_shimmer.dart';
 
 class ReviewListShimmer extends StatelessWidget {
   const ReviewListShimmer({

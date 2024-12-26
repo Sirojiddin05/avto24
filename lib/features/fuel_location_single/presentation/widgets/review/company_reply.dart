@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/complaint_types_bottomsheet.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/complaint_types_bottomsheet.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class CompanyReply extends StatelessWidget {
   const CompanyReply({

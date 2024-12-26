@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/clear_field_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/model_item.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/clear_field_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/model_item.dart';
 
 class CustomModelItemMark extends StatefulWidget {
   final String title;

@@ -6,11 +6,11 @@
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
 // import 'package:formz/formz.dart';
-// import 'package:i_watt_app/core/config/app_icons.dart';
-// import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-// import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-// import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
-// import 'package:i_watt_app/generated/locale_keys.g.dart';
+// import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+// import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+// import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+// import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
+// import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 // import 'package:url_launcher/url_launcher_string.dart';
 //
 // class PaymentStatusBottomSheet extends StatefulWidget {

@@ -1,8 +1,8 @@
 import 'package:cached_video_player_plus/cached_video_player_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
-import 'package:i_watt_app/features/navigation/domain/entity/version_features_entity.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
+import 'package:avto_24_navigator_package/features/navigation/domain/entity/version_features_entity.dart';
 
 class CustomBuilderAnimation extends StatefulWidget {
   final int index;

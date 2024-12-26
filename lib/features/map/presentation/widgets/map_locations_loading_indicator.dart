@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 
 class MapLocationsLoadingIndicator extends StatelessWidget {
   const MapLocationsLoadingIndicator({super.key});

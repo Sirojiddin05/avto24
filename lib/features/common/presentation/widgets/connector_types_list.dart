@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_category_title.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
 
 class ConnectorTypesList extends StatefulWidget {
   final List<int> defaultSelectedTypes;

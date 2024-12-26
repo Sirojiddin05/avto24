@@ -1,16 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/pay_with_card_sheet.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/pay_with_card_sheet.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class TopUpBalanceMessage extends StatelessWidget {
   const TopUpBalanceMessage({super.key});

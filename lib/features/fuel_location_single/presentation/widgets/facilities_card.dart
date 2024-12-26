@@ -2,21 +2,20 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/facilities_entity.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/facilities_entity.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FuelFacilitiesCard extends StatelessWidget {
   final List<FacilitiesEntity> facilities;
   final VoidCallback onAll;
 
-  const FuelFacilitiesCard(
-      {super.key, required this.facilities, required this.onAll});
+  const FuelFacilitiesCard({super.key, required this.facilities, required this.onAll});
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +53,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        SvgPicture.asset(AppIcons.chevronRightGrey,
-                            width: 16, height: 16),
+                        SvgPicture.asset(AppIcons.chevronRightGrey, width: 16, height: 16),
                       ],
                     ),
                   ),
@@ -89,8 +87,11 @@ class FuelFacilitiesCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SvgPicture.asset(AppIcons.plusWhite,
-                                width: 16, height: 16,),
+                            SvgPicture.asset(
+                              AppIcons.plusWhite,
+                              width: 16,
+                              height: 16,
+                            ),
                             const SizedBox(width: 4),
                             Text(
                               "${LocaleKeys.yet.tr()} ${facilities.length - 8}",
@@ -113,19 +114,15 @@ class FuelFacilitiesCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (facilities[index].icon.isNotEmpty &&
-                            facilities[index].icon.contains("https")) ...{
+                        if (facilities[index].icon.isNotEmpty && facilities[index].icon.contains("https")) ...{
                           if (facilities[index].icon.contains("svg")) ...{
-                            SvgPicture.network(facilities[index].icon,
-                                width: 16, height: 16),
+                            SvgPicture.network(facilities[index].icon, width: 16, height: 16),
                           } else ...{
-                            Image.network(facilities[index].icon,
-                                width: 16, height: 16)
+                            Image.network(facilities[index].icon, width: 16, height: 16)
                           },
                           const SizedBox(width: 4),
                         } else ...{
-                          SvgPicture.asset(AppIcons.iconPlaceHolder,
-                              width: 16, height: 16),
+                          SvgPicture.asset(AppIcons.iconPlaceHolder, width: 16, height: 16),
                         },
                         Text(
                           facilities[index].title,

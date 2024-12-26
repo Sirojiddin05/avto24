@@ -1,6 +1,6 @@
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/features/navigation/domain/entity/nav_bar.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/features/navigation/domain/entity/nav_bar.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class AppConstants {
   static const BASE_URL_PROD_BUSINESS_PANEL = 'https://dev.commeta.uz/sharh-business';
@@ -16,6 +16,7 @@ class AppConstants {
   static const reviewVideoMaxSize = 30000000;
   static const Duration animationDuration = Duration(milliseconds: 150);
   static const reviewShaking = 'reviewShaking';
+  static const packageName = 'avto_24_navigator_package';
   static final List<NavBar> navBarSections = [
     const NavBar(
       title: LocaleKeys.map,

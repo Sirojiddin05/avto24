@@ -2,17 +2,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/phone_edit_container.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/pin_code_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_close_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/phone_edit_container.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/pin_code_text_field.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/resend_otp_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_close_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:otp_autofill/otp_autofill.dart';
 
 class CodeVerificationBottomSheet extends StatefulWidget {
@@ -44,8 +44,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
             },
           );
         },
-        errorHandler: (exception) {
-        })
+        errorHandler: (exception) {})
       ..startListenUserConsent(
         (code) {
           final exp = RegExp(r'(\d{6})');

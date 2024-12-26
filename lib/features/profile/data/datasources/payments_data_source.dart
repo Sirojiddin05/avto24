@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/profile/data/models/create_credit_card_model.dart';
-import 'package:i_watt_app/features/profile/data/models/credit_card_model.dart';
-import 'package:i_watt_app/features/profile/data/models/payment_status_model.dart';
-import 'package:i_watt_app/features/profile/data/models/static_page_model.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/profile/data/models/create_credit_card_model.dart';
+import 'package:avto_24_navigator_package/features/profile/data/models/credit_card_model.dart';
+import 'package:avto_24_navigator_package/features/profile/data/models/payment_status_model.dart';
+import 'package:avto_24_navigator_package/features/profile/data/models/static_page_model.dart';
 
 abstract class PaymentDataSource {
   Future<GenericPagination<CreditCardModel>> getCreditCards({String? next});

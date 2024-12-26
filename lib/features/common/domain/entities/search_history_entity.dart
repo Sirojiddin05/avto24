@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/common/data/models/search_history_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/search_history_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class SearchHistoryEntity extends Equatable {

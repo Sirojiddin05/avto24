@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/charging_processes/domain/entities/transaction_entity.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/entities/transaction_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'transaction_model.g.dart';

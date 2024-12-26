@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class SheetCloseButton extends StatelessWidget {
   final VoidCallback onTap;

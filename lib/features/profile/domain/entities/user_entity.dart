@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/currency_entity.dart';
 
 class UserEntity {
   const UserEntity({

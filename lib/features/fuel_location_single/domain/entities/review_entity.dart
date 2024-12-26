@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/review_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/answer_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/external_user.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/product_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_user_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/review_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/answer_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/external_user.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/product_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_company_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ReviewEntity extends Equatable {
@@ -127,13 +127,11 @@ class ReviewEntity extends Equatable {
   }
 }
 
-class ReviewEntityConverter<S>
-    implements JsonConverter<ReviewEntity, Map<String, dynamic>?> {
+class ReviewEntityConverter<S> implements JsonConverter<ReviewEntity, Map<String, dynamic>?> {
   const ReviewEntityConverter();
 
   @override
-  ReviewEntity fromJson(Map<String, dynamic>? json) =>
-      ReviewModel.fromJson(json ?? {});
+  ReviewEntity fromJson(Map<String, dynamic>? json) => ReviewModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(ReviewEntity object) => ReviewModel(

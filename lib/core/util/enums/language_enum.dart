@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 enum LanguageEnum {
   uz(Locale('uz', 'UZ'), "O‘zbekcha", AppIcons.flagUzb),

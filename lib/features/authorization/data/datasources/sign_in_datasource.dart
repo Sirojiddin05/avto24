@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});

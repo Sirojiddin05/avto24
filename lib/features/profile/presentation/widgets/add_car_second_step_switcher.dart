@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/add_car_models_list.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/custom_model_mark_step.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/add_car_models_list.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/custom_model_mark_step.dart';
 
 class SecondStepSwitcher extends StatelessWidget {
   const SecondStepSwitcher({super.key});

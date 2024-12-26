@@ -1,8 +1,8 @@
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/repositories/map_repository.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/repositories/map_repository.dart';
 
 class SaveFuelLocationListUseCase implements UseCase<void, List<FuelLocationEntity>> {
   final MapRepository repo;

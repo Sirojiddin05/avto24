@@ -1,7 +1,7 @@
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/features/profile/domain/repositories/payments_repository.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/repositories/payments_repository.dart';
 
 class DeleteCreditCardUseCase extends UseCase<void, int> {
   final PaymentsRepository paymentsRepository;

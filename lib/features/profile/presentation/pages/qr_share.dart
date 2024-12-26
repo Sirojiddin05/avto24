@@ -1,14 +1,14 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/app_bar_wrapper.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/app_bar_wrapper.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 class QrSharePage extends StatefulWidget {

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_close_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_container.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_title.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_close_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_title.dart';
 
 class SheetHeaderWidget extends StatelessWidget {
   final String? title;

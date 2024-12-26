@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/answer_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/answer_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class AnswerEntity extends Equatable {
@@ -8,7 +8,7 @@ class AnswerEntity extends Equatable {
   final String id;
   final String comment;
   final String createdAt;
-  bool get isNotEmpty=> id.isNotEmpty;
+  bool get isNotEmpty => id.isNotEmpty;
   @override
   List<Object?> get props => [id, comment, createdAt];
 }

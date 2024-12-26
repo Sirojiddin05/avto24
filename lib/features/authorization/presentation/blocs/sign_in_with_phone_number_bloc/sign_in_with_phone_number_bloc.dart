@@ -4,11 +4,11 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/features/authorization/domain/entities/verify_code_params_entity.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/login_with_phone_number_usecase.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/login_with_qr_usecase.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/entities/verify_code_params_entity.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/login_with_phone_number_usecase.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/login_with_qr_usecase.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
 
 part 'sign_in_with_phone_number_event.dart';
 part 'sign_in__with_phone_number_state.dart';

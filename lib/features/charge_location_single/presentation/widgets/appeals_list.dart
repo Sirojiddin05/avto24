@@ -3,21 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/appeal_repository_impl.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_appeals_usecase.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/usecases/send_appeal_usecase.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/blocs/appeal_bloc/appeal_bloc.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/appeal_make_item.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_header_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/data/repository_imlp/appeal_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/get_appeals_usecase.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/send_appeal_usecase.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/appeal_bloc/appeal_bloc.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/appeal_make_item.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 class AppealsList extends StatefulWidget {
   final String stationType;
@@ -85,7 +85,9 @@ class _AppealsListState extends State<AppealsList> {
               margin: EdgeInsets.only(
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
-              decoration: BoxDecoration(color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+              decoration: BoxDecoration(
+                  color: context.colorScheme.background,
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
@@ -149,7 +151,9 @@ class _AppealsListState extends State<AppealsList> {
                                           ),
                                         ),
                                         secondChild: SizedBox(width: MediaQuery.sizeOf(context).width),
-                                        crossFadeState: value == state.appeals.length - 1 ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                                        crossFadeState: value == state.appeals.length - 1
+                                            ? CrossFadeState.showFirst
+                                            : CrossFadeState.showSecond,
                                         duration: AppConstants.animationDuration,
                                       ),
                                       const SizedBox(height: 8)
@@ -192,7 +196,9 @@ class _AppealsListState extends State<AppealsList> {
                                     text: appealNotifier.value == state.appeals.length - 1
                                         ? appealController.text
                                         : state.appeals[appealNotifier.value].name,
-                                    appealType: appealNotifier.value == state.appeals.length - 1 ? 0 : state.appeals[appealNotifier.value].id,
+                                    appealType: appealNotifier.value == state.appeals.length - 1
+                                        ? 0
+                                        : state.appeals[appealNotifier.value].id,
                                   ),
                                 );
                           },

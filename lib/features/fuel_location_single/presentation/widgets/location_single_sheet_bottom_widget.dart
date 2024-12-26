@@ -1,25 +1,26 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/no_auth_sheet.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/appeals_list.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/add_review.dart';
-import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/saved_icon_container.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/appeals_list.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/add_review.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -137,18 +138,30 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             enableDrag: false,
                                             useRootNavigator: true,
                                             context: context,
-                                            builder: (__) => AddReviewToCompanyProductPage(
-                                                companyDetail: widget.companyDetail,
-                                                parentContext: context,
-                                                isCompany: true,
-                                                whenAdded: (review) {}))
+                                            builder: (__) => Theme(
+                                                  data: context.theme,
+                                                  child: AddReviewToCompanyProductPage(
+                                                      companyDetail: widget.companyDetail,
+                                                      parentContext: context,
+                                                      isCompany: true,
+                                                      whenAdded: (review) {}),
+                                                ))
                                         : showModalBottomSheet(
                                             context: context,
                                             builder: (ctx) => NoAuthSheet(
                                                   ctx,
                                                   onConfirm: () {
-                                                    Navigator.of(context)
-                                                        .push(MaterialPageRoute(builder: (_) => SignInPage()));
+                                                    Navigator.of(context).push(
+                                                      MaterialPageRoute(
+                                                        builder: (_) => MultiBlocProvider(
+                                                          providers: [
+                                                            BlocProvider.value(
+                                                                value: context.read<ThemeSwitcherBloc>()),
+                                                          ],
+                                                          child: SignInPage(),
+                                                        ),
+                                                      ),
+                                                    );
                                                   },
                                                 ))
                                     : showModalBottomSheet(
@@ -227,7 +240,14 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                           );
                         } else {
                           showLoginSheet(context, onConfirm: () {
-                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
+                            Navigator.of(context).push(MaterialPageRoute(
+                              builder: (context) => MultiBlocProvider(
+                                providers: [
+                                  BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                                ],
+                                child: const SignInPage(),
+                              ),
+                            ));
                           });
                         }
                       },

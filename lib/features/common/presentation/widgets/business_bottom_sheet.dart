@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/url_launch.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/url_launch.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class BusinessBottomSheet extends StatelessWidget {
   final compaynId;

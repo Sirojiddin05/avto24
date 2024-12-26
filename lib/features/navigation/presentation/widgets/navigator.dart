@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:i_watt_app/core/util/enums/nav_bat_item.dart';
-import 'package:i_watt_app/features/list/presentation/list_screen.dart';
-import 'package:i_watt_app/features/map/presentation/map_screen.dart';
-import 'package:i_watt_app/features/profile/presentation/profile_screen.dart';
-import 'package:i_watt_app/features/saved_list/presentation/saved_list_page.dart';
+import 'package:avto_24_navigator_package/core/util/enums/nav_bat_item.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/list_screen.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/map_screen.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/profile_screen.dart';
+import 'package:avto_24_navigator_package/features/saved_list/presentation/saved_list_page.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class TabNavigatorRoutes {

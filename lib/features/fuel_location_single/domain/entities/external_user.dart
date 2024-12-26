@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/review_external_user.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/review_external_user.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ReviewExternalUserEntity extends Equatable {
@@ -17,19 +17,13 @@ class ReviewExternalUserEntity extends Equatable {
   List<Object?> get props => [id, fullName, isVerified];
 }
 
-class ReviewExternalUserEntityConverter<S>
-    implements JsonConverter<ReviewExternalUserEntity, Map<String, dynamic>?> {
+class ReviewExternalUserEntityConverter<S> implements JsonConverter<ReviewExternalUserEntity, Map<String, dynamic>?> {
   const ReviewExternalUserEntityConverter();
 
   @override
-  ReviewExternalUserEntity fromJson(Map<String, dynamic>? json) =>
-      ReviewExternalUserModel.fromJson(json ?? {});
+  ReviewExternalUserEntity fromJson(Map<String, dynamic>? json) => ReviewExternalUserModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(ReviewExternalUserEntity object) =>
-      ReviewExternalUserModel(
-              id: object.id,
-              fullName: object.fullName,
-              isVerified: object.isVerified)
-          .toJson();
+      ReviewExternalUserModel(id: object.id, fullName: object.fullName, isVerified: object.isVerified).toJson();
 }

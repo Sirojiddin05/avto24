@@ -1,15 +1,18 @@
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/pages/search_page.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/search_filter_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_widget.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/pages/search_page.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_filter_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_widget.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class SearchFilterContainer extends StatefulWidget {
@@ -46,9 +49,15 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                     rootNavigator: true,
                   ).push(
                     MaterialWithModalsPageRoute(
-                      builder: (ctx) => HomeTabControllerProvider(
-                        controller: HomeTabControllerProvider.of(context).controller,
-                        child: SearchPage(isForMap: widget.isForMap),
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                          BlocProvider.value(value: context.read<SearchHistoryBloc>()),
+                        ],
+                        child: HomeTabControllerProvider(
+                          controller: HomeTabControllerProvider.of(context).controller,
+                          child: Theme(data: context.theme, child: SearchPage(isForMap: widget.isForMap)),
+                        ),
                       ),
                     ),
                   );

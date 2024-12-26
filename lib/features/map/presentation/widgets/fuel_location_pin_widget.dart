@@ -1,8 +1,9 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/location_price_pin.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/location_price_pin.dart';
 
 class FuelLocationPinWidget extends StatelessWidget {
   final String fuelType;
@@ -53,9 +54,11 @@ class FuelLocationPinWidget extends StatelessWidget {
                 color: getColor(),
               ),
               alignment: Alignment.center,
-              child: SvgPicture.asset(
-                getIcon(),
-                color: getIconColor(),
+              child: AssetBundleWrapper(
+                child: SvgPicture.asset(
+                  getIcon(),
+                  color: getIconColor(),
+                ),
               ),
             ),
           ),

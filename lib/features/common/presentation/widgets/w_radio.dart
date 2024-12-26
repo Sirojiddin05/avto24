@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class WRadio<T> extends StatelessWidget {
   final T value;
@@ -31,7 +31,9 @@ class WRadio<T> extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border.all(
-              color: value == groupValue ? activeColor ?? context.theme.primaryColor : (inactiveColor ?? context.theme.unselectedWidgetColor),
+              color: value == groupValue
+                  ? activeColor ?? context.theme.primaryColor
+                  : (inactiveColor ?? context.theme.unselectedWidgetColor),
               width: value == groupValue ? 2 : 1,
             ),
             shape: BoxShape.circle,

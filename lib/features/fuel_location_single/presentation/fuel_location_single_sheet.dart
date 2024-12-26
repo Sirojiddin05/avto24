@@ -1,34 +1,37 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_review_screen.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/about_station_view.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/background_image.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_address.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_tab_bar.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/header_top.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/location_body_wrapper.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
-import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/draggable_head.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/fuel_review_screen.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/about_station_view.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/background_image.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_address.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_tab_bar.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_top.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/location_body_wrapper.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
+import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 Future<void> showFuelLocationSingle(BuildContext context, int id,
     {required String title, required String address}) async {
@@ -39,14 +42,22 @@ Future<void> showFuelLocationSingle(BuildContext context, int id,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.transparent,
     builder: (ctx) {
-      return FuelLocationSingleSheet(
-        id: id,
-        title: title,
-        address: address,
-        // distance: location.distance,
-        // midSize: false,
-        // latitude: location.latitude,
-        // longitude: location.longitude,
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+          BlocProvider.value(value: context.read<AuthenticationBloc>()),
+        ],
+        child: AssetBundleWrapper(
+          child: FuelLocationSingleSheet(
+            id: id,
+            title: title,
+            address: address,
+            // distance: location.distance,
+            // midSize: false,
+            // latitude: location.latitude,
+            // longitude: location.longitude,
+          ),
+        ),
       );
     },
   );

@@ -1,13 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/resend_otp_code.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/resend_otp_code.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ResendOtpWidget extends StatefulWidget {
   final int leftSeconds;
@@ -25,15 +25,13 @@ class ResendOtpWidget extends StatefulWidget {
   State<ResendOtpWidget> createState() => _ResendOtpWidgetState();
 }
 
-class _ResendOtpWidgetState extends State<ResendOtpWidget>
-    with SingleTickerProviderStateMixin {
+class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProviderStateMixin {
   late final AnimationController rotationController;
 
   @override
   void initState() {
     super.initState();
-    rotationController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 200));
+    rotationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
     if (widget.isResendStatusInProgress) {
       rotationController
         ..forward()
@@ -70,9 +68,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget>
               child: child,
             );
           },
-          child: widget.leftSeconds != 0
-              ? const ResendOtpText()
-              : const SizedBox(),
+          child: widget.leftSeconds != 0 ? const ResendOtpText() : const SizedBox(),
         ),
         AnimatedSwitcher(
           duration: AppConstants.animationDuration,
@@ -123,22 +119,16 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget>
               : Container(
                   height: 24,
                   margin: const EdgeInsets.only(left: 8),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: widget.leftSeconds < 20
-                        ? AppColors.amaranth.withOpacity(.12)
-                        : AppColors.solitude,
+                    color: widget.leftSeconds < 20 ? AppColors.amaranth.withOpacity(.12) : AppColors.solitude,
                     borderRadius: BorderRadius.circular(50),
                   ),
                   child: Text(
                     MyFunctions.getFormattedTimerTime(widget.leftSeconds),
-                    style: context.textTheme.titleMedium?.copyWith(
-                        fontSize: 12,
-                        color: widget.leftSeconds < 20
-                            ? AppColors.amaranth
-                            : null),
+                    style: context.textTheme.titleMedium
+                        ?.copyWith(fontSize: 12, color: widget.leftSeconds < 20 ? AppColors.amaranth : null),
                   ),
                 ),
         ),

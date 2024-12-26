@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:i_watt_app/core/util/text_formatters/custom_number_field_formatter.dart';
-import 'package:i_watt_app/core/util/text_formatters/upper_case_editing_formatter.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/custom_number_field_formatter.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/upper_case_editing_formatter.dart';
 
 class NumberField extends StatelessWidget {
   final TextEditingController controller;
@@ -10,7 +10,12 @@ class NumberField extends StatelessWidget {
   final FocusNode focusNode;
   final int fieldLength;
   const NumberField(
-      {super.key, required this.controller, required this.cursorColor, required this.style, required this.focusNode, required this.fieldLength});
+      {super.key,
+      required this.controller,
+      required this.cursorColor,
+      required this.style,
+      required this.focusNode,
+      required this.fieldLength});
 
   @override
   Widget build(BuildContext context) {

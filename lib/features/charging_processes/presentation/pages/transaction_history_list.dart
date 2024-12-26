@@ -1,24 +1,25 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charging_processes/data/repositories_impl/transaction_history_repository_impl.dart';
-import 'package:i_watt_app/features/charging_processes/domain/usecases/get_single_transaction_usecase.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/bloc/transactions_bloc/transaction_history_bloc.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/check.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/payment_ckeck_sheet.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/transaction_history_loader.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/transaction_item_history.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/data/repositories_impl/transaction_history_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/usecases/get_single_transaction_usecase.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/transactions_bloc/transaction_history_bloc.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/check.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/payment_ckeck_sheet.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/transaction_history_loader.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/transaction_item_history.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:vibration/vibration.dart';
 
@@ -93,33 +94,41 @@ class TransactionHistoryList extends StatelessWidget {
                         statusBarBrightness: Brightness.dark,
                       ),
                       builder: (ctx) {
-                        return BlocProvider(
-                          create: (ctx) => TransactionHistoryBloc.single(
-                            GetSingleTransactionUseCase(
-                              serviceLocator<TransactionHistoryRepositoryImpl>(),
-                            ),
-                          )..add(GetSingleTransactionEvent(transaction.id)),
-                          child: ChargingPaymentCheck(
-                            body: BlocBuilder<TransactionHistoryBloc, TransactionHistoryState>(
-                              builder: (context, state) {
-                                if (state.getSingleTransactionHistoryStatus.isInProgress) {
-                                  return const Center(child: CircularProgressIndicator.adaptive());
-                                }
-                                if (state.getSingleTransactionHistoryStatus.isSuccess) {
-                                  return SingleChildScrollView(
-                                    padding: const EdgeInsets.all(16),
-                                    child: ChequeWidget(cheque: state.singleTransactionHistory),
-                                  );
-                                }
-                                if (state.getSingleTransactionHistoryStatus.isFailure) {
-                                  return Center(
-                                    child: Text(
-                                      LocaleKeys.failure_in_loading.tr(),
-                                    ),
-                                  );
-                                }
-                                return const SizedBox.shrink();
-                              },
+                        return Theme(
+                          data: context.theme,
+                          child: MultiBlocProvider(
+                            providers: [
+                              BlocProvider.value(
+                                  value: TransactionHistoryBloc.single(
+                                GetSingleTransactionUseCase(
+                                  serviceLocator<TransactionHistoryRepositoryImpl>(),
+                                ),
+                              )..add(GetSingleTransactionEvent(transaction.id))),
+                            ],
+                            child: AssetBundleWrapper(
+                              child: ChargingPaymentCheck(
+                                body: BlocBuilder<TransactionHistoryBloc, TransactionHistoryState>(
+                                  builder: (context, state) {
+                                    if (state.getSingleTransactionHistoryStatus.isInProgress) {
+                                      return const Center(child: CircularProgressIndicator.adaptive());
+                                    }
+                                    if (state.getSingleTransactionHistoryStatus.isSuccess) {
+                                      return SingleChildScrollView(
+                                        padding: const EdgeInsets.all(16),
+                                        child: ChequeWidget(cheque: state.singleTransactionHistory),
+                                      );
+                                    }
+                                    if (state.getSingleTransactionHistoryStatus.isFailure) {
+                                      return Center(
+                                        child: Text(
+                                          LocaleKeys.failure_in_loading.tr(),
+                                        ),
+                                      );
+                                    }
+                                    return const SizedBox.shrink();
+                                  },
+                                ),
+                              ),
                             ),
                           ),
                         );

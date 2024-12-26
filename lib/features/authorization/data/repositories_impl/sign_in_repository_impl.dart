@@ -1,9 +1,9 @@
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/authorization/data/datasources/sign_in_datasource.dart';
-import 'package:i_watt_app/features/authorization/domain/repositories/sign_in_repository.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/authorization/data/datasources/sign_in_datasource.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/repositories/sign_in_repository.dart';
 
 class SignInRepositoryImpl implements SignInRepository {
   final SignInDataSource _dataSource;

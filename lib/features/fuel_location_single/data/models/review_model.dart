@@ -1,10 +1,10 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/answer_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/external_user.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/product_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_user_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/answer_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/external_user.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/product_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_company_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'review_model.g.dart';
@@ -32,8 +32,7 @@ class ReviewModel extends ReviewEntity {
       super.isExternal,
       super.externalUser});
 
-  factory ReviewModel.fromJson(Map<String, dynamic> json) =>
-      _$ReviewModelFromJson(json);
+  factory ReviewModel.fromJson(Map<String, dynamic> json) => _$ReviewModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReviewModelToJson(this);
 }

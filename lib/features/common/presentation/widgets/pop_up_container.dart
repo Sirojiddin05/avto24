@@ -1,9 +1,10 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class PopUpContainer extends StatelessWidget {
   final PopUpStatus status;
@@ -13,46 +14,48 @@ class PopUpContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.nero.withOpacity(0.8),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Container(
-            margin: const EdgeInsets.only(left: 12),
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              color: statusColor(status),
-              borderRadius: BorderRadius.circular(6),
+    return AssetBundleWrapper(
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.nero.withOpacity(0.8),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Container(
+              margin: const EdgeInsets.only(left: 12),
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: statusColor(status),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              alignment: Alignment.center,
+              child: SvgPicture.asset(statusIcon(status)),
             ),
-            alignment: Alignment.center,
-            child: SvgPicture.asset(statusIcon(status)),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 12),
-                Text(
-                  message,
-                  style: context.textTheme.titleLarge?.copyWith(color: AppColors.white),
-                ),
-                const SizedBox(height: 12),
-              ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 12),
+                  Text(
+                    message,
+                    style: context.textTheme.titleLarge?.copyWith(color: AppColors.white),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+              ),
             ),
-          ),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: onCancel,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
-              child: SvgPicture.asset(AppIcons.close),
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onCancel,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
+                child: SvgPicture.asset(AppIcons.close),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

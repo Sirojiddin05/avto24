@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/location_permission_status.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/enums/location_permission_status.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 
 part 'location_service_event.dart';
 part 'location_service_state.dart';

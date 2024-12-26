@@ -1,10 +1,13 @@
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_Icon_card.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_sheet.dart';
-import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_Icon_card.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_sheet.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
 
 class FilterWidget extends StatelessWidget {
   const FilterWidget({super.key});
@@ -18,7 +21,11 @@ class FilterWidget extends StatelessWidget {
         final isStatusesChanged = o.statuses != n.statuses;
         final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
         final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-        return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+        return isConnectorTypesChanged ||
+            isPowerTypesChanged ||
+            isStatusesChanged ||
+            isPetrolTypesChanged ||
+            isOtherFuelTypesChanged;
       },
       builder: (context, state) {
         final isActive = state.powerTypes.isNotEmpty ||
@@ -36,7 +43,15 @@ class FilterWidget extends StatelessWidget {
               isScrollControlled: true,
               constraints: BoxConstraints(maxHeight: context.sizeOf.height - kToolbarHeight),
               builder: (ctx) {
-                return const FilterSheet();
+                return MultiBlocProvider(
+                  providers: [
+                    BlocProvider.value(value: context.read<FilterBloc>()),
+                    BlocProvider.value(value: context.read<LocationStatusesBloc>()),
+                    BlocProvider.value(value: context.read<PowerTypesBloc>()),
+                    BlocProvider.value(value: context.read<ConnectorTypesBloc>()),
+                  ],
+                  child: const FilterSheet(),
+                );
               },
             );
           },

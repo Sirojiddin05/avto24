@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/charge_location_card_loader.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/widgets/charge_location_card_loader.dart';
 
 class ChargeLocationCardsLoader extends StatelessWidget {
   const ChargeLocationCardsLoader({super.key});

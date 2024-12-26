@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_1.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_2.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_3.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_4.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_5.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_6.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_number_7.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/number_not_exist_widget.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_1.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_2.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_3.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_4.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_5.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_6.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_7.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/number_not_exist_widget.dart';
 
 class CarNumberSwitcher extends StatelessWidget {
   final int numberType;

@@ -1,4 +1,4 @@
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 enum PetrolTypes {
   ai_100('AI-100', 'PETROL_100'),
@@ -23,8 +23,8 @@ enum PetrolTypes {
   }
 
   static String getIcon(bool isActive) {
-    if(isActive){
-     return AppIcons.selectedGasoline;
+    if (isActive) {
+      return AppIcons.selectedGasoline;
     }
     return AppIcons.unSelectedGasoline;
   }

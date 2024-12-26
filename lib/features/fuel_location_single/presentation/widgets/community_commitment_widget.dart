@@ -5,19 +5,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/pages/sign_in.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class CommunityCommitment extends StatefulWidget {
@@ -58,7 +58,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
     isAllowedToVote = MyFunctions.isAllowedToVoteFunc(widget.allowedToVoteTime);
     if (!isAllowedToVote) {
       leftSeconds = leftSecondsFunc();
-      if(!timer.isActive){
+      if (!timer.isActive) {
         timer = Timer.periodic(const Duration(seconds: 1), (timer) {
           leftSeconds--;
           isAllowedToVote = MyFunctions.isAllowedToVoteFunc(widget.allowedToVoteTime);
@@ -140,7 +140,9 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
               ),
               const SizedBox(height: 4),
               Text(
-                isAllowedToVote ? LocaleKeys.participate_in_voting.tr() : LocaleKeys.you_can_vote_after.tr(args: [remainingTime()]),
+                isAllowedToVote
+                    ? LocaleKeys.participate_in_voting.tr()
+                    : LocaleKeys.you_can_vote_after.tr(args: [remainingTime()]),
                 style: context.textTheme.labelMedium?.copyWith(
                   color: AppColors.eastBay,
                 ),
@@ -211,7 +213,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                         child: WButton(
                           loadingWidget: const CupertinoActivityIndicator(color: AppColors.amaranth),
                           onTap: () {
-                            final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                            final isAuthed =
+                                context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
@@ -225,7 +228,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                           isOpen: false,
                                           id: widget.id,
                                           onSuccess: () {
-                                            context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.successfully_sent.tr());
+                                            context.showPopUp(context, PopUpStatus.success,
+                                                message: LocaleKeys.successfully_sent.tr());
                                             tappedButton = -1;
                                           },
                                           onError: (String value) {
@@ -240,7 +244,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                               showLoginSheet(
                                 context,
                                 onConfirm: () {
-                                  Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+                                  Navigator.of(context)
+                                      .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                                 },
                               );
                             }
@@ -258,7 +263,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                         child: WButton(
                           loadingWidget: const CupertinoActivityIndicator(color: AppColors.limeGreen),
                           onTap: () {
-                            final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                            final isAuthed =
+                                context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
@@ -272,7 +278,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                           isOpen: true,
                                           id: widget.id,
                                           onSuccess: () {
-                                            context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.successfully_sent.tr());
+                                            context.showPopUp(context, PopUpStatus.success,
+                                                message: LocaleKeys.successfully_sent.tr());
                                             tappedButton = -1;
                                           },
                                           onError: (String value) {
@@ -287,7 +294,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                               showLoginSheet(
                                 context,
                                 onConfirm: () {
-                                  Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+                                  Navigator.of(context)
+                                      .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                                 },
                               );
                             }

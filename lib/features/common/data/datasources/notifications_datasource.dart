@@ -1,15 +1,16 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/data/models/notification_model.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/notification_model.dart';
 
 abstract class NotificationDataSource {
   Future<GenericPagination<NotificationModel>> getNotifications({String? next});
   Future<NotificationModel> getNotificationDetail({required int id});
   Future<void> readAllNotifications();
   Future<void> notificationOnOff({required bool enabled});
-  Future<void> registerDeviceIdAndKey({required String registrationId, required String? deviceId, required String deviceType});
+  Future<void> registerDeviceIdAndKey(
+      {required String registrationId, required String? deviceId, required String deviceType});
 }
 
 class NotificationDataSourceImpl extends NotificationDataSource {
@@ -124,7 +125,8 @@ class NotificationDataSourceImpl extends NotificationDataSource {
   }
 
   @override
-  Future<void> registerDeviceIdAndKey({required String registrationId, required String? deviceId, required String deviceType}) async {
+  Future<void> registerDeviceIdAndKey(
+      {required String registrationId, required String? deviceId, required String deviceType}) async {
     try {
       final response = await _dio.post(
         'notification/device/register/',

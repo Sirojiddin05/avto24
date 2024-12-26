@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/location__loading_icon.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/map_action_widgets.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/location__loading_icon.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_action_widgets.dart';
 
 class LocateMeButton extends StatelessWidget {
   final VoidCallback onTap;

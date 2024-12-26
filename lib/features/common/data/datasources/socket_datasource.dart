@@ -2,14 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/socket_message_type.dart';
-import 'package:i_watt_app/features/common/data/models/command_result_message_model.dart';
-import 'package:i_watt_app/features/common/data/models/connector_status_message_model.dart';
-import 'package:i_watt_app/features/common/data/models/meter_value_message_model.dart';
-import 'package:i_watt_app/features/common/data/models/parking_data_message_model.dart';
-import 'package:i_watt_app/features/common/data/models/transaction_message_model.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/enums/socket_message_type.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/command_result_message_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/connector_status_message_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/meter_value_message_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/parking_data_message_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/transaction_message_model.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 abstract class SocketDataSource {

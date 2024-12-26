@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/util/activity_indicator.dart';
-import 'package:i_watt_app/core/util/debouncer_pagination.dart';
+import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
+import 'package:avto_24_navigator_package/core/util/debouncer_pagination.dart';
 
 class PaginatorNew extends StatefulWidget {
   final FormzSubmissionStatus paginatorStatus;
@@ -112,4 +112,3 @@ class _PaginatorNewState extends State<PaginatorNew> {
     }
   }
 }
-

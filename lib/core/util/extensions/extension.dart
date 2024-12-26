@@ -1,8 +1,9 @@
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/static_pages_enum.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/static_page.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/static_pages_enum.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/static_page.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -179,7 +180,7 @@ extension BuildContextExtensions on BuildContext {
       isDismissible: true,
       useRootNavigator: true,
       backgroundColor: Colors.transparent,
-      builder: (__) => StaticPage(title: title, page: page),
+      builder: (__) => Theme(data: theme, child: StaticPage(title: title, page: page)),
     ).whenComplete(() {
       SystemChrome.setSystemUIOverlayStyle(
         const SystemUiOverlayStyle(

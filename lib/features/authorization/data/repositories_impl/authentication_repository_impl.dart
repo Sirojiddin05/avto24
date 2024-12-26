@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/enums/authentication_status.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/authorization/data/datasources/authentication_datasource.dart';
-import 'package:i_watt_app/features/authorization/domain/repositories/authentication_repository.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/authorization/data/datasources/authentication_datasource.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/repositories/authentication_repository.dart';
 
 class AuthenticationRepositoryImpl extends AuthenticationRepository {
   final AuthenticationDatasource datasource;

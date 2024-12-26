@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'id_name_model.g.dart';

@@ -1,19 +1,19 @@
 import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/add_review_success_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/review_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/static_page_detail_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/upload_file_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/add_review_success_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/review_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/static_page_detail_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/upload_file_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 abstract class ReviewDataSource {
   Future<GenericPagination<ReviewModel>> getReviewList({required ReviewParams params});

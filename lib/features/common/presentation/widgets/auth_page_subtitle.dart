@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class AuthPageSubTitle extends StatelessWidget {
   final String subtitle;

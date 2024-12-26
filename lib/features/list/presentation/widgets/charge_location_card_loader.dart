@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_data_divider_circle.dart';
 
 class ChargeLocationCardLoader extends StatelessWidget {
   const ChargeLocationCardLoader({super.key});

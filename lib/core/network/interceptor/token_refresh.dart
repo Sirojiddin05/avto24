@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 
 class TokenRefreshInterceptor implements Interceptor {
   final Dio dio;

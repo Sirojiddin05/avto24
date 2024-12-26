@@ -1,17 +1,18 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/info_container.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/fuel_price_card.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/info_container.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/fuel_price_card.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
@@ -121,61 +122,63 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
-                Text(LocaleKeys.send_fuel_price.tr(), style: context.textTheme.displayMedium),
-                GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
-              ],
-            ),
-            const SizedBox(height: 16),
-            Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
-            InfoContainer(
-              infoText: LocaleKeys.fuel_info_text.tr(),
-              color: AppColors.geyser.withOpacity(0.32),
-              iconColor: AppColors.grey,
-              margin: const EdgeInsets.fromLTRB(0, 16, 0, 28),
-            ),
-            Expanded(
-              child: ListView.separated(
-                physics: const BouncingScrollPhysics(),
-                itemBuilder: (_, index) => FuelPriceCard(
-                  changedFuels: widget.changedFuels,
-                  fuelsEntity: widget.fuelDetail.fuels[index],
-                  fuelController: _fuelControllers[index],
-                  isSelected: _availabilityStatuses[index],
-                  yourReportsEntity: widget.fuelDetail.yourReports
-                      .where((element) => element.fuel == widget.fuelDetail.fuels[index].id)
-                      .toList(),
-                  onAvailabilityChanged: (bool? isAvailable) {
-                    setState(() {
-                      _availabilityStatuses[index] = isAvailable;
-                      checkForChanges(); // Check for changes whenever availability changes
-                    });
-                  },
-                  onValueChanged: (String value) {
-                    checkForChanges();
-                  },
-                ),
-                separatorBuilder: (_, __) => const SizedBox(height: 16),
-                itemCount: widget.fuelDetail.fuels.length,
+    return AssetBundleWrapper(
+      child: Scaffold(
+        backgroundColor: AppColors.white,
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
+                  Text(LocaleKeys.send_fuel_price.tr(), style: context.textTheme.displayMedium),
+                  GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
+                ],
               ),
-            ),
-            WButton(
-              margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
-              onTap: _hasChanges ? sendFuelPrice : () {},
-              text: LocaleKeys.send.tr(),
-              isDisabled: !_hasChanges,
-            ),
-          ],
+              const SizedBox(height: 16),
+              Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
+              InfoContainer(
+                infoText: LocaleKeys.fuel_info_text.tr(),
+                color: AppColors.geyser.withOpacity(0.32),
+                iconColor: AppColors.grey,
+                margin: const EdgeInsets.fromLTRB(0, 16, 0, 28),
+              ),
+              Expanded(
+                child: ListView.separated(
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (_, index) => FuelPriceCard(
+                    changedFuels: widget.changedFuels,
+                    fuelsEntity: widget.fuelDetail.fuels[index],
+                    fuelController: _fuelControllers[index],
+                    isSelected: _availabilityStatuses[index],
+                    yourReportsEntity: widget.fuelDetail.yourReports
+                        .where((element) => element.fuel == widget.fuelDetail.fuels[index].id)
+                        .toList(),
+                    onAvailabilityChanged: (bool? isAvailable) {
+                      setState(() {
+                        _availabilityStatuses[index] = isAvailable;
+                        checkForChanges(); // Check for changes whenever availability changes
+                      });
+                    },
+                    onValueChanged: (String value) {
+                      checkForChanges();
+                    },
+                  ),
+                  separatorBuilder: (_, __) => const SizedBox(height: 16),
+                  itemCount: widget.fuelDetail.fuels.length,
+                ),
+              ),
+              WButton(
+                margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
+                onTap: _hasChanges ? sendFuelPrice : () {},
+                text: LocaleKeys.send.tr(),
+                isDisabled: !_hasChanges,
+              ),
+            ],
+          ),
         ),
       ),
     );

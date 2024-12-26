@@ -2,14 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/send_contact_detail_bloc/send_contact_detail_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/contacts_card_row.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/send_contact_detail_bloc/send_contact_detail_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/contacts_card_row.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FuelContactsCard extends StatefulWidget {

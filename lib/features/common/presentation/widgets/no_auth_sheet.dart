@@ -1,13 +1,15 @@
+import 'package:avto_24_navigator_package/core/util/asset_bundle.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class NoAuthSheet extends StatelessWidget {
   final Function() onConfirm;
@@ -30,9 +32,11 @@ class NoAuthSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Image.asset(
-                AppImages.loginVector,
-                width: context.sizeOf.width * .6,
+              AssetBundleWrapper(
+                child: Image.asset(
+                  AppImages.loginVector,
+                  width: context.sizeOf.width * .6,
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 45.0),
@@ -96,9 +100,12 @@ class NoAuthSheet extends StatelessWidget {
                   color: AppColors.blueBayoux.withOpacity(.5),
                   borderRadius: BorderRadius.circular(50),
                 ),
-                child: SvgPicture.asset(
-                  AppIcons.close,
-                  colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                child: DefaultAssetBundle(
+                  bundle: Avto24NavigatorAssetBundle(),
+                  child: SvgPicture.asset(
+                    AppIcons.close,
+                    colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                  ),
                 ),
               ),
             ),

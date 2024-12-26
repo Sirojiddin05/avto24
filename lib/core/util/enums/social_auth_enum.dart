@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 enum SocialAuthType {
   telegram(AppIcons.telegramWhite, 'Telegram', AppColors.malibu),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_radio.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_radio.dart';
 
 class WRadioTile<T> extends StatelessWidget {
   final T value;

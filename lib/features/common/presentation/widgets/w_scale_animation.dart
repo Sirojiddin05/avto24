@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 
 class WScaleAnimation extends StatefulWidget {
   final int id;

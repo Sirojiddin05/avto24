@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/static_page_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/static_page_detail_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'static_page_detail_model.g.dart';
@@ -15,8 +15,7 @@ class StaticPageDetailModel extends StaticPageDetailEntity {
     required super.createdAt,
   });
 
-  factory StaticPageDetailModel.fromJson(Map<String, dynamic> json) =>
-      _$StaticPageDetailModelFromJson(json);
+  factory StaticPageDetailModel.fromJson(Map<String, dynamic> json) => _$StaticPageDetailModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$StaticPageDetailModelToJson(this);
 }

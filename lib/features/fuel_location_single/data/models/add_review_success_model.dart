@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/add_review_success_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/add_review_success_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'add_review_success_model.g.dart';

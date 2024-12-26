@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/enums/app_theme.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/enums/app_theme.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 
 part 'theme_switcher_event.dart';
 part 'theme_switcher_state.dart';

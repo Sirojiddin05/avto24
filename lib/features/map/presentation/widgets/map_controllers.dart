@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/location_button.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/map_info_button.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/zoom_buttons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/blocs/map_bloc/map_bloc.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/location_button.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_info_button.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/zoom_buttons.dart';
 
 class MapControllers extends StatelessWidget {
   final AnimationController sizeController;
@@ -37,7 +37,8 @@ class MapControllers extends StatelessWidget {
               child: BlocBuilder<UserLocationBloc, UserLocationState>(
                 buildWhen: (o, n) {
                   final isLocationAccessStatusChanged = o.locationAccessStatus != n.locationAccessStatus;
-                  final isUserLocationAccessingStatusChanged = o.userLocationAccessingStatus != n.userLocationAccessingStatus;
+                  final isUserLocationAccessingStatusChanged =
+                      o.userLocationAccessingStatus != n.userLocationAccessingStatus;
                   return isLocationAccessStatusChanged || isUserLocationAccessingStatusChanged;
                 },
                 builder: (context, state) {

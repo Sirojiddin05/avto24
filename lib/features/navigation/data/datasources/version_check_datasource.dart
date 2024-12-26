@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/navigation/data/models/version_features_model.dart';
-import 'package:i_watt_app/features/navigation/data/models/version_model.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/navigation/data/models/version_features_model.dart';
+import 'package:avto_24_navigator_package/features/navigation/data/models/version_model.dart';
 
 abstract class VersionCheckDataSource {
   Future<VersionModel> getAppLatestVersion();

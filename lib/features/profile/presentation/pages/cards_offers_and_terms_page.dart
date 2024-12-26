@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/url_launch.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/remove_overscroll_indicator.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/bottom_sheet_header.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/url_launch.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/remove_overscroll_indicator.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/bottom_sheet_header.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class CardsOffersAndTermsPage extends StatefulWidget {
   const CardsOffersAndTermsPage({super.key});

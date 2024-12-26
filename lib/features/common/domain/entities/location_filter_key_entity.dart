@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/common/data/models/location_filter_key_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/location_filter_key_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class LocationFilterKeyEntity {

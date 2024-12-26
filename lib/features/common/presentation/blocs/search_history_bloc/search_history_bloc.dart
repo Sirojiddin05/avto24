@@ -2,12 +2,12 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/common/domain/entities/search_history_entity.dart';
-import 'package:i_watt_app/features/common/domain/usecases/delete_all_search_histories.dart';
-import 'package:i_watt_app/features/common/domain/usecases/delete_single_search_history.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_search_history.dart';
-import 'package:i_watt_app/features/common/domain/usecases/post_search_history_usecase.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/search_history_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/delete_all_search_histories.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/delete_single_search_history.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_search_history.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/post_search_history_usecase.dart';
 
 part 'search_history_event.dart';
 

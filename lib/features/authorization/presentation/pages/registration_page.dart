@@ -2,20 +2,20 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/authentication_status.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
-import 'package:i_watt_app/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/register_usecase.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/registration_bloc/registration_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/base_auth_wrapper.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/formatter.dart';
+import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/register_usecase.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/registration_bloc/registration_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/base_auth_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -93,9 +93,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
               listenWhen: (o, n) => o.registerStatus != n.registerStatus,
               listener: (BuildContext context, RegistrationState state) {
                 if (state.registerStatus.isSuccess) {
-                  context
-                      .read<AuthenticationBloc>()
-                      .add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+                  context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
+                      authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
                   Navigator.of(context)
                     ..pop()
                     ..pop()

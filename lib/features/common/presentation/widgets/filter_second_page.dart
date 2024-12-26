@@ -1,15 +1,16 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/connector_types_list.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_category_title.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_switch_tile.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/connector_types_list.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_category_title.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FilterSecondPage extends StatefulWidget {
   final ScrollController controller;
@@ -28,7 +29,8 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
   void initState() {
     super.initState();
     final isSwitched = context.read<FilterBloc>().state.temporaryOtherFuelTypes.contains(chargers.key);
-    sizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: isSwitched ? 1 : 0);
+    sizeController =
+        AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: isSwitched ? 1 : 0);
   }
 
   @override
@@ -62,11 +64,13 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
                 hasDivider: false,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                 includeIcon: true,
-                icon: AnimatedCrossFade(
-                  crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-                  firstChild: SvgPicture.asset(chargers.selectedIcon, width: 40, height: 40),
-                  secondChild: SvgPicture.asset(chargers.unselectedIcon, width: 40, height: 40),
-                  duration: const Duration(milliseconds: 300),
+                icon: AssetBundleWrapper(
+                  child: AnimatedCrossFade(
+                    crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
+                    firstChild: SvgPicture.asset(chargers.selectedIcon, width: 40, height: 40),
+                    secondChild: SvgPicture.asset(chargers.unselectedIcon, width: 40, height: 40),
+                    duration: const Duration(milliseconds: 300),
+                  ),
                 ),
                 switchColor: chargers.selectedColor,
                 onSwitch: (val) {

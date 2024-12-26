@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 
 class WAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool hasBackButton;
@@ -88,8 +88,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
             alignment: Alignment.center,
             height: (height ?? 60) + MediaQuery.of(context).padding.top,
             padding: EdgeInsets.only(
-                left: filledBackButton ? 16 : 0,
-                top: (topMargin ?? 0) + MediaQuery.of(context).padding.top),
+                left: filledBackButton ? 16 : 0, top: (topMargin ?? 0) + MediaQuery.of(context).padding.top),
             decoration: BoxDecoration(
               boxShadow: boxShadow ??
                   [
@@ -99,8 +98,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                       color: AppColors.dodgerBlue1.withOpacity(0.1),
                     ),
                   ],
-              color: backgroundColor ??
-                  Theme.of(context).appBarTheme.backgroundColor,
+              color: backgroundColor ?? Theme.of(context).appBarTheme.backgroundColor,
               borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(bottomRadius ?? 0),
                 bottomRight: Radius.circular(bottomRadius ?? 0),
@@ -125,8 +123,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                             Align(
                               alignment: Alignment.center,
                               child: WScaleAnimation(
-                                onTap:
-                                    onTapBack ?? () => Navigator.pop(context),
+                                onTap: onTapBack ?? () => Navigator.pop(context),
                                 child: Padding(
                                     padding: const EdgeInsets.only(
                                       left: 16,
@@ -135,25 +132,16 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                                       bottom: 8,
                                     ),
                                     child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-                                          SvgPicture.asset(
-                                              backButtonIcon ??
-                                                  AppIcons.arrowBack,
-                                              height: 24,
-                                              fit: BoxFit.scaleDown,
-                                              color: backIconColor ??
-                                                  Colors.black),
+                                          SvgPicture.asset(backButtonIcon ?? AppIcons.arrowBack,
+                                              height: 24, fit: BoxFit.scaleDown, color: backIconColor ?? Colors.black),
                                           Text(backText ?? "",
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .headlineSmall!
-                                                  .copyWith(
-                                                      color:
-                                                          AppColors.tangaroa),
+                                                  .copyWith(color: AppColors.tangaroa),
                                               textAlign: TextAlign.center)
                                         ])),
                               ),
@@ -164,11 +152,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                             alignment: Alignment.center,
                             child: Text(
                               textWithButton,
-                              style: titleStyle ??
-                                  Theme.of(context)
-                                      .textTheme
-                                      .displayLarge!
-                                      .copyWith(fontSize: 16),
+                              style: titleStyle ?? Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 16),
                             ),
                           ),
                           if (childWithButton != null)
@@ -188,15 +172,11 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                       else
                         isTitleText
                             ? Row(
-                                mainAxisAlignment: centerTitle
-                                    ? MainAxisAlignment.center
-                                    : MainAxisAlignment.start,
+                                mainAxisAlignment: centerTitle ? MainAxisAlignment.center : MainAxisAlignment.start,
                                 children: [
                                   if (!centerTitle) ...{
                                     SizedBox(
-                                      width: backButtonSize +
-                                          16 +
-                                          backTitleBetweenSize,
+                                      width: backButtonSize + 16 + backTitleBetweenSize,
                                     )
                                   },
                                   Align(
@@ -204,10 +184,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                                     child: Text(
                                       title ?? '',
                                       style: titleStyle ??
-                                          Theme.of(context)
-                                              .textTheme
-                                              .displayLarge!
-                                              .copyWith(
+                                          Theme.of(context).textTheme.displayLarge!.copyWith(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w600,
                                                 letterSpacing: 0,

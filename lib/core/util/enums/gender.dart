@@ -1,4 +1,4 @@
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 enum Gender {
   male(LocaleKeys.males),

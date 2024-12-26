@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/user_location_bloc/location_service_bloc.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 
 class MapOpacityContainer extends StatelessWidget {
   const MapOpacityContainer({super.key});
@@ -20,7 +20,8 @@ class MapOpacityContainer extends StatelessWidget {
         },
         listener: (context, state) {
           final locationAccessStatus = state.locationAccessStatus;
-          final includeLuminosity = locationAccessStatus.isLocationServiceDisabled || locationAccessStatus.isPermissionDenied;
+          final includeLuminosity =
+              locationAccessStatus.isLocationServiceDisabled || locationAccessStatus.isPermissionDenied;
           context.read<MapBloc>().add(ChangeLuminosityStateEvent(hasLuminosity: includeLuminosity));
         },
         child: BlocBuilder<MapBloc, MapState>(

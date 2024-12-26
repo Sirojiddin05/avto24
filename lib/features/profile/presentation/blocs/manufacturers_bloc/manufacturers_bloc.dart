@@ -2,10 +2,10 @@ import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/profile/domain/entities/get_manufacturers_param_entity.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_manufacturers_usecase.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/get_manufacturers_param_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/usecases/get_manufacturers_usecase.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:meta/meta.dart';
 
 part 'manufacturers_event.dart';

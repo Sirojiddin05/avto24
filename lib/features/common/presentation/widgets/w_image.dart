@@ -1,7 +1,8 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_image_preloader.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image_preloader.dart';
 
 class WImage extends StatelessWidget {
   final String imageUrl;
@@ -27,16 +28,18 @@ class WImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: borderRadius ?? BorderRadius.circular(0),
-      child: CachedNetworkImage(
-        imageUrl: imageUrl,
-        width: width,
-        height: height,
-        color: color,
-        fit: fit,
-        placeholder: (context, url) => placeholder ?? const ImagePreloadShimmer(),
-        errorWidget: (context, url, error) => errorWidget ?? SvgPicture.asset('assets/icons/placeholder.svg'),
+    return AssetBundleWrapper(
+      child: ClipRRect(
+        borderRadius: borderRadius ?? BorderRadius.circular(0),
+        child: CachedNetworkImage(
+          imageUrl: imageUrl,
+          width: width,
+          height: height,
+          color: color,
+          fit: fit,
+          placeholder: (context, url) => placeholder ?? const ImagePreloadShimmer(),
+          errorWidget: (context, url, error) => errorWidget ?? SvgPicture.asset('assets/icons/placeholder.svg'),
+        ),
       ),
     );
   }

@@ -6,19 +6,19 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
-import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
-import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_company_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_fuel_price.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 
 part 'fuel_event.dart';
 
@@ -47,7 +47,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
       }
     });
     on<GetFuelDetailsEvent>(_getCompanyDetails);
-    on<GetFuelDetailsWithoutLoadingEvent>((event,emit) async {
+    on<GetFuelDetailsWithoutLoadingEvent>((event, emit) async {
       final result = await getFuelDetailUseCase.call(event.id);
       if (result.isRight) {
         emit(state.copyWith(
@@ -139,7 +139,7 @@ class FuelBloc extends Bloc<FuelEvent, FuelSingleState> {
     if (result.isRight) {
       event.onSuccess();
       final fuelSingle = await getFuelDetailUseCase.call(event.id);
-      emit(state.copyWith(fuelDetail: fuelSingle.right,sendOpenClosedStatus: FormzSubmissionStatus.success));
+      emit(state.copyWith(fuelDetail: fuelSingle.right, sendOpenClosedStatus: FormzSubmissionStatus.success));
     } else {
       emit(state.copyWith(sendOpenClosedStatus: FormzSubmissionStatus.failure));
       event.onError(result.left.errorMessage);

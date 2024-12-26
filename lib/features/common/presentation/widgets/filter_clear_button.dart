@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FilterClearButton extends StatelessWidget {
   const FilterClearButton({
@@ -30,7 +30,8 @@ class FilterClearButton extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 19),
               child: Text(
                 LocaleKeys.clear.tr(),
-                style: context.textTheme.headlineSmall!.copyWith(color: !state.isTemporaryFilterActive ? AppColors.gullGrey : AppColors.dodgerBlue),
+                style: context.textTheme.headlineSmall!
+                    .copyWith(color: !state.isTemporaryFilterActive ? AppColors.gullGrey : AppColors.dodgerBlue),
               ),
             ),
           ),

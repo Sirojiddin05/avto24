@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class ChequeWidgetWrapper extends StatelessWidget {
   final Widget child;

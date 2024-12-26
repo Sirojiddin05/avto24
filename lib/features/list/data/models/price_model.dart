@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/list/domain/entities/price_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/price_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'price_model.g.dart';

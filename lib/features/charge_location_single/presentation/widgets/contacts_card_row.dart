@@ -1,7 +1,8 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class ContactsCardRow extends StatefulWidget {
   final String icon;
@@ -36,9 +37,11 @@ class _ContactsCardRowState extends State<ContactsCardRow> {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8), color: context.themedColors.solitudeToAliceBlueO4),
-            child: SvgPicture.asset(
-              widget.icon,
-              color: context.themedColors.blueBayouxToWhite,
+            child: AssetBundleWrapper(
+              child: SvgPicture.asset(
+                widget.icon,
+                color: context.themedColors.blueBayouxToWhite,
+              ),
             ),
           ),
           const SizedBox(width: 12),

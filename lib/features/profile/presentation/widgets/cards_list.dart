@@ -2,10 +2,10 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 // import 'package:formz/formz.dart';
-// import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
-// import 'package:i_watt_app/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
-// import 'package:i_watt_app/features/profile/presentation/widgets/selectable_card_item.dart';
-// import 'package:i_watt_app/generated/locale_keys.g.dart';
+// import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
+// import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
+// import 'package:avto_24_navigator_package/features/profile/presentation/widgets/selectable_card_item.dart';
+// import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 // import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 //
 // class CardsList extends StatelessWidget {

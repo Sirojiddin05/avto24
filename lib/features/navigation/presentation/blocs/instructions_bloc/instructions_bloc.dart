@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/util/enums/instructions_type.dart';
-import 'package:i_watt_app/features/navigation/domain/entity/version_features_entity.dart';
-import 'package:i_watt_app/features/navigation/domain/usecases/get_instructions_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/enums/instructions_type.dart';
+import 'package:avto_24_navigator_package/features/navigation/domain/entity/version_features_entity.dart';
+import 'package:avto_24_navigator_package/features/navigation/domain/usecases/get_instructions_usecase.dart';
 import 'package:meta/meta.dart';
 
 part 'instructions_event.dart';

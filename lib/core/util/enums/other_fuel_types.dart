@@ -1,8 +1,8 @@
 import 'dart:ui';
 
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 enum OtherFuelTypes {
   methane(
@@ -64,10 +64,10 @@ enum OtherFuelTypes {
     return '';
   }
 
-  static String getIcon(String key,bool isActive) {
+  static String getIcon(String key, bool isActive) {
     for (var item in OtherFuelTypes.values) {
       if (item.key == key) {
-        if(isActive){
+        if (isActive) {
           return item.selectedIcon;
         }
         return item.unselectedIcon;

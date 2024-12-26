@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/datasources/data_source.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/repositories/fuel_repository.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/datasources/data_source.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/repositories/fuel_repository.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 class FuelLocationSingleRepositoryImpl extends FuelLocationRepository {
   final FuelDataSource dataSource = serviceLocator<FuelLocationSingleDataSourceImpl>();

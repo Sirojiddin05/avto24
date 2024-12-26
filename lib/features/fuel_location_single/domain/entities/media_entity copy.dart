@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
+import 'package:avto_24_navigator_package/core/util/enums/media_types_enum.dart';
 
 class MediaEntityLocal extends Equatable {
   final String id;

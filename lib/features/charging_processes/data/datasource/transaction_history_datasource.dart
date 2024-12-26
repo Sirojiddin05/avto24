@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/charging_processes/data/models/transaction_model.dart';
-import 'package:i_watt_app/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/data/models/transaction_message_model.dart';
-import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/data/models/transaction_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/datasources/third_party_party_systems_auth_datasource.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/transaction_message_model.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/transaction_message.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 abstract class TransactionHistoryDatasource {
   Future<GenericPagination<TransactionModel>> getTransactionHistory({String next = ''});

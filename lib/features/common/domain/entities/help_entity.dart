@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/common/data/models/help_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/help_model.dart';
 import 'package:json_annotation/json_annotation.dart';
+
 // help_add_station_telegram_link
 class HelpEntity extends Equatable {
   final String helpTelegramLink;

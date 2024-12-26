@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/image_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/image_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_company_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'review_company_model.g.dart';

@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/common/domain/entities/notification_entity.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
-import 'package:i_watt_app/features/common/domain/usecases/notification_on_off.dart';
-import 'package:i_watt_app/features/common/domain/usecases/read_all_notifications.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/notification_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification_detail.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/notification_on_off.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/read_all_notifications.dart';
 
 part 'notification_event.dart';
 part 'notification_state.dart';

@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/features/profile/domain/entities/car_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/car_entity.dart';
 import 'package:meta/meta.dart';
 
 part 'edit_car_event.dart';

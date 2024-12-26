@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/profile/data/datasources/payments_data_source.dart';
-import 'package:i_watt_app/features/profile/data/models/credit_card_model.dart';
-import 'package:i_watt_app/features/profile/domain/entities/create_credit_card_entity.dart';
-import 'package:i_watt_app/features/profile/domain/entities/static_page_entity.dart';
-import 'package:i_watt_app/features/profile/domain/repositories/payments_repository.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/profile/data/datasources/payments_data_source.dart';
+import 'package:avto_24_navigator_package/features/profile/data/models/credit_card_model.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/create_credit_card_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/static_page_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/repositories/payments_repository.dart';
 
 class PaymentRepositoryImpl extends PaymentsRepository {
   final PaymentDataSource dataSource;

@@ -5,12 +5,12 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/enums/authentication_status.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/get_authentication_status.dart';
-import 'package:i_watt_app/features/common/domain/usecases/register_device_id_key_usecase.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/get_authentication_status.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/register_device_id_key_usecase.dart';
 
 part 'authentication_event.dart';
 part 'authentication_state.dart';

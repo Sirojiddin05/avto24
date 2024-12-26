@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/util/db_helpers/charge_locations_db_helper.dart';
-import 'package:i_watt_app/core/util/db_helpers/fuel_locations_db_helper.dart';
-import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_locations_from_local_params.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/util/db_helpers/charge_locations_db_helper.dart';
+import 'package:avto_24_navigator_package/core/util/db_helpers/fuel_locations_db_helper.dart';
+import 'package:avto_24_navigator_package/features/list/data/models/charge_location_model.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/charge_location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/data/models/fuel_location_model.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/get_fuel_locations_from_local_params.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/get_locations_from_local_params.dart';
 
 abstract class MapLocalDataSource {
   Future<List<ChargeLocationModel>> getMapChargeLocations(GetChargeLocationsFromLocalSourceParams params);

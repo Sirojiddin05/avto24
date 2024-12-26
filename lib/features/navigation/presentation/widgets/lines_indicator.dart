@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 class LinesIndicator extends StatelessWidget {
   final int length;

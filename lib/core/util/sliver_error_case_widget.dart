@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class SliverErrorCaseWidget extends StatelessWidget {
   final Future<void> Function() onRefresh;
@@ -30,9 +30,7 @@ class SliverErrorCaseWidget extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: SafeArea(
               child: IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.chevron_left_sharp),
-                  iconSize: 40))));
+                  onPressed: () => Navigator.pop(context), icon: const Icon(Icons.chevron_left_sharp), iconSize: 40))));
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator.adaptive(

@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/charging_processes/domain/entities/start_process_response_entity.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/entities/start_process_response_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'start_charging_process_response_model.g.dart';

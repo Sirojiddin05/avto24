@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/list/data/models/charge_location_model.dart';
-import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
-import 'package:i_watt_app/features/map/data/models/fuel_location_model.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/list/data/models/charge_location_model.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:avto_24_navigator_package/features/map/data/models/fuel_location_model.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/get_map_fuel_locations_params.dart';
 
 abstract class MapRemoteDataSource {
   Future<List<ChargeLocationModel>> getChargeLocationsList(GetLocationParamEntity params);

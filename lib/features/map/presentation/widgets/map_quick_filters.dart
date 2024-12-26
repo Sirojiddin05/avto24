@@ -2,18 +2,18 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/working_mode_enum.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/blocs/map_bloc/map_bloc.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/facilities_sheet.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/fuel_sheet.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/quick_filter_row.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/working_mode_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/working_mode_enum.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/blocs/map_bloc/map_bloc.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/facilities_sheet.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel_sheet.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/quick_filter_row.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/working_mode_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class MapQuickFilters extends StatefulWidget {
   final AnimationController headerSizeController;
@@ -86,8 +86,8 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                   },
                   builder: (context, state) {
                     final selectedWorkingModes = state.selectedWorkingModes;
-                    final isAll =
-                        selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key) && selectedWorkingModes.contains(WorkingModeEnum.open.key);
+                    final isAll = selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key) &&
+                        selectedWorkingModes.contains(WorkingModeEnum.open.key);
                     final is24_7 = selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key);
                     final isOpen = selectedWorkingModes.contains(WorkingModeEnum.open.key);
                     return QuickFilterWidget(
@@ -148,11 +148,16 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                             useRootNavigator: true,
                             backgroundColor: Colors.transparent,
                             builder: (ctx) {
-                              return FacilitiesListSheet(
-                                selectedFacilityTypes: selectedFacilities,
-                                onFacilityTypesChanged: (facilities) {
-                                  context.read<MapBloc>().add(LocationsFilteredByFacilities(facilities: facilities));
-                                },
+                              return MultiBlocProvider(
+                                providers: [
+                                  BlocProvider.value(value: context.read<FacilitiesBloc>()),
+                                ],
+                                child: FacilitiesListSheet(
+                                  selectedFacilityTypes: selectedFacilities,
+                                  onFacilityTypesChanged: (facilities) {
+                                    context.read<MapBloc>().add(LocationsFilteredByFacilities(facilities: facilities));
+                                  },
+                                ),
                               );
                             },
                           );

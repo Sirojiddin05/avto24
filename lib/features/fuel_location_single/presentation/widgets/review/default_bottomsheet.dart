@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 class DefaultBottomSheet extends StatelessWidget {
   const DefaultBottomSheet({
@@ -54,10 +54,7 @@ class DefaultBottomSheet extends StatelessWidget {
           ),
           Container(
             color: AppColors.white,
-            padding: bottom != null
-                ? EdgeInsets.only(
-                    bottom: MediaQuery.of(context).padding.bottom + 16)
-                : null,
+            padding: bottom != null ? EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 16) : null,
             child: bottom != null ? bottom! : null,
           ),
         ],

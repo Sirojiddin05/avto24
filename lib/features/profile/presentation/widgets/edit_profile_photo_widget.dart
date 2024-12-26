@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/get_photo_bottom_sheet.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/get_photo_bottom_sheet.dart';
 
 class EditProfilePhotoWidget extends StatelessWidget {
   final String photo;
@@ -26,7 +26,7 @@ class EditProfilePhotoWidget extends StatelessWidget {
               top: Radius.circular(12),
             ),
           ),
-          builder: (context) => const GetPhotoSheet(),
+          builder: (ctx) => const GetPhotoSheet(),
         ).then((value) {
           if (value is String) onChanged(value);
         });

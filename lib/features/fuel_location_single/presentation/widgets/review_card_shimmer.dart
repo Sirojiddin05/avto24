@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 
 class ReviewCardShimmer extends StatelessWidget {
   const ReviewCardShimmer({
@@ -76,16 +76,14 @@ class ReviewCardShimmer extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ShimmerContainer(
-                    width: double.maxFinite, height: 20, borderRadius: 4),
+                ShimmerContainer(width: double.maxFinite, height: 20, borderRadius: 4),
                 ShimmerContainer(
                   width: double.maxFinite,
                   height: 20,
                   borderRadius: 4,
                   margin: EdgeInsets.symmetric(vertical: 6),
                 ),
-                ShimmerContainer(
-                    width: double.maxFinite, height: 20, borderRadius: 4),
+                ShimmerContainer(width: double.maxFinite, height: 20, borderRadius: 4),
                 ShimmerContainer(
                   width: 131,
                   height: 20,

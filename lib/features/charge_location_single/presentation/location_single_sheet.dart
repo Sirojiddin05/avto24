@@ -1,39 +1,43 @@
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/charger_review_screen.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/background_image.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_points_card.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/contacts_card.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/draggable_head.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_card.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/facilities_sheet.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_address.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_tab_bar.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/header_top.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_body_wrapper.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/widgets/min_balance_card.dart';
-import 'package:i_watt_app/features/common/data/repositories_impl/socket_repository_impl.dart';
-import 'package:i_watt_app/features/common/domain/usecases/connector_status_stream_usecase.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/is_my_company_component.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/last_activity_station_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
-import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/charger_review_screen.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/background_image.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/charging_points_card.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/charging_stations_sheet.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/contacts_card.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/draggable_head.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/facilities_card.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/facilities_sheet.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/header_address.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/header_tab_bar.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/header_top.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_body_wrapper.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/min_balance_card.dart';
+import 'package:avto_24_navigator_package/features/common/data/repositories_impl/socket_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/connector_status_stream_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/is_my_company_component.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/last_activity_station_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
+import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 Future<void> showChargeLocationSingle(
@@ -51,13 +55,19 @@ Future<void> showChargeLocationSingle(
     backgroundColor: Colors.transparent,
     barrierColor: Colors.transparent,
     builder: (ctx) {
-      return ChargeLocationSingleSheet(
-        id: id,
-        title: title,
-        address: address,
-        midSize: false,
-        latitude: latitude,
-        longitude: longitude,
+      return MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+          BlocProvider.value(value: context.read<AuthenticationBloc>()),
+        ],
+        child: ChargeLocationSingleSheet(
+          id: id,
+          title: title,
+          address: address,
+          midSize: false,
+          latitude: latitude,
+          longitude: longitude,
+        ),
       );
     },
   );
@@ -148,9 +158,11 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
               children: [
                 BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                   builder: (context, state) {
-                    return BackgroundImage(
-                      headerOpacity: headerOpacity,
-                      logo: state.location.vendor.logo,
+                    return AssetBundleWrapper(
+                      child: BackgroundImage(
+                        headerOpacity: headerOpacity,
+                        logo: state.location.vendor.logo,
+                      ),
                     );
                   },
                 ),
@@ -365,8 +377,13 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                           enableDrag: true,
                           backgroundColor: Colors.transparent,
                           builder: (ctx) {
-                            return BlocProvider.value(
-                              value: chargeLocationSingleBloc,
+                            return MultiBlocProvider(
+                              providers: [
+                                BlocProvider.value(value: chargeLocationSingleBloc),
+                                BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                                BlocProvider.value(value: context.read<ChargeLocationSingleBloc>()),
+                              ],
                               child: StationSingleSheet(
                                 carouselController: carouselController,
                               ),

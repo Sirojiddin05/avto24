@@ -1,15 +1,16 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/aplly_filter_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_first_page.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_header.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_second_page.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/filter_third_page.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/aplly_filter_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_first_page.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_header.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_second_page.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_third_page.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FilterSheet extends StatefulWidget {
   const FilterSheet({
@@ -126,9 +127,9 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
                       BlocBuilder<FilterBloc, FilterState>(
                         builder: (ctx, state) {
                           if (state.secondPageType == 0) {
-                            return FilterSecondPage(controller: secondPageController);
+                            return AssetBundleWrapper(child: FilterSecondPage(controller: secondPageController));
                           }
-                          return FilterThirdPage(controller: thirdPageController);
+                          return AssetBundleWrapper(child: FilterThirdPage(controller: thirdPageController));
                         },
                       ),
                     ],

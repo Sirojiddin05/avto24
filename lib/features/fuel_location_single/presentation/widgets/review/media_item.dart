@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/media_viewer.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/media_types_enum.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/media_viewer.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaItem extends StatefulWidget {

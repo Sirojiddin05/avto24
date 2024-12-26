@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/review_user_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/image_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/review_user_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/image_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ReviewUserEntity extends Equatable {
@@ -28,26 +28,14 @@ class ReviewUserEntity extends Equatable {
   });
 
   @override
-  List<Object?> get props => [
-        id,
-        firstName,
-        lastName,
-        avatar,
-        isVerified,
-        ssoId,
-        pinfl,
-        phoneNumber,
-        email
-      ];
+  List<Object?> get props => [id, firstName, lastName, avatar, isVerified, ssoId, pinfl, phoneNumber, email];
 }
 
-class ReviewUserEntityConverter<S>
-    implements JsonConverter<ReviewUserEntity, Map<String, dynamic>?> {
+class ReviewUserEntityConverter<S> implements JsonConverter<ReviewUserEntity, Map<String, dynamic>?> {
   const ReviewUserEntityConverter();
 
   @override
-  ReviewUserEntity fromJson(Map<String, dynamic>? json) =>
-      ReviewUserModel.fromJson(json ?? {});
+  ReviewUserEntity fromJson(Map<String, dynamic>? json) => ReviewUserModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(ReviewUserEntity object) => ReviewUserModel(

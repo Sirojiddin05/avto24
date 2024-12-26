@@ -1,6 +1,5 @@
-
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/icon_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/icon_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'media_model.g.dart';

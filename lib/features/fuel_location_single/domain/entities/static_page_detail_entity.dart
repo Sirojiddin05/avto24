@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/static_page_detail_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/static_page_detail_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class StaticPageDetailEntity extends Equatable {
@@ -25,12 +25,10 @@ class StaticPageDetailEntity extends Equatable {
   List<Object?> get props => [];
 }
 
-class StaticPageDetailConverter
-    implements JsonConverter<StaticPageDetailEntity, Map<String, dynamic>?> {
+class StaticPageDetailConverter implements JsonConverter<StaticPageDetailEntity, Map<String, dynamic>?> {
   const StaticPageDetailConverter();
   @override
-  StaticPageDetailEntity fromJson(Map<String, dynamic>? json) =>
-      StaticPageDetailModel.fromJson(json ?? {});
+  StaticPageDetailEntity fromJson(Map<String, dynamic>? json) => StaticPageDetailModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(StaticPageDetailEntity object) => {};

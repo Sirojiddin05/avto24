@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/gasoline_types_enum.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/location_status_badge.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/saved_icon_container.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_highlighted_text.dart';
-import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/location_card_data_row.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/location_data_divider_circle.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/location_status_badge.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/saved_icon_container.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_highlighted_text.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_card_data_row.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_data_divider_circle.dart';
 
 class FuelLocationCard extends StatefulWidget {
   final LocationEntity location;

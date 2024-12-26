@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/profile/domain/entities/currency_entity.dart';
-import 'package:i_watt_app/features/profile/domain/entities/user_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/currency_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'user_model.g.dart';

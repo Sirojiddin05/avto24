@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/map/domain/entities/fuel_list_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_list_entity.dart';
 
 class FuelLocationEntity {
   final int id;

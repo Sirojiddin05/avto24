@@ -1,8 +1,9 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 
 class AnimatedScaleSizeWidget extends StatefulWidget {
   final bool isVisible;
@@ -113,37 +114,40 @@ class _AnimatedScaleSizeWidgetState extends State<AnimatedScaleSizeWidget> with 
                 ),
               ],
             ),
-            child: Row(
-              children: [
-                if (widget.iconPath.contains('.png')) ...{
-                  RotationTransition(turns: _sizeAnimation, child: Image.asset(widget.iconPath, width: 36, height: 36)),
-                } else ...{
-                  RotationTransition(
-                      turns: _sizeAnimation, child: SvgPicture.asset(widget.iconPath, width: 36, height: 36)),
-                },
-                SizeTransition(
-                  sizeFactor: _sizeAnimation,
-                  axis: Axis.horizontal,
-                  child: SizedBox(
-                    width: (widget.width ?? context.sizeOf.width - 32) - 54,
-                    child: Row(
-                      children: [
-                        const SizedBox(width: 8),
-                        Expanded(child: widget.body),
-                        const SizedBox(width: 10),
-                        WButton(
-                          onTap: widget.onButtonTap,
-                          text: widget.buttonText,
-                          textStyle: context.textTheme.labelLarge,
-                          borderRadius: 16,
-                          height: 32,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                        ),
-                      ],
+            child: AssetBundleWrapper(
+              child: Row(
+                children: [
+                  if (widget.iconPath.contains('.png')) ...{
+                    RotationTransition(
+                        turns: _sizeAnimation, child: Image.asset(widget.iconPath, width: 36, height: 36)),
+                  } else ...{
+                    RotationTransition(
+                        turns: _sizeAnimation, child: SvgPicture.asset(widget.iconPath, width: 36, height: 36)),
+                  },
+                  SizeTransition(
+                    sizeFactor: _sizeAnimation,
+                    axis: Axis.horizontal,
+                    child: SizedBox(
+                      width: (widget.width ?? context.sizeOf.width - 32) - 54,
+                      child: Row(
+                        children: [
+                          const SizedBox(width: 8),
+                          Expanded(child: widget.body),
+                          const SizedBox(width: 10),
+                          WButton(
+                            onTap: widget.onButtonTap,
+                            text: widget.buttonText,
+                            textStyle: context.textTheme.labelLarge,
+                            borderRadius: 16,
+                            height: 32,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

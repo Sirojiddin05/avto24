@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/custom_indicator_pointer/base_indicator_painter.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/custom_indicator_pointer/worm_effect.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/custom_indicator_pointer/base_indicator_painter.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/custom_indicator_pointer/worm_effect.dart';
 
 /// Paints a warm-like transition effect between active
 /// and non-active dots

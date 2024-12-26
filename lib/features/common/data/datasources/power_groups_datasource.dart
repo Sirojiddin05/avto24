@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/data/models/id_name_model.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/id_name_model.dart';
 
 abstract class PowerTypesDataSource {
   Future<GenericPagination<IdNameModel>> getPowerTypes();
@@ -20,7 +20,8 @@ class PowerTypesDataSourceImpl extends PowerTypesDataSource {
         'chargers/MaxElectricPowerList/',
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson({'results': response.data}, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
+        return GenericPagination.fromJson(
+            {'results': response.data}, (p0) => IdNameModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

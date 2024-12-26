@@ -1,12 +1,12 @@
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/charging_processes/data/datasource/transaction_history_datasource.dart';
-import 'package:i_watt_app/features/charging_processes/domain/entities/transaction_entity.dart';
-import 'package:i_watt_app/features/charging_processes/domain/repositories/transaction_history_repository.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/data/datasource/transaction_history_datasource.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/entities/transaction_entity.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/repositories/transaction_history_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/transaction_message.dart';
 
 class TransactionHistoryRepositoryImpl implements IWattTransactionHistoryRepository {
   final TransactionHistoryDatasource dataSource;

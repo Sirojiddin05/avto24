@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ErrorStateTextWidget extends StatelessWidget {
   const ErrorStateTextWidget({super.key});

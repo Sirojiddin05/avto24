@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_radio.dart';
-import 'package:i_watt_app/features/profile/domain/entities/credit_card_entity.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_radio.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/credit_card_entity.dart';
 
 class CreditCardItem extends StatelessWidget {
   final CreditCardEntity card;

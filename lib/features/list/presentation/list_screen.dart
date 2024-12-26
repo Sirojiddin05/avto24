@@ -2,17 +2,17 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
-import 'package:i_watt_app/features/list/data/repository_impl/charge_locations_repository_impl.dart';
-import 'package:i_watt_app/features/list/domain/usecases/get_charge_locations_usecase.dart';
-import 'package:i_watt_app/features/list/domain/usecases/save_unsave_stream_usecase.dart';
-import 'package:i_watt_app/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
-import 'package:i_watt_app/features/list/presentation/widgets/locations_list.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/search_filter_list.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
+import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/list/domain/usecases/get_charge_locations_usecase.dart';
+import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/blocs/charge_locations_bloc/charge_locations_bloc.dart';
+import 'package:avto_24_navigator_package/features/list/presentation/widgets/locations_list.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_filter_list.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 class ListScreen extends StatefulWidget {
   const ListScreen({super.key});
@@ -53,7 +53,11 @@ class _ListScreenState extends State<ListScreen> {
               final isStatusesChanged = o.statuses != n.statuses;
               final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
               final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-              return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+              return isConnectorTypesChanged ||
+                  isPowerTypesChanged ||
+                  isStatusesChanged ||
+                  isPetrolTypesChanged ||
+                  isOtherFuelTypesChanged;
             },
             listener: (ctx, state) {
               locationsBloc.add(
@@ -69,9 +73,9 @@ class _ListScreenState extends State<ListScreen> {
           ),
           BlocListener<LanguageBloc, LanguageState>(
             listenWhen: (o, n) {
-              final changed =  o.changeLanguageStatus != n.changeLanguageStatus;
+              final changed = o.changeLanguageStatus != n.changeLanguageStatus;
               final isNewSuccess = n.changeLanguageStatus.isSuccess;
-              return changed&&isNewSuccess;
+              return changed && isNewSuccess;
             },
             listener: (ctx, state) => locationsBloc.add(const GetLocationsEvent()),
           ),

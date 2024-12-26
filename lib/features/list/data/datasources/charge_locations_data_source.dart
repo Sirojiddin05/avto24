@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/list/data/models/location_model.dart';
-import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/list/data/models/location_model.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/get_charge_locations_param_entity.dart';
 
 abstract class LocationsDataSource {
   Future<GenericPagination<LocationModel>> getLocations({required GetLocationParamEntity paramEntity});

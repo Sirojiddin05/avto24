@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/map_station_detail_model.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/changed_fuel_data_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/map_station_detail_model.dart';
 
 abstract class FuelDataSource {
   Future<MapStationDetailModel> getFuelSingle({required int id});

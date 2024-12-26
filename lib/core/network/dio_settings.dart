@@ -3,13 +3,13 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/network/interceptor/commeta_token_refresh.dart';
-import 'package:i_watt_app/core/network/interceptor/iwatt_refresh.dart';
-import 'package:i_watt_app/core/network/interceptor/token_refresh.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/network/interceptor/commeta_token_refresh.dart';
+import 'package:avto_24_navigator_package/core/network/interceptor/iwatt_refresh.dart';
+import 'package:avto_24_navigator_package/core/network/interceptor/token_refresh.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 
 class DioSettings {
   BaseOptions _dioBaseOptions = BaseOptions(

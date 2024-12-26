@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/check_data_column.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/cheque_widget_wrapper.dart';
-import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/check_data_column.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/cheque_widget_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/transaction_message.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ChequeWidget extends StatelessWidget {
   final TransactionMessageEntity cheque;

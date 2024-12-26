@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/media_viewer_common.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/media_viewer_common.dart';
 
 class ReviewMedia extends StatefulWidget {
   final ReviewEntity review;
@@ -27,8 +27,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
 
   /// --- Methods ---
   void onTapMediaItem(int index) {
-    Navigator.of(context, rootNavigator: true)
-        .push(MaterialPageRoute(builder: (BuildContext context) {
+    Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (BuildContext context) {
       return MediaViewerCommon(index: index, mediaList: widget.review.media);
     }));
   }
@@ -51,11 +50,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
   Widget imageItem(MediaEntity media) => ClipRRect(
       borderRadius: BorderRadius.circular(4),
       child: CachedNetworkImage(
-          width: 72,
-          height: 72,
-          memCacheWidth: 100,
-          fit: BoxFit.cover,
-          imageUrl: media.media.s100x100));
+          width: 72, height: 72, memCacheWidth: 100, fit: BoxFit.cover, imageUrl: media.media.s100x100));
 
   Widget imageOrVideoThumbItem(int index, MediaEntity media) => GestureDetector(
       onTap: () {
@@ -67,14 +62,12 @@ class _ReviewMediaState extends State<ReviewMedia> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(5),
           ),
-          child: media.media.thumbnail != null
-              ? videoItem(media)
-              : imageItem(media)));
+          child: media.media.thumbnail != null ? videoItem(media) : imageItem(media)));
 
   @override
   Widget build(BuildContext context) => Wrap(
       spacing: 4,
       runSpacing: 4,
-      children: List.generate(widget.review.media.length,
-          (index) => imageOrVideoThumbItem(index, widget.review.media[index])));
+      children: List.generate(
+          widget.review.media.length, (index) => imageOrVideoThumbItem(index, widget.review.media[index])));
 }

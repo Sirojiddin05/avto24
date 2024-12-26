@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_touch_ripple/flutter_touch_ripple.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class SearchHistoryWidget extends StatelessWidget {
   final Function(String value) onTap;
@@ -83,7 +83,9 @@ class SearchHistoryWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           const SizedBox(width: 16),
-                          SvgPicture.asset(searchHistory[index].stationType == 'FUEL' ? AppIcons.fuelHistoryIcon : AppIcons.chargerHistoryIcon),
+                          SvgPicture.asset(searchHistory[index].stationType == 'FUEL'
+                              ? AppIcons.fuelHistoryIcon
+                              : AppIcons.chargerHistoryIcon),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -97,7 +99,8 @@ class SearchHistoryWidget extends StatelessWidget {
                               showCustomAdaptiveDialog(
                                 context,
                                 title: LocaleKeys.search_histories.tr(),
-                                description: LocaleKeys.delete_single_from_search_history.tr(args: ["\"${searchHistory[index].stationName}\""]),
+                                description: LocaleKeys.delete_single_from_search_history
+                                    .tr(args: ["\"${searchHistory[index].stationName}\""]),
                                 cancelStyle: context.textTheme.headlineLarge?.copyWith(
                                   fontSize: 17,
                                   color: AppColors.dodgerBlue,
@@ -108,7 +111,9 @@ class SearchHistoryWidget extends StatelessWidget {
                                   color: AppColors.amaranth,
                                 ),
                                 onConfirm: () {
-                                  context.read<SearchHistoryBloc>().add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
+                                  context
+                                      .read<SearchHistoryBloc>()
+                                      .add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
                                 },
                               );
                             },

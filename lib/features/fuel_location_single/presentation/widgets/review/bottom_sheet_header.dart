@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/activity_indicator.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 
 class BottomSheetHeader extends StatelessWidget {
   final String title;
@@ -34,9 +34,7 @@ class BottomSheetHeader extends StatelessWidget {
                 Navigator.pop(context);
               },
               child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child:
-                      SvgPicture.asset(AppIcons.close, height: 20, width: 20))),
+                  padding: const EdgeInsets.all(16), child: SvgPicture.asset(AppIcons.close, height: 20, width: 20))),
         ],
       );
 
@@ -66,17 +64,16 @@ class BottomSheetHeader extends StatelessWidget {
                     ? const ActivityIndicator(padding: EdgeInsets.all(16))
                     : Text(title,
                         style: titleStyle ??
-                            Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.w600, fontSize: 20)))),
+                            Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(fontWeight: FontWeight.w600, fontSize: 20)))),
       } else ...{
         isCloseLoading
             ? const ActivityIndicator(padding: EdgeInsets.all(16))
             : Text(title,
                 style: titleStyle ??
-                    Theme.of(context)
-                        .textTheme
-                        .bodyLarge
-                        ?.copyWith(fontWeight: FontWeight.w600, fontSize: 20)),
+                    Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 20)),
         const Spacer(),
       },
       if (hasCloseIcon) closeIcon(context)

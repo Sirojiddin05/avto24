@@ -1,4 +1,4 @@
-import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
+import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
 
 class GetLocationParamEntity {
   const GetLocationParamEntity({
@@ -68,8 +68,8 @@ class GetLocationParamEntity {
       params.remove('fuel_types');
       params.putIfAbsent('fuel_types', () => otherFuelType);
     }
-    if(otherFuelTypes.contains(OtherFuelTypes.chargingStations.key)){
-      params.putIfAbsent('show_charge_stations', ()=>true);
+    if (otherFuelTypes.contains(OtherFuelTypes.chargingStations.key)) {
+      params.putIfAbsent('show_charge_stations', () => true);
     }
     if (isOpen) {
       params.putIfAbsent('is_open', () => isOpen);

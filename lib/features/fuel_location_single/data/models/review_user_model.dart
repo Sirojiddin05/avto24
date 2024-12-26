@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/image_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_user_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/image_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_user_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'review_user_model.g.dart';
@@ -17,8 +17,7 @@ class ReviewUserModel extends ReviewUserEntity {
       super.pinfl,
       super.ssoId});
 
-  factory ReviewUserModel.fromJson(Map<String, dynamic> json) =>
-      _$ReviewUserModelFromJson(json);
+  factory ReviewUserModel.fromJson(Map<String, dynamic> json) => _$ReviewUserModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ReviewUserModelToJson(this);
 }

@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/list/domain/entities/address_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/address_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'address_model.g.dart';

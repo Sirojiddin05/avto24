@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/transaction_history_card_loader.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/transaction_history_card_loader.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 
 class TransactionHistoryLoader extends StatelessWidget {
   const TransactionHistoryLoader({super.key});

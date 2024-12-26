@@ -1,13 +1,14 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class UpdateDialog extends StatelessWidget {
@@ -30,7 +31,7 @@ class UpdateDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(AppImages.updateDialogVector),
+              AssetBundleWrapper(child: SvgPicture.asset(AppImages.updateDialogVector)),
               const SizedBox(height: 24),
               Text(
                 LocaleKeys.update_app.tr(),
@@ -66,10 +67,12 @@ class UpdateDialog extends StatelessWidget {
                       height: 44,
                       text: LocaleKeys.update.tr(),
                       onTap: () {
-                        if(Platform.isIOS){
-                          launchUrlString('https://apps.apple.com/ru/app/avto24/id6737540368',mode: LaunchMode.externalApplication);
-                        }else{
-                          launchUrlString('https://play.google.com/store/apps/details?id=org.avto.avto24&hl=ru',mode: LaunchMode.externalApplication);
+                        if (Platform.isIOS) {
+                          launchUrlString('https://apps.apple.com/ru/app/avto24/id6737540368',
+                              mode: LaunchMode.externalApplication);
+                        } else {
+                          launchUrlString('https://play.google.com/store/apps/details?id=org.avto.avto24&hl=ru',
+                              mode: LaunchMode.externalApplication);
                         }
                       },
                     ),

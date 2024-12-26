@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 
 class FuelPriceSreen extends StatelessWidget {
   const FuelPriceSreen({super.key});
@@ -21,6 +21,3 @@ class FuelPriceSreen extends StatelessWidget {
         text: "open",
       );
 }
-
-
-

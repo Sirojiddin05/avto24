@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/chevron_back_button.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/chevron_back_button.dart';
 
 class AppBarWrapper extends StatelessWidget implements PreferredSizeWidget {
   final bool hasBackButton;
@@ -67,7 +67,10 @@ class AppBarWrapper extends StatelessWidget implements PreferredSizeWidget {
                     ),
                   ],
                 ),
-              if (actions.isNotEmpty) Expanded(child: Row(mainAxisAlignment: MainAxisAlignment.end, children: actions)) else const Spacer()
+              if (actions.isNotEmpty)
+                Expanded(child: Row(mainAxisAlignment: MainAxisAlignment.end, children: actions))
+              else
+                const Spacer()
             ],
           ),
       bottom: bottom,

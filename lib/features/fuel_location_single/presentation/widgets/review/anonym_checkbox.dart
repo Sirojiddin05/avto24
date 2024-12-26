@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class AnonymCheckbox extends StatelessWidget {
   final bool isChecked;
@@ -27,18 +27,14 @@ class AnonymCheckbox extends StatelessWidget {
           child: Text(label!,
               style: style ??
                   Theme.of(context).textTheme.labelLarge!.copyWith(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.tangaroa,
-                      fontFamily: 'Roboto'),
+                      fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.tangaroa, fontFamily: 'Roboto'),
               overflow: TextOverflow.ellipsis))
       : Text(label!,
           style: style ??
-              Theme.of(context).textTheme.labelLarge!.copyWith(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.tangaroa,
-                  fontFamily: 'Roboto'),
+              Theme.of(context)
+                  .textTheme
+                  .labelLarge!
+                  .copyWith(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.tangaroa, fontFamily: 'Roboto'),
           overflow: TextOverflow.ellipsis);
 
   @override
@@ -57,15 +53,11 @@ class AnonymCheckbox extends StatelessWidget {
                 color: isChecked ? checkBoxColor : AppColors.solitude2,
                 borderRadius: BorderRadius.circular(4),
                 border: Border.all(
-                  color: isChecked
-                      ? checkBoxColor
-                      : AppColors.bottomsheetIndicator,
+                  color: isChecked ? checkBoxColor : AppColors.bottomsheetIndicator,
                   width: 1.6,
                 ),
               ),
-              child: isChecked
-                  ? SvgPicture.asset(AppIcons.activeCheckBox)
-                  : const SizedBox(),
+              child: isChecked ? SvgPicture.asset(AppIcons.activeCheckBox) : const SizedBox(),
             ),
             const SizedBox(width: 6),
             label != null ? text(context) : const SizedBox.shrink()

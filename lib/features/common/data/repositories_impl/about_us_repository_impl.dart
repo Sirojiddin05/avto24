@@ -1,11 +1,11 @@
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/common/data/datasources/about_us_datasource.dart';
-import 'package:i_watt_app/features/common/domain/entities/about_us_entity.dart';
-import 'package:i_watt_app/features/common/domain/entities/help_entity.dart';
-import 'package:i_watt_app/features/common/domain/repositories/about_us_repository.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/common/data/datasources/about_us_datasource.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/about_us_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/help_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/repositories/about_us_repository.dart';
 
 class AboutUsRepositoryImpl implements AboutUsRepository {
   final AboutUsDataSource dataSource;

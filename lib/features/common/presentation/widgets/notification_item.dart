@@ -1,13 +1,15 @@
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/common/domain/entities/notification_entity.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/single_notification_sheet.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/notification_entity.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/single_notification_sheet.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 
 class NotificationItem extends StatelessWidget {
   final NotificationEntity notification;
@@ -49,7 +51,9 @@ class NotificationItem extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    MyFunctions.getNotificationCreatedTime(context.locale.languageCode, notification.createdAt),
+                    MyFunctions.getNotificationCreatedTime(
+                        StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
+                        notification.createdAt),
                     style: context.textTheme.titleSmall?.copyWith(fontSize: 12),
                   ),
                 ],

@@ -2,11 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/features/common/domain/entities/get_vendors_params_entity.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_vendors_usecase.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/get_vendors_params_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_vendors_usecase.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:rxdart/rxdart.dart';
 
 part 'vendors_event.dart';
@@ -68,5 +68,6 @@ class VendorsBloc extends Bloc<VendorsEvent, VendorsState> {
     }
   }
 
-  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) => (events, mapper) => events.debounceTime(duration).flatMap(mapper);
+  EventTransformer<MyEvent> debounce<MyEvent>(Duration duration) =>
+      (events, mapper) => events.debounceTime(duration).flatMap(mapper);
 }

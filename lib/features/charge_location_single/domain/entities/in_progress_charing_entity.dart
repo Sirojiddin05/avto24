@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/charge_location_single/domain/entities/connector_entity.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/connector_entity.dart';
 
 class InProgressChargingEntity {
   final int id;

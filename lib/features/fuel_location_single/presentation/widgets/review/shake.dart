@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/controller.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/controller.dart';
 
 class CustomShakeWidget extends StatefulWidget {
   const CustomShakeWidget({
@@ -22,8 +22,7 @@ class CustomShakeWidget extends StatefulWidget {
   State<CustomShakeWidget> createState() => CustomShakeWidgetState(duration);
 }
 
-class CustomShakeWidgetState
-    extends AnimationControllerState<CustomShakeWidget> {
+class CustomShakeWidgetState extends AnimationControllerState<CustomShakeWidget> {
   CustomShakeWidgetState(Duration duration) : super(duration);
 
   @override
@@ -54,8 +53,7 @@ class CustomShakeWidgetState
       animation: animationController,
       child: widget.child,
       builder: (context, child) {
-        final sineValue =
-            sin(widget.shakeCount * 2 * pi * animationController.value);
+        final sineValue = sin(widget.shakeCount * 2 * pi * animationController.value);
         return Transform.translate(
           offset: Offset(sineValue * widget.shakeOffset, 0),
           child: child,

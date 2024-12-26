@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/profile/domain/entities/credit_card_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/credit_card_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'credit_card_model.g.dart';

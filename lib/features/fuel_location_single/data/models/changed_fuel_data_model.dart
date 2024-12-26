@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'changed_fuel_data_model.g.dart';

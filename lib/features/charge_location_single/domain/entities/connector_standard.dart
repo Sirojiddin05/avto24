@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/charge_location_single/data/models/connector_standart_model.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/data/models/connector_standart_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ConnectorStandardEntity {

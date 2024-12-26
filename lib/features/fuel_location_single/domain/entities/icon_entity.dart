@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/icon_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/thumb_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/icon_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/thumb_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class IconEntity extends Equatable {
@@ -19,24 +19,18 @@ class IconEntity extends Equatable {
   });
 
   bool isNotEmpty() {
-    return original.isNotEmpty &&
-        s100x100.isNotEmpty &&
-        s500x500.isNotEmpty &&
-        s1000x1000.isNotEmpty;
+    return original.isNotEmpty && s100x100.isNotEmpty && s500x500.isNotEmpty && s1000x1000.isNotEmpty;
   }
 
   @override
-  List<Object?> get props =>
-      [original, s100x100, s500x500, s1000x1000, thumbnail];
+  List<Object?> get props => [original, s100x100, s500x500, s1000x1000, thumbnail];
 }
 
-class IconEntityConverter<S>
-    implements JsonConverter<IconEntity, Map<String, dynamic>?> {
+class IconEntityConverter<S> implements JsonConverter<IconEntity, Map<String, dynamic>?> {
   const IconEntityConverter();
 
   @override
-  IconEntity fromJson(Map<String, dynamic>? json) =>
-      IconModel.fromJson(json ?? {});
+  IconEntity fromJson(Map<String, dynamic>? json) => IconModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(IconEntity object) => IconModel(

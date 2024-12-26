@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/charge_location_single/data/models/charge_location_single_model.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/data/models/charge_location_single_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
 
 abstract class ChargeLocationSingleDataSource {
   Future<ChargeLocationSingleModel> getLocationSingle(int id);

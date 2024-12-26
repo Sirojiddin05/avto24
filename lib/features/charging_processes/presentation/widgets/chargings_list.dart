@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/charging_car_data_component.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/widgets/single_process.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/charging_car_data_component.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/single_process.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:vibration/vibration.dart';
 
 class ChargingProcessList extends StatelessWidget {

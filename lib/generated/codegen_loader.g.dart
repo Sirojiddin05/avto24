@@ -509,7 +509,7 @@ class CodegenLoader extends AssetLoader{
   "free_parking_time": "Время бесплатной парковки",
   "company_review_throttled_24h": "Вы не можете оставить больше одного отзыва в день для одной и той же компании",
   "auto24_info_app": "Авто24 - информационное приложение. Данные о заправке предоставляются третьими лицами.",
-  "community_commitment": "Приверженность обществу",
+  "community_commitment": "Общественный контроль",
   "vote": {
     "singular_nominative": "голос",
     "plural_nominative": "голоса",
@@ -2295,8 +2295,8 @@ static const Map<String,dynamic> uz = {
   "hour": {
     "singular_nominative": "soat",
     "singular_genitive": "soat",
-    "plural_nominative": "soatlar",
-    "plural_genitive": "soatlar",
+    "plural_nominative": "soat",
+    "plural_genitive": "soat",
     "short": "s.",
     "ago": "soat avval"
   },

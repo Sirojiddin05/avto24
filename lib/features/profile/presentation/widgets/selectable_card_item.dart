@@ -1,8 +1,8 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
-// import 'package:i_watt_app/core/config/app_icons.dart';
-// import 'package:i_watt_app/core/util/my_functions.dart';
-// import 'package:i_watt_app/features/profile/presentation/widgets/radio_item.dart';
+// import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+// import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+// import 'package:avto_24_navigator_package/features/profile/presentation/widgets/radio_item.dart';
 //
 // class SelectableUserCard extends StatelessWidget {
 //   final VoidCallback onTap;

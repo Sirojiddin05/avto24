@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_pin_widget.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel_location_pin_widget.dart';
 
 class FuelLocationCollectionPin extends StatelessWidget {
   final bool isOpen;
@@ -39,19 +39,18 @@ class FuelLocationCollectionPin extends StatelessWidget {
           ...List.generate(
             fuelList.length,
             (i) {
-              final index = fuelList.length-1-i;
+              final index = fuelList.length - 1 - i;
               final fuel = fuelList[index];
               final key = fuel.keys.first;
               return Positioned(
                 right: i * 22,
                 bottom: 0,
                 child: FuelLocationPinWidget(
-                  fuelType: key,
-                  isOpen: isOpen,
-                  isDiscount: fuel[key]!.discount,
-                  isCheapest: fuel[key]!.cheapest,
-                  price: i==0?fuelList.first[fuelList.first.keys.first]!.price.toString():''
-                ),
+                    fuelType: key,
+                    isOpen: isOpen,
+                    isDiscount: fuel[key]!.discount,
+                    isCheapest: fuel[key]!.cheapest,
+                    price: i == 0 ? fuelList.first[fuelList.first.keys.first]!.price.toString() : ''),
               );
             },
           ),

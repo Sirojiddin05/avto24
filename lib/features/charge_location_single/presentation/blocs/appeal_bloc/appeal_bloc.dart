@@ -2,11 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/entities/send_appeal_param_entity.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/usecases/get_appeals_usecase.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/usecases/send_appeal_usecase.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/send_appeal_param_entity.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/get_appeals_usecase.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/send_appeal_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 part 'appeal_event.dart';
 

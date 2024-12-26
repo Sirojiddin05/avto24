@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/error_state_text.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/paginator.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/models_bloc/models_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/custom_model_item.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/model_item.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/models_bloc/models_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/custom_model_item.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/model_item.dart';
 
 class AddCarModelsList extends StatefulWidget {
   const AddCarModelsList({super.key});

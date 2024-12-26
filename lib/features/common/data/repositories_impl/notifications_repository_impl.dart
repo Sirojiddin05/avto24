@@ -1,11 +1,11 @@
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/common/data/datasources/notifications_datasource.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/domain/entities/notification_entity.dart';
-import 'package:i_watt_app/features/common/domain/repositories/notifications_repository.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/common/data/datasources/notifications_datasource.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/notification_entity.dart';
+import 'package:avto_24_navigator_package/features/common/domain/repositories/notifications_repository.dart';
 
 class NotificationsRepositoryImpl implements NotificationRepository {
   final NotificationDataSource _dataSource;
@@ -76,7 +76,8 @@ class NotificationsRepositoryImpl implements NotificationRepository {
   Future<Either<Failure, void>> registerDeviceIdAndKey(
       {required String registrationId, required String? deviceId, required String deviceType}) async {
     try {
-      final result = await _dataSource.registerDeviceIdAndKey(registrationId: registrationId, deviceId: deviceId, deviceType: deviceType);
+      final result = await _dataSource.registerDeviceIdAndKey(
+          registrationId: registrationId, deviceId: deviceId, deviceType: deviceType);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(errorMessage: e.errorMessage));

@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/charge_location_single/data/models/charger_model.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/entities/connector_entity.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/data/models/charger_model.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/connector_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ChargerEntity {

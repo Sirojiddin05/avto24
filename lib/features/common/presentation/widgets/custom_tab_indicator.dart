@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 class CustomTabIndicator extends BoxDecoration {
   final BoxPainter _painter;
@@ -22,8 +22,7 @@ class _TabIndicatorPainter extends BoxPainter {
   void paint(Canvas canvas, Offset offset, ImageConfiguration cfg) {
     canvas.drawRRect(
       RRect.fromRectAndCorners(
-        Rect.fromLTRB(offset.dx, cfg.size!.height - 2,
-            offset.dx + cfg.size!.width, cfg.size!.height),
+        Rect.fromLTRB(offset.dx, cfg.size!.height - 2, offset.dx + cfg.size!.width, cfg.size!.height),
         topLeft: const Radius.circular(5.0),
         topRight: const Radius.circular(5.0),
       ),

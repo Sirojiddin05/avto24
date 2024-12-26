@@ -1,7 +1,7 @@
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/features/common/domain/repositories/notifications_repository.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/features/common/domain/repositories/notifications_repository.dart';
 
 class RegisterDeviceIdAndKeyUseCase extends UseCase<void, RegisterDeviceIdAndKeyParamsEntity> {
   final NotificationRepository notificationRepository;

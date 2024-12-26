@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 
 part 'filter_event.dart';
 part 'filter_state.dart';
@@ -12,9 +12,11 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       : super(
           FilterState(
             connectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-            temporaryConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            temporaryConnectorTypes:
+                StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
             powerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
-            temporaryPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            temporaryPowerTypes:
+                StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
             otherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
             temporaryOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
             petrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),

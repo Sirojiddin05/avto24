@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/notification_loader_item.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/notification_loader_item.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 
 class NotificationsLoaderView extends StatelessWidget {
   const NotificationsLoaderView({super.key});

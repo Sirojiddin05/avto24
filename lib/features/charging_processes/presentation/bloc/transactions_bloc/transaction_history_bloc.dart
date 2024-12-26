@@ -2,10 +2,10 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/features/charging_processes/domain/entities/transaction_entity.dart';
-import 'package:i_watt_app/features/charging_processes/domain/usecases/get_single_transaction_usecase.dart';
-import 'package:i_watt_app/features/charging_processes/domain/usecases/get_transaction_history_usecase.dart';
-import 'package:i_watt_app/features/common/domain/entities/transaction_message.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/entities/transaction_entity.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/usecases/get_single_transaction_usecase.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/domain/usecases/get_transaction_history_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/transaction_message.dart';
 
 part 'transaction_history_event.dart';
 part 'transaction_history_state.dart';

@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/image_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/image_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ImageEntity extends Equatable {
@@ -15,11 +15,7 @@ class ImageEntity extends Equatable {
     this.s1000x1000 = '',
   });
 
-  bool isNotEmpty() =>
-      original.isNotEmpty &&
-      s100x100.isNotEmpty &&
-      s500x500.isNotEmpty &&
-      s1000x1000.isNotEmpty;
+  bool isNotEmpty() => original.isNotEmpty && s100x100.isNotEmpty && s500x500.isNotEmpty && s1000x1000.isNotEmpty;
 
   @override
   Map<String, dynamic>? toJson() => {
@@ -38,8 +34,7 @@ class ImageEntity extends Equatable {
       ];
 }
 
-class ImageConverter
-    implements JsonConverter<ImageEntity, Map<String, dynamic>?> {
+class ImageConverter implements JsonConverter<ImageEntity, Map<String, dynamic>?> {
   const ImageConverter();
 
   @override

@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 
 abstract class ThirdPartySystemsAuthDataSource {
   Future<bool> getCommetaToken(String accessToken);
@@ -15,7 +15,7 @@ class ThirdPartySystemsAuthDataSourceImpl implements ThirdPartySystemsAuthDataSo
   ThirdPartySystemsAuthDataSourceImpl({required this.dio});
   @override
   Future<bool> getCommetaToken(String accessToken) async {
-    try{
+    try {
       final data = await getDeviceInfo();
       final response = await dio.post(
         'users/token/obtain-commeta-token/',
@@ -32,7 +32,7 @@ class ThirdPartySystemsAuthDataSourceImpl implements ThirdPartySystemsAuthDataSo
       await StorageRepository.putString(StorageKeys.commetaAccessToken, 'Bearer ${response.data['access']}');
       await StorageRepository.putString(StorageKeys.commetaRefreshToken, '${response.data['refresh']}');
       return true;
-    }catch(e){
+    } catch (e) {
       return false;
     }
   }
@@ -40,7 +40,7 @@ class ThirdPartySystemsAuthDataSourceImpl implements ThirdPartySystemsAuthDataSo
   @override
   Future<bool> getIWattToken(String accessToken) async {
     final data = await getDeviceInfo();
-    try{
+    try {
       final response = await dio.post(
         'users/token/obtain-iwatt-token/',
         options: Options(
@@ -56,7 +56,7 @@ class ThirdPartySystemsAuthDataSourceImpl implements ThirdPartySystemsAuthDataSo
       await StorageRepository.putString(StorageKeys.iWattAccessToken, 'Bearer ${response.data['access']}');
       await StorageRepository.putString(StorageKeys.iWattRefreshToken, '${response.data['refresh']}');
       return true;
-    }catch(e){
+    } catch (e) {
       return false;
     }
   }

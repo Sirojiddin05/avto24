@@ -1,29 +1,33 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charging_processes/presentation/chargings_screen.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
-import 'package:i_watt_app/features/common/presentation/pages/notifications_page.dart';
-import 'package:i_watt_app/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/version_features_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/pages/about_us.dart';
-import 'package:i_watt_app/features/profile/presentation/pages/settings_page.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/action_row_button.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/balance_message.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/help_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/my_cards_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/notification_count_badge.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/user_data_container.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/chargings_screen.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/pages/notifications_page.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/pages/about_us.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/pages/settings_page.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/action_row_button.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/balance_message.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/help_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/my_cards_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/notification_count_badge.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/user_data_container.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:vibration/vibration.dart';
@@ -66,7 +70,13 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
-                      builder: (ctx) => const ChargingProcessesScreen(),
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                        ],
+                        child: Theme(data: context.theme, child: const ChargingProcessesScreen()),
+                      ),
                     ),
                   ),
                 ),
@@ -104,9 +114,13 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   icon: AppIcons.settings,
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
-                      builder: (ctx) => BlocProvider.value(
-                        value: BlocProvider.of<ProfileBloc>(context),
-                        child: const SettingsPage(),
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: BlocProvider.of<ProfileBloc>(context)),
+                          BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                          BlocProvider.value(value: context.read<CarOnMapBloc>()),
+                        ],
+                        child: Theme(data: context.theme, child: const SettingsPage()),
                       ),
                     ),
                   ),
@@ -126,10 +140,15 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
-                        builder: (context, state) {
-                          return VersionFeaturesSheet(list: state.instructions);
-                        },
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<InstructionsBloc>()),
+                        ],
+                        child: BlocBuilder<InstructionsBloc, InstructionsState>(
+                          builder: (context, state) {
+                            return VersionFeaturesSheet(list: state.instructions);
+                          },
+                        ),
                       ),
                     );
                   },
@@ -143,7 +162,12 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     showModalBottomSheet(
                       context: context,
                       useRootNavigator: true,
-                      builder: (ctx) => const HelpSheet(),
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<AboutUsBloc>()),
+                        ],
+                        child: const HelpSheet(),
+                      ),
                     );
                   },
                 ),
@@ -166,7 +190,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   onTap: () {
                     Navigator.of(context, rootNavigator: true).push(
                       MaterialWithModalsPageRoute(
-                        builder: (ctx) => const AboutUsPage(),
+                        builder: (ctx) => MultiBlocProvider(
+                          providers: [BlocProvider.value(value: context.read<AboutUsBloc>())],
+                          child: Theme(data: context.theme, child: const AboutUsPage()),
+                        ),
                       ),
                     );
                   },

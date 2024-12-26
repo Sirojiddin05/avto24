@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/profile/domain/entities/payment_status_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/payment_status_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'payment_status_model.g.dart';

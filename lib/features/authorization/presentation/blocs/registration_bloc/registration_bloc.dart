@@ -6,11 +6,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/enums/gender.dart';
-import 'package:i_watt_app/features/authorization/domain/entities/register_params_entity.dart';
-import 'package:i_watt_app/features/authorization/domain/usecases/register_usecase.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/enums/gender.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/entities/register_params_entity.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/register_usecase.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 part 'registration_event.dart';
 

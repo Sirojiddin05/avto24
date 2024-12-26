@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/common/data/models/error_model.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/common/data/models/search_history_model.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/error_model.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/search_history_model.dart';
 
 abstract class SearchHistoryDataSource {
   Future<SearchHistoryModel> postSearchHistory(int locationId);
@@ -56,7 +56,8 @@ class SearchHistoryDataSourceImpl extends SearchHistoryDataSource {
         'common/HistorySearchedLocation/',
       );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return GenericPagination.fromJson(response.data, (p0) => SearchHistoryModel.fromJson(p0 as Map<String, dynamic>));
+        return GenericPagination.fromJson(
+            response.data, (p0) => SearchHistoryModel.fromJson(p0 as Map<String, dynamic>));
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

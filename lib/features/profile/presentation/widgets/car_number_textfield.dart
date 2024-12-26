@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/field_wrapper.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/number_divider.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/number_field.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/region_number_field.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/uz_column.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/field_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/number_divider.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/number_field.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/region_number_field.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/uz_column.dart';
 
 class CarNumberField extends StatefulWidget {
   final double? width;

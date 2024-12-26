@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/fuel_location_single/data/models/thumb_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/thumb_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class ThumbEntity {
@@ -15,12 +15,10 @@ class ThumbEntity {
   });
 }
 
-class ThumbEntityConverter
-    implements JsonConverter<ThumbEntity, Map<String, dynamic>?> {
+class ThumbEntityConverter implements JsonConverter<ThumbEntity, Map<String, dynamic>?> {
   const ThumbEntityConverter();
   @override
-  ThumbEntity fromJson(Map<String, dynamic>? json) =>
-      ThumbModel.fromJson(json ?? {});
+  ThumbEntity fromJson(Map<String, dynamic>? json) => ThumbModel.fromJson(json ?? {});
 
   @override
   Map<String, dynamic>? toJson(ThumbEntity object) => {};

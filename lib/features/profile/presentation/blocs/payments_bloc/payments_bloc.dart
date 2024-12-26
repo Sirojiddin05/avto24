@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/features/profile/domain/entities/static_page_entity.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_cards_offers_and_terms_use_case.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_params.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/pay_with_card_usecase.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/static_page_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/usecases/get_cards_offers_and_terms_use_case.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/usecases/pay_with_card_params.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/usecases/pay_with_card_usecase.dart';
 
 part 'payments_event.dart';
 part 'payments_state.dart';

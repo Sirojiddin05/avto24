@@ -3,18 +3,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ReviewHeader extends StatefulWidget {
@@ -45,9 +45,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
   /// --- Widgets ---
   Widget get reviewMoreButton => Padding(
       padding: EdgeInsets.only(right: 12, top: 12),
-      child: GestureDetector(
-          onTap: onShare,
-          child: SvgPicture.asset(AppIcons.shareReview, height: 24)));
+      child: GestureDetector(onTap: onShare, child: SvgPicture.asset(AppIcons.shareReview, height: 24)));
 
   @override
   Widget build(BuildContext c) {
@@ -61,9 +59,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                 builder: (ctx) {
                   return CupertinoAlertDialog(
                     title: Text(LocaleKeys.leave_a_review.tr()),
-                    content: Text(LocaleKeys
-                        .user_want_to_leave_a_review_anonymously
-                        .tr()),
+                    content: Text(LocaleKeys.user_want_to_leave_a_review_anonymously.tr()),
                     actions: <Widget>[
                       CupertinoDialogAction(
                         onPressed: () {
@@ -96,12 +92,10 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                 height: 40,
                 borderRadius: BorderRadius.circular(20),
                 imageUrl: widget.review.user.avatar.s100x100,
-                errorWidget:
-                    Image.asset(AppImages.userNoPhoto, width: 40, height: 40)))
+                errorWidget: Image.asset(AppImages.userNoPhoto, width: 40, height: 40)))
       },
       Expanded(
-          child:
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Tooltip(
           preferBelow: false,
           verticalOffset: 5,
@@ -134,8 +128,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                         alignment: PlaceholderAlignment.top,
                         child: Container(
                           margin: const EdgeInsets.only(left: 4),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 3, vertical: 1),
+                          padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(color: AppColors.dodgerBlue1),
@@ -221,9 +214,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
   }
 
   bool get canNavigate {
-    return (widget.canNavigateToUserPage &&
-            !widget.review.isAnonymous &&
-            !widget.review.isExternal) &&
+    return (widget.canNavigateToUserPage && !widget.review.isAnonymous && !widget.review.isExternal) &&
         (!widget.review.isMyReview);
   }
 

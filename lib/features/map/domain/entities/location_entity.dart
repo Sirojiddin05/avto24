@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/charge_location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_location_entity.dart';
 
 class MapLocationEntity {
   final LocationType type;
@@ -16,7 +16,8 @@ class MapLocationEntity {
 
   bool isChargeLocation() => type.isChargeLocation;
 
-  String get locationAppearance => type.isChargeLocation ? chargeLocation.locationAppearance : fuelLocation.locationAppearance;
+  String get locationAppearance =>
+      type.isChargeLocation ? chargeLocation.locationAppearance : fuelLocation.locationAppearance;
 
   MapLocationEntity copyWith({
     ChargeLocationEntity? chargeLocation,

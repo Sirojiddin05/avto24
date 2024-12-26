@@ -1,4 +1,4 @@
-import 'package:i_watt_app/features/navigation/domain/entity/version_features_entity.dart';
+import 'package:avto_24_navigator_package/features/navigation/domain/entity/version_features_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'version_features_model.g.dart';

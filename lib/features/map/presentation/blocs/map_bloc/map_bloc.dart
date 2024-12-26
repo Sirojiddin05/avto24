@@ -7,32 +7,32 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/config/map_sources.dart';
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/core/util/db_helpers/pin_images_db_helper.dart';
-import 'package:i_watt_app/core/util/enums/car_on_map.dart';
-import 'package:i_watt_app/core/util/enums/connector_status.dart';
-import 'package:i_watt_app/core/util/enums/other_fuel_types.dart';
-import 'package:i_watt_app/core/util/enums/working_mode_enum.dart';
-import 'package:i_watt_app/core/util/my_functions.dart';
-import 'package:i_watt_app/features/charge_location_single/presentation/location_single_sheet.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
-import 'package:i_watt_app/features/list/domain/entities/charge_location_entity.dart';
-import 'package:i_watt_app/features/list/domain/entities/get_charge_locations_param_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_location_entity.dart';
-import 'package:i_watt_app/features/map/domain/entities/get_map_fuel_locations_params.dart';
-import 'package:i_watt_app/features/map/domain/entities/location_entity.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_fuel_locations_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
-import 'package:i_watt_app/features/map/domain/usecases/get_map_locations_usecase.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/charge_location_pin_widget.dart';
-import 'package:i_watt_app/features/map/presentation/widgets/fuel_location_collection_pin.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/car_on_map_sheet.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/map_sources.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/db_helpers/pin_images_db_helper.dart';
+import 'package:avto_24_navigator_package/core/util/enums/car_on_map.dart';
+import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
+import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
+import 'package:avto_24_navigator_package/core/util/enums/working_mode_enum.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/location_single_sheet.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/fuel_location_single_sheet.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/charge_location_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/get_charge_locations_param_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/get_map_fuel_locations_params.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
+import 'package:avto_24_navigator_package/features/map/domain/usecases/get_fuel_locations_usecase.dart';
+import 'package:avto_24_navigator_package/features/map/domain/usecases/get_locations_from_local_source_usecase.dart';
+import 'package:avto_24_navigator_package/features/map/domain/usecases/get_map_locations_usecase.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/charge_location_pin_widget.dart';
+import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel_location_collection_pin.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
 
@@ -144,7 +144,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   Future<void> _addClusterImageToMap() async {
-    final clusterImage = await rootBundle.load(AppImages.clusterMark);
+    final clusterImage = await rootBundle.load("packages/${AppConstants.packageName}/${AppImages.clusterMark}");
     final imageData = clusterImage.buffer.asUint8List();
     await _addSingleImageToMap('cluster-icon', imageData);
   }
@@ -221,7 +221,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       mapController.removeSource('user-location'),
     ]);
     final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
-    final image = await rootBundle.load(imagePath);
+    final image = await rootBundle.load("packages/${AppConstants.packageName}/$imagePath");
     final uInt = image.buffer.asUint8List();
     await mapController.addImage('user-location', uInt);
     await mapController.addSource(

@@ -1,11 +1,9 @@
-
-
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:i_watt_app/core/config/storage_keys.dart';
-import 'package:i_watt_app/core/error/exception_handler.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/error/exception_handler.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -41,9 +39,9 @@ class PinImagesDbHelper {
     try {
       await database.insert(
         StorageKeys.locationPinsTable,
-        <String,dynamic>{
-          "key":key,
-          "location_appearance":locationAppearance,
+        <String, dynamic>{
+          "key": key,
+          "location_appearance": locationAppearance,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
@@ -69,6 +67,4 @@ class PinImagesDbHelper {
       throw CacheException(errorMessage: e.toString());
     }
   }
-
-
 }

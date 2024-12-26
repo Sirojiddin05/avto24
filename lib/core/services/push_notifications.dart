@@ -4,13 +4,13 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:i_watt_app/core/services/storage_repository.dart';
-import 'package:i_watt_app/features/common/data/repositories_impl/notifications_repository_impl.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart';
-import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
-import 'package:i_watt_app/features/common/domain/usecases/read_all_notifications.dart';
-import 'package:i_watt_app/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/data/repositories_impl/notifications_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification_detail.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/read_all_notifications.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
 class PushNotificationService {
   static NotificationBloc bloc = NotificationBloc(

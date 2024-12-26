@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ChargersTab extends StatelessWidget {
   final TabController tabController;
@@ -39,19 +39,14 @@ class ChargersTab extends StatelessWidget {
           ],
         ),
         tabs: [
-          Padding(
-              padding: const EdgeInsets.all(6),
-              child: Text(LocaleKeys.in_process.tr())),
-          Padding(
-              padding: const EdgeInsets.all(6),
-              child: Text(LocaleKeys.history.tr())),
+          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.in_process.tr())),
+          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.history.tr())),
         ],
         dividerHeight: 0,
         labelColor: context.themedColors.cyprusToWhite,
         unselectedLabelColor: AppColors.taxBreak,
         labelStyle: context.textTheme.bodySmall?.copyWith(fontSize: 13),
-        unselectedLabelStyle:
-            context.textTheme.titleLarge?.copyWith(fontSize: 13),
+        unselectedLabelStyle: context.textTheme.titleLarge?.copyWith(fontSize: 13),
       ),
     );
   }

@@ -1,19 +1,18 @@
+import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sliver_paginator.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_card.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_images.dart';
-import 'package:i_watt_app/core/util/activity_indicator.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
-import 'package:i_watt_app/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sliver_paginator.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_card.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
 
 class ChargerReviewScreen extends StatefulWidget {
   final Function(ScrollController, ScrollController) scrollControllerChanged;
@@ -104,10 +103,17 @@ class _ReviewScreenState extends State<ChargerReviewScreen> {
     return BlocBuilder<ReviewBloc, ReviewState>(
       builder: (context, state) {
         if (widget.chargerDetail.sharhId.isEmpty) {
-          return SliverErrorCaseWidget(
-            onRefresh: () async {
-              _reviewBloc.add(GetReviewListEvent(companyId: widget.chargerDetail.sharhId));
-            },
+          return SliverToBoxAdapter(
+            child: SizedBox(
+              height: context.sizeOf.height * .6,
+              child: const Center(
+                child: EmptyStateWidget(
+                  title: "title",
+                  subtitle: "subtitle",
+                  icon: AppImages.reviewEmpty,
+                ),
+              ),
+            ),
           );
         }
         if (state.reviewListStatus.isSuccess) {

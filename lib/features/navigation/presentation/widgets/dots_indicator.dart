@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/custom_indicator_pointer/worm_effect.dart';
-import 'package:i_watt_app/features/navigation/presentation/widgets/custom_indicator_pointer/worm_painter.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/custom_indicator_pointer/worm_effect.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/custom_indicator_pointer/worm_painter.dart';
 
 class DotsIndicator extends StatelessWidget {
   final int length;

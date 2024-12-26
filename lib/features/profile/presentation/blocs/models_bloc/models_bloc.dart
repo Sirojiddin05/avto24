@@ -3,10 +3,10 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/features/common/domain/entities/id_name_entity.dart';
-import 'package:i_watt_app/features/profile/domain/entities/getModels_param_entity.dart';
-import 'package:i_watt_app/features/profile/domain/usecases/get_models_usecase.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/entities/getModels_param_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/domain/usecases/get_models_usecase.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 part 'models_event.dart';
 part 'models_state.dart';

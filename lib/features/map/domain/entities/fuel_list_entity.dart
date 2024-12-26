@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/map/data/models/fuel_list_model.dart';
-import 'package:i_watt_app/features/map/domain/entities/fuel_entity.dart';
+import 'package:avto_24_navigator_package/features/map/data/models/fuel_list_model.dart';
+import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 class FuelListEntity {

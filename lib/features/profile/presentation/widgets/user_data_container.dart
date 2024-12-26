@@ -5,15 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_image.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/pages/edit_profile.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/user_image_placeholder.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/pages/edit_profile.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/user_image_placeholder.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class UserDataContainer extends StatelessWidget {
@@ -26,7 +26,12 @@ class UserDataContainer extends StatelessWidget {
     return WCustomTappableButton(
       onTap: () => Navigator.of(context, rootNavigator: true).push(
         MaterialWithModalsPageRoute(
-          builder: (ctx) => const EditProfilePage(),
+          builder: (ctx) => MultiBlocProvider(
+            providers: [
+              BlocProvider.value(value: context.read<ProfileBloc>()),
+            ],
+            child: Theme(data: context.theme, child: const EditProfilePage()),
+          ),
         ),
       ),
       borderRadius: BorderRadius.circular(12),

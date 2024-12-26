@@ -1,11 +1,11 @@
-import 'package:i_watt_app/features/fuel_location_single/data/models/facilities_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/fuels_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/work_times_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/models/your_reports_model.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/facilities_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/fuels_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/work_times_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/your_reports_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/facilities_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/fuels_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/work_times_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/models/your_reports_model.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/facilities_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/fuels_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/work_times_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/your_reports_entity.dart';
 
 class FuelLocationSingleEntity {
   const FuelLocationSingleEntity({

@@ -1,20 +1,18 @@
-import 'package:i_watt_app/core/error/failure_handler.dart';
-import 'package:i_watt_app/core/usecases/base_usecase.dart';
-import 'package:i_watt_app/core/util/either.dart';
-import 'package:i_watt_app/features/common/data/models/generic_pagination.dart';
-import 'package:i_watt_app/features/fuel_location_single/data/repository_impl/review_repository_impl.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/repositories/review_repository.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
-import 'package:i_watt_app/service_locator.dart';
+import 'package:avto_24_navigator_package/core/error/failure_handler.dart';
+import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
+import 'package:avto_24_navigator_package/core/util/either.dart';
+import 'package:avto_24_navigator_package/features/common/data/models/generic_pagination.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/review_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/repositories/review_repository.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 
-class GetReviewListUseCase
-    implements UseCase<GenericPagination<ReviewEntity>, ReviewParams> {
+class GetReviewListUseCase implements UseCase<GenericPagination<ReviewEntity>, ReviewParams> {
   final ReviewRepository repository = serviceLocator<ReviewRepositoryImpl>();
 
   @override
-  Future<Either<Failure, GenericPagination<ReviewEntity>>> call(
-      ReviewParams params) async {
+  Future<Either<Failure, GenericPagination<ReviewEntity>>> call(ReviewParams params) async {
     return await repository.getReviewList(params: params);
   }
 }

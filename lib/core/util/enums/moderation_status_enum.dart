@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:i_watt_app/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 enum ModerationStatusEnum {
   //pending, approved, rejected

@@ -1,3 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,20 +8,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:highlight_text/highlight_text.dart';
-import 'package:i_watt_app/core/config/app_colors.dart';
-import 'package:i_watt_app/core/config/app_icons.dart';
-import 'package:i_watt_app/core/util/enums/pop_up_status.dart';
-import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/sheet_close_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
-import 'package:i_watt_app/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:i_watt_app/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
-import 'package:i_watt_app/features/profile/presentation/pages/cards_offers_and_terms_page.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/code_verification_bottom_sheet.dart';
-import 'package:i_watt_app/features/profile/presentation/widgets/supported_cards.dart';
-import 'package:i_watt_app/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/formatter.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_close_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/pages/cards_offers_and_terms_page.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/code_verification_bottom_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/supported_cards.dart';
+import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -79,187 +82,190 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return WKeyboardDismisser(
-      child: Scaffold(
-        backgroundColor: context.theme.appBarTheme.backgroundColor,
-        appBar: AppBar(
-          elevation: 0,
-          leadingWidth: 0,
-          automaticallyImplyLeading: false,
-          title: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(width: 16),
-              Text(LocaleKeys.add_card.tr(), style: context.textTheme.displayMedium),
-              const Spacer(),
-              SheetCloseButton(
-                onTap: () => Navigator.of(context).pop(),
-                padding: const EdgeInsets.all(12),
-              ),
-            ],
-          ),
-          centerTitle: true,
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(0),
-            child: Divider(height: 0, thickness: 1, color: context.theme.dividerColor),
-          ),
-        ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: Column(
-            children: [
-              DefaultTextField(
-                controller: cardController,
-                inputFormatters: [
-                  Formatters.cardNumberFormatter,
-                ],
-                onChanged: (value) {},
-                maxLength: 19,
-                keyboardType: TextInputType.number,
-                contentPadding: const EdgeInsets.all(12),
-                title: LocaleKeys.card_number.tr(),
-                hintText: "0000 0000 0000 0000",
-                suffix: ValueListenableBuilder<int>(
-                  valueListenable: cardIconNotifier,
-                  builder: (BuildContext context, int index, Widget? child) {
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: cardIcons[index],
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(height: 10),
-              DefaultTextField(
-                controller: expireDateController,
-                inputFormatters: [Formatters.cardExpirationDateFormatter],
-                onChanged: (value) {},
-                keyboardType: TextInputType.number,
-                contentPadding: const EdgeInsets.all(12),
-                title: LocaleKeys.validity.tr(),
-                hintText: LocaleKeys.mm_yy.tr(),
-              ),
-              const SizedBox(height: 20),
-              const SupportedCards()
-            ],
-          ),
-        ),
-        bottomNavigationBar: BlocBuilder<CreditCardsBloc, CreditCardsState>(
-          builder: (context, state) {
-            Map<String, String> highlightedWords = {
-              "uz": "maxfiylik siyosatiga rozilik bildirasiz",
-              "ru": "Согласие на политику конфеденциальности",
-              "en": "agree to the privacy policy",
-              "ro": "махфийлик сиёсатига розилик билдиряпсиз",
-              "ka": "jasırınlıq siyasatina razılıq bildiresiz",
-            };
-            return Column(
-              mainAxisSize: MainAxisSize.min,
+    return AssetBundleWrapper(
+      child: WKeyboardDismisser(
+        child: Scaffold(
+          backgroundColor: context.theme.appBarTheme.backgroundColor,
+          appBar: AppBar(
+            elevation: 0,
+            leadingWidth: 0,
+            automaticallyImplyLeading: false,
+            title: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                  child: TextHighlight(
-                    text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
-                    textAlign: TextAlign.center,
-                    spanAlignment: PlaceholderAlignment.bottom,
-                    textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
-                    words: {
-                      highlightedWords[context.locale.languageCode] ?? 'agree to the privacy policy': HighlightedWord(
-                        onTap: () {
-                          showCupertinoModalBottomSheet(
-                            context: context,
-                            enableDrag: true,
-                            isDismissible: true,
-                            useRootNavigator: true,
-                            backgroundColor: Colors.transparent,
-                            builder: (__) => const CardsOffersAndTermsPage(),
-                          ).whenComplete(() {
-                            SystemChrome.setSystemUIOverlayStyle(
-                              const SystemUiOverlayStyle(
-                                statusBarBrightness: Brightness.light,
-                                statusBarIconBrightness: Brightness.dark,
+                const SizedBox(width: 16),
+                Text(LocaleKeys.add_card.tr(), style: context.textTheme.displayMedium),
+                const Spacer(),
+                SheetCloseButton(
+                  onTap: () => Navigator.of(context).pop(),
+                  padding: const EdgeInsets.all(12),
+                ),
+              ],
+            ),
+            centerTitle: true,
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(0),
+              child: Divider(height: 0, thickness: 1, color: context.theme.dividerColor),
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            child: Column(
+              children: [
+                DefaultTextField(
+                  controller: cardController,
+                  inputFormatters: [
+                    Formatters.cardNumberFormatter,
+                  ],
+                  onChanged: (value) {},
+                  maxLength: 19,
+                  keyboardType: TextInputType.number,
+                  contentPadding: const EdgeInsets.all(12),
+                  title: LocaleKeys.card_number.tr(),
+                  hintText: "0000 0000 0000 0000",
+                  suffix: ValueListenableBuilder<int>(
+                    valueListenable: cardIconNotifier,
+                    builder: (BuildContext context, int index, Widget? child) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 12),
+                        child: cardIcons[index],
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 10),
+                DefaultTextField(
+                  controller: expireDateController,
+                  inputFormatters: [Formatters.cardExpirationDateFormatter],
+                  onChanged: (value) {},
+                  keyboardType: TextInputType.number,
+                  contentPadding: const EdgeInsets.all(12),
+                  title: LocaleKeys.validity.tr(),
+                  hintText: LocaleKeys.mm_yy.tr(),
+                ),
+                const SizedBox(height: 20),
+                const SupportedCards()
+              ],
+            ),
+          ),
+          bottomNavigationBar: BlocBuilder<CreditCardsBloc, CreditCardsState>(
+            builder: (context, state) {
+              Map<String, String> highlightedWords = {
+                "uz": "maxfiylik siyosatiga rozilik bildirasiz",
+                "ru": "Согласие на политику конфеденциальности",
+                "en": "agree to the privacy policy",
+                "ro": "махфийлик сиёсатига розилик билдиряпсиз",
+                "ka": "jasırınlıq siyasatina razılıq bildiresiz",
+              };
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                    child: TextHighlight(
+                      text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
+                      textAlign: TextAlign.center,
+                      spanAlignment: PlaceholderAlignment.bottom,
+                      textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
+                      words: {
+                        highlightedWords[StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')] ??
+                            'agree to the privacy policy': HighlightedWord(
+                          onTap: () {
+                            showCupertinoModalBottomSheet(
+                              context: context,
+                              enableDrag: true,
+                              isDismissible: true,
+                              useRootNavigator: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (__) => const CardsOffersAndTermsPage(),
+                            ).whenComplete(() {
+                              SystemChrome.setSystemUIOverlayStyle(
+                                const SystemUiOverlayStyle(
+                                  statusBarBrightness: Brightness.light,
+                                  statusBarIconBrightness: Brightness.dark,
+                                ),
+                              );
+                            });
+                          },
+                          textStyle: context.textTheme.labelMedium!.copyWith(color: context.theme.primaryColor),
+                          padding: EdgeInsets.zero,
+                        ),
+                      },
+                    ),
+                  ),
+                  BlocListener<CreditCardsBloc, CreditCardsState>(
+                    listener: (context, state) {
+                      if (state.createCardStatus.isFailure) {
+                        context.showPopUp(
+                          context,
+                          PopUpStatus.failure,
+                          message: state.errorMessage,
+                        );
+                      }
+                    },
+                    child: WButton(
+                      margin: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                      onTap: () async {
+                        final expireDate =
+                            "${expireDateController.text.substring(3, 5)}${expireDateController.text.substring(0, 2)}";
+                        context.read<CreditCardsBloc>().add(
+                              CreateCreditCard(
+                                onSuccess: () async {
+                                  await showCupertinoModalBottomSheet(
+                                      context: context,
+                                      useRootNavigator: true,
+                                      builder: (BuildContext context) {
+                                        return const CodeVerificationBottomSheet();
+                                      }).then((value) {
+                                    if (value != null) {
+                                      if (value) {
+                                        Navigator.pop(context);
+                                      }
+                                    }
+                                  });
+                                },
+                                cardNumber: cardController.text.replaceAll(RegExp(r'\(?\)?-? ?'), ''),
+                                expireDate: expireDate,
                               ),
                             );
-                          });
-                        },
-                        textStyle: context.textTheme.labelMedium!.copyWith(color: context.theme.primaryColor),
-                        padding: EdgeInsets.zero,
-                      ),
-                    },
-                  ),
-                ),
-                BlocListener<CreditCardsBloc, CreditCardsState>(
-                  listener: (context, state) {
-                    if (state.createCardStatus.isFailure) {
-                      context.showPopUp(
-                        context,
-                        PopUpStatus.failure,
-                        message: state.errorMessage,
-                      );
-                    }
-                  },
-                  child: WButton(
-                    margin: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-                    onTap: () async {
-                      final expireDate =
-                          "${expireDateController.text.substring(3, 5)}${expireDateController.text.substring(0, 2)}";
-                      context.read<CreditCardsBloc>().add(
-                            CreateCreditCard(
-                              onSuccess: () async {
-                                await showCupertinoModalBottomSheet(
-                                    context: context,
-                                    useRootNavigator: true,
-                                    builder: (BuildContext context) {
-                                      return const CodeVerificationBottomSheet();
-                                    }).then((value) {
-                                  if (value != null) {
-                                    if (value) {
-                                      Navigator.pop(context);
-                                    }
-                                  }
-                                });
-                              },
-                              cardNumber: cardController.text.replaceAll(RegExp(r'\(?\)?-? ?'), ''),
-                              expireDate: expireDate,
-                            ),
-                          );
-                    },
-                    isLoading: state.createCardStatus.isInProgress,
-                    text: LocaleKeys.add.tr(),
-                    rippleColor: Colors.white.withAlpha(50),
-                  ),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      context.locale.languageCode == "ru"
-                          ? "При поддержки  "
-                          : context.locale.languageCode == "en"
-                              ? "Powered by:  "
-                              : "",
-                      style: context.textTheme.labelMedium!.copyWith(color: AppColors.taxBreak),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        launchUrlString("https://paylov.uz/", mode: LaunchMode.externalApplication);
                       },
-                      child: SvgPicture.asset(AppIcons.paylovIcon),
+                      isLoading: state.createCardStatus.isInProgress,
+                      text: LocaleKeys.add.tr(),
+                      rippleColor: Colors.white.withAlpha(50),
                     ),
-                    context.locale.languageCode == "uz"
-                        ? Text(
-                            "  tomonidan qo'llab quvvatlanadi.",
-                            style: Theme.of(context).textTheme.labelMedium!.copyWith(color: AppColors.taxBreak),
-                          )
-                        : const SizedBox(),
-                  ],
-                ),
-                SizedBox(height: context.viewInsets.bottom + context.padding.bottom + 16)
-              ],
-            );
-          },
+                  ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        (StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')) == "ru"
+                            ? "При поддержки  "
+                            : (StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')) == "en"
+                                ? "Powered by:  "
+                                : "",
+                        style: context.textTheme.labelMedium!.copyWith(color: AppColors.taxBreak),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          launchUrlString("https://paylov.uz/", mode: LaunchMode.externalApplication);
+                        },
+                        child: SvgPicture.asset(AppIcons.paylovIcon),
+                      ),
+                      (StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru')) == "uz"
+                          ? Text(
+                              "  tomonidan qo'llab quvvatlanadi.",
+                              style: Theme.of(context).textTheme.labelMedium!.copyWith(color: AppColors.taxBreak),
+                            )
+                          : const SizedBox(),
+                    ],
+                  ),
+                  SizedBox(height: context.viewInsets.bottom + context.padding.bottom + 16)
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

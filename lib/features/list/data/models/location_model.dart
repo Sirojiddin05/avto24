@@ -1,5 +1,5 @@
-import 'package:i_watt_app/features/charge_location_single/domain/entities/vendor_entity.dart';
-import 'package:i_watt_app/features/list/domain/entities/location_entity.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/vendor_entity.dart';
+import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'location_model.g.dart';

@@ -6,21 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
-import 'package:i_watt_app/core/config/app_constants.dart';
-import 'package:i_watt_app/core/util/dobunce_by_id.dart';
-import 'package:i_watt_app/core/util/enums/media_types_enum.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/answer_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/icon_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/media_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/rating_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_company_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/add_or_remove_user_review_reaction_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/domain/usecases/upload_file_usecase.dart';
-import 'package:i_watt_app/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/dobunce_by_id.dart';
+import 'package:avto_24_navigator_package/core/util/enums/media_types_enum.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/answer_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/icon_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/rating_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_company_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/add_new_review_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/add_or_remove_user_review_reaction_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_review_list_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/upload_file_usecase.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_sort_types_enum.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
@@ -60,8 +60,8 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   //     GetRecentlyReviewListUseCase();
   // late final AddNewReviewWithCompanyUseCase addNewReviewWithCompanyUseCase =
   //     AddNewReviewWithCompanyUseCase();
-  late final AddOrRemoveUserReviewReactionUseCase
-      addOrRemoveUserReviewReaction = AddOrRemoveUserReviewReactionUseCase();
+  late final AddOrRemoveUserReviewReactionUseCase addOrRemoveUserReviewReaction =
+      AddOrRemoveUserReviewReactionUseCase();
   // final GetCurrentLocationUseCase getCurrentLocationUseCase =
   //     GetCurrentLocationUseCase();
   // final GetAddressSearchUseCase getAddressSearchUseCase =
@@ -138,8 +138,7 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
     // on<GetCurrentLocationEvent>(_getCurrentLocation);
 
     on<OnLikeReactionEvent>(_onLikeReaction,
-        transformer:
-            debounceById(const Duration(seconds: 1), (event) => event.id));
+        transformer: debounceById(const Duration(seconds: 1), (event) => event.id));
 
     // on<NewReviewWebsocketEvent>(_newReviewWebSocketChannel);
     // on<CleanWroteReviewUsersListEvent>(_cleanWroteReviewUsersList);
@@ -212,7 +211,7 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
 
   _getReviewList(GetReviewListEvent event, Emitter<ReviewState> emit) async {
     emit(state.copyWith(reviewListStatus: FormzSubmissionStatus.inProgress));
-    if(event.companyId.isEmpty) {
+    if (event.companyId.isEmpty) {
       emit(state.copyWith(reviewListStatus: FormzSubmissionStatus.success));
       return;
     }
@@ -245,22 +244,18 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   }
 
   _getMoreReviewList(GetMoreReviewListEvent event, emit) async {
-    emit(state.copyWith(
-        reviewFetchMoreListStatus: FormzSubmissionStatus.inProgress));
-    final result = await getReviewListUseCase
-        .call(ReviewParams(next: state.reviewsNext, user: event.userId));
+    emit(state.copyWith(reviewFetchMoreListStatus: FormzSubmissionStatus.inProgress));
+    final result = await getReviewListUseCase.call(ReviewParams(next: state.reviewsNext, user: event.userId));
     if (result.isRight) {
       emit(state.copyWith(
           reviewFetchMoreListStatus: FormzSubmissionStatus.success,
-          reviewsList: result.right.previous == null
-              ? result.right.results
-              : [...state.reviewsList, ...result.right.results],
+          reviewsList:
+              result.right.previous == null ? result.right.results : [...state.reviewsList, ...result.right.results],
           reviewsFetchMore: result.right.next != null,
           reviewCount: result.right.count,
           reviewsNext: result.right.next));
     } else {
-      emit(state.copyWith(
-          reviewFetchMoreListStatus: FormzSubmissionStatus.failure));
+      emit(state.copyWith(reviewFetchMoreListStatus: FormzSubmissionStatus.failure));
     }
   }
 
@@ -869,9 +864,8 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
   _onLikeReaction(OnLikeReactionEvent event, emit) async {
     emit(state.copyWith(onLikeReviewStatus: FormzSubmissionStatus.inProgress));
 
-    final result = await addOrRemoveUserReviewReaction(
-        AddOrRemoveUserReviewReactionParams(
-            id: event.id, isLiked: event.isLiked));
+    final result =
+        await addOrRemoveUserReviewReaction(AddOrRemoveUserReviewReactionParams(id: event.id, isLiked: event.isLiked));
     if (result.isRight) {
       event.onSuccess();
       emit(state.copyWith(onLikeReviewStatus: FormzSubmissionStatus.success));
@@ -889,8 +883,7 @@ class ReviewBloc extends Bloc<ReviewEvent, ReviewState> {
       var selectedReview = reviews[index];
 
       int likesCount = selectedReview.likesCount + (event.isLiked ? 1 : -1);
-      reviews[index] = selectedReview.copyWith(
-          isLiked: event.isLiked, likesCount: likesCount);
+      reviews[index] = selectedReview.copyWith(isLiked: event.isLiked, likesCount: likesCount);
 
       emit(state.copyWith(reviewsList: reviews));
     }
