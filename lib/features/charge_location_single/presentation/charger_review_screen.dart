@@ -5,6 +5,7 @@ import 'package:formz/formz.dart';
 import 'package:i_watt_app/core/config/app_images.dart';
 import 'package:i_watt_app/core/util/activity_indicator.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
+import 'package:i_watt_app/core/util/sliver_error_case_widget.dart';
 import 'package:i_watt_app/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/sliver_paginator.dart';
@@ -102,6 +103,13 @@ class _ReviewScreenState extends State<ChargerReviewScreen> {
   Widget build(BuildContext context) {
     return BlocBuilder<ReviewBloc, ReviewState>(
       builder: (context, state) {
+        if (widget.chargerDetail.sharhId.isEmpty) {
+          return SliverErrorCaseWidget(
+            onRefresh: () async {
+              _reviewBloc.add(GetReviewListEvent(companyId: widget.chargerDetail.sharhId));
+            },
+          );
+        }
         if (state.reviewListStatus.isSuccess) {
           if (state.reviewsList.isNotEmpty) {
             return paginatedReviewList(state);

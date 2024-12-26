@@ -17,8 +17,7 @@ class AddReviewSuccessModel extends AddReviewSuccessEntity {
 
   ///{"id":"9b3ff43d-94b0-4f2f-8d3c-7bfce2e1e285","company":"26aa1d68-9097-4bf6-858b-96cead20c648","product":null,"comment":"Matn.uz proyekti judayam foydali chiqqan.","rating":5,"is_anonymous":false,"user_review_count":1}
 
-  factory AddReviewSuccessModel.fromJson(Map<String, dynamic> json) =>
-      _$AddReviewSuccessModelFromJson(json);
+  factory AddReviewSuccessModel.fromJson(Map<String, dynamic> json) => _$AddReviewSuccessModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$AddReviewSuccessModelToJson(this);
 }

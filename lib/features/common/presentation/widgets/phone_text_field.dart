@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/util/extensions/build_context_extension.dart';
-import 'package:i_watt_app/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:i_watt_app/core/util/text_formatters/custom_phone_formatter.dart';
 import 'package:i_watt_app/core/util/text_formatters/formatter.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/default_text_field.dart';
@@ -14,6 +13,7 @@ class PhoneTextField extends StatelessWidget {
   final ValueChanged<String> onSubmitted;
   final bool hasError;
   final FocusNode? focusNode;
+
   const PhoneTextField({
     super.key,
     required this.controller,
