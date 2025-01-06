@@ -1,5 +1,8 @@
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
@@ -47,7 +50,13 @@ class LoginToSystemContainer extends StatelessWidget {
             onTap: () {
               Navigator.of(context, rootNavigator: true).push(
                 MaterialWithModalsPageRoute(builder: (ctx) {
-                  return const SignInPage();
+                  return MultiBlocProvider(
+                    providers: [
+                      BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                      BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                    ],
+                    child: Theme(data: context.theme, child: const SignInPage()),
+                  );
                 }),
               );
             },

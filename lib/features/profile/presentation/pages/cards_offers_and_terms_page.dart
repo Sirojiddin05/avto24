@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -62,6 +63,7 @@ class _CardsOffersAndTermsPageState extends State<CardsOffersAndTermsPage> {
                               child: RemoveOverscrollIndicator(
                                 child: SingleChildScrollView(
                                   physics: const ClampingScrollPhysics(),
+                                  padding: EdgeInsets.only(bottom: context.padding.bottom),
                                   child: SelectionArea(
                                     child: HtmlWidget(
                                       state.cardsOffersAndTerms.content,

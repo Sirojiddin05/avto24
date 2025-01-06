@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -145,6 +146,7 @@ class _SignInPageState extends State<SignInPage> {
                     MaterialWithModalsPageRoute(
                       builder: (ctx) => MultiBlocProvider(
                         providers: [
+                          BlocProvider.value(value: context.read<AuthenticationBloc>()),
                           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
                           BlocProvider<SignInWithPhoneNumberBloc>.value(value: signInWithPhoneNumberBloc),
                         ],

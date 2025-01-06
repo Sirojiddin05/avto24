@@ -1,6 +1,7 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -178,7 +179,12 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                               isDismissible: true,
                               useRootNavigator: true,
                               backgroundColor: Colors.transparent,
-                              builder: (__) => const CardsOffersAndTermsPage(),
+                              builder: (__) => MultiBlocProvider(
+                                providers: [
+                                  BlocProvider.value(value: context.read<PaymentBloc>()),
+                                ],
+                                child: const CardsOffersAndTermsPage(),
+                              ),
                             ).whenComplete(() {
                               SystemChrome.setSystemUIOverlayStyle(
                                 const SystemUiOverlayStyle(
@@ -215,8 +221,14 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                                   await showCupertinoModalBottomSheet(
                                       context: context,
                                       useRootNavigator: true,
-                                      builder: (BuildContext context) {
-                                        return const CodeVerificationBottomSheet();
+                                      builder: (BuildContext ctx) {
+                                        return MultiBlocProvider(
+                                          providers: [BlocProvider.value(value: context.read<CreditCardsBloc>())],
+                                          child: Theme(
+                                            data: context.theme,
+                                            child: const CodeVerificationBottomSheet(),
+                                          ),
+                                        );
                                       }).then((value) {
                                     if (value != null) {
                                       if (value) {

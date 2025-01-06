@@ -72,7 +72,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (context) => MultiBlocProvider(
+                      builder: (ctx) => MultiBlocProvider(
                         providers: [
                           BlocProvider.value(value: context.read<InstructionsBloc>()),
                         ],
@@ -126,7 +126,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       MaterialWithModalsPageRoute(
                         builder: (ctx) => MultiBlocProvider(
                           providers: [BlocProvider.value(value: context.read<AboutUsBloc>())],
-                          child: const AboutUsPage(),
+                          child: Theme(data: context.theme, child: const AboutUsPage()),
                         ),
                       ),
                     );

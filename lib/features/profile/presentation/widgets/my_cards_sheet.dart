@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -30,6 +31,7 @@ showMyCardsSheet(BuildContext context) {
     ),
     builder: (ctx) => MultiBlocProvider(
       providers: [
+        BlocProvider.value(value: context.read<PaymentBloc>()),
         BlocProvider.value(value: context.read<CreditCardsBloc>()),
       ],
       child: Theme(data: context.theme, child: const MyCardsSheet()),
@@ -129,6 +131,7 @@ class _MyCardsSheetState extends State<MyCardsSheet> {
                               builder: (ctx) => MultiBlocProvider(
                                 providers: [
                                   BlocProvider.value(value: context.read<CreditCardsBloc>()),
+                                  BlocProvider.value(value: context.read<PaymentBloc>()),
                                 ],
                                 child: Theme(data: context.theme, child: const AddCardBottomSheet()),
                               ),

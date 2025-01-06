@@ -29,6 +29,7 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   final ValueNotifier<int> tabIndex;
   final FuelLocationSingleEntity companyDetail;
   final FuelBloc fuelBloc;
+
   const FuelLocationSingleSheetBottomWidget({
     super.key,
     this.distance,
@@ -241,11 +242,12 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                         } else {
                           showLoginSheet(context, onConfirm: () {
                             Navigator.of(context).push(MaterialPageRoute(
-                              builder: (context) => MultiBlocProvider(
+                              builder: (ctx) => MultiBlocProvider(
                                 providers: [
                                   BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
                                 ],
-                                child: const SignInPage(),
+                                child: Theme(data: context.theme, child: const SignInPage()),
                               ),
                             ));
                           });
