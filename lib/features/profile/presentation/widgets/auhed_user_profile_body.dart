@@ -8,6 +8,8 @@ import 'package:avto_24_navigator_package/features/charging_processes/presentati
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/chargings_screen.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/notification_bloc/notification_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/pages/notifications_page.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
@@ -83,14 +85,15 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
-                    title: LocaleKeys.add_station.tr(),
-                    icon: AppIcons.addStation,
-                    onTap: () {
-                      launchUrlString(
-                        context.read<AboutUsBloc>().state.help.helpAddStationTelegramLink,
-                        mode: LaunchMode.externalApplication,
-                      );
-                    }),
+                  title: LocaleKeys.add_station.tr(),
+                  icon: AppIcons.addStation,
+                  onTap: () {
+                    launchUrlString(
+                      context.read<AboutUsBloc>().state.help.helpAddStationTelegramLink,
+                      mode: LaunchMode.externalApplication,
+                    );
+                  },
+                ),
                 Divider(
                   height: 1,
                   thickness: 1,
@@ -120,6 +123,42 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                       ),
                     ),
                   ),
+                ),
+                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                IconTextButton(
+                  title: LocaleKeys.notifications.tr(),
+                  icon: AppIcons.notificationsBlue,
+                  onTap: () => Navigator.of(context, rootNavigator: true).push(
+                    MaterialWithModalsPageRoute(
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<NotificationBloc>()),
+                          BlocProvider.value(value: context.read<ProfileBloc>()),
+                        ],
+                        child: Theme(data: context.theme, child: const NotificationsPage()),
+                      ),
+                    ),
+                  ),
+                  actions: [
+                    BlocBuilder<ProfileBloc, ProfileState>(
+                      buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+                      builder: (ctx, state) {
+                        final user = state.user;
+                        final unreadNotificationCount = user.notificationCount;
+                        if (unreadNotificationCount > 0) {
+                          return Container(
+                            padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 6),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.amaranth,
+                            ),
+                            child: Text("$unreadNotificationCount", style: context.textTheme.labelMedium),
+                          );
+                        }
+                        return const SizedBox();
+                      },
+                    ),
+                  ],
                 ),
                 Divider(
                   height: 1,

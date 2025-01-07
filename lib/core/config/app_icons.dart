@@ -1,4 +1,5 @@
 class AppIcons {
+  static const appIcon = 'assets/icons/ic_app_icon.svg';
   static const popSuccess = 'assets/icons/ic_pop_success.svg';
   static const popFailure = 'assets/icons/ic_pop_failure.svg';
   static const close = 'assets/icons/ic_close.svg';

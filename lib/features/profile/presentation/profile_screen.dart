@@ -32,63 +32,63 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWrapper(
-        child: Row(
-          children: [
-            const SizedBox(width: 16),
-            Hero(
-              tag: 'mainLogo',
-              child: SvgPicture.asset(AppIcons.splashLogo, width: 80, height: 20),
-            ),
-            const Spacer(),
-            BlocBuilder<AuthenticationBloc, AuthenticationState>(
-              builder: (ctx, state) {
-                if (state.authenticationStatus.isAuthenticated) {
-                  return GestureDetector(
-                    onTap: () => Navigator.of(context, rootNavigator: true).push(
-                      MaterialWithModalsPageRoute(
-                        builder: (ctx) => MultiBlocProvider(
-                          providers: [
-                            BlocProvider.value(value: context.read<NotificationBloc>()),
-                            BlocProvider.value(value: context.read<ProfileBloc>()),
-                          ],
-                          child: Theme(data: context.theme, child: const NotificationsPage()),
-                        ),
-                      ),
-                    ),
-                    behavior: HitTestBehavior.opaque,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                      child: BlocBuilder<ProfileBloc, ProfileState>(
-                        buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
-                        builder: (ctx, state) {
-                          final user = state.user;
-                          final unreadNotificationCount = user.notificationCount;
-                          return Badge(
-                            isLabelVisible: unreadNotificationCount != 0,
-                            smallSize: 10,
-                            alignment: const Alignment(0.8, -0.8),
-                            child: SvgPicture.asset(
-                              AppIcons.notificationsBlue,
-                              height: 26,
-                              width: 26,
-                              colorFilter: const ColorFilter.mode(
-                                AppColors.grey,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  );
-                }
-                return const SizedBox();
-              },
-            ),
-          ],
-        ),
-      ),
+      // appBar: AppBarWrapper(
+      //   child: Row(
+      //     children: [
+      //       const SizedBox(width: 16),
+      //       Hero(
+      //         tag: 'mainLogo',
+      //         child: SvgPicture.asset(AppIcons.splashLogo, width: 80, height: 20),
+      //       ),
+      //       const Spacer(),
+      //       BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      //         builder: (ctx, state) {
+      //           if (state.authenticationStatus.isAuthenticated) {
+      //             return GestureDetector(
+      //               onTap: () => Navigator.of(context, rootNavigator: true).push(
+      //                 MaterialWithModalsPageRoute(
+      //                   builder: (ctx) => MultiBlocProvider(
+      //                     providers: [
+      //                       BlocProvider.value(value: context.read<NotificationBloc>()),
+      //                       BlocProvider.value(value: context.read<ProfileBloc>()),
+      //                     ],
+      //                     child: Theme(data: context.theme, child: const NotificationsPage()),
+      //                   ),
+      //                 ),
+      //               ),
+      //               behavior: HitTestBehavior.opaque,
+      //               child: Padding(
+      //                 padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+      //                 child: BlocBuilder<ProfileBloc, ProfileState>(
+      //                   buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
+      //                   builder: (ctx, state) {
+      //                     final user = state.user;
+      //                     final unreadNotificationCount = user.notificationCount;
+      //                     return Badge(
+      //                       isLabelVisible: unreadNotificationCount != 0,
+      //                       smallSize: 10,
+      //                       alignment: const Alignment(0.8, -0.8),
+      //                       child: SvgPicture.asset(
+      //                         AppIcons.notificationsBlue,
+      //                         height: 26,
+      //                         width: 26,
+      //                         colorFilter: const ColorFilter.mode(
+      //                           AppColors.grey,
+      //                           BlendMode.srcIn,
+      //                         ),
+      //                       ),
+      //                     );
+      //                   },
+      //                 ),
+      //               ),
+      //             );
+      //           }
+      //           return const SizedBox();
+      //         },
+      //       ),
+      //     ],
+      //   ),
+      // ),
       body: BlocBuilder<AuthenticationBloc, AuthenticationState>(
         buildWhen: (o, n) => o.authenticationStatus != n.authenticationStatus,
         builder: (context, state) {

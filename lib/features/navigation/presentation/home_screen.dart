@@ -1,9 +1,12 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
@@ -44,7 +47,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:vibration/vibration.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final VoidCallback popFunction;
+  const HomeScreen({super.key, required this.popFunction});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -324,6 +328,56 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                       child: Scaffold(
                         extendBody: true,
                         resizeToAvoidBottomInset: false,
+                        appBar: PreferredSize(
+                          preferredSize: const Size(double.infinity, 48),
+                          child: Container(
+                            color: AppColors.white,
+                            padding: EdgeInsets.fromLTRB(16, 8 + context.padding.top, 16, 12),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(AppIcons.appIcon, height: 28, width: 28),
+                                const SizedBox(width: 8),
+                                Text("Yoqilg‘i xaritasi", style: context.textTheme.displayLarge),
+                                const Spacer(),
+                                Container(
+                                  padding: const EdgeInsets.all(2),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.solitude,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      WCustomTappableButton(
+                                        onTap: () {},
+                                        borderRadius: BorderRadius.circular(6),
+                                        rippleColor: AppColors.blueBayoux.withAlpha(50),
+                                        child: Padding(
+                                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                                          child: SvgPicture.asset(AppIcons.dotsHorizontal),
+                                        ),
+                                      ),
+                                      Container(
+                                        width: 1,
+                                        height: 20,
+                                        margin: const EdgeInsets.symmetric(horizontal: 2),
+                                        decoration: const BoxDecoration(color: AppColors.white),
+                                      ),
+                                      WCustomTappableButton(
+                                        onTap: widget.popFunction,
+                                        borderRadius: BorderRadius.circular(6),
+                                        rippleColor: AppColors.blueBayoux.withAlpha(50),
+                                        child: Padding(
+                                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                                          child: SvgPicture.asset(AppIcons.closeBoldGrey),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         body: TabBarView(
                           controller: _tabController,
                           physics: const NeverScrollableScrollPhysics(),

@@ -402,7 +402,7 @@ class _MyAppState extends State<MyApp> {
                         builder: (context) => HomeNavigatorControllerProvider(
                           navigatorState: _navigatorKey,
                           popFunction: widget.popFunction,
-                          child: const HomeScreen(),
+                          child: HomeScreen(popFunction: widget.popFunction),
                         ),
                       ),
                       (route) => false,

@@ -129,7 +129,7 @@ class _MyHomePageState extends State<MyHomePage> {
             const SizedBox(height: 24),
             MaterialButton(
               color: Colors.blue,
-              child: Text("Text"),
+              child: const Text("Text"),
               onPressed: () {
                 Navigator.of(context, rootNavigator: true).push(MaterialPageRoute(builder: (
                   context,
