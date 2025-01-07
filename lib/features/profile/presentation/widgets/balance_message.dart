@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -58,7 +60,14 @@ class BalanceMessage extends StatelessWidget {
                         statusBarBrightness: Brightness.dark,
                         systemNavigationBarColor: AppColors.white,
                       ),
-                      builder: (context) => const TopUpBottomSheet(),
+                      builder: (ctx) => MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<PaymentBloc>()),
+                          BlocProvider.value(value: context.read<ProfileBloc>()),
+                          BlocProvider.value(value: context.read<CreditCardsBloc>()),
+                        ],
+                        child: Theme(data: context.theme, child: const TopUpBottomSheet()),
+                      ),
                     );
                   },
                 );

@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,64 +29,66 @@ class _CardsOffersAndTermsPageState extends State<CardsOffersAndTermsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion(
-      value: const SystemUiOverlayStyle(systemNavigationBarColor: Color(0xffEEF0F2)),
-      child: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.only(
-              topRight: Radius.circular(12),
-              topLeft: Radius.circular(12),
+    return AssetBundleWrapper(
+      child: AnnotatedRegion(
+        value: const SystemUiOverlayStyle(systemNavigationBarColor: Color(0xffEEF0F2)),
+        child: Scaffold(
+          body: Container(
+            decoration: const BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(12),
+                topLeft: Radius.circular(12),
+              ),
             ),
-          ),
-          child: BlocBuilder<PaymentBloc, PaymentState>(
-            builder: (context, state) {
-              return Column(
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  BottomSheetHeader(
-                    title: state.cardsOffersAndTerms.title,
-                    hasArrowLeft: false,
-                  ),
-                  Expanded(
-                    child: Builder(
-                      builder: (context) {
-                        if (state.cardsOffersAndTermsStatus.isInProgress) {
-                          return const Center(child: CircularProgressIndicator.adaptive());
-                        } else if (state.cardsOffersAndTermsStatus.isSuccess) {
-                          return Padding(
-                            padding: const EdgeInsets.all(12),
-                            child: Scrollbar(
-                              radius: const Radius.circular(20),
-                              thickness: 8,
-                              child: RemoveOverscrollIndicator(
-                                child: SingleChildScrollView(
-                                  physics: const ClampingScrollPhysics(),
-                                  padding: EdgeInsets.only(bottom: context.padding.bottom),
-                                  child: SelectionArea(
-                                    child: HtmlWidget(
-                                      state.cardsOffersAndTerms.content,
-                                      onTapUrl: (url) {
-                                        UrlLauncher.getUrl(url);
-                                        return true;
-                                      },
+            child: BlocBuilder<PaymentBloc, PaymentState>(
+              builder: (context, state) {
+                return Column(
+                  mainAxisSize: MainAxisSize.max,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    BottomSheetHeader(
+                      title: state.cardsOffersAndTerms.title,
+                      hasArrowLeft: false,
+                    ),
+                    Expanded(
+                      child: Builder(
+                        builder: (context) {
+                          if (state.cardsOffersAndTermsStatus.isInProgress) {
+                            return const Center(child: CircularProgressIndicator.adaptive());
+                          } else if (state.cardsOffersAndTermsStatus.isSuccess) {
+                            return Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Scrollbar(
+                                radius: const Radius.circular(20),
+                                thickness: 8,
+                                child: RemoveOverscrollIndicator(
+                                  child: SingleChildScrollView(
+                                    physics: const ClampingScrollPhysics(),
+                                    padding: EdgeInsets.only(bottom: context.padding.bottom),
+                                    child: SelectionArea(
+                                      child: HtmlWidget(
+                                        state.cardsOffersAndTerms.content,
+                                        onTapUrl: (url) {
+                                          UrlLauncher.getUrl(url);
+                                          return true;
+                                        },
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          );
-                        } else {
-                          return Center(child: Text(LocaleKeys.some_thing_went_wrong.tr()));
-                        }
-                      },
-                    ),
-                  )
-                ],
-              );
-            },
+                            );
+                          } else {
+                            return Center(child: Text(LocaleKeys.some_thing_went_wrong.tr()));
+                          }
+                        },
+                      ),
+                    )
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
