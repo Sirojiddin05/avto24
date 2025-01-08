@@ -36,12 +36,12 @@ class AppConstants {
       selectedIcon: AppIcons.selectedBatteryBack,
       unSelectedIcon: AppIcons.batteryBackground,
     ),
-    const NavBar(
-      title: LocaleKeys.profile,
-      id: 3,
-      selectedIcon: AppIcons.selectedUser,
-      unSelectedIcon: AppIcons.user,
-    ),
+    // const NavBar(
+    //   title: LocaleKeys.profile,
+    //   id: 3,
+    //   selectedIcon: AppIcons.selectedUser,
+    //   unSelectedIcon: AppIcons.user,
+    // ),
   ];
   static final regionRegexes = [
     RegExp("^[0-9]{2}"), //01M123MM //white  =>0

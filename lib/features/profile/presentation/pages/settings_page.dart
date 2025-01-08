@@ -209,9 +209,8 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                     ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
                                     : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                                 borderRadius: !isAuthenticated
-                                    ? const BorderRadius.only(
-                                        bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
-                                    : BorderRadius.zero,
+                                    ? const BorderRadius.all(Radius.circular(12))
+                                    : const BorderRadius.vertical(top: Radius.circular(12)),
                                 actions: [
                                   BlocBuilder<CarOnMapBloc, CarOnMapState>(
                                     buildWhen: (o, n) => o.carOnMap != n.carOnMap,

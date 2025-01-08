@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/tappable_area.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_touch_ripple/flutter_touch_ripple.dart';
 
@@ -27,7 +28,7 @@ class _WCustomTappableButtonState extends State<WCustomTappableButton> {
 
   @override
   Widget build(BuildContext context) {
-    return TouchRipple(
+    return TappableArea(
       borderRadius: widget.borderRadius,
       rippleColor: widget.rippleColor,
       onTap: () {

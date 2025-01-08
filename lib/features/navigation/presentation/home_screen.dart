@@ -1,20 +1,12 @@
 import 'dart:io';
 
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/push_notifications.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/enums/nav_bat_item.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
@@ -27,12 +19,9 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/a
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_internet_bottomsheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/single_notification_sheet.dart';
-import 'package:avto_24_navigator_package/features/navigation/data/repositories_impl/version_check_repository_impl.dart';
-import 'package:avto_24_navigator_package/features/navigation/domain/usecases/get_version_features_usecase.dart';
-import 'package:avto_24_navigator_package/features/navigation/domain/usecases/get_version_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
-import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/version_check_bloc/version_check_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/navigation_bar_widget.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/navigator.dart';
@@ -41,14 +30,20 @@ import 'package:avto_24_navigator_package/features/navigation/presentation/widge
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
-import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:vibration/vibration.dart';
 
 class HomeScreen extends StatefulWidget {
   final VoidCallback popFunction;
-  const HomeScreen({super.key, required this.popFunction});
+  final Future<num> Function(num) doSomething;
+  const HomeScreen({super.key, required this.popFunction, required this.doSomething});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -57,14 +52,13 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
   late final TabController _tabController;
   late final ValueNotifier<int> _currentIndex;
-  late final VersionCheckBloc _versionCheckBloc;
   late final AnimationController animationController;
 
   final Map<NavItemEnum, GlobalKey<NavigatorState>> _navigatorKeys = {
     NavItemEnum.map: GlobalKey<NavigatorState>(),
     NavItemEnum.list: GlobalKey<NavigatorState>(),
     NavItemEnum.chargingProcesses: GlobalKey<NavigatorState>(),
-    NavItemEnum.profile: GlobalKey<NavigatorState>(),
+    // NavItemEnum.profile: GlobalKey<NavigatorState>(),
   };
 
   Future<void> updateAppDialog(bool isRequired, BuildContext ctx) async {
@@ -81,10 +75,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   void initState() {
     super.initState();
     animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 120));
-    _versionCheckBloc = VersionCheckBloc(
-      GetAppLatestVersionUseCase(serviceLocator<VersionCheckRepositoryImpl>()),
-      GetVersionFeaturesUseCase(serviceLocator<VersionCheckRepositoryImpl>()),
-    )..add(GetVersionEvent());
     _currentIndex = ValueNotifier<int>(0);
     _tabController = TabController(length: 4, vsync: this, animationDuration: const Duration(milliseconds: 0))
       ..addListener(() => _currentIndex.value = _tabController.index);
@@ -153,284 +143,239 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
   }
 
   @override
-  Widget build(BuildContext context) => MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: _versionCheckBloc),
-        ],
-        child: MultiBlocListener(
-          listeners: [
-            BlocListener<InternetBloc, InternetState>(
-              listenWhen: (state1, state2) => state1.isConnected != state2.isConnected,
-              listener: (context, state) {
-                final isConnected = state.isConnected;
-                if (!(isConnected ?? false)) {
-                  showNoInternetBottomSheet(context);
-                }
-              },
-            ),
-            BlocListener<AuthenticationBloc, AuthenticationState>(
-              listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus,
-              listener: (context, state) async {
-                if (state.authenticationStatus.isAuthenticated) {
-                  getAuthorizedUserData();
-                } else {
-                  context.read<ProfileBloc>().add(GetUserData());
-                  context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
-                }
-              },
-            ),
-            BlocListener<ChargingProcessBloc, ChargingProcessState>(
-              listenWhen: (o, n) => o.transactionCheque != n.transactionCheque,
-              listener: (context, state) async {
-                Navigator.popUntil(context, (route) => route.isFirst);
-                showCupertinoModalBottomSheet(
-                  context: context,
-                  barrierColor: Colors.transparent,
-                  enableDrag: true,
-                  isDismissible: true,
-                  overlayStyle: SystemUiOverlayStyle.dark.copyWith(
-                    systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
-                    statusBarBrightness: Brightness.dark,
-                    statusBarIconBrightness: Brightness.light,
-                  ),
-                  builder: (ctx) {
-                    return ChargingPaymentCheck(
-                      body: SingleChildScrollView(
-                        padding: const EdgeInsets.all(16),
-                        child: ChequeWidget(cheque: state.transactionCheque),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-            BlocListener<InstructionsBloc, InstructionsState>(
-              listenWhen: (o, n) => o.getOnBoardingStatus != n.getOnBoardingStatus,
-              listener: (context, state) {
-                if (state.getOnBoardingStatus.isSuccess) {
-                  StorageRepository.putBool(key: StorageKeys.onBoarding, value: true);
-                  showModalBottomSheet(
-                    context: context,
-                    useSafeArea: true,
-                    isScrollControlled: true,
-                    useRootNavigator: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
-                      builder: (context, state) {
-                        return MultiBlocProvider(
-                          providers: [
-                            BlocProvider.value(value: context.read<InstructionsBloc>()),
-                          ],
-                          child: VersionFeaturesSheet(
-                            list: state.onBoarding,
-                            hasLanguageSelector: true,
-                          ),
-                        );
-                      },
+  Widget build(BuildContext context) => MultiBlocListener(
+        listeners: [
+          BlocListener<InternetBloc, InternetState>(
+            listenWhen: (state1, state2) => state1.isConnected != state2.isConnected,
+            listener: (context, state) {
+              final isConnected = state.isConnected;
+              if (!(isConnected ?? false)) {
+                showNoInternetBottomSheet(context);
+              }
+            },
+          ),
+          BlocListener<AuthenticationBloc, AuthenticationState>(
+            listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus,
+            listener: (context, state) async {
+              if (state.authenticationStatus.isAuthenticated) {
+                getAuthorizedUserData();
+              } else {
+                context.read<ProfileBloc>().add(GetUserData());
+                context.read<ChargingProcessBloc>().add(DisconnectFromSocketEvent());
+              }
+            },
+          ),
+          BlocListener<ChargingProcessBloc, ChargingProcessState>(
+            listenWhen: (o, n) => o.transactionCheque != n.transactionCheque,
+            listener: (context, state) async {
+              Navigator.popUntil(context, (route) => route.isFirst);
+              showCupertinoModalBottomSheet(
+                context: context,
+                barrierColor: Colors.transparent,
+                enableDrag: true,
+                isDismissible: true,
+                overlayStyle: SystemUiOverlayStyle.dark.copyWith(
+                  systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
+                  statusBarBrightness: Brightness.dark,
+                  statusBarIconBrightness: Brightness.light,
+                ),
+                builder: (ctx) {
+                  return ChargingPaymentCheck(
+                    body: SingleChildScrollView(
+                      padding: const EdgeInsets.all(16),
+                      child: ChequeWidget(cheque: state.transactionCheque),
                     ),
                   );
-                }
-              },
-            ),
-            BlocListener<VersionCheckBloc, VersionCheckState>(
-              listenWhen: (o, n) => o.version != n.version,
-              listener: (context, state) async {
-                final needToUpdate = await MyFunctions.needToUpdate(state.version);
-                if (needToUpdate) {
-                  updateAppDialog(state.isRequired, context);
-                }
-              },
-            ),
-            BlocListener<VersionCheckBloc, VersionCheckState>(
-              listenWhen: (o, n) => o.getVersionFeaturesStatus != n.getVersionFeaturesStatus,
-              listener: (context, state) async {
-                if (state.getVersionFeaturesStatus.isSuccess) {
-                  StorageRepository.putList(
-                    StorageKeys.versionFeatures,
-                    [...(StorageRepository.getList(StorageKeys.versionFeatures)), state.version],
-                  );
-                  showModalBottomSheet(
-                    context: context,
-                    useSafeArea: true,
-                    isScrollControlled: true,
-                    useRootNavigator: true,
-                    backgroundColor: Colors.transparent,
-                    builder: (ctx) => BlocProvider.value(
-                      value: _versionCheckBloc,
-                      child: BlocBuilder<VersionCheckBloc, VersionCheckState>(
-                        builder: (ctx, state) {
-                          return MultiBlocProvider(
-                            providers: [
-                              BlocProvider.value(value: context.read<InstructionsBloc>()),
+                },
+              );
+            },
+          ),
+          BlocListener<InstructionsBloc, InstructionsState>(
+            listenWhen: (o, n) => o.getOnBoardingStatus != n.getOnBoardingStatus,
+            listener: (context, state) {
+              if (state.getOnBoardingStatus.isSuccess) {
+                StorageRepository.putBool(key: StorageKeys.onBoarding, value: true);
+                showModalBottomSheet(
+                  context: context,
+                  useSafeArea: true,
+                  isScrollControlled: true,
+                  useRootNavigator: true,
+                  backgroundColor: Colors.transparent,
+                  builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
+                    builder: (context, state) {
+                      return MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<InstructionsBloc>()),
+                        ],
+                        child: VersionFeaturesSheet(
+                          list: state.onBoarding,
+                          hasLanguageSelector: true,
+                        ),
+                      );
+                    },
+                  ),
+                );
+              }
+            },
+          ),
+          BlocListener<DeepLinkBloc, DeepLinkState>(
+            // listenWhen: (o, n) {
+            //   if (o is ChargeLocationScanned && n is ChargeLocationScanned) {
+            //     return o.locationId != n.locationId;
+            //   }
+            //   return true;
+            // },
+            listener: (context, state) {},
+          ),
+          BlocListener<CreditCardsBloc, CreditCardsState>(
+            listenWhen: (o, n) => o.creditCards != n.creditCards,
+            listener: (context, state) {
+              if (state.creditCards.isNotEmpty) {
+                context.read<PaymentBloc>().add(InitializeSelectedUserCardEvent(state.creditCards.first.id));
+              }
+            },
+          )
+        ],
+        child: AnimatedBuilder(
+          animation: animationController,
+          builder: (ctx, child) {
+            double scaleAnimation = 1 - (animationController.value * .1);
+            double transformY2 = animationController.value;
+            double borderRadius = 12 * animationController.value;
+            return PresentSheetBackPageWrapper(
+              transformY2: transformY2,
+              scaleAnimation: scaleAnimation,
+              borderRadius: borderRadius,
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
+          child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
+            builder: (context, themeState) {
+              return AnnotatedRegion(
+                value: themeState.appTheme.isDark
+                    ? SystemUiOverlayStyle.light.copyWith(
+                        systemNavigationBarColor: context.themedColors.whiteToCyprus,
+                      )
+                    : SystemUiOverlayStyle.dark.copyWith(
+                        systemNavigationBarColor: context.themedColors.whiteToCyprus,
+                      ),
+                child: HomeTabControllerProvider(
+                  controller: _tabController,
+                  child: PopScope(
+                    onPopInvoked: (bool didPop) async {
+                      final isFirstRouteInCurrentTab =
+                          !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
+                      if (isFirstRouteInCurrentTab) {
+                        _changePage(0);
+                      }
+                    },
+                    child: Scaffold(
+                      extendBody: true,
+                      resizeToAvoidBottomInset: false,
+                      appBar: PreferredSize(
+                        preferredSize: const Size(double.infinity, 48),
+                        child: Container(
+                          color: AppColors.white,
+                          padding: EdgeInsets.fromLTRB(16, 8 + context.padding.top, 16, 12),
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(AppIcons.appIcon, height: 28, width: 28),
+                              const SizedBox(width: 8),
+                              Text("Yoqilg‘i xaritasi", style: context.textTheme.displayLarge),
+                              const Spacer(),
+                              Container(
+                                padding: const EdgeInsets.all(2),
+                                decoration: BoxDecoration(
+                                  color: AppColors.solitude,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Row(
+                                  children: [
+                                    WCustomTappableButton(
+                                      onTap: () async {
+                                        print("result: ${await widget.doSomething(7)}");
+                                      },
+                                      borderRadius: BorderRadius.circular(6),
+                                      rippleColor: AppColors.blueBayoux.withAlpha(50),
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                                        child: SvgPicture.asset(AppIcons.dotsHorizontal),
+                                      ),
+                                    ),
+                                    Container(
+                                      width: 1,
+                                      height: 20,
+                                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                                      decoration: const BoxDecoration(color: AppColors.white),
+                                    ),
+                                    WCustomTappableButton(
+                                      onTap: widget.popFunction,
+                                      borderRadius: BorderRadius.circular(6),
+                                      rippleColor: AppColors.blueBayoux.withAlpha(50),
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
+                                        child: SvgPicture.asset(AppIcons.closeBoldGrey),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ],
-                            child: VersionFeaturesSheet(
-                              list: state.versionFeatures,
+                          ),
+                        ),
+                      ),
+                      body: TabBarView(
+                        controller: _tabController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          _buildPageNavigator(NavItemEnum.map),
+                          _buildPageNavigator(NavItemEnum.list),
+                          _buildPageNavigator(NavItemEnum.chargingProcesses),
+                          // _buildPageNavigator(NavItemEnum.profile),
+                        ],
+                      ),
+                      bottomNavigationBar: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
+                        builder: (context, state) {
+                          return Container(
+                            height: context.padding.bottom + 50,
+                            decoration: BoxDecoration(
+                              color: context.bottomNavigationBarTheme.backgroundColor,
+                              border: Border(top: BorderSide(color: context.themedColors.lillyWhiteToTaxBreak)),
+                              boxShadow: state.appTheme.isDark
+                                  ? []
+                                  : [
+                                      BoxShadow(
+                                        color: context.appBarTheme.shadowColor!,
+                                        spreadRadius: 0,
+                                        blurRadius: 40,
+                                        offset: const Offset(0, -2),
+                                      ),
+                                    ],
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: List.generate(
+                                AppConstants.navBarSections.length,
+                                (index) => ValueListenableBuilder<int>(
+                                  valueListenable: _currentIndex,
+                                  builder: (context, val, child) {
+                                    return NavigationBarWidget(
+                                      index: index,
+                                      onTap: () => _onTabChange(index),
+                                      currentIndex: val,
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
                           );
                         },
                       ),
                     ),
-                  );
-                }
-              },
-            ),
-            BlocListener<DeepLinkBloc, DeepLinkState>(
-              // listenWhen: (o, n) {
-              //   if (o is ChargeLocationScanned && n is ChargeLocationScanned) {
-              //     return o.locationId != n.locationId;
-              //   }
-              //   return true;
-              // },
-              listener: (context, state) {},
-            ),
-            BlocListener<CreditCardsBloc, CreditCardsState>(
-              listenWhen: (o, n) => o.creditCards != n.creditCards,
-              listener: (context, state) {
-                if (state.creditCards.isNotEmpty) {
-                  context.read<PaymentBloc>().add(InitializeSelectedUserCardEvent(state.creditCards.first.id));
-                }
-              },
-            )
-          ],
-          child: AnimatedBuilder(
-            animation: animationController,
-            builder: (ctx, child) {
-              double scaleAnimation = 1 - (animationController.value * .1);
-              double transformY2 = animationController.value;
-              double borderRadius = 12 * animationController.value;
-              return PresentSheetBackPageWrapper(
-                transformY2: transformY2,
-                scaleAnimation: scaleAnimation,
-                borderRadius: borderRadius,
-                child: child ?? const SizedBox.shrink(),
+                  ),
+                ),
               );
             },
-            child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-              builder: (context, themeState) {
-                return AnnotatedRegion(
-                  value: themeState.appTheme.isDark
-                      ? SystemUiOverlayStyle.light.copyWith(
-                          systemNavigationBarColor: context.themedColors.whiteToCyprus,
-                        )
-                      : SystemUiOverlayStyle.dark.copyWith(
-                          systemNavigationBarColor: context.themedColors.whiteToCyprus,
-                        ),
-                  child: HomeTabControllerProvider(
-                    controller: _tabController,
-                    child: PopScope(
-                      onPopInvoked: (bool didPop) async {
-                        final isFirstRouteInCurrentTab =
-                            !await _navigatorKeys[NavItemEnum.values[_currentIndex.value]]!.currentState!.maybePop();
-                        if (isFirstRouteInCurrentTab) {
-                          _changePage(0);
-                        }
-                      },
-                      child: Scaffold(
-                        extendBody: true,
-                        resizeToAvoidBottomInset: false,
-                        appBar: PreferredSize(
-                          preferredSize: const Size(double.infinity, 48),
-                          child: Container(
-                            color: AppColors.white,
-                            padding: EdgeInsets.fromLTRB(16, 8 + context.padding.top, 16, 12),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(AppIcons.appIcon, height: 28, width: 28),
-                                const SizedBox(width: 8),
-                                Text("Yoqilg‘i xaritasi", style: context.textTheme.displayLarge),
-                                const Spacer(),
-                                Container(
-                                  padding: const EdgeInsets.all(2),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.solitude,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      WCustomTappableButton(
-                                        onTap: () {},
-                                        borderRadius: BorderRadius.circular(6),
-                                        rippleColor: AppColors.blueBayoux.withAlpha(50),
-                                        child: Padding(
-                                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-                                          child: SvgPicture.asset(AppIcons.dotsHorizontal),
-                                        ),
-                                      ),
-                                      Container(
-                                        width: 1,
-                                        height: 20,
-                                        margin: const EdgeInsets.symmetric(horizontal: 2),
-                                        decoration: const BoxDecoration(color: AppColors.white),
-                                      ),
-                                      WCustomTappableButton(
-                                        onTap: widget.popFunction,
-                                        borderRadius: BorderRadius.circular(6),
-                                        rippleColor: AppColors.blueBayoux.withAlpha(50),
-                                        child: Padding(
-                                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-                                          child: SvgPicture.asset(AppIcons.closeBoldGrey),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        body: TabBarView(
-                          controller: _tabController,
-                          physics: const NeverScrollableScrollPhysics(),
-                          children: [
-                            _buildPageNavigator(NavItemEnum.map),
-                            _buildPageNavigator(NavItemEnum.list),
-                            _buildPageNavigator(NavItemEnum.chargingProcesses),
-                            _buildPageNavigator(NavItemEnum.profile),
-                          ],
-                        ),
-                        bottomNavigationBar: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(
-                          builder: (context, state) {
-                            return Container(
-                              height: context.padding.bottom + 50,
-                              decoration: BoxDecoration(
-                                color: context.bottomNavigationBarTheme.backgroundColor,
-                                border: Border(top: BorderSide(color: context.themedColors.lillyWhiteToTaxBreak)),
-                                boxShadow: state.appTheme.isDark
-                                    ? []
-                                    : [
-                                        BoxShadow(
-                                          color: context.appBarTheme.shadowColor!,
-                                          spreadRadius: 0,
-                                          blurRadius: 40,
-                                          offset: const Offset(0, -2),
-                                        ),
-                                      ],
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: List.generate(
-                                  AppConstants.navBarSections.length,
-                                  (index) => ValueListenableBuilder<int>(
-                                    valueListenable: _currentIndex,
-                                    builder: (context, val, child) {
-                                      return NavigationBarWidget(
-                                        index: index,
-                                        onTap: () => _onTabChange(index),
-                                        currentIndex: val,
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
           ),
         ),
       );

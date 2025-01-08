@@ -120,9 +120,15 @@ Future<void> setUpNavigator() async {
 }
 
 class Avto24Navigator extends StatefulWidget {
+  final Future<num> Function(num) doSomething;
   final VoidCallback popFunction;
   final Locale locale;
-  const Avto24Navigator({super.key, required this.popFunction, required this.locale});
+  const Avto24Navigator({
+    super.key,
+    required this.popFunction,
+    required this.locale,
+    required this.doSomething,
+  });
 
   @override
   State<Avto24Navigator> createState() => _Avto24NavigatorState();
@@ -308,7 +314,7 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
           fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           saveLocale: true,
-          child: MyApp(popFunction: widget.popFunction),
+          child: MyApp(popFunction: widget.popFunction, doSomething: widget.doSomething),
         ),
       ),
     );
@@ -349,7 +355,8 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
 
 class MyApp extends StatefulWidget {
   final VoidCallback popFunction;
-  const MyApp({super.key, required this.popFunction});
+  final Future<num> Function(num) doSomething;
+  const MyApp({super.key, required this.popFunction, required this.doSomething});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -402,7 +409,10 @@ class _MyAppState extends State<MyApp> {
                         builder: (context) => HomeNavigatorControllerProvider(
                           navigatorState: _navigatorKey,
                           popFunction: widget.popFunction,
-                          child: HomeScreen(popFunction: widget.popFunction),
+                          child: HomeScreen(
+                            popFunction: widget.popFunction,
+                            doSomething: widget.doSomething,
+                          ),
                         ),
                       ),
                       (route) => false,

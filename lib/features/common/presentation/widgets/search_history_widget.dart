@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/tappable_area.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -74,11 +75,8 @@ class SearchHistoryWidget extends StatelessWidget {
                 searchHistory.length,
                 (index) => Column(
                   children: [
-                    TouchRipple(
+                    TappableArea(
                       onTap: () => onTap(searchHistory[index].stationName),
-                      onLongTap: (count) {
-                        return true;
-                      },
                       rippleColor: AppColors.cyprusRipple30,
                       child: Row(
                         children: [
