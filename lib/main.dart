@@ -110,7 +110,7 @@ Future<void> setUpNavigator() async {
   serviceLocator<ChargeLocationsDbHelper>().init();
   serviceLocator<FuelLocationsDbHelper>().init();
   serviceLocator<PinImagesDbHelper>().init();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // }, (error, stack) async {
   //   if (kDebugMode) {
   //     print("#App\n$error\n$stack");
