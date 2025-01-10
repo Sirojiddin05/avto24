@@ -13,6 +13,8 @@ import 'package:avto_24_navigator_package/core/util/db_helpers/pin_images_db_hel
 import 'package:avto_24_navigator_package/core/util/enums/instructions_type.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/core_login_use_case.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/get_authentication_status.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/data/repositories_impl/charging_process_repository_impl.dart';
@@ -120,6 +122,7 @@ Future<void> setUpNavigator() async {
 }
 
 class Avto24Navigator extends StatefulWidget {
+  final String? token;
   final Future<num> Function(num) doSomething;
   final VoidCallback popFunction;
   final Locale locale;
@@ -128,6 +131,7 @@ class Avto24Navigator extends StatefulWidget {
     required this.popFunction,
     required this.locale,
     required this.doSomething,
+    this.token,
   });
 
   @override
@@ -198,7 +202,8 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
           create: (context) => AuthenticationBloc(
             GetAuthenticationStatusUseCase(serviceLocator<AuthenticationRepositoryImpl>()),
             RegisterDeviceIdAndKeyUseCase(serviceLocator<NotificationsRepositoryImpl>()),
-          ),
+            CoreLoginUseCase(serviceLocator<SignInRepositoryImpl>()),
+          )..add(InAppUserAuthenticated(widget.token)),
         ),
         BlocProvider(
           create: (context) => ChargingProcessBloc(

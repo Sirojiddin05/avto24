@@ -1,17 +1,12 @@
 class StorageKeys {
   StorageKeys._();
 
-  static const caCert = 'ca_cert.pem';
-  static const clientCert = 'client_cert';
-  static const clientKey = 'client_key';
-
-  static const accessToken = 'access_token';
-  static const refreshToken = 'refresh_token';
+  static const accessToken = 'navigator_access_token';
+  static const refreshToken = 'navigator_refresh_token';
   static const commetaAccessToken = 'commeta_access_token';
   static const commetaRefreshToken = 'commeta_refresh_token';
   static const iWattAccessToken = 'i_watt_access_token';
   static const iWattRefreshToken = 'i_watt_refresh_token';
-  static const encryptionKey = 'ENCRYPTION_KEY';
   static const lastTokenRefreshTime = 'last_token_refresh_time';
 
   static const onBoarding = 'on_boarding';

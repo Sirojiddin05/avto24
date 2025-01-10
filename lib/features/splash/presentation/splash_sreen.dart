@@ -162,7 +162,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       listener: (context, state) {
         final isConnected = state.isConnected;
         if (isConnected ?? false) {
-          context.read<AuthenticationBloc>().add(SubscribeAuthenticationStream());
           context.read<FacilitiesBloc>().add(GetFacilitiesEvent());
           context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.instruction.name));
           context.read<ConnectorTypesBloc>().add(GetConnectorTypesEvent());

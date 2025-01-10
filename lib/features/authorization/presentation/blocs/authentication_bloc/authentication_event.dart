@@ -9,4 +9,8 @@ class AuthenticationStatusChanged extends AuthenticationEvent {
   AuthenticationStatusChanged({required this.authenticationStatus, this.isRebuild = false});
 }
 
-class SubscribeAuthenticationStream extends AuthenticationEvent {}
+class InAppUserAuthenticated extends AuthenticationEvent {
+  final String? token;
+
+  InAppUserAuthenticated(this.token);
+}

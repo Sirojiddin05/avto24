@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/features/authorization/domain/usecases/core_login_use_case.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -17,18 +18,14 @@ part 'authentication_state.dart';
 
 class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> {
   final GetAuthenticationStatusUseCase _statusUseCase;
-  late StreamSubscription<AuthenticationStatus> _statusSubscription;
+  final CoreLoginUseCase loginWithTokenUseCase;
   final RegisterDeviceIdAndKeyUseCase registerDeviceUseCase;
 
-  AuthenticationBloc(this._statusUseCase, this.registerDeviceUseCase) : super(const AuthenticationState.unKnown()) {
-    _statusSubscription = _statusUseCase.call(NoParams()).listen((event) {
-      add(AuthenticationStatusChanged(authenticationStatus: event, isRebuild: true));
-    });
-    on<SubscribeAuthenticationStream>((event, emit) async {
-      _statusSubscription = _statusUseCase.call(NoParams()).listen((event) {
-        add(AuthenticationStatusChanged(authenticationStatus: event, isRebuild: true));
-      });
-    });
+  AuthenticationBloc(
+    this._statusUseCase,
+    this.registerDeviceUseCase,
+    this.loginWithTokenUseCase,
+  ) : super(const AuthenticationState.unKnown()) {
     on<AuthenticationStatusChanged>((event, emit) async {
       if (event.authenticationStatus.isAuthenticated) {
         print('registerDeviceAndKey before');
@@ -43,6 +40,23 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
         emit(AuthenticationState.unauthenticated(event.isRebuild));
       } else if (event.authenticationStatus.isUnKnown) {
         emit(const AuthenticationState.unKnown());
+      }
+    });
+
+    on<InAppUserAuthenticated>((event, emit) async {
+      final accessToken = StorageRepository.getString(StorageKeys.accessToken);
+      if (accessToken.isNotEmpty) {
+        add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: true));
+        return;
+      }
+      if (event.token != null) {
+        final result = await loginWithTokenUseCase.call(event.token!);
+        if (result.isRight) {
+          add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: true));
+        } else {
+          add(AuthenticationStatusChanged(
+              authenticationStatus: AuthenticationStatus.unauthenticated, isRebuild: false));
+        }
       }
     });
   }
@@ -74,11 +88,5 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     } catch (e) {
       print('getToken error: $e');
     }
-  }
-
-  @override
-  Future<void> close() {
-    _statusSubscription.cancel();
-    return super.close();
   }
 }

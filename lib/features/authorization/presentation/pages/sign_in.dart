@@ -1,10 +1,3 @@
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
@@ -13,20 +6,25 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/get_telegram_bot_link_usecase.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/login_with_phone_number_usecase.dart';
-import 'package:avto_24_navigator_package/features/authorization/domain/usecases/login_with_qr_usecase.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/login_with_telegram.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/verify_phone_number_usecase.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/sign_in_with_phone_number_bloc/sign_in_with_phone_number_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/sign_in_with_qr_bloc/sign_in_with_qr_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/sign_in_with_telegram_bloc/sign_in_with_telegram_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/pages/phone_number_verification_page.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/pages/telegram_user_verification_page.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/widgets/social_auth_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/base_auth_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/phone_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -41,7 +39,6 @@ class _SignInPageState extends State<SignInPage> {
   late final TextEditingController phoneController;
   late final ValueNotifier<bool> phoneFieldHasError;
   late final SignInWithPhoneNumberBloc signInWithPhoneNumberBloc;
-  late final SignInWithQrBloc signInWithQrBloc;
   late final SignInWithTelegramBloc signInWithTelegramBloc;
   late final FocusNode focusNode;
   late final ValueNotifier<bool> focusNodeNotifier;
@@ -56,9 +53,6 @@ class _SignInPageState extends State<SignInPage> {
       verifyCodeUseCase: VerifyPhoneNumberUseCase(
         serviceLocator<SignInRepositoryImpl>(),
       ),
-    );
-    signInWithQrBloc = SignInWithQrBloc(
-      LoginWithQrUseCase(serviceLocator<SignInRepositoryImpl>()),
     );
     signInWithTelegramBloc = SignInWithTelegramBloc(
       getTelegramBotLinkUseCase: GetTelegramBotLinkUseCase(
@@ -84,9 +78,6 @@ class _SignInPageState extends State<SignInPage> {
         providers: [
           BlocProvider<SignInWithPhoneNumberBloc>.value(
             value: signInWithPhoneNumberBloc,
-          ),
-          BlocProvider<SignInWithQrBloc>.value(
-            value: signInWithQrBloc,
           ),
           BlocProvider<SignInWithTelegramBloc>.value(
             value: signInWithTelegramBloc,

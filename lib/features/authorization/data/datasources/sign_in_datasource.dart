@@ -7,6 +7,7 @@ import 'package:avto_24_navigator_package/features/common/data/models/error_mode
 
 abstract class SignInDataSource {
   Future<String> loginWithPhoneNumber({required String phone});
+  Future<void> coreLogin({required String token});
   Future<bool> verifyPhoneNumber(
       {required String code, required String phone, required String session, required String type});
   Future<void> loginWithQr({required String token});
@@ -229,6 +230,39 @@ class SignInDataSourceImpl extends SignInDataSource {
       await StorageRepository.putString(StorageKeys.accessToken, accessToken);
       await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
       return;
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
+
+  @override
+  Future<void> coreLogin({required String token}) async {
+    try {
+      final response = await _dio.post(
+        'users/avto24-core-login/',
+        data: {"webtoken": token},
+      );
+      if (response.statusCode! >= 200 && response.statusCode! < 300) {
+        accessToken = 'Bearer ${response.data['access']}';
+        refreshToken = '${response.data['refresh']}';
+        await StorageRepository.putString(StorageKeys.accessToken, accessToken);
+        await StorageRepository.putString(StorageKeys.refreshToken, refreshToken);
+        await thirdPartyAuthService.getCommetaToken(accessToken);
+        await thirdPartyAuthService.getIWattToken(accessToken);
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
     } on ServerException {
       rethrow;
     } on DioException catch (e) {

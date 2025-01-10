@@ -111,4 +111,20 @@ class SignInRepositoryImpl implements SignInRepository {
       return Left(ParsingFailure(errorMessage: e.errorMessage));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> coreLogin({required String token}) async {
+    try {
+      final result = await _dataSource.coreLogin(token: token);
+      return Right(result);
+    } on ServerException catch (e) {
+      final message = e.errorMessage;
+      return Left(ServerFailure(errorMessage: message, error: e.error));
+    } on CustomDioException catch (e) {
+      final message = e.type.message;
+      return Left(DioFailure(errorMessage: message));
+    } on ParsingException catch (e) {
+      return Left(ParsingFailure(errorMessage: e.errorMessage));
+    }
+  }
 }

@@ -6,6 +6,7 @@ abstract class SignInRepository {
   Future<Either<Failure, bool>> verifyPhoneNumber(
       {required String code, required String phone, required String session, required String type});
   Future<Either<Failure, void>> loginWithQr({required String token});
+  Future<Either<Failure, void>> coreLogin({required String token});
   Future<Either<Failure, Map<String, String>>> getTelegramBotLink();
   Future<Either<Failure, bool>> loginWithTelegram({required Map<String, String> code});
   Future<Either<Failure, void>> register(

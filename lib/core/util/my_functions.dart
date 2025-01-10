@@ -110,11 +110,6 @@ class MyFunctions {
     }
   }
 
-  static Future<String?> getEncryptionKey() async {
-    final key = await secureStorage.read(key: StorageKeys.encryptionKey);
-    return key;
-  }
-
   static String getDate(BuildContext context, {required String date}) {
     if (date.isNotEmpty) {
       int days = DateTime.now().difference(DateTime.parse(date)).inDays;
