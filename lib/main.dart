@@ -123,14 +123,14 @@ Future<void> setUpNavigator() async {
 
 class Avto24Navigator extends StatefulWidget {
   final String? token;
-  final Future<num> Function(num) doSomething;
+  final Future<bool> Function(String paymentId) doPayment;
   final VoidCallback popFunction;
   final Locale locale;
   const Avto24Navigator({
     super.key,
     required this.popFunction,
     required this.locale,
-    required this.doSomething,
+    required this.doPayment,
     this.token,
   });
 
@@ -319,7 +319,7 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
           fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           saveLocale: true,
-          child: MyApp(popFunction: widget.popFunction, doSomething: widget.doSomething),
+          child: MyApp(popFunction: widget.popFunction, doPayment: widget.doPayment),
         ),
       ),
     );
@@ -360,8 +360,8 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
 
 class MyApp extends StatefulWidget {
   final VoidCallback popFunction;
-  final Future<num> Function(num) doSomething;
-  const MyApp({super.key, required this.popFunction, required this.doSomething});
+  final Future<bool> Function(String paymentId) doPayment;
+  const MyApp({super.key, required this.popFunction, required this.doPayment});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -416,7 +416,7 @@ class _MyAppState extends State<MyApp> {
                           popFunction: widget.popFunction,
                           child: HomeScreen(
                             popFunction: widget.popFunction,
-                            doSomething: widget.doSomething,
+                            doPayment: widget.doPayment,
                           ),
                         ),
                       ),

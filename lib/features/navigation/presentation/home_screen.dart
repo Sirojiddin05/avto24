@@ -42,8 +42,8 @@ import 'package:vibration/vibration.dart';
 
 class HomeScreen extends StatefulWidget {
   final VoidCallback popFunction;
-  final Future<num> Function(num) doSomething;
-  const HomeScreen({super.key, required this.popFunction, required this.doSomething});
+  final Future<bool> Function(String paymentId) doPayment;
+  const HomeScreen({super.key, required this.popFunction, required this.doPayment});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -293,7 +293,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                   children: [
                                     WCustomTappableButton(
                                       onTap: () async {
-                                        print("result: ${await widget.doSomething(7)}");
+                                        print(
+                                            "result: ${await widget.doPayment("1607cde4-df91-4d11-93f3-ae09298f1eda")}");
                                       },
                                       borderRadius: BorderRadius.circular(6),
                                       rippleColor: AppColors.blueBayoux.withAlpha(50),

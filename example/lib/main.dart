@@ -139,8 +139,8 @@ class _MyHomePageState extends State<MyHomePage> {
                     popFunction: () {
                       Navigator.popUntil(context, (r) => r.isFirst);
                     },
-                    doSomething: (num) async {
-                      return num * 8;
+                    doPayment: (paymentId) async {
+                      return true;
                     },
                   );
                 }));
