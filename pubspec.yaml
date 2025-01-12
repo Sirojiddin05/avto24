@@ -3,7 +3,7 @@ description: "I WATT"
 
 publish_to: 'none'
 
-version: 1.0.5+18
+version: 1.0.6+20
 
 environment:
   sdk: '>=3.3.4 <4.0.0'
@@ -12,7 +12,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   cupertino_icons: ^1.0.6
   shared_preferences: ^2.2.3
   dio: ^5.4.3+1
