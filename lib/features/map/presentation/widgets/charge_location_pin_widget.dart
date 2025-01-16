@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -68,10 +69,8 @@ class ChargeLocationPinWidget extends StatelessWidget {
                   color: isOpen ? AppColors.deepSkyBlue : AppColors.jungleMist,
                 ),
                 alignment: Alignment.center,
-                child: AssetBundleWrapper(
-                  child: SvgPicture.asset(
-                    isFastCharger ? AppIcons.twoUnions : AppIcons.union,
-                  ),
+                child: SvgPicture.asset(
+                  "packages/${AppConstants.packageName}/${isFastCharger ? AppIcons.twoUnions : AppIcons.union}",
                 ),
               ),
             ),

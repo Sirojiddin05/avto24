@@ -1,12 +1,6 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
@@ -20,7 +14,12 @@ import 'package:avto_24_navigator_package/features/list/domain/entities/charge_l
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_list_entity.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -603,11 +602,12 @@ class MyFunctions {
     pipelineOwner.rootNode = renderView;
     renderView.prepareInitialFrame();
     final rootElement = RenderObjectToWidgetAdapter<RenderBox>(
-        container: repaintBoundary,
-        child: Directionality(
-          textDirection: ui.TextDirection.ltr,
-          child: widget,
-        )).attachToRenderTree(buildOwner);
+      container: repaintBoundary,
+      child: Directionality(
+        textDirection: ui.TextDirection.ltr,
+        child: widget,
+      ),
+    ).attachToRenderTree(buildOwner);
     buildOwner.buildScope(rootElement);
     buildOwner
       ..buildScope(rootElement)
