@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
     super.initState();
     animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 120));
     _currentIndex = ValueNotifier<int>(0);
-    _tabController = TabController(length: 4, vsync: this, animationDuration: const Duration(milliseconds: 0))
+    _tabController = TabController(length: 3, vsync: this, animationDuration: const Duration(milliseconds: 0))
       ..addListener(() => _currentIndex.value = _tabController.index);
     PushNotificationService.initializeAndListenFirebaseMessaging();
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
@@ -190,34 +190,34 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               );
             },
           ),
-          BlocListener<InstructionsBloc, InstructionsState>(
-            listenWhen: (o, n) => o.getOnBoardingStatus != n.getOnBoardingStatus,
-            listener: (context, state) {
-              if (state.getOnBoardingStatus.isSuccess) {
-                StorageRepository.putBool(key: StorageKeys.onBoarding, value: true);
-                showModalBottomSheet(
-                  context: context,
-                  useSafeArea: true,
-                  isScrollControlled: true,
-                  useRootNavigator: true,
-                  backgroundColor: Colors.transparent,
-                  builder: (context) => BlocBuilder<InstructionsBloc, InstructionsState>(
-                    builder: (context, state) {
-                      return MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<InstructionsBloc>()),
-                        ],
-                        child: VersionFeaturesSheet(
-                          list: state.onBoarding,
-                          hasLanguageSelector: true,
-                        ),
-                      );
-                    },
-                  ),
-                );
-              }
-            },
-          ),
+          // BlocListener<InstructionsBloc, InstructionsState>(
+          //   listenWhen: (o, n) => o.getOnBoardingStatus != n.getOnBoardingStatus,
+          //   listener: (context, state) {
+          //     if (state.getOnBoardingStatus.isSuccess) {
+          //       StorageRepository.putBool(key: StorageKeys.onBoarding, value: true);
+          //       showModalBottomSheet(
+          //         context: context,
+          //         useSafeArea: true,
+          //         isScrollControlled: true,
+          //         useRootNavigator: true,
+          //         backgroundColor: Colors.transparent,
+          //         builder: (ctx) => BlocBuilder<InstructionsBloc, InstructionsState>(
+          //           builder: (context, state) {
+          //             return MultiBlocProvider(
+          //               providers: [
+          //                 BlocProvider.value(value: context.read<InstructionsBloc>()),
+          //               ],
+          //               child: VersionFeaturesSheet(
+          //                 list: state.onBoarding,
+          //                 hasLanguageSelector: true,
+          //               ),
+          //             );
+          //           },
+          //         ),
+          //       );
+          //     }
+          //   },
+          // ),
           BlocListener<DeepLinkBloc, DeepLinkState>(
             // listenWhen: (o, n) {
             //   if (o is ChargeLocationScanned && n is ChargeLocationScanned) {
@@ -388,7 +388,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
       showLoginSheet(
         context,
         onConfirm: () {
-          Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
+          context.read<AuthenticationBloc>().add(CallLoginEvent());
+          // Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
         },
       );
     } else {

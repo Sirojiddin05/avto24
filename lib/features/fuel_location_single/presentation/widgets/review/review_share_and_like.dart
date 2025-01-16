@@ -59,7 +59,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
   }
 
   void generallyLocalChangeReviewLike(bool isLiked) {
-    serviceLocator<LikeStream>().sink.add({"review_id": widget.review.id, "is_liked": isLiked});
+    navigatorServiceLocator<LikeStream>().sink.add({"review_id": widget.review.id, "is_liked": isLiked});
     // context
     //     .read<ProfileBloc>()
     //     .add(ChangeProfileDetailEvent(change: {'reaction': isLiked}));
@@ -85,7 +85,8 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           builder: (ctx) => NoAuthSheet(
                 ctx,
                 onConfirm: () {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
+                  context.read<AuthenticationBloc>().add(CallLoginEvent());
+                  // Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
                 },
               ));
     }

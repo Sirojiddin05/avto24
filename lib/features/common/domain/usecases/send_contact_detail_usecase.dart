@@ -6,7 +6,7 @@ import 'package:avto_24_navigator_package/features/common/domain/repositories/se
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class SendContactDetailUseCase extends UseCase<void, SendContactDetailParams> {
-  final ContactRepository repository = serviceLocator<SendContactRepositoryImpl>();
+  final ContactRepository repository = navigatorServiceLocator<SendContactRepositoryImpl>();
 
   @override
   Future<Either<Failure, void>> call(SendContactDetailParams params) async {

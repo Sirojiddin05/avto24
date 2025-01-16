@@ -123,13 +123,13 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
     draggableScrollableController = DraggableScrollableController()..addListener(draggableListener);
     chargeLocationSingleBloc = ChargeLocationSingleBloc(
       getChargeLocationSingleUseCase: GetChargeLocationSingleUseCase(
-        serviceLocator<ChargeLocationSingleRepositoryImpl>(),
+        navigatorServiceLocator<ChargeLocationSingleRepositoryImpl>(),
       ),
       connectorStatusStreamUseCase: ConnectorStatusStreamUseCase(
-        serviceLocator<SocketRepositoryImpl>(),
+        navigatorServiceLocator<SocketRepositoryImpl>(),
       ),
       saveStreamUseCase: SaveUnSaveStreamUseCase(
-        serviceLocator<LocationsRepositoryImpl>(),
+        navigatorServiceLocator<LocationsRepositoryImpl>(),
       ),
       latitude: widget.latitude,
       longitude: widget.longitude,

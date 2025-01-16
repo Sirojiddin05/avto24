@@ -41,9 +41,9 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
   @override
   void initState() {
     super.initState();
-    addCarBloc = AddCarBloc(AddCarUseCase(repository: serviceLocator<CarsRepositoryImpl>()));
-    manufacturersBloc = ManufacturersBloc(GetManufacturersUseCase(serviceLocator<CarBrandsRepositoryImpl>()));
-    modelsBloc = ModelsBloc(GetModelsUseCase(serviceLocator<CarBrandsRepositoryImpl>()));
+    addCarBloc = AddCarBloc(AddCarUseCase(repository: navigatorServiceLocator<CarsRepositoryImpl>()));
+    manufacturersBloc = ManufacturersBloc(GetManufacturersUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
+    modelsBloc = ModelsBloc(GetModelsUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
     pageController = PageController();
   }
 

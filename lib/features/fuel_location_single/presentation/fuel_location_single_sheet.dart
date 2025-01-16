@@ -118,12 +118,12 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
     dragStickTop = ValueNotifier(0);
     draggableScrollableController = DraggableScrollableController()..addListener(draggableListener);
     fuelBloc = FuelBloc(
-      getFuelDetailUseCase: GetFuelDetailUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      sendSaveUseCase: SendSaveUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      sendFuelPriceUseCase: SendFuelPriceUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
-      getChangedFuelsUseCase: GetChangedFuelsUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
-      sendOpenClosedUseCase: SendOpenClosedUseCase(serviceLocator<FuelLocationSingleRepositoryImpl>()),
+      getFuelDetailUseCase: GetFuelDetailUseCase(navigatorServiceLocator<FuelLocationSingleRepositoryImpl>()),
+      sendSaveUseCase: SendSaveUseCase(navigatorServiceLocator<FuelLocationSingleRepositoryImpl>()),
+      sendFuelPriceUseCase: SendFuelPriceUseCase(navigatorServiceLocator<FuelLocationSingleRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
+      getChangedFuelsUseCase: GetChangedFuelsUseCase(navigatorServiceLocator<FuelLocationSingleRepositoryImpl>()),
+      sendOpenClosedUseCase: SendOpenClosedUseCase(navigatorServiceLocator<FuelLocationSingleRepositoryImpl>()),
     )
       ..add(GetFuelDetailsEvent(id: widget.id))
       ..add(GetChangedFuelsEvent(widget.id.toString()));

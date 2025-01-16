@@ -42,10 +42,10 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
     appealBloc = AppealBloc(
       stationType: 'fuel',
       chargerAppealUseCase: SendAppealsUseCase(
-        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
+        navigatorServiceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
       getAppealsUseCase: GetAppealsUseCase(
-        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
+        navigatorServiceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
     )..add(GetAppealsEvent());
     appealController = TextEditingController();

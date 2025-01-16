@@ -6,7 +6,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/r
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class AddOrRemoveUserReviewReactionUseCase extends UseCase<bool, AddOrRemoveUserReviewReactionParams> {
-  final ReviewRepository reviewRepository = serviceLocator<ReviewRepositoryImpl>();
+  final ReviewRepository reviewRepository = navigatorServiceLocator<ReviewRepositoryImpl>();
   @override
   Future<Either<Failure, bool>> call(AddOrRemoveUserReviewReactionParams params) async {
     return await reviewRepository.addOrRemoveUserReviewReaction(reviewId: params.id, isLiked: params.isLiked);

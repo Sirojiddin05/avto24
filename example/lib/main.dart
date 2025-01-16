@@ -142,6 +142,9 @@ class _MyHomePageState extends State<MyHomePage> {
                     doPayment: (paymentId) async {
                       return true;
                     },
+                    loginCallback: () async {
+                      return '';
+                    },
                   );
                 }));
               },

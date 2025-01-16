@@ -43,8 +43,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
     mapBloc = context.read<MapBloc>();
     userLocationBloc = UserLocationBloc();
     locationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
     );
     headerSizeController = AnimationController(
       vsync: this,

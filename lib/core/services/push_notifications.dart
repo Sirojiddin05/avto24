@@ -14,9 +14,9 @@ import 'package:avto_24_navigator_package/service_locator.dart';
 
 class PushNotificationService {
   static NotificationBloc bloc = NotificationBloc(
-    readAllUseCase: ReadAllNotificationsUseCase(serviceLocator<NotificationsRepositoryImpl>()),
-    getNotificationUseCase: GetNotificationsUseCase(serviceLocator<NotificationsRepositoryImpl>()),
-    getNotificationDetailUseCase: GetNotificationDetailUseCase(serviceLocator<NotificationsRepositoryImpl>()),
+    readAllUseCase: ReadAllNotificationsUseCase(navigatorServiceLocator<NotificationsRepositoryImpl>()),
+    getNotificationUseCase: GetNotificationsUseCase(navigatorServiceLocator<NotificationsRepositoryImpl>()),
+    getNotificationDetailUseCase: GetNotificationDetailUseCase(navigatorServiceLocator<NotificationsRepositoryImpl>()),
   );
   static late FirebaseMessaging messaging;
 

@@ -22,7 +22,7 @@ class LanguageBloc extends Bloc<ChangeLanguageEvent, LanguageState> {
     on<ChangeLanguage>((event, emit) async {
       emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.inProgress));
       await StorageRepository.putString(StorageKeys.currentLanguage, event.languageCode);
-      serviceLocator<DioSettings>().setBaseOptions();
+      navigatorServiceLocator<DioSettings>().setBaseOptions();
       await resetLocator();
       emit(state.copyWith(changeLanguageStatus: FormzSubmissionStatus.success, currentLanguage: event.languageCode));
       await changeLanguageUseCase(event.languageCode);

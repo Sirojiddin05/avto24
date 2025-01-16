@@ -244,8 +244,9 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                               showLoginSheet(
                                 context,
                                 onConfirm: () {
-                                  Navigator.of(context)
-                                      .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+                                  context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                  // Navigator.of(context)
+                                  //     .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                                 },
                               );
                             }
@@ -294,8 +295,9 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                               showLoginSheet(
                                 context,
                                 onConfirm: () {
-                                  Navigator.of(context)
-                                      .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+                                  context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                  // Navigator.of(context)
+                                  //     .push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                                 },
                               );
                             }

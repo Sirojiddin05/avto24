@@ -77,20 +77,22 @@ class FuelTypesCard extends StatelessWidget {
                 showLoginSheet(
                   context,
                   onConfirm: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (ctx) => MultiBlocProvider(
-                          providers: [
-                            BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                            BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                          ],
-                          child: Theme(
-                            data: context.theme,
-                            child: const SignInPage(),
-                          ),
-                        ),
-                      ),
-                    );
+                    context.read<AuthenticationBloc>().add(CallLoginEvent());
+
+                    // Navigator.of(context).push(
+                    //   MaterialPageRoute(
+                    //     builder: (ctx) => MultiBlocProvider(
+                    //       providers: [
+                    //         BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                    //         BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                    //       ],
+                    //       child: Theme(
+                    //         data: context.theme,
+                    //         child: const SignInPage(),
+                    //       ),
+                    //     ),
+                    //   ),
+                    // );
                   },
                 );
               }

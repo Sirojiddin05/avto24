@@ -37,10 +37,10 @@ class _MyCarsPageState extends State<MyCarsPage> {
     super.initState();
     carsBloc = CarsBloc(
       deleteCarUseCase: DeleteCarUseCase(
-        serviceLocator<CarsRepositoryImpl>(),
+        navigatorServiceLocator<CarsRepositoryImpl>(),
       ),
       getCarsUseCase: GetCarsUseCase(
-        serviceLocator<CarsRepositoryImpl>(),
+        navigatorServiceLocator<CarsRepositoryImpl>(),
       ),
     )..add(GetCarsEvent());
   }

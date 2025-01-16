@@ -10,7 +10,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/r
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class SendContactRepositoryImpl extends ContactRepository {
-  final SendContactDetailDataSource dataSource = serviceLocator<SendContactSourceImpl>();
+  final SendContactDetailDataSource dataSource = navigatorServiceLocator<SendContactSourceImpl>();
 
   SendContactRepositoryImpl(SendContactSourceImpl sendContactDataSourceImpl);
 

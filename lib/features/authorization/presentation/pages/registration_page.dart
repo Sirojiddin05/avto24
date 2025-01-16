@@ -35,7 +35,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
     super.initState();
     registrationBloc = RegistrationBloc(
       registerUseCase: RegisterUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
+        navigatorServiceLocator<SignInRepositoryImpl>(),
       ),
     );
     firstNameController = TextEditingController();

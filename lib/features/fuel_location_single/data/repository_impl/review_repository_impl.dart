@@ -14,7 +14,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/u
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class ReviewRepositoryImpl extends ReviewRepository {
-  final ReviewDataSource dataSource = serviceLocator<ReviewDataSourceImpl>();
+  final ReviewDataSource dataSource = navigatorServiceLocator<ReviewDataSourceImpl>();
 
   ReviewRepositoryImpl(ReviewDataSourceImpl reviewDataSourceImpl);
 

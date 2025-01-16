@@ -40,8 +40,8 @@ class _SearchPageState extends State<SearchPage> {
     _searchController = TextEditingController();
     focusNode = FocusNode()..requestFocus();
     chargeLocationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
     );
   }
 

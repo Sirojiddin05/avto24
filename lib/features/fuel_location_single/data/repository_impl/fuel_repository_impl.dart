@@ -10,7 +10,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/r
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class FuelLocationSingleRepositoryImpl extends FuelLocationRepository {
-  final FuelDataSource dataSource = serviceLocator<FuelLocationSingleDataSourceImpl>();
+  final FuelDataSource dataSource = navigatorServiceLocator<FuelLocationSingleDataSourceImpl>();
 
   FuelLocationSingleRepositoryImpl(FuelLocationSingleDataSourceImpl fuelDataSourceImpl);
 

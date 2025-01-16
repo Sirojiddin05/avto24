@@ -48,10 +48,10 @@ class _AppealsListState extends State<AppealsList> {
     appealBloc = AppealBloc(
       stationType: widget.stationType,
       chargerAppealUseCase: SendAppealsUseCase(
-        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
+        navigatorServiceLocator<ChargeLocationAppealRepositoryImpl>(),
       ),
       getAppealsUseCase: GetAppealsUseCase(
-        serviceLocator<ChargeLocationAppealRepositoryImpl>(),
+        navigatorServiceLocator<ChargeLocationAppealRepositoryImpl>(),
         // stationType: widget.stationType,
       ),
     )..add(GetAppealsEvent());

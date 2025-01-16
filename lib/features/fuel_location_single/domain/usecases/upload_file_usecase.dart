@@ -7,7 +7,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/r
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class UploadFileUseCase extends UseCase<UploadFileEntity, String> {
-  final ReviewRepository repository = serviceLocator<ReviewRepositoryImpl>();
+  final ReviewRepository repository = navigatorServiceLocator<ReviewRepositoryImpl>();
 
   @override
   Future<Either<Failure, UploadFileEntity>> call(String params) async {

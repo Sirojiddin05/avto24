@@ -48,18 +48,18 @@ class _SignInPageState extends State<SignInPage> {
     super.initState();
     signInWithPhoneNumberBloc = SignInWithPhoneNumberBloc(
       signInUseCase: LoginWithPhoneNumberUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
+        navigatorServiceLocator<SignInRepositoryImpl>(),
       ),
       verifyCodeUseCase: VerifyPhoneNumberUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
+        navigatorServiceLocator<SignInRepositoryImpl>(),
       ),
     );
     signInWithTelegramBloc = SignInWithTelegramBloc(
       getTelegramBotLinkUseCase: GetTelegramBotLinkUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
+        navigatorServiceLocator<SignInRepositoryImpl>(),
       ),
       loginWithTelegramUseCase: LoginWithTelegramUseCase(
-        serviceLocator<SignInRepositoryImpl>(),
+        navigatorServiceLocator<SignInRepositoryImpl>(),
       ),
     );
     phoneController = TextEditingController();

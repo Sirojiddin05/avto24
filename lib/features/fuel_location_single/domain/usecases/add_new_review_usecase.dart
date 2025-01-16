@@ -7,7 +7,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/r
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class AddNewReviewUseCase implements UseCase<AddReviewSuccessEntity, AddReviewParams> {
-  final ReviewRepository repository = serviceLocator<ReviewRepositoryImpl>();
+  final ReviewRepository repository = navigatorServiceLocator<ReviewRepositoryImpl>();
 
   @override
   Future<Either<Failure, AddReviewSuccessEntity>> call(AddReviewParams params) async {

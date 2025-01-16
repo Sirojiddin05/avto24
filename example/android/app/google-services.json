@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "678967909743",
+    "project_id": "avto24-5218d",
+    "storage_bucket": "avto24-5218d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:678967909743:android:e9196ee4c54bce0789dc9a",
+        "android_client_info": {
+          "package_name": "com.example.example"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "678967909743-c0dtdnkp9bgvq1bonf7e9olg3438j1hv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjHyatje9RNL0ZkrGGiW8PfedOj6ufGGY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "678967909743-92m7lqe3u74148cgthec21e4k5nn4kdb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "678967909743-3n7jprnmh0d73voc4nvavnjnl73752fp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.avto.avto24"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:678967909743:android:1568ab2ca81f436789dc9a",
+        "android_client_info": {
+          "package_name": "org.avto.avto24"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "678967909743-u0eqnhk4d9guv8r95hi0ut0j0unlv29j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.avto.avto24",
+            "certificate_hash": "d7f2881be61d7b6f885e02144e168854723dc6e6"
+          }
+        },
+        {
+          "client_id": "678967909743-c0dtdnkp9bgvq1bonf7e9olg3438j1hv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCjHyatje9RNL0ZkrGGiW8PfedOj6ufGGY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "678967909743-92m7lqe3u74148cgthec21e4k5nn4kdb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "678967909743-3n7jprnmh0d73voc4nvavnjnl73752fp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.avto.avto24"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -38,8 +38,8 @@ class _SavedListScreenState extends State<SavedListScreen> {
   void initState() {
     super.initState();
     locationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
     )..add(const SetFavouriteEvent(isFavourite: true));
   }
 

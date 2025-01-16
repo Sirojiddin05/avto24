@@ -101,7 +101,7 @@ class TransactionHistoryList extends StatelessWidget {
                               BlocProvider.value(
                                   value: TransactionHistoryBloc.single(
                                 GetSingleTransactionUseCase(
-                                  serviceLocator<TransactionHistoryRepositoryImpl>(),
+                                  navigatorServiceLocator<TransactionHistoryRepositoryImpl>(),
                                 ),
                               )..add(GetSingleTransactionEvent(transaction.id))),
                             ],

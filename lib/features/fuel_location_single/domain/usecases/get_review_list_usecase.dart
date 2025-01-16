@@ -9,7 +9,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/service_locator.dart';
 
 class GetReviewListUseCase implements UseCase<GenericPagination<ReviewEntity>, ReviewParams> {
-  final ReviewRepository repository = serviceLocator<ReviewRepositoryImpl>();
+  final ReviewRepository repository = navigatorServiceLocator<ReviewRepositoryImpl>();
 
   @override
   Future<Either<Failure, GenericPagination<ReviewEntity>>> call(ReviewParams params) async {

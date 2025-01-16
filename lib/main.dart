@@ -12,10 +12,8 @@ import 'package:avto_24_navigator_package/core/util/db_helpers/fuel_locations_db
 import 'package:avto_24_navigator_package/core/util/db_helpers/pin_images_db_helper.dart';
 import 'package:avto_24_navigator_package/core/util/enums/instructions_type.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
-import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/authentication_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/authorization/data/repositories_impl/sign_in_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/core_login_use_case.dart';
-import 'package:avto_24_navigator_package/features/authorization/domain/usecases/get_authentication_status.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/data/repositories_impl/charging_process_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/domain/usecases/get_charging_processes.dart';
@@ -109,9 +107,9 @@ Future<void> setUpNavigator() async {
   await EasyLocalization.ensureInitialized();
   await setupLocator();
   await MyFunctions.currentVersionAsync;
-  serviceLocator<ChargeLocationsDbHelper>().init();
-  serviceLocator<FuelLocationsDbHelper>().init();
-  serviceLocator<PinImagesDbHelper>().init();
+  navigatorServiceLocator<ChargeLocationsDbHelper>().init();
+  navigatorServiceLocator<FuelLocationsDbHelper>().init();
+  navigatorServiceLocator<PinImagesDbHelper>().init();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
   // }, (error, stack) async {
   //   if (kDebugMode) {
@@ -123,6 +121,7 @@ Future<void> setUpNavigator() async {
 
 class Avto24Navigator extends StatefulWidget {
   final String? token;
+  final Future<String?> Function() loginCallback;
   final Future<bool> Function(String paymentId) doPayment;
   final VoidCallback popFunction;
   final Locale locale;
@@ -132,16 +131,16 @@ class Avto24Navigator extends StatefulWidget {
     required this.locale,
     required this.doPayment,
     this.token,
+    required this.loginCallback,
   });
 
   @override
   State<Avto24Navigator> createState() => _Avto24NavigatorState();
 }
 
-class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingObserver, ChangeNotifier {
+class _Avto24NavigatorState extends State<Avto24Navigator> {
   @override
   void initState() {
-    WidgetsBinding.instance.addObserver(this);
     super.initState();
     StorageRepository.putString(StorageKeys.currentLanguage, widget.locale.languageCode);
   }
@@ -164,149 +163,150 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
         BlocProvider(create: (context) => ThemeSwitcherBloc()),
         BlocProvider(create: (context) => FilterBloc()),
         BlocProvider(
-            create: (context) => LanguageBloc(ChangeLanguageUseCase(serviceLocator<ChangeLanguageRepositoryImpl>()))),
+            create: (context) =>
+                LanguageBloc(ChangeLanguageUseCase(navigatorServiceLocator<ChangeLanguageRepositoryImpl>()))),
         BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => FacilitiesBloc(
-            GetFacilitiesUseCase(serviceLocator<FacilitiesRepositoryImpl>()),
+            GetFacilitiesUseCase(navigatorServiceLocator<FacilitiesRepositoryImpl>()),
           )..add(GetFacilitiesEvent()),
           lazy: false,
         ),
         BlocProvider(
           create: (context) => MapBloc(
-            serviceLocator<PinImagesDbHelper>(),
-            GetChargeLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetMapChargeLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetFuelLocationsUseCase(serviceLocator<MapRepositoryImpl>()),
-            GetFuelLocationsFromLocalSourceUseCase(serviceLocator<MapRepositoryImpl>()),
+            navigatorServiceLocator<PinImagesDbHelper>(),
+            GetChargeLocationsFromLocalSourceUseCase(navigatorServiceLocator<MapRepositoryImpl>()),
+            GetMapChargeLocationsUseCase(navigatorServiceLocator<MapRepositoryImpl>()),
+            GetFuelLocationsUseCase(navigatorServiceLocator<MapRepositoryImpl>()),
+            GetFuelLocationsFromLocalSourceUseCase(navigatorServiceLocator<MapRepositoryImpl>()),
           ),
           lazy: false,
         ),
         BlocProvider(
           create: (context) => InstructionsBloc(
             GetInstructionsUseCase(
-              serviceLocator<IWattInstructionsRepositoryImpl>(),
+              navigatorServiceLocator<IWattInstructionsRepositoryImpl>(),
             ),
           )..add(GetInstructionsEvent(InstructionsType.instruction.name)),
           lazy: false,
         ),
         BlocProvider(
           create: (context) => CreditCardsBloc(
-            createCreditCardUseCase: CreateCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
-            confirmCreditCardUseCase: ConfirmCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
-            deleteCardUseCase: DeleteCreditCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
-            getCreditCardsUseCase: GetCreditCardsUseCase(serviceLocator<PaymentRepositoryImpl>()),
+            createCreditCardUseCase: CreateCreditCardUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
+            confirmCreditCardUseCase: ConfirmCreditCardUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
+            deleteCardUseCase: DeleteCreditCardUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
+            getCreditCardsUseCase: GetCreditCardsUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
           ),
         ),
         BlocProvider(
           create: (context) => AuthenticationBloc(
-            GetAuthenticationStatusUseCase(serviceLocator<AuthenticationRepositoryImpl>()),
-            RegisterDeviceIdAndKeyUseCase(serviceLocator<NotificationsRepositoryImpl>()),
-            CoreLoginUseCase(serviceLocator<SignInRepositoryImpl>()),
+            RegisterDeviceIdAndKeyUseCase(navigatorServiceLocator<NotificationsRepositoryImpl>()),
+            CoreLoginUseCase(navigatorServiceLocator<SignInRepositoryImpl>()),
+            widget.loginCallback,
           )..add(InAppUserAuthenticated(widget.token)),
         ),
         BlocProvider(
           create: (context) => ChargingProcessBloc(
             startChargingProcessUseCase: StartChargingProcessUseCase(
-              serviceLocator<ChargingProcessRepositoryImpl>(),
+              navigatorServiceLocator<ChargingProcessRepositoryImpl>(),
             ),
             stopChargingProcessUseCase: StopChargingProcessUseCase(
-              serviceLocator<ChargingProcessRepositoryImpl>(),
+              navigatorServiceLocator<ChargingProcessRepositoryImpl>(),
             ),
             meterValueStreamUseCase: MeterValueStreamUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             transactionChequeStreamUseCase: TransactionChequeStreamUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             connectToSocketUseCase: ConnectToSocketUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             disconnectFromSocketUseCase: DisconnectFromSocketUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             getChargingProcessUseCase: GetChargingProcessUseCase(
-              serviceLocator<ChargingProcessRepositoryImpl>(),
+              navigatorServiceLocator<ChargingProcessRepositoryImpl>(),
             ),
             startCommandResultStreamUseCase: StartCommandResultStreamUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             stopCommandResultStreamUseCase: StopCommandResultStreamUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
             parkingDataStreamUseCase: ParkingDataStreamUseCase(
-              serviceLocator<SocketRepositoryImpl>(),
+              navigatorServiceLocator<SocketRepositoryImpl>(),
             ),
           ),
         ),
         BlocProvider(
           create: (context) => ConnectorTypesBloc(
             GetConnectorTypesUseCase(
-              serviceLocator<ConnectorTypesRepositoryImpl>(),
+              navigatorServiceLocator<ConnectorTypesRepositoryImpl>(),
             ),
           )..add(GetConnectorTypesEvent()),
         ),
         BlocProvider(
           create: (context) => PowerTypesBloc(
             GetPowerTypesUseCase(
-              serviceLocator<PowerTypesRepositoryImpl>(),
+              navigatorServiceLocator<PowerTypesRepositoryImpl>(),
             ),
           )..add(GetPowerTypesEvent()),
         ),
         BlocProvider(
           create: (context) => LocationStatusesBloc(
             GetLocationFilterKeysUseCase(
-              serviceLocator<LocationFilterKeyRepositoryImpl>(),
+              navigatorServiceLocator<LocationFilterKeyRepositoryImpl>(),
             ),
           )..add(GetLocationStatusesEvent()),
         ),
         BlocProvider(
           create: (context) => AboutUsBloc(
-            GetHelpUseCase(serviceLocator<AboutUsRepositoryImpl>()),
-            GetAboutUsUseCase(serviceLocator<AboutUsRepositoryImpl>()),
+            GetHelpUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
+            GetAboutUsUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
           )..add(GetHelpEvent()),
           lazy: false,
         ),
         BlocProvider(
           create: (context) => NotificationBloc(
             readAllUseCase: ReadAllNotificationsUseCase(
-              serviceLocator<NotificationsRepositoryImpl>(),
+              navigatorServiceLocator<NotificationsRepositoryImpl>(),
             ),
             getNotificationUseCase: GetNotificationsUseCase(
-              serviceLocator<NotificationsRepositoryImpl>(),
+              navigatorServiceLocator<NotificationsRepositoryImpl>(),
             ),
             getNotificationDetailUseCase: GetNotificationDetailUseCase(
-              serviceLocator<NotificationsRepositoryImpl>(),
+              navigatorServiceLocator<NotificationsRepositoryImpl>(),
             ),
           ),
         ),
         BlocProvider(
           create: (context) => SearchHistoryBloc(
             getSearchHistoryUseCase: GetSearchHistoryUseCase(
-              serviceLocator<SearchHistoryRepositoryImpl>(),
+              navigatorServiceLocator<SearchHistoryRepositoryImpl>(),
             ),
             deleteAllSearchHistoryUseCase: DeleteAllSearchHistoryUseCase(
-              serviceLocator<SearchHistoryRepositoryImpl>(),
+              navigatorServiceLocator<SearchHistoryRepositoryImpl>(),
             ),
             deleteSingleSearchHistoryUseCase: DeleteSingleSearchHistoryUseCase(
-              serviceLocator<SearchHistoryRepositoryImpl>(),
+              navigatorServiceLocator<SearchHistoryRepositoryImpl>(),
             ),
             postSearchHistoryUseCase: PostSearchHistoryUseCase(
-              serviceLocator<SearchHistoryRepositoryImpl>(),
+              navigatorServiceLocator<SearchHistoryRepositoryImpl>(),
             ),
           ),
         ),
         BlocProvider(
           create: (context) => ProfileBloc(
-            GetUserDataUseCase(serviceLocator<ProfileRepositoryImpl>()),
-            UpdateProfileDataUseCase(serviceLocator<ProfileRepositoryImpl>()),
-            DeleteAccountUseCase(serviceLocator<ProfileRepositoryImpl>()),
+            GetUserDataUseCase(navigatorServiceLocator<ProfileRepositoryImpl>()),
+            UpdateProfileDataUseCase(navigatorServiceLocator<ProfileRepositoryImpl>()),
+            DeleteAccountUseCase(navigatorServiceLocator<ProfileRepositoryImpl>()),
           ),
         ),
         BlocProvider(
           create: (context) => PaymentBloc(
-            PayWithCardUseCase(serviceLocator<PaymentRepositoryImpl>()),
-            GetCardsOffersAndTermsUseCase(serviceLocator<PaymentRepositoryImpl>()),
+            PayWithCardUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
+            GetCardsOffersAndTermsUseCase(navigatorServiceLocator<PaymentRepositoryImpl>()),
           ),
         ),
       ],
@@ -323,38 +323,6 @@ class _Avto24NavigatorState extends State<Avto24Navigator> with WidgetsBindingOb
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    super.didChangeAppLifecycleState(state);
-  }
-
-  @override
-  Future<bool> didPushRouteInformation(RouteInformation routeInformation) {
-    return super.didPushRouteInformation(routeInformation);
-  }
-
-  @override
-  void addListener(VoidCallback listener) {
-    if (!hasListeners) {
-      WidgetsBinding.instance.addObserver(this);
-    }
-    super.addListener(listener);
-  }
-
-  @override
-  void removeListener(VoidCallback listener) {
-    super.removeListener(listener);
-    if (!hasListeners) {
-      WidgetsBinding.instance.removeObserver(this);
-    }
   }
 }
 
@@ -399,33 +367,27 @@ class _MyAppState extends State<MyApp> {
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
             initialRoute: '/',
-            onGenerateRoute: (settings) {
-              return MaterialPageRoute(builder: (ctx) => const SplashScreen());
-            },
-            builder: (context, child) {
-              return BlocListener<AuthenticationBloc, AuthenticationState>(
-                child: child,
-                listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
-                listener: (context, state) async {
-                  await Future.delayed(const Duration(milliseconds: 300));
-                  if (!state.authenticationStatus.isUnKnown) {
-                    _navigator.pushAndRemoveUntil(
-                      MaterialWithModalsPageRoute(
-                        builder: (context) => HomeNavigatorControllerProvider(
-                          navigatorState: _navigatorKey,
+            home: BlocListener<AuthenticationBloc, AuthenticationState>(
+              child: Scaffold(),
+              listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
+              listener: (context, state) async {
+                if (!state.authenticationStatus.isUnKnown) {
+                  _navigator.pushAndRemoveUntil(
+                    MaterialWithModalsPageRoute(
+                      builder: (context) => HomeNavigatorControllerProvider(
+                        navigatorState: _navigatorKey,
+                        popFunction: widget.popFunction,
+                        child: HomeScreen(
                           popFunction: widget.popFunction,
-                          child: HomeScreen(
-                            popFunction: widget.popFunction,
-                            doPayment: widget.doPayment,
-                          ),
+                          doPayment: widget.doPayment,
                         ),
                       ),
-                      (route) => false,
-                    );
-                  }
-                },
-              );
-            },
+                    ),
+                    (route) => false,
+                  );
+                }
+              },
+            ),
           );
         },
       ),

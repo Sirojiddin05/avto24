@@ -1,10 +1,4 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
@@ -21,6 +15,10 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -152,17 +150,18 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             builder: (ctx) => NoAuthSheet(
                                                   ctx,
                                                   onConfirm: () {
-                                                    Navigator.of(context).push(
-                                                      MaterialPageRoute(
-                                                        builder: (_) => MultiBlocProvider(
-                                                          providers: [
-                                                            BlocProvider.value(
-                                                                value: context.read<ThemeSwitcherBloc>()),
-                                                          ],
-                                                          child: SignInPage(),
-                                                        ),
-                                                      ),
-                                                    );
+                                                    context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                                    // Navigator.of(context).push(
+                                                    //   MaterialPageRoute(
+                                                    //     builder: (_) => MultiBlocProvider(
+                                                    //       providers: [
+                                                    //         BlocProvider.value(
+                                                    //             value: context.read<ThemeSwitcherBloc>()),
+                                                    //       ],
+                                                    //       child: SignInPage(),
+                                                    //     ),
+                                                    //   ),
+                                                    // );
                                                   },
                                                 ))
                                     : showModalBottomSheet(
@@ -241,15 +240,16 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                           );
                         } else {
                           showLoginSheet(context, onConfirm: () {
-                            Navigator.of(context).push(MaterialPageRoute(
-                              builder: (ctx) => MultiBlocProvider(
-                                providers: [
-                                  BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                ],
-                                child: Theme(data: context.theme, child: const SignInPage()),
-                              ),
-                            ));
+                            context.read<AuthenticationBloc>().add(CallLoginEvent());
+                            // Navigator.of(context).push(MaterialPageRoute(
+                            //   builder: (ctx) => MultiBlocProvider(
+                            //     providers: [
+                            //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                            //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                            //     ],
+                            //     child: Theme(data: context.theme, child: const SignInPage()),
+                            //   ),
+                            // ));
                           });
                         }
                       },

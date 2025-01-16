@@ -28,8 +28,8 @@ class _ListScreenState extends State<ListScreen> {
   void initState() {
     super.initState();
     locationsBloc = LocationsBloc(
-      getChargeLocationsUseCase: GetChargeLocationsUseCase(serviceLocator<LocationsRepositoryImpl>()),
-      saveStreamUseCase: SaveUnSaveStreamUseCase(serviceLocator<LocationsRepositoryImpl>()),
+      getChargeLocationsUseCase: GetChargeLocationsUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
+      saveStreamUseCase: SaveUnSaveStreamUseCase(navigatorServiceLocator<LocationsRepositoryImpl>()),
     );
     final vendorScanned = StorageRepository.getInt(StorageKeys.vendorScanned);
     final locationScanned = StorageRepository.getInt(StorageKeys.locationScanned);

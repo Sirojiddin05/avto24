@@ -32,7 +32,7 @@ class SavedUnSaveButton extends StatelessWidget {
       create: (context) => SaveUnSaveBloc(
         location: location,
         saveChargeLocationUseCase: SaveUnSaveChargeLocationUseCase(
-          serviceLocator<LocationsRepositoryImpl>(),
+          navigatorServiceLocator<LocationsRepositoryImpl>(),
         ),
       ),
       child: BlocConsumer<SaveUnSaveBloc, SaveUnSaveState>(
@@ -57,7 +57,8 @@ class SavedUnSaveButton extends StatelessWidget {
                 showLoginSheet(
                   context,
                   onConfirm: () {
-                    Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+                    context.read<AuthenticationBloc>().add(CallLoginEvent());
+                    // Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
                   },
                 );
               } else {

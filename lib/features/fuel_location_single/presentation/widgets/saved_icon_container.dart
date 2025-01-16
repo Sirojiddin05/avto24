@@ -46,7 +46,8 @@ class _FuelSavedUnSaveButtonState extends State<FuelSavedUnSaveButton> {
           showLoginSheet(
             context,
             onConfirm: () {
-              Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
+              context.read<AuthenticationBloc>().add(CallLoginEvent());
+              // Navigator.of(context).push(MaterialWithModalsPageRoute(builder: (context) => const SignInPage()));
             },
           );
         } else {

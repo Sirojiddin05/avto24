@@ -11,6 +11,9 @@ class AuthenticationStatusChanged extends AuthenticationEvent {
 
 class InAppUserAuthenticated extends AuthenticationEvent {
   final String? token;
+  final bool isRebuild;
 
-  InAppUserAuthenticated(this.token);
+  InAppUserAuthenticated(this.token, [this.isRebuild = true]);
 }
+
+class CallLoginEvent extends AuthenticationEvent {}

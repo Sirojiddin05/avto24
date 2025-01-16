@@ -48,17 +48,18 @@ class LoginToSystemContainer extends StatelessWidget {
           ),
           WButton(
             onTap: () {
-              Navigator.of(context, rootNavigator: true).push(
-                MaterialWithModalsPageRoute(builder: (ctx) {
-                  return MultiBlocProvider(
-                    providers: [
-                      BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                      BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                    ],
-                    child: Theme(data: context.theme, child: const SignInPage()),
-                  );
-                }),
-              );
+              context.read<AuthenticationBloc>().add(CallLoginEvent());
+              // Navigator.of(context, rootNavigator: true).push(
+              //   MaterialWithModalsPageRoute(builder: (ctx) {
+              //     return MultiBlocProvider(
+              //       providers: [
+              //         BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+              //         BlocProvider.value(value: context.read<AuthenticationBloc>()),
+              //       ],
+              //       child: Theme(data: context.theme, child: const SignInPage()),
+              //     );
+              //   }),
+              // );
             },
             height: 40,
             margin: const EdgeInsets.only(top: 16),

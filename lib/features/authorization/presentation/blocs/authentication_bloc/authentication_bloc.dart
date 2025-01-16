@@ -1,30 +1,28 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
+import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
 import 'package:avto_24_navigator_package/features/authorization/domain/usecases/core_login_use_case.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/register_device_id_key_usecase.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
-import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
-import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
-import 'package:avto_24_navigator_package/features/authorization/domain/usecases/get_authentication_status.dart';
-import 'package:avto_24_navigator_package/features/common/domain/usecases/register_device_id_key_usecase.dart';
 
 part 'authentication_event.dart';
 part 'authentication_state.dart';
 
 class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> {
-  final GetAuthenticationStatusUseCase _statusUseCase;
   final CoreLoginUseCase loginWithTokenUseCase;
   final RegisterDeviceIdAndKeyUseCase registerDeviceUseCase;
+  final Future<String?> Function() loginCallback;
 
   AuthenticationBloc(
-    this._statusUseCase,
     this.registerDeviceUseCase,
     this.loginWithTokenUseCase,
+    this.loginCallback,
   ) : super(const AuthenticationState.unKnown()) {
     on<AuthenticationStatusChanged>((event, emit) async {
       if (event.authenticationStatus.isAuthenticated) {
@@ -46,17 +44,28 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     on<InAppUserAuthenticated>((event, emit) async {
       final accessToken = StorageRepository.getString(StorageKeys.accessToken);
       if (accessToken.isNotEmpty) {
-        add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: true));
+        add(AuthenticationStatusChanged(
+            authenticationStatus: AuthenticationStatus.authenticated, isRebuild: event.isRebuild));
         return;
       }
       if (event.token != null) {
         final result = await loginWithTokenUseCase.call(event.token!);
         if (result.isRight) {
-          add(AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: true));
+          add(AuthenticationStatusChanged(
+              authenticationStatus: AuthenticationStatus.authenticated, isRebuild: event.isRebuild));
         } else {
           add(AuthenticationStatusChanged(
               authenticationStatus: AuthenticationStatus.unauthenticated, isRebuild: false));
         }
+        return;
+      }
+      add(AuthenticationStatusChanged(
+          authenticationStatus: AuthenticationStatus.unauthenticated, isRebuild: event.isRebuild));
+    });
+    on<CallLoginEvent>((event, emit) async {
+      final token = await loginCallback();
+      if (token != null) {
+        add(InAppUserAuthenticated(token, false));
       }
     });
   }

@@ -6,9 +6,8 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/e
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/repositories/review_repository.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 
-class GetStaticPageDetailUseCase
-    extends UseCase<StaticPageDetailEntity, String> {
-  final ReviewRepository repository = serviceLocator<ReviewRepositoryImpl>();
+class GetStaticPageDetailUseCase extends UseCase<StaticPageDetailEntity, String> {
+  final ReviewRepository repository = navigatorServiceLocator<ReviewRepositoryImpl>();
   @override
   Future<Either<Failure, StaticPageDetailEntity>> call(String type) async {
     return repository.getStaticPageDetail(type: type);
