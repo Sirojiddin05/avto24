@@ -151,7 +151,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           BlocListener<AuthenticationBloc, AuthenticationState>(
             listenWhen: (o, n) => o.hasLoading != n.hasLoading,
             listener: (context, state) async {
-              if (state.hasLoading) showCommonLoaderDialog(context);
+              if (state.hasLoading) {
+                showCommonLoaderDialog(context);
+              } else {
+                Navigator.of(context, rootNavigator: true).pop();
+              }
             },
           ),
           BlocListener<AuthenticationBloc, AuthenticationState>(

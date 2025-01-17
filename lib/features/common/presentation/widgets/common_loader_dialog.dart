@@ -1,30 +1,17 @@
 import 'dart:math';
 
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 showCommonLoaderDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierDismissible: false,
     builder: (ctx) {
-      return BlocProvider.value(
-        value: context.read<AuthenticationBloc>(),
-        child: BlocListener<AuthenticationBloc, AuthenticationState>(
-          listenWhen: (o, n) => o.hasLoading != n.hasLoading,
-          listener: (context, state) async {
-            if (!state.hasLoading) {
-              Navigator.of(context).pop();
-            }
-          },
-          child: const PopScope(
-            canPop: false,
-            child: Center(child: AnimatedLoaderIndicator()),
-          ),
-        ),
+      return const PopScope(
+        canPop: false,
+        child: Center(child: AnimatedLoaderIndicator()),
       );
     },
   );
