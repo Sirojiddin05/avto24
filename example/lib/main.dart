@@ -145,6 +145,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     loginCallback: () async {
                       return '';
                     },
+                    openActionSheet: () {},
                   );
                 }));
               },

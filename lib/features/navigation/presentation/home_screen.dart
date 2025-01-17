@@ -1,32 +1,26 @@
 import 'dart:io';
 
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
-import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/push_notifications.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/enums/nav_bat_item.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/check.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/payment_ckeck_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_internet_bottomsheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/present_back_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/single_notification_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/deeplink_bloc/deep_link_bloc.dart';
-import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/navigation_bar_widget.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/navigator.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/update_dialog.dart';
-import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
@@ -35,15 +29,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:vibration/vibration.dart';
 
 class HomeScreen extends StatefulWidget {
   final VoidCallback popFunction;
+  final VoidCallback openActionSheet;
   final Future<bool> Function(String paymentId) doPayment;
-  const HomeScreen({super.key, required this.popFunction, required this.doPayment});
+  const HomeScreen({super.key, required this.popFunction, required this.doPayment, required this.openActionSheet});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -152,6 +146,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               if (!(isConnected ?? false)) {
                 showNoInternetBottomSheet(context);
               }
+            },
+          ),
+          BlocListener<AuthenticationBloc, AuthenticationState>(
+            listenWhen: (o, n) => o.hasLoading != n.hasLoading,
+            listener: (context, state) async {
+              if (state.hasLoading) showCommonLoaderDialog(context);
             },
           ),
           BlocListener<AuthenticationBloc, AuthenticationState>(
@@ -293,8 +293,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                   children: [
                                     WCustomTappableButton(
                                       onTap: () async {
-                                        print(
-                                            "result: ${await widget.doPayment("1607cde4-df91-4d11-93f3-ae09298f1eda")}");
+                                        widget.openActionSheet();
                                       },
                                       borderRadius: BorderRadius.circular(6),
                                       rippleColor: AppColors.blueBayoux.withAlpha(50),

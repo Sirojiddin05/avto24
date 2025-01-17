@@ -43,7 +43,11 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
     on<InAppUserAuthenticated>((event, emit) async {
       final accessToken = StorageRepository.getString(StorageKeys.accessToken);
-      if (accessToken.isNotEmpty) {
+      if (accessToken.isNotEmpty && (event.token?.isEmpty ?? true)) {
+        add(AuthenticationStatusChanged(
+            authenticationStatus: AuthenticationStatus.unauthenticated, isRebuild: event.isRebuild));
+        return;
+      } else if (accessToken.isNotEmpty) {
         add(AuthenticationStatusChanged(
             authenticationStatus: AuthenticationStatus.authenticated, isRebuild: event.isRebuild));
         return;
@@ -64,6 +68,7 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
     });
     on<CallLoginEvent>((event, emit) async {
       final token = await loginCallback();
+      emit(state.loading(true));
       if (token != null) {
         add(InAppUserAuthenticated(token, false));
       }

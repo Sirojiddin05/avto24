@@ -124,6 +124,7 @@ class Avto24Navigator extends StatefulWidget {
   final Future<String?> Function() loginCallback;
   final Future<bool> Function(String paymentId) doPayment;
   final VoidCallback popFunction;
+  final VoidCallback openActionSheet;
   final Locale locale;
   const Avto24Navigator({
     super.key,
@@ -132,6 +133,7 @@ class Avto24Navigator extends StatefulWidget {
     required this.doPayment,
     this.token,
     required this.loginCallback,
+    required this.openActionSheet,
   });
 
   @override
@@ -319,7 +321,11 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
           fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
           saveLocale: true,
-          child: MyApp(popFunction: widget.popFunction, doPayment: widget.doPayment),
+          child: MyApp(
+            popFunction: widget.popFunction,
+            doPayment: widget.doPayment,
+            openActionSheet: widget.openActionSheet,
+          ),
         ),
       ),
     );
@@ -328,8 +334,9 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
 
 class MyApp extends StatefulWidget {
   final VoidCallback popFunction;
+  final VoidCallback openActionSheet;
   final Future<bool> Function(String paymentId) doPayment;
-  const MyApp({super.key, required this.popFunction, required this.doPayment});
+  const MyApp({super.key, required this.popFunction, required this.doPayment, required this.openActionSheet});
 
   @override
   State<MyApp> createState() => _MyAppState();
@@ -367,10 +374,12 @@ class _MyAppState extends State<MyApp> {
             theme: themeState.appTheme.isLight ? LightTheme.theme() : DarkTheme.theme(),
             themeAnimationDuration: AppConstants.animationDuration,
             initialRoute: '/',
-            home: BlocListener<AuthenticationBloc, AuthenticationState>(
-              child: Scaffold(),
+            onGenerateRoute: (routeSettings) => MaterialPageRoute(builder: (ctx) => const SplashScreen()),
+            builder: (context, child) => BlocListener<AuthenticationBloc, AuthenticationState>(
+              child: child,
               listenWhen: (o, n) => o.authenticationStatus != n.authenticationStatus && n.isRebuild,
               listener: (context, state) async {
+                await Future.delayed(const Duration(milliseconds: 300));
                 if (!state.authenticationStatus.isUnKnown) {
                   _navigator.pushAndRemoveUntil(
                     MaterialWithModalsPageRoute(
@@ -380,6 +389,7 @@ class _MyAppState extends State<MyApp> {
                         child: HomeScreen(
                           popFunction: widget.popFunction,
                           doPayment: widget.doPayment,
+                          openActionSheet: widget.openActionSheet,
                         ),
                       ),
                     ),
