@@ -56,7 +56,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                 child: isLoading
                     ? ShimmerContainer(height: 14, width: context.sizeOf.width * .4, borderRadius: 4)
                     : Text(
-                        locationAddress,
+                        locationAddress.isEmpty ? fuelDetail.address : locationAddress,
                         maxLines: 1,
                         style: context.textTheme.titleMedium!.copyWith(fontSize: 12),
                         overflow: TextOverflow.ellipsis,
@@ -85,26 +85,28 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.only(
-                          left: 4,
-                          right: 4,
-                          bottom: 2,
-                          top: 2,
-                        ),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(4),
-                            color: fuelDetail.isOpenNow ? AppColors.moderationApproved : AppColors.errorText),
-                        child: Text(
-                          fuelDetail.isOpenNow ? LocaleKeys.open.tr() : LocaleKeys.closed.tr(),
-                          style: context.textTheme.bodySmall!.copyWith(
-                            color: AppColors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: 'Roboto',
-                          ),
-                        ),
-                      ),
+                      isLoading
+                          ? const ShimmerContainer(height: 18, width: 18 * 2.3, borderRadius: 4)
+                          : Container(
+                              padding: const EdgeInsets.only(
+                                left: 4,
+                                right: 4,
+                                bottom: 2,
+                                top: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(4),
+                                  color: fuelDetail.isOpenNow ? AppColors.moderationApproved : AppColors.errorText),
+                              child: Text(
+                                fuelDetail.isOpenNow ? LocaleKeys.open.tr() : LocaleKeys.closed.tr(),
+                                style: context.textTheme.bodySmall!.copyWith(
+                                  color: AppColors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  fontFamily: 'Roboto',
+                                ),
+                              ),
+                            ),
                       const SizedBox(width: 4),
                       workingNow(
                         context,

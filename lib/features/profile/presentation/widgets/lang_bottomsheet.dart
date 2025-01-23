@@ -40,7 +40,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
     super.initState();
     language = LanguageEnum.values.firstWhere(
       (element) =>
-          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'ru'),
+          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
     );
     changeLanguageBloc = context.read<LanguageBloc>();
   }

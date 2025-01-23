@@ -67,16 +67,9 @@ class _CustomBuilderAnimationState extends State<CustomBuilderAnimation> {
         Expanded(
           child: Container(
             width: double.infinity,
+            alignment: isImage ? null : Alignment.center,
             decoration: BoxDecoration(
-              color: context.theme.appBarTheme.backgroundColor,
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xff08313E),
-                  Color(0xff07141C),
-                ],
-              ),
+              color: Colors.black,
             ),
             child: Builder(
               builder: (context) {

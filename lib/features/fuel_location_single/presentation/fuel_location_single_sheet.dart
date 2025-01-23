@@ -213,7 +213,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                       delegate: FuelLocationSingleHeaderAddress(
                                         locationAddress: widget.address,
                                         fuelDetail: fuelDetail,
-                                        isLoading: false,
+                                        isLoading: state.fuelDetailStatus.isInProgress,
                                       ),
                                     ),
                                     SliverPersistentHeader(
