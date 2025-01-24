@@ -358,6 +358,12 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
+  void didChangeDependencies() {
+    MyFunctions.preCacheNecessaryIcons(context);
+    super.didChangeDependencies();
+  }
+
+  @override
   Widget build(BuildContext context) {
     precacheImage(const AssetImage(AppImages.splashBackground), context);
     return MediaQuery(

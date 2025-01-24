@@ -742,4 +742,28 @@ class MyFunctions {
       return false;
     }
   }
+  // // return AppIcons.petrolLocation;
+  // //     }
+  // //     if (fuelType == 'methane') {
+  // //       return AppIcons.gasLocation;
+  // //     }
+  // //     if (fuelType == 'propane') {
+  // //       return AppIcons.gasLocation;
+  // //     }
+  // //     if (fuelType == 'diesel') {
+  // //       return AppIcons.dieselLocation;
+
+  static preCacheNecessaryIcons(BuildContext context) {
+    List<String> icons = [
+      AppIcons.dieselLocation,
+      AppIcons.petrolLocation,
+      AppIcons.dieselLocation,
+      AppIcons.union,
+      AppIcons.twoUnions,
+    ];
+    for (final icon in icons) {
+      final loader = SvgAssetLoader(icon);
+      svg.cache.putIfAbsent(loader.cacheKey(context), () => loader.loadBytes(context));
+    }
+  }
 }

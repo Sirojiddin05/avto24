@@ -58,6 +58,7 @@ Future<void> showChargeLocationSingle(
       return MultiBlocProvider(
         providers: [
           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+          BlocProvider.value(value: context.read<ChargingProcessBloc>()),
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
         ],
         child: ChargeLocationSingleSheet(
@@ -283,8 +284,16 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                             enableDrag: true,
                                                             backgroundColor: Colors.transparent,
                                                             builder: (ctx) {
-                                                              return BlocProvider.value(
-                                                                value: chargeLocationSingleBloc,
+                                                              return MultiBlocProvider(
+                                                                providers: [
+                                                                  BlocProvider.value(value: chargeLocationSingleBloc),
+                                                                  BlocProvider.value(
+                                                                      value: context.read<AuthenticationBloc>()),
+                                                                  BlocProvider.value(
+                                                                      value: context.read<ChargingProcessBloc>()),
+                                                                  BlocProvider.value(
+                                                                      value: context.read<ChargeLocationSingleBloc>()),
+                                                                ],
                                                                 child: StationSingleSheet(
                                                                   carouselController: carouselController,
                                                                 ),

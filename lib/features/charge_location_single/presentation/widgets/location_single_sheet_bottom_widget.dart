@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -142,9 +143,16 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
                             barrierColor: Colors.black.withOpacity(.52),
-                            builder: (context) {
-                              return ActionSheet(
-                                location: state.location,
+                            builder: (ctx) {
+                              return MultiBlocProvider(
+                                providers: [
+                                  BlocProvider.value(
+                                    value: context.read<AuthenticationBloc>(),
+                                  ),
+                                ],
+                                child: ActionSheet(
+                                  location: state.location,
+                                ),
                               );
                             },
                           );

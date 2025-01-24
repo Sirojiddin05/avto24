@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -53,6 +54,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                         providers: [
                           BlocProvider.value(value: context.read<AuthenticationBloc>()),
                           BlocProvider.value(value: context.read<SearchHistoryBloc>()),
+                          BlocProvider.value(value: context.read<LocationTappedBloc>()),
                         ],
                         child: HomeTabControllerProvider(
                           controller: HomeTabControllerProvider.of(context).controller,

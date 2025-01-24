@@ -49,7 +49,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this)
+    tabController = TabController(length: widget.chargerDetail.sharhId.isEmpty ? 1 : 2, vsync: this)
       ..addListener(() {
         widget.onTab(tabController.index);
       });
@@ -90,45 +90,46 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                   );
                 }),
           ),
-          Row(
-            children: [
-              ValueListenableBuilder(
-                valueListenable: widget.tabIndex,
-                builder: (context, index, child) {
-                  return Text(LocaleKeys.review.tr(),
-                      style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay));
-                },
-              ),
-              const SizedBox(width: 4),
-              // if (widget.fuelDetail.reviewCount != 0) ...[
-              //   SvgPicture.asset(AppIcons.reviewStar),
-              //   const SizedBox(width: 4),
-              //   Text(
-              //     widget.fuelDetail.rating,
-              //     style: context.textTheme.titleMedium!.copyWith(
-              //       color: AppColors.eastBay,
-              //       fontSize: 11,
-              //       fontWeight: FontWeight.w600,
-              //     ),
-              //   ),
-              //   const SizedBox(width: 4),
-              //   Container(
-              //     padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-              //     decoration: BoxDecoration(
-              //       color: AppColors.whiteSmoke,
-              //       borderRadius: BorderRadius.circular(4),
-              //     ),
-              //     child: Text(
-              //       "(${widget.fuelDetail.reviewCount.toString()})",
-              //       style: context.textTheme.titleMedium!.copyWith(
-              //         color: AppColors.eastBay,
-              //         fontSize: 10,
-              //       ),
-              //     ),
-              //   ),
-              // ]
-            ],
-          ),
+          if (widget.chargerDetail.sharhId.isNotEmpty)
+            Row(
+              children: [
+                ValueListenableBuilder(
+                  valueListenable: widget.tabIndex,
+                  builder: (context, index, child) {
+                    return Text(LocaleKeys.review.tr(),
+                        style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay));
+                  },
+                ),
+                const SizedBox(width: 4),
+                // if (widget.fuelDetail.reviewCount != 0) ...[
+                //   SvgPicture.asset(AppIcons.reviewStar),
+                //   const SizedBox(width: 4),
+                //   Text(
+                //     widget.fuelDetail.rating,
+                //     style: context.textTheme.titleMedium!.copyWith(
+                //       color: AppColors.eastBay,
+                //       fontSize: 11,
+                //       fontWeight: FontWeight.w600,
+                //     ),
+                //   ),
+                //   const SizedBox(width: 4),
+                //   Container(
+                //     padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                //     decoration: BoxDecoration(
+                //       color: AppColors.whiteSmoke,
+                //       borderRadius: BorderRadius.circular(4),
+                //     ),
+                //     child: Text(
+                //       "(${widget.fuelDetail.reviewCount.toString()})",
+                //       style: context.textTheme.titleMedium!.copyWith(
+                //         color: AppColors.eastBay,
+                //         fontSize: 10,
+                //       ),
+                //     ),
+                //   ),
+                // ]
+              ],
+            ),
         ],
       ),
     );
