@@ -1,14 +1,5 @@
-import 'dart:typed_data';
-
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
-import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel_location_pin_widget.dart';
-import 'package:avto_24_navigator_package/features/splash/presentation/splash_sreen.dart';
 
 class MapSources {
   MapSources._();

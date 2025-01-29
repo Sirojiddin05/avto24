@@ -1,24 +1,20 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class CommunityCommitment extends StatefulWidget {
   final double openVotes;

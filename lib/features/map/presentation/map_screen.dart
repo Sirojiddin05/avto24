@@ -175,7 +175,6 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 compassEnabled: false,
               ),
             ),
-            const MapOpacityContainer(),
             MapHeaderWidgets(sizeController: headerSizeController),
             MapControllers(sizeController: headerSizeController),
             MapQuickFilters(headerSizeController: headerSizeController),

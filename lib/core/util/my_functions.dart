@@ -753,7 +753,7 @@ class MyFunctions {
   // //     if (fuelType == 'diesel') {
   // //       return AppIcons.dieselLocation;
 
-  static preCacheNecessaryIcons(BuildContext context) {
+  static preCacheNecessaryIcons(BuildContext context) async {
     List<String> icons = [
       AppIcons.dieselLocation,
       AppIcons.petrolLocation,
@@ -763,7 +763,7 @@ class MyFunctions {
     ];
     for (final icon in icons) {
       final loader = SvgAssetLoader(icon);
-      svg.cache.putIfAbsent(loader.cacheKey(context), () => loader.loadBytes(context));
+      await svg.cache.putIfAbsent(loader.cacheKey(context), () => loader.loadBytes(context));
     }
   }
 }

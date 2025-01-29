@@ -27,7 +27,7 @@ class MapOpacityContainer extends StatelessWidget {
         child: BlocBuilder<MapBloc, MapState>(
           builder: (context, state) {
             return AnimatedContainer(
-              height: 188,
+              height: state.hasLuminosity ? 188 : 0,
               decoration: BoxDecoration(
                 gradient: state.hasLuminosity
                     ? const LinearGradient(
