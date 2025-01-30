@@ -7,4 +7,6 @@ abstract class AboutUsRepository {
   Future<Either<Failure, HelpEntity>> getHelp();
 
   Future<Either<Failure, AboutUsEntity>> getAboutUs();
+
+  Future<Either<Failure, String>> getTelegramLink();
 }

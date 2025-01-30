@@ -7,6 +7,7 @@ import 'package:i_watt_app/features/common/domain/entities/about_us_entity.dart'
 import 'package:i_watt_app/features/common/domain/entities/help_entity.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_about_us_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_help_usecase.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_telegram_link_use_case.dart';
 
 part 'about_us_event.dart';
 part 'about_us_state.dart';
@@ -14,8 +15,9 @@ part 'about_us_state.dart';
 class AboutUsBloc extends Bloc<AboutUsEvent, AboutUsState> {
   final GetAboutUsUseCase _getAboutUsUseCase;
   final GetHelpUseCase _getHelpData;
+  final GetTelegramLinkUseCase _getTelegramLinkUseCase;
 
-  AboutUsBloc(this._getHelpData, this._getAboutUsUseCase) : super(const AboutUsState()) {
+  AboutUsBloc(this._getHelpData, this._getAboutUsUseCase, this._getTelegramLinkUseCase) : super(const AboutUsState()) {
     on<GetHelpEvent>((event, emit) async {
       emit(state.copyWith(getHelpStatus: FormzSubmissionStatus.inProgress));
 
@@ -35,6 +37,13 @@ class AboutUsBloc extends Bloc<AboutUsEvent, AboutUsState> {
         emit(state.copyWith(getAboutUsStatus: FormzSubmissionStatus.success, aboutUs: result.right));
       } else {
         emit(state.copyWith(getAboutUsStatus: FormzSubmissionStatus.failure));
+      }
+    });
+    on<GetTelegramLinkEvent>((event, emit) async {
+      final result = await _getTelegramLinkUseCase.call(NoParams());
+
+      if (result.isRight) {
+        emit(state.copyWith(telegramLink: result.right));
       }
     });
   }

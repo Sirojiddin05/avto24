@@ -47,6 +47,7 @@ import 'package:i_watt_app/features/common/domain/usecases/get_notification.dart
 import 'package:i_watt_app/features/common/domain/usecases/get_notification_detail.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_power_groups_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/get_search_history.dart';
+import 'package:i_watt_app/features/common/domain/usecases/get_telegram_link_use_case.dart';
 import 'package:i_watt_app/features/common/domain/usecases/meter_value_stream_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/parking_data_stream_usecase.dart';
 import 'package:i_watt_app/features/common/domain/usecases/post_search_history_usecase.dart';
@@ -248,7 +249,10 @@ class _AppState extends State<App> with WidgetsBindingObserver, ChangeNotifier {
           create: (context) => AboutUsBloc(
             GetHelpUseCase(serviceLocator<AboutUsRepositoryImpl>()),
             GetAboutUsUseCase(serviceLocator<AboutUsRepositoryImpl>()),
-          )..add(GetHelpEvent()),
+            GetTelegramLinkUseCase(serviceLocator<AboutUsRepositoryImpl>()),
+          )
+            ..add(GetHelpEvent())
+            ..add(GetTelegramLinkEvent()),
           lazy: false,
         ),
         BlocProvider(

@@ -1,5 +1,4 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/services/storage_repository.dart';
@@ -34,9 +33,10 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
   }
 
   void openControlBottomSheet() => showModalBottomSheet(
-      backgroundColor: Colors.transparent,
-      context: context,
-      builder: (context) => BusinessBottomSheet(compaynId: widget.companyId));
+        backgroundColor: Colors.transparent,
+        context: context,
+        builder: (ctx) => BusinessBottomSheet(compaynId: widget.companyId),
+      );
 
   void onTapTes() async {
     openControlBottomSheet();

@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:i_watt_app/core/config/app_colors.dart';
 import 'package:i_watt_app/core/config/app_icons.dart';
 import 'package:i_watt_app/core/util/url_launch.dart';
+import 'package:i_watt_app/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:i_watt_app/features/common/presentation/widgets/w_button.dart';
 import 'package:i_watt_app/generated/locale_keys.g.dart';
 
@@ -39,8 +41,8 @@ class BusinessBottomSheet extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               WButton(
-                  onTap: () =>
-                      UrlLauncher.getUrl("https://business.commeta.uz/sharh/form?source=avto24&company_id=$compaynId"),
+                  onTap: () => UrlLauncher.getUrl(context.read<AboutUsBloc>().state.telegramLink),
+                  // UrlLauncher.getUrl("https://business.commeta.uz/sharh/form?source=avto24&company_id=$compaynId"),
                   text: LocaleKeys.go.tr()),
               const SizedBox(height: 24),
             ],
