@@ -41,6 +41,7 @@ import 'package:avto_24_navigator_package/features/common/domain/usecases/get_no
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification_detail.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_power_groups_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_search_history.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_telegram_link_use_case.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/meter_value_stream_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/parking_data_stream_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/post_search_history_usecase.dart';
@@ -266,7 +267,10 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
           create: (context) => AboutUsBloc(
             GetHelpUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
             GetAboutUsUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
-          )..add(GetHelpEvent()),
+            GetTelegramLinkUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
+          )
+            ..add(GetHelpEvent())
+            ..add(GetTelegramLinkEvent()),
           lazy: false,
         ),
         BlocProvider(

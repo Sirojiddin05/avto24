@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:carousel_slider/carousel_controller.dart';
@@ -60,6 +61,7 @@ Future<void> showChargeLocationSingle(
           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
           BlocProvider.value(value: context.read<ChargingProcessBloc>()),
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
+          BlocProvider.value(value: context.read<AboutUsBloc>()),
         ],
         child: ChargeLocationSingleSheet(
           id: id,

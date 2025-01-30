@@ -5,4 +5,6 @@ abstract class AboutUsEvent {}
 
 class GetHelpEvent extends AboutUsEvent {}
 
+class GetTelegramLinkEvent extends AboutUsEvent {}
+
 class GetAboutUsEvent extends AboutUsEvent {}

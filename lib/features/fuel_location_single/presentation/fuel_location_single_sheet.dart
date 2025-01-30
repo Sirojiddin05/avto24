@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -46,6 +47,7 @@ Future<void> showFuelLocationSingle(BuildContext context, int id,
         providers: [
           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
+          BlocProvider.value(value: context.read<AboutUsBloc>()),
         ],
         child: AssetBundleWrapper(
           child: FuelLocationSingleSheet(

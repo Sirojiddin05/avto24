@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/business_bottom_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class IsMyCompanyComponent extends StatefulWidget {
   final String companyId;
@@ -34,9 +36,13 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
   }
 
   void openControlBottomSheet() => showModalBottomSheet(
-      backgroundColor: Colors.transparent,
-      context: context,
-      builder: (context) => BusinessBottomSheet(compaynId: widget.companyId));
+        backgroundColor: Colors.transparent,
+        context: context,
+        builder: (ctx) => BlocProvider.value(
+          value: context.read<AboutUsBloc>(),
+          child: BusinessBottomSheet(compaynId: widget.companyId),
+        ),
+      );
 
   void onTapTes() async {
     openControlBottomSheet();

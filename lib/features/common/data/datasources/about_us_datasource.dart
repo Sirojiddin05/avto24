@@ -8,12 +8,39 @@ abstract class AboutUsDataSource {
   Future<HelpModel> getHelp();
 
   Future<AboutUsModel> getAboutUs();
+
+  Future<String> getTelegramLink();
 }
 
 class AboutUsDataSourceImpl implements AboutUsDataSource {
   final Dio dio;
 
   const AboutUsDataSourceImpl(this.dio);
+
+  @override
+  Future<String> getTelegramLink() async {
+    try {
+      final response = await dio.get('common/MainSettings/');
+      if (response.statusCode! >= 200 && response.statusCode! < 300) {
+        return response.data['is_this_your_station_link'];
+      } else {
+        final error = GenericErrorModel.fromJson(response.data);
+        throw ServerException(
+          statusCode: error.statusCode,
+          errorMessage: error.message,
+          error: error.error,
+        );
+      }
+    } on ServerException {
+      rethrow;
+    } on DioException catch (e) {
+      final type = e.type;
+      final message = e.message ?? '';
+      throw CustomDioException(errorMessage: message, type: type);
+    } on Exception catch (e) {
+      throw ParsingException(errorMessage: e.toString());
+    }
+  }
 
   @override
   Future<HelpModel> getHelp() async {
