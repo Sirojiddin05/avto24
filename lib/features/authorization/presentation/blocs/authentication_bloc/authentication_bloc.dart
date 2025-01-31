@@ -26,9 +26,9 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
   ) : super(const AuthenticationState.unKnown()) {
     on<AuthenticationStatusChanged>((event, emit) async {
       if (event.authenticationStatus.isAuthenticated) {
-        print('registerDeviceAndKey before');
-        await registerDeviceAndKey();
-        await StorageRepository.putBool(key: StorageKeys.isRegisteredOnce, value: true);
+        // print('registerDeviceAndKey before');
+        // await registerDeviceAndKey();
+        // await StorageRepository.putBool(key: StorageKeys.isRegisteredOnce, value: true);
         emit(AuthenticationState.authenticated(event.isRebuild));
       } else if (event.authenticationStatus.isUnAuthenticated) {
         await StorageRepository.deleteString(StorageKeys.accessToken);
