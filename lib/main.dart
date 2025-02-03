@@ -91,12 +91,10 @@ import 'package:avto_24_navigator_package/features/profile/presentation/blocs/cr
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/splash/presentation/splash_sreen.dart';
-import 'package:avto_24_navigator_package/firebase_options.dart';
 import 'package:avto_24_navigator_package/generated/codegen_loader.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -111,13 +109,17 @@ Future<void> setUpNavigator() async {
   navigatorServiceLocator<ChargeLocationsDbHelper>().init();
   navigatorServiceLocator<FuelLocationsDbHelper>().init();
   navigatorServiceLocator<PinImagesDbHelper>().init();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
   // }, (error, stack) async {
   //   if (kDebugMode) {
   //     print("#App\n$error\n$stack");
   //   }
   //   await Sentry.captureException(error, stackTrace: stack);
   // });
+}
+
+disposeNavigator() {
+  navigatorServiceLocator.reset();
 }
 
 class Avto24Navigator extends StatefulWidget {
