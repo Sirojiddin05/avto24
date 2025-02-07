@@ -1,6 +1,7 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_clear_button.dart';
@@ -24,6 +25,7 @@ class FilterHeader extends StatefulWidget {
 class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<RelativeRect> _offsetAnimation;
+
   @override
   void initState() {
     super.initState();
@@ -155,7 +157,7 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                         padding: EdgeInsets.only(bottom: 6, left: page == 0 ? 0 : 48),
                         child: Align(
                           child: Text(
-                            getTitle(page, state.secondPageType),
+                            getTitle(page, state.secondPageType, context),
                             key: ValueKey(page),
                             style: context.textTheme.displayMedium,
                           ),
@@ -173,13 +175,13 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
     );
   }
 
-  String getTitle(int page, int secondPageType) {
+  String getTitle(int page, int secondPageType, BuildContext context) {
     if (page == 0) {
-      return LocaleKeys.filter.tr();
+      return context.localize(NavigatorLocaleKeys.filter);
     }
     if (secondPageType == 0) {
-      return LocaleKeys.electric_station_types.tr();
+      return context.localize(NavigatorLocaleKeys.electric_station_types);
     }
-    return LocaleKeys.gasoline_types.tr();
+    return context.localize(NavigatorLocaleKeys.gasoline_types);
   }
 }

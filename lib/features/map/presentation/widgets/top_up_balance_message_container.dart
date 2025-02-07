@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,14 +26,14 @@ class TopUpBalanceMessage extends StatelessWidget {
       },
       builder: (context, message) {
         return AnimatedScaleSizeWidget(
-          buttonText: LocaleKeys.pay.tr(),
+          buttonText: context.localize(NavigatorLocaleKeys.pay),
           onButtonTap: () {
             showPayWithCardSheet(context);
           },
           iconPath: AppImages.balanceMessage,
           body: RichText(
             text: TextSpan(
-              text: LocaleKeys.you_owe.tr(),
+              text: context.localize(NavigatorLocaleKeys.you_owe),
               style: context.textTheme.titleLarge!.copyWith(color: AppColors.cyprus),
               children: [
                 TextSpan(

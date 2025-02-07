@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -25,7 +26,7 @@ class RemoveCreditCardButton extends StatelessWidget {
             child: WButton(
               color: AppColors.solitude,
               textColor: AppColors.cyprus,
-              text: LocaleKeys.cancel.tr(),
+              text: context.localize(NavigatorLocaleKeys.cancel),
               rippleColor: AppColors.cyprus.withAlpha(30),
               onTap: onCancel,
             ),
@@ -38,19 +39,14 @@ class RemoveCreditCardButton extends StatelessWidget {
               isLoading: isLoading,
               disabledTextColor: AppColors.white,
               disabledColor: AppColors.amaranth.withOpacity(.5),
-              text: LocaleKeys.remove.tr(),
+              text: context.localize(NavigatorLocaleKeys.remove),
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: LocaleKeys.you_sure_you_want_to_delete_card.tr(),
-                  cancelStyle: context.textTheme.headlineLarge?.copyWith(
-                    color: AppColors.dodgerBlue,
-                  ),
-                  confirmText: LocaleKeys.remove.tr(),
-                  confirmStyle: context.textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: AppColors.amaranth,
-                  ),
+                  title: context.localize(NavigatorLocaleKeys.you_sure_you_want_to_delete_card),
+                  cancelStyle: context.textTheme.headlineLarge?.copyWith(color: AppColors.dodgerBlue),
+                  confirmText: context.localize(NavigatorLocaleKeys.remove),
+                  confirmStyle: context.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w400, color: AppColors.amaranth),
                   onConfirm: () {
                     onRemove();
                   },

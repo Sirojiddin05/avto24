@@ -1,6 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ErrorStateTextWidget extends StatelessWidget {
   const ErrorStateTextWidget({super.key});
@@ -14,9 +14,7 @@ class ErrorStateTextWidget extends StatelessWidget {
         children: [
           const Spacer(),
           Center(
-            child: Text(
-              LocaleKeys.failure_in_loading.tr(),
-            ),
+            child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
           ),
           const Spacer(),
         ],

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -22,21 +23,13 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
   void initState() {
     super.initState();
     weekDays = [
-      LocaleKeys.monday.tr(),
-      LocaleKeys.tuesday.tr(),
-      LocaleKeys.wednesday.tr(),
-      LocaleKeys.thursday.tr(),
-      LocaleKeys.friday.tr(),
-      LocaleKeys.saturday.tr(),
-      LocaleKeys.sunday.tr(),
-
-      // context.read<LocaleBloc>().state.localeEntity.monday,
-      // context.read<LocaleBloc>().state.localeEntity.tuesday,
-      // context.read<LocaleBloc>().state.localeEntity.wednesday,
-      // context.read<LocaleBloc>().state.localeEntity.thursday,
-      // context.read<LocaleBloc>().state.localeEntity.friday,
-      // context.read<LocaleBloc>().state.localeEntity.saturday,
-      // context.read<LocaleBloc>().state.localeEntity.sunday,
+      context.localize(NavigatorLocaleKeys.monday),
+      context.localize(NavigatorLocaleKeys.tuesday),
+      context.localize(NavigatorLocaleKeys.wednesday),
+      context.localize(NavigatorLocaleKeys.thursday),
+      context.localize(NavigatorLocaleKeys.friday),
+      context.localize(NavigatorLocaleKeys.saturday),
+      context.localize(NavigatorLocaleKeys.sunday),
     ];
 
     for (var i = 0; i < 7; i++) {
@@ -52,8 +45,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration:
-          const BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      decoration: const BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -84,13 +76,10 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                       decoration: const BoxDecoration(
                         border: Border(bottom: BorderSide(color: AppColors.lavender)),
                       ),
-                      child: Text(LocaleKeys.schedule.tr(),
+                      child: Text(context.localize(NavigatorLocaleKeys.schedule),
                           // context.watch<LocaleBloc>().state.localeEntity.schedule,
                           style: context.textTheme.titleLarge!.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.tangaroa,
-                              fontFamily: 'Roboto')),
+                              fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.tangaroa, fontFamily: 'Roboto')),
                     ),
                     ...List.generate(7, (index) {
                       bool isTodayDayOff = allDays.values.elementAt(index).day == -1;
@@ -119,12 +108,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(LocaleKeys.today.tr(),
-                                          // context
-                                          //     .watch<LocaleBloc>()
-                                          //     .state
-                                          //     .localeEntity
-                                          //     .today,
+                                      Text(context.localize(NavigatorLocaleKeys.today),
                                           style: context.textTheme.labelSmall!.copyWith(
                                               color: AppColors.flagBg,
                                               fontSize: 11,
@@ -141,12 +125,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                   // ),
                                   const Spacer(),
                                   if (isTodayDayOff) ...{
-                                    Text(LocaleKeys.closed,
-                                        // context
-                                        //     .watch<LocaleBloc>()
-                                        //     .state
-                                        //     .localeEntity
-                                        //     .close,
+                                    Text(context.localize(NavigatorLocaleKeys.closed),
                                         style: context.textTheme.bodySmall!.copyWith(
                                           color: AppColors.errorText,
                                           fontSize: 12,
@@ -154,17 +133,15 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                           fontWeight: FontWeight.w400,
                                         )),
                                     const SizedBox(width: 8),
-                                    Text(LocaleKeys.day_off.tr(),
-                                        // context
-                                        //     .watch<LocaleBloc>()
-                                        //     .state
-                                        //     .localeEntity
-                                        //     .dayOff,
-                                        style: context.textTheme.bodyMedium!.copyWith(
-                                            color: AppColors.prussianBlue,
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w400,
-                                            fontFamily: 'Roboto')),
+                                    Text(
+                                      context.localize(NavigatorLocaleKeys.day_off),
+                                      style: context.textTheme.bodyMedium!.copyWith(
+                                        color: AppColors.prussianBlue,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                        fontFamily: 'Roboto',
+                                      ),
+                                    ),
                                   } else ...{
                                     isCompanyWorkingNow(
                                       context,
@@ -173,13 +150,13 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                     ),
                                     const SizedBox(width: 8),
                                     Text(
-                                      getWorkTime(
-                                          allDays.values.elementAt(index).start, allDays.values.elementAt(index).end),
+                                      getWorkTime(allDays.values.elementAt(index).start, allDays.values.elementAt(index).end),
                                       style: context.textTheme.bodyMedium!.copyWith(
-                                          color: AppColors.shuttleGrey,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                          fontFamily: 'Roboto'),
+                                        color: AppColors.shuttleGrey,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                        fontFamily: 'Roboto',
+                                      ),
                                     )
                                   }
 
@@ -202,21 +179,18 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
                                       fontFamily: 'Roboto',
                                       color: AppColors.tangaroa)),
                               if (isTodayDayOff)
-                                Text(LocaleKeys.day_off.tr(),
-                                    // context
-                                    //     .read<LocaleBloc>()
-                                    //     .state
-                                    //     .localeEntity
-                                    //     .dayOff,
-                                    style: context.textTheme.bodyMedium!.copyWith(
-                                        color: AppColors.shuttleGrey,
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w400,
-                                        fontFamily: 'Roboto'))
+                                Text(
+                                  context.localize(NavigatorLocaleKeys.day_off),
+                                  style: context.textTheme.bodyMedium!.copyWith(
+                                    color: AppColors.shuttleGrey,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    fontFamily: 'Roboto',
+                                  ),
+                                )
                               else
                                 Text(
-                                  getWorkTime(
-                                      allDays.values.elementAt(index).start, allDays.values.elementAt(index).end),
+                                  getWorkTime(allDays.values.elementAt(index).start, allDays.values.elementAt(index).end),
                                   style: context.textTheme.bodyMedium!.copyWith(
                                       color: AppColors.shuttleGrey,
                                       fontSize: 14,
@@ -245,25 +219,28 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
 
   Widget isCompanyWorkingNow(BuildContext context, {required String start, required String end}) {
     var now = DateTime.now();
-    final startTime =
-        DateTime(now.year, now.month, now.day, int.parse(start.substring(0, 2)), int.parse(start.substring(3, 5)));
-    final endTime =
-        DateTime(now.year, now.month, now.day, int.parse(end.substring(0, 2)), int.parse(end.substring(3, 5)));
+    final startTime = DateTime(now.year, now.month, now.day, int.parse(start.substring(0, 2)), int.parse(start.substring(3, 5)));
+    final endTime = DateTime(now.year, now.month, now.day, int.parse(end.substring(0, 2)), int.parse(end.substring(3, 5)));
 
     if (now.isAfter(startTime) && now.isBefore(endTime)) {
       return Container(
         padding: const EdgeInsets.only(left: 4, right: 4, bottom: 2, top: 2),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: AppColors.moderationApproved),
-        child: Text(LocaleKeys.open,
-            // context.watch<LocaleBloc>().state.localeEntity.open,
-            style: context.textTheme.bodySmall!
-                .copyWith(color: AppColors.white, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto')),
+        child: Text(
+          context.localize(NavigatorLocaleKeys.open),
+          style: context.textTheme.bodySmall!.copyWith(
+            color: AppColors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+            fontFamily: 'Roboto',
+          ),
+        ),
       );
     }
     return Container(
       padding: const EdgeInsets.only(left: 4, right: 4, bottom: 2, top: 2),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: AppColors.errorText),
-      child: Text(LocaleKeys.closed,
+      child: Text(context.localize(NavigatorLocaleKeys.closed),
           // context.watch<LocaleBloc>().state.localeEntity.close,
           style: context.textTheme.bodySmall!
               .copyWith(color: AppColors.white, fontSize: 12, fontWeight: FontWeight.w400, fontFamily: 'Roboto')),

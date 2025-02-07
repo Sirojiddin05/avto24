@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -42,7 +43,7 @@ class LocationsList extends StatelessWidget {
             final isActive = state.isFilterActive;
             return AnimatedCrossFade(
               firstChild: InfoContainer(
-                infoText: LocaleKeys.filter_is_active.tr(),
+                infoText: context.localize(NavigatorLocaleKeys.filter_is_active),
                 color: AppColors.geyser.withOpacity(0.32),
                 iconColor: AppColors.taxBreak,
                 margin: const EdgeInsets.fromLTRB(12, 8, 12, 0),
@@ -50,7 +51,7 @@ class LocationsList extends StatelessWidget {
                   height: 32,
                   rippleColor: AppColors.cyprus.withAlpha(10),
                   padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
-                  text: LocaleKeys.clear.tr(),
+                  text: context.localize(NavigatorLocaleKeys.clear),
                   textStyle: context.textTheme.bodySmall!.copyWith(fontSize: 12),
                   color: context.colorScheme.primaryContainer,
                   onTap: () {
@@ -74,8 +75,8 @@ class LocationsList extends StatelessWidget {
                 if (state.locations.isEmpty) {
                   return Center(
                     child: EmptyStateWidget(
-                      title: LocaleKeys.there_are_not_stations.tr(),
-                      subtitle: LocaleKeys.there_is_nothing_here_yet.tr(),
+                      title: context.localize(NavigatorLocaleKeys.there_are_not_stations),
+                      subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
                       icon: AppImages.emptyStation,
                     ),
                   );
@@ -126,9 +127,7 @@ class LocationsList extends StatelessWidget {
                 );
               } else if (state.getChargeLocationsStatus.isFailure) {
                 return Center(
-                  child: Text(
-                    LocaleKeys.failure_in_loading.tr(),
-                  ),
+                  child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                 );
               }
               return const SizedBox.shrink();

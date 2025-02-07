@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +10,7 @@ import 'package:avto_24_navigator_package/features/charge_location_single/presen
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_actions_wrapper.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/select_station_sheet.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:path/path.dart';
 
 class ChargingStationsBottomWidget extends StatelessWidget {
   const ChargingStationsBottomWidget({super.key});
@@ -31,9 +33,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                 LocationSingleActionsWrapper(
                   onTap: () {
                     if (state.selectedStationIndex != 0) {
-                      context
-                          .read<ChargeLocationSingleBloc>()
-                          .add(ChangeSelectedStationIndex(state.selectedStationIndex - 1));
+                      context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(state.selectedStationIndex - 1));
                     }
                   },
                   child: SvgPicture.asset(
@@ -64,7 +64,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            getStationTitle(state),
+                            getStationTitle(state, context),
                             style: context.textTheme.headlineLarge,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -85,9 +85,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                 LocationSingleActionsWrapper(
                   onTap: () {
                     if (state.selectedStationIndex != (state.location.chargers.length - 1)) {
-                      context
-                          .read<ChargeLocationSingleBloc>()
-                          .add(ChangeSelectedStationIndex(state.selectedStationIndex + 1));
+                      context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(state.selectedStationIndex + 1));
                     }
                   },
                   child: SvgPicture.asset(
@@ -105,11 +103,11 @@ class ChargingStationsBottomWidget extends StatelessWidget {
     );
   }
 
-  String getStationTitle(ChargeLocationSingleState state) {
+  String getStationTitle(ChargeLocationSingleState state, BuildContext context) {
     final station = state.location.chargers[state.selectedStationIndex];
     final maxPower = state.location.chargers[state.selectedStationIndex].maxElectricPower;
     if (maxPower > 0) {
-      return '${station.name}($maxPower ${LocaleKeys.kW.tr()})';
+      return '${station.name}($maxPower ${context.localize(NavigatorLocaleKeys.kW)})';
     }
     return station.name;
   }

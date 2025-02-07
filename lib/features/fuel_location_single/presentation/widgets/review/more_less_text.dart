@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -11,13 +12,9 @@ class MoreLessText extends StatefulWidget {
   final TextStyle? textStyle;
   final bool isToggled;
   final bool ismoreText;
+
   const MoreLessText(
-      {Key? key,
-      required this.comment,
-      this.checkLength = 250,
-      this.textStyle,
-      this.isToggled = false,
-      this.ismoreText = false})
+      {Key? key, required this.comment, this.checkLength = 250, this.textStyle, this.isToggled = false, this.ismoreText = false})
       : super(key: key);
 
   @override
@@ -46,9 +43,9 @@ class _MoreLessTextState extends State<MoreLessText> {
   /// --- Widgets ---
   @override
   Widget build(BuildContext context) {
-    truncatedComment = widget.comment
-        .substring(0, widget.comment.length > widget.checkLength ? widget.checkLength : widget.comment.length);
-    final moreText = LocaleKeys.yet;
+    truncatedComment =
+        widget.comment.substring(0, widget.comment.length > widget.checkLength ? widget.checkLength : widget.comment.length);
+    final moreText = context.localize(NavigatorLocaleKeys.yet);
     // final lessText = context.watch<LocaleBloc>().state.localeEntity.less;
 
     return ExpandablePanel(
@@ -57,11 +54,7 @@ class _MoreLessTextState extends State<MoreLessText> {
           text: truncatedComment,
           style: widget.textStyle ??
               context.textTheme.bodyMedium!.copyWith(
-                  color: AppColors.tangaroa,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: .25,
-                  fontFamily: 'Roboto'),
+                  color: AppColors.tangaroa, fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: .25, fontFamily: 'Roboto'),
           children: [
             if (widget.comment.length > widget.checkLength) ...{
               const WidgetSpan(child: SizedBox(width: 2)),
@@ -84,11 +77,7 @@ class _MoreLessTextState extends State<MoreLessText> {
           text: widget.comment,
           style: widget.textStyle ??
               context.textTheme.bodyMedium!.copyWith(
-                  color: AppColors.tangaroa,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: .25,
-                  fontFamily: 'Roboto'),
+                  color: AppColors.tangaroa, fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: .25, fontFamily: 'Roboto'),
           children: [
             if (widget.comment.length > widget.checkLength) ...{
               const WidgetSpan(

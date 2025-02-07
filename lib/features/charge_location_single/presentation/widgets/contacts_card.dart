@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +19,7 @@ class ContactsCard extends StatelessWidget {
   final String phone;
   final String website;
   final List<IdNameEntity> socialMedia;
+
   const ContactsCard({
     super.key,
     required this.email,
@@ -33,7 +35,8 @@ class ContactsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            LocaleKeys.contacts.tr(),
+            // LocaleKeys.contacts.tr(),
+            context.localize(NavigatorLocaleKeys.contacts),
             style: context.textTheme.headlineLarge,
           ),
           if (phone.isNotEmpty) ...{
@@ -41,7 +44,7 @@ class ContactsCard extends StatelessWidget {
             ContactsCardRow(
               icon: AppIcons.phoneFill,
               value: phone,
-              hint: LocaleKeys.show_phone_number.tr(),
+              hint: context.localize(NavigatorLocaleKeys.show_phone_number),
               onTap: () {
                 launchUrlString(
                   'tel:$phone',
@@ -55,13 +58,13 @@ class ContactsCard extends StatelessWidget {
             ContactsCardRow(
               icon: AppIcons.globe,
               value: website,
-              hint: LocaleKeys.show_web_address.tr(),
+              hint: context.localize(NavigatorLocaleKeys.show_web_address),
               onTap: () async {
                 await Clipboard.setData(ClipboardData(text: website));
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: LocaleKeys.copied_to_clipboard.tr(),
+                  message: context.localize(NavigatorLocaleKeys.copied_to_clipboard),
                 );
               },
             ),
@@ -71,7 +74,7 @@ class ContactsCard extends StatelessWidget {
             ContactsCardRow(
               icon: AppIcons.sms,
               value: email,
-              hint: LocaleKeys.show_email.tr(),
+              hint: context.localize(NavigatorLocaleKeys.show_email),
               onTap: () {
                 launchUrlString(
                   "mailto:$email",

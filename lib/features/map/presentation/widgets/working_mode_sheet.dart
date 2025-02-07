@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 class WorkingModeSheet extends StatefulWidget {
   final List<String> selectedWorkingModes;
   final ValueChanged<List<String>> onWorkingModeChanged;
+
   const WorkingModeSheet({super.key, required this.selectedWorkingModes, required this.onWorkingModeChanged});
 
   @override
@@ -45,7 +47,7 @@ class _WorkingModeSheetState extends State<WorkingModeSheet> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SheetHeaderWidget(title: LocaleKeys.working_mode.tr()),
+                SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.working_mode)),
                 const SizedBox(height: 4),
                 Column(
                   children: List.generate(
@@ -98,7 +100,7 @@ class _WorkingModeSheetState extends State<WorkingModeSheet> {
                     widget.onWorkingModeChanged(selectedWorkingModes);
                     Navigator.pop(context);
                   },
-                  text: LocaleKeys.confirm.tr(),
+                  text: context.localize(NavigatorLocaleKeys.confirm),
                   margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
                 ),
               ],

@@ -129,12 +129,15 @@ class Avto24Navigator extends StatefulWidget {
   final VoidCallback popFunction;
   final VoidCallback openActionSheet;
   final Locale locale;
+  final Map<String, String> language;
+
   const Avto24Navigator({
     super.key,
     required this.popFunction,
     required this.locale,
     required this.doPayment,
     this.token,
+    required this.language,
     required this.loginCallback,
     required this.openActionSheet,
   });
@@ -168,8 +171,10 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
         BlocProvider(create: (context) => ThemeSwitcherBloc()),
         BlocProvider(create: (context) => FilterBloc()),
         BlocProvider(
-            create: (context) =>
-                LanguageBloc(ChangeLanguageUseCase(navigatorServiceLocator<ChangeLanguageRepositoryImpl>()))),
+            create: (context) => LanguageBloc(
+                  ChangeLanguageUseCase(navigatorServiceLocator<ChangeLanguageRepositoryImpl>()),
+                  widget.language,
+                )),
         BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => FacilitiesBloc(
@@ -342,6 +347,7 @@ class MyApp extends StatefulWidget {
   final VoidCallback popFunction;
   final VoidCallback openActionSheet;
   final Future<bool> Function(String paymentId) doPayment;
+
   const MyApp({super.key, required this.popFunction, required this.doPayment, required this.openActionSheet});
 
   @override

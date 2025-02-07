@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -136,11 +138,9 @@ class ConnectorCard extends StatelessWidget {
                   },
                   listener: (BuildContext context, ChargingProcessState state) async {
                     if (state.startProcessStatus.isFailure) {
-                      context.showPopUp(
-                        context,
-                        PopUpStatus.failure,
-                        message: state.startProcessErrorMessage,
-                      );
+                      context.showPopUp(context, PopUpStatus.failure,
+                          // bloc send 2 key in 1 value
+                          message: context.watch<LanguageBloc>().getSplitErrorMessage(state.startProcessErrorMessage));
                     } else if (state.startProcessStatus.isSuccess) {
                       Navigator.popUntil(context, (route) => route.isFirst);
                       showCupertinoModalBottomSheet(
@@ -198,7 +198,7 @@ class ConnectorCard extends StatelessWidget {
                           getIcon(),
                           const SizedBox(width: 4),
                           Text(
-                            getText(),
+                            getText(context),
                             style: context.textTheme.labelLarge!.copyWith(
                               color: getColor(),
                               fontWeight: FontWeight.w600,
@@ -244,12 +244,12 @@ class ConnectorCard extends StatelessWidget {
     }
   }
 
-  String getText() {
+  String getText(BuildContext context) {
     final status = ConnectorStatus.fromString(connector.status);
     if (connector.status == 'Preparing' && isNearToStation) {
-      return LocaleKeys.start_charging.tr();
+      return context.localize(NavigatorLocaleKeys.start_charging);
     } else if (connector.status == 'Available' && isNearToStation) {
-      return LocaleKeys.connect_car.tr();
+      return context.localize(NavigatorLocaleKeys.connect_car);
     } else {
       return status.title.tr();
     }

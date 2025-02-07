@@ -1,4 +1,6 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/tappable_area.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -36,7 +38,7 @@ class SearchHistoryWidget extends StatelessWidget {
                 children: [
                   const SizedBox(width: 16),
                   Text(
-                    LocaleKeys.recent_requests.tr(),
+                    context.localize(NavigatorLocaleKeys.recent_requests),
                     style: context.textTheme.headlineLarge,
                   ),
                   const Spacer(),
@@ -45,13 +47,13 @@ class SearchHistoryWidget extends StatelessWidget {
                     onTap: () {
                       showCustomAdaptiveDialog(
                         context,
-                        title: LocaleKeys.clear_search_history.tr(),
-                        description: '${LocaleKeys.clear_search_history.tr()}?',
+                        title: context.localize(NavigatorLocaleKeys.clear_search_history),
+                        description: "${context.localize(NavigatorLocaleKeys.clear_search_history)}?",
                         cancelStyle: context.textTheme.headlineLarge?.copyWith(
                           fontSize: 17,
                           color: AppColors.dodgerBlue,
                         ),
-                        confirmText: LocaleKeys.clear.tr(),
+                        confirmText: context.localize(NavigatorLocaleKeys.clear),
                         confirmStyle: context.textTheme.titleLarge?.copyWith(
                           fontSize: 17,
                           color: AppColors.amaranth,
@@ -64,7 +66,7 @@ class SearchHistoryWidget extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                       child: Text(
-                        LocaleKeys.clear.tr(),
+                        context.localize(NavigatorLocaleKeys.clear),
                         style: context.textTheme.titleLarge!.copyWith(color: AppColors.amaranth),
                       ),
                     ),
@@ -96,22 +98,23 @@ class SearchHistoryWidget extends StatelessWidget {
                             onTap: () {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: LocaleKeys.search_histories.tr(),
-                                description: LocaleKeys.delete_single_from_search_history
-                                    .tr(args: ["\"${searchHistory[index].stationName}\""]),
+                                title: context.localize(NavigatorLocaleKeys.search_histories),
+                                description: context.watch<LanguageBloc>().getHasDynamicValueText(
+                                  NavigatorLocaleKeys.delete_single_from_search_history,
+                                  ["\"${searchHistory[index].stationName}\""],
+                                ),
+                                // description: LocaleKeys.delete_single_from_search_history.tr(args: ["\"${searchHistory[index].stationName}\""]),
                                 cancelStyle: context.textTheme.headlineLarge?.copyWith(
                                   fontSize: 17,
                                   color: AppColors.dodgerBlue,
                                 ),
-                                confirmText: LocaleKeys.delete.tr(),
+                                confirmText: context.localize(NavigatorLocaleKeys.delete),
                                 confirmStyle: context.textTheme.titleLarge?.copyWith(
                                   fontSize: 17,
                                   color: AppColors.amaranth,
                                 ),
                                 onConfirm: () {
-                                  context
-                                      .read<SearchHistoryBloc>()
-                                      .add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
+                                  context.read<SearchHistoryBloc>().add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
                                 },
                               );
                             },

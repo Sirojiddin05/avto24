@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -39,14 +40,14 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 4, 6),
-              child: FilterCategoryTitle(title: LocaleKeys.fuel_types.tr()),
+              child: FilterCategoryTitle(title: context.localize(NavigatorLocaleKeys.fuel_types)),
             ),
             FuelTypeItem(
               onTap: () {
                 context.read<FilterBloc>().add(const SetSecondPageType(page: 0));
               },
               icon: AppIcons.electricStation,
-              title: LocaleKeys.electric_stations.tr(),
+              title: context.localize(NavigatorLocaleKeys.electric_stations),
               rippleBaseColor: AppColors.limeGreen1,
               badge: BlocBuilder<FilterBloc, FilterState>(
                 buildWhen: (o, n) {
@@ -79,7 +80,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                 context.read<FilterBloc>().add(const SetSecondPageType(page: 1));
               },
               icon: AppIcons.selectedGasoline,
-              title: LocaleKeys.gasoline.tr(),
+              title: context.localize(NavigatorLocaleKeys.gasoline),
               rippleBaseColor: AppColors.dodgerBlue,
               badge: BlocBuilder<FilterBloc, FilterState>(
                 buildWhen: (o, n) {

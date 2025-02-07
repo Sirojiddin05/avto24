@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
@@ -30,13 +31,13 @@ class IntegratedCard extends StatelessWidget {
                   transform: const GradientRotation(pi / 4),
                   colors: const [Color(0xff02191B), Color(0xff09C6D9)],
                   text: Text(
-                    LocaleKeys.charging_via_iwatt.tr(),
+                    context.localize(NavigatorLocaleKeys.charging_via_iwatt),
                     style: context.textTheme.bodyLarge,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  LocaleKeys.charging_via_iwatt_description.tr(),
+                  context.localize(NavigatorLocaleKeys.charging_via_iwatt_description),
                   style: context.textTheme.labelMedium?.copyWith(color: context.textTheme.titleLarge?.color),
                 ),
               ],

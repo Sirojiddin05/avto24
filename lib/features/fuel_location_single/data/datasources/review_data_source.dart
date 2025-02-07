@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -137,7 +138,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
       if (!result) {
         throw ServerException(
           statusCode: 400,
-          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
           error: '',
         );
       }
@@ -171,9 +172,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         return AddReviewSuccessModel.fromJson(response.data as Map<String, dynamic>);
       } else {
         throw ServerException(
-            statusCode: response.statusCode!,
-            errorMessage: (response.data['errors'] as List).first['error'],
-            error: '');
+            statusCode: response.statusCode!, errorMessage: (response.data['errors'] as List).first['error'], error: '');
       }
     } on DioException {
       rethrow;
@@ -194,7 +193,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         if (!result) {
           throw ServerException(
             statusCode: 400,
-            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
             error: '',
           );
         }
@@ -260,7 +259,7 @@ class ReviewDataSourceImpl extends ReviewDataSource {
         if (!result) {
           throw ServerException(
             statusCode: 400,
-            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
             error: '',
           );
         }

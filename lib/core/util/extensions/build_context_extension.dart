@@ -1,8 +1,11 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/pop_up_container.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
 extension BuildContextExtensions on BuildContext {
@@ -27,6 +30,8 @@ extension BuildContextExtensions on BuildContext {
   ThemedIcons get themedIcons => theme.extension<ThemedIcons>()!;
 
   ThemedColors get themedColors => theme.extension<ThemedColors>()!;
+
+  String localize(String key) => watch<LanguageBloc>().state.language[key] ?? key;
 
   Future<void> showPopUp(
     BuildContext context,

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,6 +15,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class FuelContactsCard extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
+
   const FuelContactsCard({
     super.key,
     required this.fuelDetail,
@@ -25,6 +27,7 @@ class FuelContactsCard extends StatefulWidget {
 
 class _FuelContactsCardState extends State<FuelContactsCard> {
   late SendContactDetailBloc sendContactDetailBloc;
+
   @override
   void initState() {
     sendContactDetailBloc = SendContactDetailBloc();
@@ -32,8 +35,8 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
   }
 
   void sendContact(String type) {
-    sendContactDetailBloc.add(
-        SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
+    sendContactDetailBloc
+        .add(SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
   }
 
   @override
@@ -45,7 +48,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              LocaleKeys.contacts.tr(),
+              context.localize(NavigatorLocaleKeys.contacts),
               style: context.textTheme.headlineLarge,
             ),
             if (widget.fuelDetail.phone.isNotEmpty) ...{
@@ -54,7 +57,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 sendContactDetailBloc: sendContactDetailBloc,
                 icon: AppIcons.phoneFill,
                 value: widget.fuelDetail.phone,
-                hint: LocaleKeys.show_phone_number.tr(),
+                hint: context.localize(NavigatorLocaleKeys.show_phone_number),
                 onTap: () {
                   launchUrlString(
                     'tel:${widget.fuelDetail.phone}',
@@ -73,16 +76,14 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 fuelDetail: widget.fuelDetail,
                 icon: AppIcons.globe,
                 value: widget.fuelDetail.website,
-                hint: LocaleKeys.show_web_address.tr(),
+                hint: context.localize(NavigatorLocaleKeys.show_web_address),
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: widget.fuelDetail.website));
-
                   sendContact("WEBSITE");
-
                   context.showPopUp(
                     context,
                     PopUpStatus.success,
-                    message: LocaleKeys.copied_to_clipboard.tr(),
+                    message: context.localize(NavigatorLocaleKeys.copied_to_clipboard),
                   );
                 },
                 type: 'WEBSITE',
@@ -95,7 +96,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 fuelDetail: widget.fuelDetail,
                 icon: AppIcons.sms,
                 value: widget.fuelDetail.email,
-                hint: LocaleKeys.show_email.tr(),
+                hint: context.localize(NavigatorLocaleKeys.show_email),
                 onTap: () {
                   launchUrlString(
                     "mailto:${widget.fuelDetail.email}",

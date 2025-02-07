@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:bloc/bloc.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -64,7 +65,7 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
       emit(
         state.copyWith(
           registerStatus: FormzSubmissionStatus.failure,
-          errorMessage: '${LocaleKeys.did_not_manage_to_do_your_request.tr()}\n${LocaleKeys.try_again.tr()}',
+          errorMessage: '${NavigatorLocaleKeys.did_not_manage_to_do_your_request.tr()}\n${NavigatorLocaleKeys.try_again.tr()}',
         ),
       );
     }

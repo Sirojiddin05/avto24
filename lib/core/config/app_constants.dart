@@ -2,6 +2,8 @@ import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/features/navigation/domain/entity/nav_bar.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
+import 'locale_keys.dart';
+
 class AppConstants {
   static const BASE_URL_PROD_BUSINESS_PANEL = 'https://dev.commeta.uz/sharh-business';
   static const String baseUrl =
@@ -19,19 +21,19 @@ class AppConstants {
   static const packageName = 'avto_24_navigator_package';
   static final List<NavBar> navBarSections = [
     const NavBar(
-      title: LocaleKeys.map,
+      title: NavigatorLocaleKeys.map,
       id: 0,
       selectedIcon: AppIcons.selectedLightning,
       unSelectedIcon: AppIcons.lightning,
     ),
     const NavBar(
-      title: LocaleKeys.nearest,
+      title: NavigatorLocaleKeys.nearest,
       id: 1,
       selectedIcon: AppIcons.selectedNearest,
       unSelectedIcon: AppIcons.nearest,
     ),
     const NavBar(
-      title: LocaleKeys.saved,
+      title: NavigatorLocaleKeys.saved,
       id: 2,
       selectedIcon: AppIcons.selectedBatteryBack,
       unSelectedIcon: AppIcons.batteryBackground,

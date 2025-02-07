@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -52,7 +53,7 @@ class _FacilitiesListSheetState extends State<FacilitiesListSheet> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SheetHeaderWidget(title: LocaleKeys.facilities.tr()),
+                SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.facilities)),
                 BlocBuilder<FacilitiesBloc, FacilitiesState>(
                   buildWhen: (previous, current) => previous.facilities != current.facilities,
                   builder: (BuildContext context, state) {
@@ -125,7 +126,7 @@ class _FacilitiesListSheetState extends State<FacilitiesListSheet> {
                     widget.onFacilityTypesChanged(selectedFacilityTypes);
                     Navigator.pop(context);
                   },
-                  text: LocaleKeys.confirm.tr(),
+                  text: context.localize(NavigatorLocaleKeys.confirm),
                   margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
                 ),
               ],

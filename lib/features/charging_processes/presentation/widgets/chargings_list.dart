@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -45,9 +46,9 @@ class ChargingProcessList extends StatelessWidget {
                   child: Center(
                     child: EmptyStateWidget(
                       // icon: AppImages.carIwatt,
-                      title: LocaleKeys.no_charging_cars.tr(),
+                      title: context.localize(NavigatorLocaleKeys.no_charging_cars),
+                      subtitle: context.localize(NavigatorLocaleKeys.connect_to_charging_station),
                       titleTextStyle: Theme.of(context).textTheme.displayLarge,
-                      subtitle: LocaleKeys.connect_to_charging_station.tr(),
                       subtitleTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 12),
                     ),
                   ),

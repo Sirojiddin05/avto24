@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -41,7 +42,7 @@ class ChargerInfoWidget extends StatelessWidget {
               SvgPicture.asset(AppIcons.parking),
               const SizedBox(width: 6),
               Text(
-                '${getCost()} ${LocaleKeys.sum.tr()}/${LocaleKeys.minute_plural_genitive.tr()}',
+                '${getCost()} ${context.localize(NavigatorLocaleKeys.sum)}/${context.localize(NavigatorLocaleKeys.minute_plural_genitive)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.textTheme.headlineSmall,

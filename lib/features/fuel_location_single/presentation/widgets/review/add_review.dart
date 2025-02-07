@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -64,8 +65,7 @@ class AddReviewToCompanyProductPage extends StatefulWidget {
   State<AddReviewToCompanyProductPage> createState() => _AddReviewToCompanyProductPageState();
 }
 
-class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProductPage>
-    with SingleTickerProviderStateMixin {
+class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProductPage> with SingleTickerProviderStateMixin {
   final TextEditingController controller = TextEditingController();
   bool isAnonymous = false;
   bool hasError = false;
@@ -99,25 +99,29 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
   }
 
   /// --- Methods ---
-  void showIosPickImageBottomSheet() => showCupertinoModalPopup(
+  void showIosPickImageBottomSheet(BuildContext context) => showCupertinoModalPopup(
         context: context,
         builder: (_) {
           return CupertinoActionSheet(
-            title: Text(LocaleKeys.choose_action.tr()),
+            title: Text(context.localize(NavigatorLocaleKeys.choose_action)),
             actions: [
               CupertinoActionSheetAction(
-                child: Text(LocaleKeys.open_camera.tr()),
+                child: Text(context.localize(NavigatorLocaleKeys.open_camera)),
                 onPressed: () {
-                  reviewBloc.add(
-                      GetMedia(mediaSource: ImageSource.camera, videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
+                  reviewBloc.add(GetMedia(
+                    mediaSource: ImageSource.camera,
+                    videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert),
+                  ));
                   Navigator.of(context).pop();
                 },
               ),
               CupertinoActionSheetAction(
-                child: Text(LocaleKeys.gallery.tr()),
+                child: Text(context.localize(NavigatorLocaleKeys.gallery)),
                 onPressed: () {
-                  reviewBloc.add(
-                      GetMedia(mediaSource: ImageSource.gallery, videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
+                  reviewBloc.add(GetMedia(
+                    mediaSource: ImageSource.gallery,
+                    videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert),
+                  ));
                   Navigator.of(context).pop();
                 },
               ),
@@ -128,63 +132,73 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                 Navigator.of(context).pop();
               },
               isDefaultAction: true,
-              child: Text(LocaleKeys.cancel),
+              child: Text(context.localize(NavigatorLocaleKeys.cancel)),
             ),
           );
         },
       );
 
   void showAndroidPickImageBottomSheet() => showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.lavender,
-      useRootNavigator: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
-      builder: (BuildContext _) {
-        return DefaultBottomSheet(
+        context: context,
+        backgroundColor: AppColors.lavender,
+        useRootNavigator: true,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
+        builder: (BuildContext _) {
+          return DefaultBottomSheet(
             height: 140,
             appBar: const SizedBox(),
             body: Container(
-                margin: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: AppColors.componentShadow),
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: <Widget>[
-                      TextButton(
-                          onPressed: () {
-                            reviewBloc.add(GetMedia(
-                                mediaSource: ImageSource.camera, videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
-                            Navigator.of(_).pop();
-                          },
-                          child: Row(children: [
-                            SvgPicture.asset(AppIcons.camera, width: 24, height: 24),
-                            const SizedBox(width: 12),
-                            Text(LocaleKeys.open_camera.tr(),
-                                style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15))
-                          ])),
-                      const ProfileItemsDivider(indent: 50, height: 10),
-                      TextButton(
-                          onPressed: () {
-                            reviewBloc.add(GetMedia(
-                                mediaSource: ImageSource.gallery,
-                                videoExceedAlert: LocaleKeys.video_exceed_alert.tr()));
-                            Navigator.of(_).pop();
-                          },
-                          child: Row(children: [
-                            SvgPicture.asset(AppIcons.gallery, width: 24, height: 24),
-                            const SizedBox(width: 12),
-                            Text(LocaleKeys.gallery,
-                                style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15))
-                          ]))
-                    ])));
-      });
+              margin: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                  color: AppColors.white, borderRadius: BorderRadius.circular(16), boxShadow: AppColors.componentShadow),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  TextButton(
+                      onPressed: () {
+                        reviewBloc.add(GetMedia(
+                            mediaSource: ImageSource.camera,
+                            videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert)));
+                        Navigator.of(_).pop();
+                      },
+                      child: Row(children: [
+                        SvgPicture.asset(AppIcons.camera, width: 24, height: 24),
+                        const SizedBox(width: 12),
+                        Text(
+                          context.localize(NavigatorLocaleKeys.open_camera),
+                          style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15),
+                        )
+                      ])),
+                  const ProfileItemsDivider(indent: 50, height: 10),
+                  TextButton(
+                    onPressed: () {
+                      reviewBloc.add(GetMedia(
+                          mediaSource: ImageSource.gallery,
+                          videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert)));
+                      Navigator.of(_).pop();
+                    },
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(AppIcons.gallery, width: 24, height: 24),
+                        const SizedBox(width: 12),
+                        Text(
+                          context.localize(NavigatorLocaleKeys.gallery),
+                          style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15),
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
+        },
+      );
 
   String pickImage(BuildContext context) {
     if (Platform.isIOS) {
-      showIosPickImageBottomSheet();
+      showIosPickImageBottomSheet(context);
     } else {
       showAndroidPickImageBottomSheet();
     }
@@ -245,8 +259,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                     appBar: WAppBar(
                       boxShadow: const [],
                       hasUnderline: true,
-                      title: LocaleKeys.leave_a_review.tr(),
-                      // widget.localeBloc.state.localeEntity.leaveReview,
+                      title: context.localize(NavigatorLocaleKeys.leave_a_review),
                       titleStyle: Theme.of(context)
                           .textTheme
                           .titleLarge!
@@ -273,22 +286,17 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                           child: Text(
-                            LocaleKeys.cancel.tr(),
-                            // widget.localeBloc.state.localeEntity.cancel,
+                            context.localize(NavigatorLocaleKeys.cancel),
                             style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                                color: AppColors.dodgerBlue1,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: 'Roboto'),
+                                color: AppColors.dodgerBlue1, fontSize: 14, fontWeight: FontWeight.w500, fontFamily: 'Roboto'),
                           ),
                         ),
                       ),
                       extraActions: [
                         WScaleAnimation(
                           onTap: () => context.openStaticPage(
-                            title: LocaleKeys.leave_a_review.tr(),
-                            // widget
-                            //     .localeBloc.state.localeEntity.leaveReview,
+                            title: context.localize(NavigatorLocaleKeys.leave_a_review),
+                            // widget.localeBloc.state.localeEntity.leaveReview,
                             page: StaticPagesEnum.sharhEvaluateRules,
                           ),
                           child: Padding(
@@ -324,8 +332,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                                   width: 40,
                                                   decoration: BoxDecoration(
                                                     borderRadius: BorderRadius.circular(4),
-                                                    border:
-                                                        Border.all(width: 1, color: AppColors.white.withOpacity(.3)),
+                                                    border: Border.all(width: 1, color: AppColors.white.withOpacity(.3)),
                                                   ),
                                                   child: ClipRRect(
                                                     borderRadius: BorderRadius.circular(4),
@@ -368,14 +375,11 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                                                 widget.companyDetail.name,
                                                                 maxLines: 1,
                                                                 overflow: TextOverflow.ellipsis,
-                                                                style: Theme.of(context)
-                                                                    .textTheme
-                                                                    .titleMedium!
-                                                                    .copyWith(
-                                                                        fontSize: 16,
-                                                                        fontWeight: FontWeight.w600,
-                                                                        letterSpacing: 0,
-                                                                        fontFamily: 'Roboto'),
+                                                                style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                                    fontSize: 16,
+                                                                    fontWeight: FontWeight.w600,
+                                                                    letterSpacing: 0,
+                                                                    fontFamily: 'Roboto'),
                                                               ),
                                                             ),
                                                             const SizedBox(width: 4),
@@ -457,8 +461,8 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                   children: [
                                     ...List.generate(
                                         state.mediaEntities.length,
-                                        (index) => MediaItem(
-                                            item: state.mediaEntities[index], index: index, reviewBloc: reviewBloc)),
+                                        (index) =>
+                                            MediaItem(item: state.mediaEntities[index], index: index, reviewBloc: reviewBloc)),
                                     const SizedBox(width: 20),
                                     getMediaStatusLoader(state.getMediaState.isInProgress)
                                   ],
@@ -496,18 +500,12 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                         isAnonymous = value;
                                       });
                                     },
-                                    label: LocaleKeys.anonymously.tr()
-                                    // context
-                                    //     .watch<LocaleBloc>()
-                                    //     .state
-                                    //     .localeEntity
-                                    //     .anonym
-                                    ,
+                                    label: context.localize(NavigatorLocaleKeys.anonymously),
+                                    // context.watch<LocaleBloc>().state.localeEntity.anonym
                                   ),
                                   const Spacer(),
                                   progress,
-                                  if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress)
-                                    const SizedBox(width: 22),
+                                  if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress) const SizedBox(width: 22),
                                   state.addNewReviewStatus == FormzSubmissionStatus.inProgress
                                       ? const Padding(
                                           padding: EdgeInsets.only(right: 42),
@@ -532,7 +530,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                                 setState(() {});
                                               }
                                               context.showPopUp(context, PopUpStatus.failure,
-                                                  message: LocaleKeys.allowed_character.tr()
+                                                  message: context.localize(NavigatorLocaleKeys.allowed_character)
                                                   // widget.localeBloc.state
                                                   //     .localeEntity.allowedCharacter
                                                   //     .replaceAll("{count}",
@@ -542,12 +540,10 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                             } else if (ratingChanger.value == 0) {
                                               HapticFeedback.heavyImpact();
                                               shakeStateRating.currentState!.shake();
-                                              context.showPopUp(
-                                                context, PopUpStatus.failure,
-                                                message: LocaleKeys.rate_mandatory.tr(),
-                                                // widget.localeBloc.state
-                                                //     .rateMandatory
-                                              );
+                                              context.showPopUp(context, PopUpStatus.failure,
+                                                  message: context.localize(NavigatorLocaleKeys.rate_mandatory)
+                                                  // widget.localeBloc.state.rateMandatory
+                                                  );
                                             } else {
                                               String originalText = controller.text;
                                               String modifiedText = originalText.replaceAll(RegExp('\\s+'), ' ');
@@ -578,12 +574,8 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                                   widget.whenAdded(newReview);
 
                                                   context.showPopUp(context, PopUpStatus.success,
-                                                      message: LocaleKeys.review_successully_uploaded.tr()
-                                                      // widget
-                                                      //     .localeBloc
-                                                      //     .state
-                                                      //     .localeEntity
-                                                      //     .reviewSuccessfullyUploaded
+                                                      message: context.localize(NavigatorLocaleKeys.review_successully_uploaded)
+                                                      // widget.localeBloc.state.localeEntity.reviewSuccessfullyUploaded
                                                       );
                                                   Future.delayed(const Duration(milliseconds: 600), () {
                                                     Navigator.pop(context);
@@ -591,13 +583,9 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                                 },
                                                 onError: (errorKey) {
                                                   context.showPopUp(
-                                                    context, PopUpStatus.failure,
-                                                    message: errorKey.tr(),
-                                                    //  widget
-                                                    //     .localeBloc
-                                                    //     .state
-                                                    //     .localeEntity
-                                                    //     .companyReviewThrottled24h,
+                                                    context,
+                                                    PopUpStatus.failure,
+                                                    message: context.localize(errorKey),
                                                   );
                                                 },
                                                 onMediaUploadError: (String errorKey) {
@@ -617,15 +605,15 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                           child: Padding(
                                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                                             child: Text(
-                                              LocaleKeys.save.tr(),
-                                              // widget.localeBloc.state
-                                              //     .localeEntity.save,
+                                              context.localize(NavigatorLocaleKeys.save),
+                                              // widget.localeBloc.state.localeEntity.save,
                                               style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 16,
-                                                  letterSpacing: 0,
-                                                  color: AppColors.dodgerBlue1,
-                                                  fontFamily: 'Roboto'),
+                                                    fontWeight: FontWeight.w600,
+                                                    fontSize: 16,
+                                                    letterSpacing: 0,
+                                                    color: AppColors.dodgerBlue1,
+                                                    fontFamily: 'Roboto',
+                                                  ),
                                             ),
                                           ),
                                         )

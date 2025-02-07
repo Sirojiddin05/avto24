@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/credit_cards_bloc/credit_cards_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -18,6 +19,7 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 class BalanceMessage extends StatelessWidget {
   final bool isMain;
   final EdgeInsets margin;
+
   const BalanceMessage({
     super.key,
     this.isMain = true,
@@ -42,10 +44,10 @@ class BalanceMessage extends StatelessWidget {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: LocaleKeys.attention.tr(),
-                  description: LocaleKeys.balance_usage.tr(),
-                  cancelText: LocaleKeys.cancel.tr(),
-                  confirmText: LocaleKeys.resume.tr(),
+                  title: context.localize(NavigatorLocaleKeys.attention),
+                  description: context.localize(NavigatorLocaleKeys.balance_usage),
+                  cancelText: context.localize(NavigatorLocaleKeys.cancel),
+                  confirmText: context.localize(NavigatorLocaleKeys.resume),
                   onConfirm: () {
                     showCupertinoModalBottomSheet(
                       context: context,
@@ -104,7 +106,7 @@ class BalanceMessage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.you_have_a_debt_of.tr(),
+                      context.localize(NavigatorLocaleKeys.you_have_a_debt_of),
                       style: context.textTheme.labelMedium?.copyWith(
                         color: AppColors.white.withOpacity(0.8),
                       ),

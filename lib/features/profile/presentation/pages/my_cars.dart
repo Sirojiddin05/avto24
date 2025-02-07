@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -55,7 +56,7 @@ class _MyCarsPageState extends State<MyCarsPage> {
         ),
         child: Scaffold(
           appBar: AppBarWrapper(
-            title: LocaleKeys.my_cars.tr(),
+            title: context.localize(NavigatorLocaleKeys.my_cars),
             hasBackButton: true,
           ),
           body: BlocBuilder<CarsBloc, CarsState>(
@@ -96,8 +97,8 @@ class _MyCarsPageState extends State<MyCarsPage> {
                   return Center(
                     child: EmptyStateWidget(
                       icon: AppImages.carsEmpty,
-                      title: LocaleKeys.you_have_no_cars_yet.tr(),
-                      subtitle: LocaleKeys.you_have_not_added_any_cars_yet.tr(),
+                      title:context.localize(NavigatorLocaleKeys.you_have_no_cars_yet),
+                      subtitle:context.localize(NavigatorLocaleKeys.you_have_not_added_any_cars_yet),// LocaleKeys.you_have_not_added_any_cars_yet.tr(),
                     ),
                   );
                 }
@@ -129,7 +130,7 @@ class _MyCarsPageState extends State<MyCarsPage> {
                 SvgPicture.asset(AppIcons.circlePlus),
                 const SizedBox(width: 4),
                 Text(
-                  LocaleKeys.add_car.tr(),
+                  context.localize(NavigatorLocaleKeys.add_car),
                   style: context.textTheme.bodySmall!.copyWith(
                     color: AppColors.white,
                   ),

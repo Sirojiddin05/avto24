@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class _GetPhotoSheetState extends State<GetPhotoSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SheetHeaderWidget(title: LocaleKeys.change_profile_photo.tr()),
+            SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.change_profile_photo)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
               child: Row(
@@ -55,7 +56,7 @@ class _GetPhotoSheetState extends State<GetPhotoSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              LocaleKeys.camera.tr(),
+                              context.localize(NavigatorLocaleKeys.camera),
                               style: context.textTheme.titleLarge?.copyWith(fontSize: 16),
                             ),
                           ],
@@ -89,7 +90,7 @@ class _GetPhotoSheetState extends State<GetPhotoSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              LocaleKeys.gallery.tr(),
+                              context.localize(NavigatorLocaleKeys.gallery),
                               style: context.textTheme.titleLarge?.copyWith(fontSize: 16),
                             ),
                           ],

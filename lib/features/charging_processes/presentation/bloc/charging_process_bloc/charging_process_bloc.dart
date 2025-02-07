@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -26,6 +28,7 @@ import 'package:avto_24_navigator_package/features/common/domain/usecases/transa
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 part 'charging_process_event.dart';
+
 part 'charging_process_state.dart';
 
 class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessState> {
@@ -109,7 +112,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
       emit(
         state.copyWith(
           startProcessStatus: FormzSubmissionStatus.failure,
-          startProcessErrorMessage: '${LocaleKeys.did_not_manage_to_do_your_request.tr()} ${LocaleKeys.try_again.tr()}',
+          startProcessErrorMessage: '${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}',
         ),
       );
       add(DeleteChargingProcessEvent(state.processes.length - 1));
@@ -146,7 +149,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
       emit(
         state.copyWith(
           stopProcessStatus: FormzSubmissionStatus.failure,
-          stopProcessErrorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr() + LocaleKeys.try_again.tr(),
+          stopProcessErrorMessage: "${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}",
         ),
       );
     }
@@ -198,7 +201,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
             state.copyWith(
               startProcessStatus: FormzSubmissionStatus.failure,
               startProcessErrorMessage:
-                  '${LocaleKeys.did_not_manage_to_do_your_request.tr()} ${LocaleKeys.try_again.tr()}',
+                  '${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}',
             ),
           );
           add(DeleteChargingProcessEvent(state.processes.length - 1));

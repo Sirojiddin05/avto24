@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -52,12 +53,14 @@ class _RegistrationPageState extends State<RegistrationPage> {
         child: BaseAuthWrapper(
           hasBackButton: false,
           icon: AppIcons.signIn,
-          title: LocaleKeys.registration.tr(),
-          subtitle: LocaleKeys.input_necessary_fields.tr(),
+          // title: NavigatorLocaleKeys.registration.tr(),
+          // subtitle: LocaleKeys.input_necessary_fields.tr(),
+          title: context.localize(NavigatorLocaleKeys.registration),
+          subtitle: context.localize(NavigatorLocaleKeys.input_necessary_fields),
           bodyWidgets: [
             const SizedBox(height: 32),
             DefaultTextField(
-              title: '${LocaleKeys.first_name.tr()} *',
+              title: '${context.localize(NavigatorLocaleKeys.first_name)} *',
               controller: firstNameController,
               inputFormatters: [
                 Formatters.onlyLetters,
@@ -68,7 +71,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
             ),
             const SizedBox(height: 20),
             DefaultTextField(
-              title: '${LocaleKeys.last_name.tr()} *',
+              title: '${context.localize(NavigatorLocaleKeys.last_name)} *',
               controller: lastNameController,
               inputFormatters: [
                 Formatters.onlyLetters,
@@ -96,9 +99,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
                       authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
                   Navigator.of(context)
-                    ..pop()
-                    ..pop()
-                    ..pop();
+                    ..pop()..pop()..pop();
                 }
                 if (state.registerStatus.isFailure) {
                   context.showPopUp(
@@ -111,7 +112,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
               builder: (context, state) {
                 return WButton(
                   margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                  text: LocaleKeys.resume.tr(),
+                  // text: LocaleKeys.resume.tr(),
+                  text: context.localize(NavigatorLocaleKeys.resume),
                   isLoading: state.registerStatus.isInProgress,
                   isDisabled: state.isButtonDisabled(),
                   onTap: () => registrationBloc.add(const RegisterEvent()),

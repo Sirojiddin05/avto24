@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -70,7 +71,11 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
               context.showPopUp(context, PopUpStatus.failure, message: state.sendErrorMessage);
             } else if (state.sendAppealStatus.isSuccess) {
               Navigator.pop(context);
-              context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.appeal_successfully_sent.tr());
+              context.showPopUp(
+                context,
+                PopUpStatus.success,
+                message: context.localize(NavigatorLocaleKeys.appeal_successfully_sent),
+              );
             }
           },
           builder: (ctx, state) {
@@ -79,14 +84,13 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
               decoration: BoxDecoration(
-                  color: context.colorScheme.background,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+                  color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SheetHeaderWidget(
-                    title: LocaleKeys.to_complain.tr(),
+                    title: context.localize(NavigatorLocaleKeys.to_complain),
                   ),
                   if (state.getAppealsStatus.isInProgress) ...{
                     Padding(
@@ -128,7 +132,7 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
                                             child: DefaultTextField(
                                               controller: appealController,
-                                              hintText: LocaleKeys.input_appeal_reason.tr(),
+                                              hintText: context.localize(NavigatorLocaleKeys.input_appeal_reason),
                                               onChanged: (v) {
                                                 setState(() {});
                                               },
@@ -181,7 +185,7 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
                           isLoading: state.sendAppealStatus.isInProgress,
                           margin: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
                           isDisabled: appealController.text.isEmpty && appealNotifier.value == state.appeals.length - 1,
-                          text: LocaleKeys.send.tr(),
+                          text: context.localize(NavigatorLocaleKeys.send),
                           onTap: () {
                             ctx.read<AppealBloc>().add(
                                   SendAppealEvent(

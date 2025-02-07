@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,8 +33,8 @@ class _CustomModelMarkStepState extends State<CustomModelMarkStep> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
           child: DefaultTextField(
-            title: LocaleKeys.car_mark_name.tr(),
-            hintText: LocaleKeys.input_mark.tr(),
+            title: context.localize(NavigatorLocaleKeys.car_mark_name),
+            hintText: context.localize(NavigatorLocaleKeys.input_mark),
             controller: markController,
             onChanged: (v) {
               context.read<AddCarBloc>().add(SetOtherMark(v));
@@ -43,8 +45,8 @@ class _CustomModelMarkStepState extends State<CustomModelMarkStep> {
         Padding(
           padding: const EdgeInsets.all(16),
           child: DefaultTextField(
-            title: LocaleKeys.car_model_name.tr(),
-            hintText: LocaleKeys.input_model.tr(),
+            title: context.localize(NavigatorLocaleKeys.car_model_name),
+            hintText: context.localize(NavigatorLocaleKeys.input_model),
             controller: modelController,
             onChanged: (v) {
               context.read<AddCarBloc>().add(SetOtherModel(v));

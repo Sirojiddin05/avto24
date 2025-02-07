@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -42,7 +43,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
             child: Column(
               children: [
                 IconTextButton(
-                  title: LocaleKeys.settings.tr(),
+                  title: context.localize(NavigatorLocaleKeys.settings),
                   icon: AppIcons.settings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
@@ -64,7 +65,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.usage_instructions.tr(),
+                  title: context.localize(NavigatorLocaleKeys.usage_instructions),
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
@@ -88,7 +89,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.help.tr(),
+                  title: context.localize(NavigatorLocaleKeys.help),
                   icon: AppIcons.help,
                   onTap: () {
                     showModalBottomSheet(
@@ -105,7 +106,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.about_us.tr(),
+                  title: context.localize(NavigatorLocaleKeys.about_us),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius: const BorderRadius.only(

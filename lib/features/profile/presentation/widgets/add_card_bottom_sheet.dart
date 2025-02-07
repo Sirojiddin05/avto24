@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
@@ -95,7 +96,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(width: 16),
-                Text(LocaleKeys.add_card.tr(), style: context.textTheme.displayMedium),
+                Text(context.localize(NavigatorLocaleKeys.add_card), style: context.textTheme.displayMedium),
                 const Spacer(),
                 SheetCloseButton(
                   onTap: () => Navigator.of(context).pop(),
@@ -122,7 +123,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                   maxLength: 19,
                   keyboardType: TextInputType.number,
                   contentPadding: const EdgeInsets.all(12),
-                  title: LocaleKeys.card_number.tr(),
+                  title: context.localize(NavigatorLocaleKeys.card_number),
                   hintText: "0000 0000 0000 0000",
                   suffix: ValueListenableBuilder<int>(
                     valueListenable: cardIconNotifier,
@@ -141,8 +142,8 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                   onChanged: (value) {},
                   keyboardType: TextInputType.number,
                   contentPadding: const EdgeInsets.all(12),
-                  title: LocaleKeys.validity.tr(),
-                  hintText: LocaleKeys.mm_yy.tr(),
+                  title: context.localize(NavigatorLocaleKeys.validity),
+                  hintText: context.localize(NavigatorLocaleKeys.mm_yy),
                 ),
                 const SizedBox(height: 20),
                 const SupportedCards()
@@ -165,7 +166,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: TextHighlight(
-                      text: LocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy.tr(),
+                      text: context.localize(NavigatorLocaleKeys.by_clicking_add_you_agree_to_the_privacy_policy),
                       textAlign: TextAlign.center,
                       spanAlignment: PlaceholderAlignment.bottom,
                       textStyle: context.textTheme.labelMedium!.copyWith(color: context.textTheme.titleMedium?.color),
@@ -243,7 +244,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                             );
                       },
                       isLoading: state.createCardStatus.isInProgress,
-                      text: LocaleKeys.add.tr(),
+                      text: context.localize(NavigatorLocaleKeys.add),
                       rippleColor: Colors.white.withAlpha(50),
                     ),
                   ),

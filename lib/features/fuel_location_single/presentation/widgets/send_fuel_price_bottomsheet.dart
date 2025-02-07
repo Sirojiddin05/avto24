@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -111,7 +112,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             _availabilityStatuses[index] = _originalAvailabilityStatuses[index];
           }
           // Show success popup
-          context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.fuel_has_been_sent.tr());
+          context.showPopUp(context, PopUpStatus.success, message: context.localize(NavigatorLocaleKeys.fuel_has_been_sent));
           widget.fuelBloc.add(GetFuelDetailsEvent(id: widget.stationId));
           widget.fuelBloc.add(GetChangedFuelsEvent(widget.stationId.toString()));
           Navigator.pop(context);
@@ -134,14 +135,14 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SvgPicture.asset(AppIcons.closeBoldGrey, color: Colors.white),
-                  Text(LocaleKeys.send_fuel_price.tr(), style: context.textTheme.displayMedium),
+                  Text(context.localize(NavigatorLocaleKeys.send_fuel_price), style: context.textTheme.displayMedium),
                   GestureDetector(onTap: () => Navigator.pop(context), child: SvgPicture.asset(AppIcons.closeBoldGrey))
                 ],
               ),
               const SizedBox(height: 16),
               Divider(color: context.theme.dividerColor, height: 0, thickness: 1),
               InfoContainer(
-                infoText: LocaleKeys.fuel_info_text.tr(),
+                infoText: context.localize(NavigatorLocaleKeys.fuel_info_text),
                 color: AppColors.geyser.withOpacity(0.32),
                 iconColor: AppColors.grey,
                 margin: const EdgeInsets.fromLTRB(0, 16, 0, 28),
@@ -174,7 +175,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
               WButton(
                 margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
                 onTap: _hasChanges ? sendFuelPrice : () {},
-                text: LocaleKeys.send.tr(),
+                text: context.localize(NavigatorLocaleKeys.send),
                 isDisabled: !_hasChanges,
               ),
             ],

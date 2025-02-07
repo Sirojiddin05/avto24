@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -58,8 +59,10 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                 context: context,
                 builder: (ctx) {
                   return CupertinoAlertDialog(
-                    title: Text(LocaleKeys.leave_a_review.tr()),
-                    content: Text(LocaleKeys.user_want_to_leave_a_review_anonymously.tr()),
+                    // title: Text(LocaleKeys.leave_a_review.tr()),
+                    // content: Text(LocaleKeys.user_want_to_leave_a_review_anonymously.tr()),
+                    title: Text(context.localize(NavigatorLocaleKeys.leave_a_review)),
+                    content: Text(context.localize(NavigatorLocaleKeys.user_want_to_leave_a_review_anonymously)),
                     actions: <Widget>[
                       CupertinoDialogAction(
                         onPressed: () {
@@ -67,13 +70,9 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                         },
                         isDestructiveAction: false,
                         isDefaultAction: true,
-                        child: Text(LocaleKeys.close.tr()
-                            // context
-                            //   .watch<LocaleBloc>()
-                            //   .state
-                            //   .localeEntity
-                            //   .closeDialog
-                            ),
+                        child: Text(
+                          context.localize(NavigatorLocaleKeys.close),
+                        ),
                       ),
                     ],
                   );
@@ -102,11 +101,9 @@ class _ReviewHeaderState extends State<ReviewHeader> {
           triggerMode: TooltipTriggerMode.tap,
           showDuration: const Duration(seconds: 2),
           message: widget.review.isAnonymous
-              ? LocaleKeys.anonymous_user.tr()
-              // context.read<LocaleBloc>().state.localeEntity.anonymousUser
+              ? context.localize(NavigatorLocaleKeys.anonymous_user)
               : isMine
-                  ? LocaleKeys.its_you.tr()
-                  // context.watch<LocaleBloc>().state.localeEntity.thisYou
+                  ? context.localize(NavigatorLocaleKeys.its_you)
                   : '',
           child: Padding(
             padding: const EdgeInsets.only(top: 12),
@@ -114,7 +111,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
               width: double.maxFinite,
               child: Text.rich(
                 TextSpan(
-                  text: isAnonymous,
+                  text: isAnonymous(context),
                   style: context.textTheme.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     fontSize: 16,
@@ -134,12 +131,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
                             border: Border.all(color: AppColors.dodgerBlue1),
                           ),
                           child: Text(
-                            LocaleKeys.its_you.tr(),
-                            // context
-                            //     .watch<LocaleBloc>()
-                            //     .state
-                            //     .localeEntity
-                            //     .thisYou,
+                            context.localize(NavigatorLocaleKeys.its_you),
                             style: context.textTheme.bodySmall!.copyWith(
                               fontSize: 11,
                               height: 1.3,
@@ -162,10 +154,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
               Text(
                 reviewTo,
                 style: context.textTheme.labelMedium!.copyWith(
-                    color: AppColors.shuttleGrey,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 0.5,
-                    fontFamily: 'Roboto'),
+                    color: AppColors.shuttleGrey, fontWeight: FontWeight.w500, letterSpacing: 0.5, fontFamily: 'Roboto'),
               ),
               Flexible(
                 child: Text(
@@ -227,10 +216,9 @@ class _ReviewHeaderState extends State<ReviewHeader> {
         StorageRepository.getString(StorageKeys.currentLanguage) == 'en';
   }
 
-  String get isAnonymous {
+  String isAnonymous(BuildContext context) {
     if (widget.review.isAnonymous) {
-      return LocaleKeys.anonymous_user.tr();
-      // context.watch<LocaleBloc>().state.localeEntity.anonymousUser;
+      return context.localize(NavigatorLocaleKeys.anonymous_user);
     } else if (widget.review.isExternal == true) {
       return widget.review.externalUser.fullName;
     }
@@ -243,7 +231,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
       // " ga ";
       // " ${context.watch<LocaleBloc>().state.localeEntity.reviewToProduct} ";
     }
-    return " ${LocaleKeys.review_to.tr()} ";
+    return " ${context.localize(NavigatorLocaleKeys.review)} ";
     // " haqida sharh ";
     // " ${context.watch<LocaleBloc>().state.localeEntity.reviewTo} ";
   }

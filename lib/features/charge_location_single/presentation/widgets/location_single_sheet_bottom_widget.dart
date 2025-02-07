@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -129,7 +130,7 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                               SvgPicture.asset(AppIcons.stationWhite),
                               const SizedBox(width: 6),
                               Text(
-                                LocaleKeys.charge.tr(),
+                                context.localize(NavigatorLocaleKeys.charge),
                                 style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                               ),
                             ],

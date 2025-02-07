@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,7 @@ class AddCarBottomButton extends StatefulWidget {
 
 class _AddCarBottomButtonState extends State<AddCarBottomButton> with TickerProviderStateMixin {
   late final AnimationController bottomButtonController;
+
   @override
   void initState() {
     super.initState();
@@ -45,11 +47,8 @@ class _AddCarBottomButtonState extends State<AddCarBottomButton> with TickerProv
                 context.read<AddCarBloc>().add(SetModel());
               } else if (state.currentStep == 2) {
                 if (state.temporaryConnectorTypes.length > 3) {
-                  context.showPopUp(
-                    context,
-                    PopUpStatus.warning,
-                    message: LocaleKeys.connector_type_limit.tr(),
-                  );
+                  context.showPopUp(context, PopUpStatus.warning,
+                      message: context.localize(NavigatorLocaleKeys.connector_type_limit));
                 } else {
                   context.read<AddCarBloc>().add(SetConnectorTypes());
                 }
@@ -59,7 +58,7 @@ class _AddCarBottomButtonState extends State<AddCarBottomButton> with TickerProv
               }
             },
             margin: EdgeInsets.fromLTRB(16, 8, 16, context.padding.bottom + 8),
-            text: getButtonText(state.currentStep).tr(),
+            text: context.localize(getButtonText(state.currentStep)),
             isDisabled: isDisabled(state),
             isLoading: state.status.isInProgress,
           ),
@@ -70,9 +69,9 @@ class _AddCarBottomButtonState extends State<AddCarBottomButton> with TickerProv
 
   String getButtonText(int currentStep) {
     if (currentStep == 2) {
-      return LocaleKeys.further;
+      return NavigatorLocaleKeys.further;
     }
-    return LocaleKeys.confirm;
+    return NavigatorLocaleKeys.confirm;
   }
 
   bool isDisabled(AddCarState state) {

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,14 +46,14 @@ class NoInternetBottomSheet extends StatelessWidget {
                 Image.asset(AppImages.noInternet, width: 163, height: 163),
                 const SizedBox(height: 25),
                 Text(
-                  LocaleKeys.no_connection.tr(),
+                  context.localize(NavigatorLocaleKeys.no_connection),
                   style: context.textTheme.displayLarge,
                 ),
                 const SizedBox(height: 4),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 40),
                   child: Text(
-                    LocaleKeys.check_connection_and_update.tr(),
+                    context.localize(NavigatorLocaleKeys.check_connection_and_update),
                     style: context.textTheme.labelMedium?.copyWith(color: AppColors.taxBreak),
                     textAlign: TextAlign.center,
                   ),
@@ -62,7 +63,7 @@ class NoInternetBottomSheet extends StatelessWidget {
                   isLoading: state.status.isInProgress,
                   margin: EdgeInsets.only(bottom: context.padding.bottom),
                   onTap: () => context.read<InternetBloc>().add(CheckConnectionEvent()),
-                  text: LocaleKeys.refresh_the_page.tr(),
+                  text: context.localize(NavigatorLocaleKeys.refresh_the_page),
                 ),
               ],
             ),

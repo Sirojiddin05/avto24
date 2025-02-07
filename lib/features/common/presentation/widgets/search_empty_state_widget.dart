@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -11,6 +12,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class SearchEmptyStateWidget extends StatefulWidget {
   final bool isForMap;
+
   const SearchEmptyStateWidget({super.key, required this.isForMap});
 
   @override
@@ -25,13 +27,14 @@ class _SearchEmptyStateWidgetState extends State<SearchEmptyStateWidget> {
         const Spacer(),
         EmptyStateWidget(
           icon: AppImages.searchEmpty,
-          title: LocaleKeys.nothing_found.tr(),
-          subtitle: LocaleKeys.nothing_found_to_your_request.tr(),
+          title: context.localize(NavigatorLocaleKeys.nothing_found),
+          subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
         ),
         const Spacer(),
         if (widget.isForMap) ...{
           InfoContainer(
-            infoText: LocaleKeys.you_can_find_the_nearest_charging_station_by_pressing_the_current_button.tr(),
+            infoText:
+                context.localize(NavigatorLocaleKeys.you_can_find_the_nearest_charging_station_by_pressing_the_current_button),
             color: AppColors.dodgerBlue.withOpacity(0.1),
             iconColor: AppColors.dodgerBlue,
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -44,7 +47,7 @@ class _SearchEmptyStateWidgetState extends State<SearchEmptyStateWidget> {
             margin: const EdgeInsets.fromLTRB(16, 16, 16, 16),
             padding: const EdgeInsets.all(14),
             height: 48,
-            text: LocaleKeys.find_station.tr(),
+            text: context.localize(NavigatorLocaleKeys.find_station),
           ),
           SizedBox(height: context.padding.bottom)
         }

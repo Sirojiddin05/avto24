@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,6 +23,7 @@ import 'package:share_plus/share_plus.dart';
 
 class FuelActionSheet extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
+
   const FuelActionSheet({super.key, required this.fuelDetail});
 
   @override
@@ -100,7 +102,7 @@ class FuelActionSheet extends StatelessWidget {
                         SvgPicture.asset(AppIcons.route),
                         const SizedBox(width: 12),
                         Text(
-                          LocaleKeys.route.tr(),
+                          context.localize(NavigatorLocaleKeys.route),
                           style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
                         ),
                       ],

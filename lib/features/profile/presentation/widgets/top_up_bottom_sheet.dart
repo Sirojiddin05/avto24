@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/text_formatters/thousands_text_editing_formatters.dart';
@@ -65,7 +66,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 PresentSheetHeader(
-                  title: LocaleKeys.top_up.tr(),
+                  title: context.localize(NavigatorLocaleKeys.top_up),
                   isTitleCentered: false,
                   onCloseTap: () => Navigator.pop(context),
                 ),
@@ -79,7 +80,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                         Padding(
                           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
                           child: DefaultTextField(
-                            title: LocaleKeys.input_the_sum.tr(),
+                            title: context.localize(NavigatorLocaleKeys.input_the_sum),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
                               const ThousandsSeparatorInputFormatter(),
@@ -113,8 +114,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                         ),
                         Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
                         BlocBuilder<CreditCardsBloc, CreditCardsState>(
-                          buildWhen: (p, c) =>
-                              p.getCreditCardsStatus != c.getCreditCardsStatus || p.creditCards != c.creditCards,
+                          buildWhen: (p, c) => p.getCreditCardsStatus != c.getCreditCardsStatus || p.creditCards != c.creditCards,
                           builder: (context, creditCards) {
                             return Padding(
                               padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
@@ -148,8 +148,8 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                                         padding: const EdgeInsets.only(top: 16),
                                         child: EmptyStateWidget(
                                           icon: AppImages.creditCards,
-                                          title: LocaleKeys.you_dont_have_a_card.tr(),
-                                          subtitle: LocaleKeys.add_your_card_to_make_payment.tr(),
+                                          title: context.localize(NavigatorLocaleKeys.you_dont_have_a_card),
+                                          subtitle: context.localize(NavigatorLocaleKeys.add_your_card_to_make_payment),
                                         ),
                                       )
                                     },
@@ -183,9 +183,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                                     Padding(
                                       padding: const EdgeInsets.all(32),
                                       child: Center(
-                                        child: Text(
-                                          LocaleKeys.failure_in_loading.tr(),
-                                        ),
+                                        child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                                       ),
                                     )
                                   },
@@ -208,12 +206,16 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                 } else if (paymentState.payWithCardStatus.isSuccess) {
                   Navigator.pop(context);
                   context.read<ProfileBloc>().add(GetUserData());
-                  context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.top_up_was_successful.tr());
+                  context.showPopUp(
+                    context,
+                    PopUpStatus.success,
+                    message: context.localize(NavigatorLocaleKeys.top_up_was_successful),
+                  );
                 }
               },
               builder: (context, paymentState) {
                 return WButton(
-                  text: LocaleKeys.top_up.tr(),
+                  text: context.localize(NavigatorLocaleKeys.top_up),
                   isLoading: paymentState.payWithCardStatus.isInProgress,
                   margin: EdgeInsets.fromLTRB(16, 0, 16, context.padding.bottom + context.viewInsets.bottom + 16),
                   isDisabled: paymentState.amount.isEmpty || paymentState.selectUserCardId == -1,

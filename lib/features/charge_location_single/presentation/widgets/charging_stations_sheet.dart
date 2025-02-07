@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class StationSingleSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),
             child: PresentSheetHeader(
-              title: LocaleKeys.charging_stations.tr(),
+              title: context.localize(NavigatorLocaleKeys.charging_stations),
               titleFotSize: 18,
               hasCloseIcon: true,
               paddingOfCloseIcon: const EdgeInsets.symmetric(vertical: 4, horizontal: 16),

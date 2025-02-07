@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -63,7 +64,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
         child: Scaffold(
           backgroundColor: context.appBarTheme.backgroundColor,
           appBar: AppBarWrapper(
-            title: LocaleKeys.edit_profile.tr(),
+            title: context.localize(NavigatorLocaleKeys.edit_profile),
             hasBackButton: true,
             bottom: PreferredSize(
               preferredSize: const Size.fromHeight(0),
@@ -92,13 +93,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: LocaleKeys.delete_account.tr(),
-                      description: LocaleKeys.do_you_really_want_to_delete_your_account.tr(),
+                      title: context.localize(NavigatorLocaleKeys.delete_account),
+                      description: context.localize(NavigatorLocaleKeys.do_you_really_want_to_delete_your_account),
                       cancelStyle: context.textTheme.headlineLarge?.copyWith(
                         fontSize: 17,
                         color: AppColors.dodgerBlue,
                       ),
-                      confirmText: LocaleKeys.delete.tr(),
+                      confirmText: context.localize(NavigatorLocaleKeys.delete),
                       confirmStyle: context.textTheme.titleLarge?.copyWith(
                         fontSize: 17,
                         color: AppColors.amaranth,
@@ -148,13 +149,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               onTap: () {
                                 showCustomAdaptiveDialog(
                                   context,
-                                  title: LocaleKeys.delete_photo.tr(),
-                                  description: LocaleKeys.do_you_really_want_to_delete_profile_photo.tr(),
+                                  confirmText: context.localize(NavigatorLocaleKeys.delete),
+                                  title: context.localize(NavigatorLocaleKeys.delete_photo),
+                                  description: context.localize(NavigatorLocaleKeys.do_you_really_want_to_delete_profile_photo),
                                   cancelStyle: context.textTheme.headlineLarge?.copyWith(
                                     fontSize: 17,
                                     color: AppColors.dodgerBlue,
                                   ),
-                                  confirmText: LocaleKeys.delete.tr(),
                                   confirmStyle: context.textTheme.titleLarge?.copyWith(
                                     fontSize: 17,
                                     color: AppColors.amaranth,
@@ -168,7 +169,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
                                 child: Text(
-                                  LocaleKeys.delete_photo.tr(),
+                                  context.localize(NavigatorLocaleKeys.delete_photo),
                                   style: context.textTheme.titleSmall?.copyWith(color: AppColors.amaranth),
                                 ),
                               ),
@@ -178,7 +179,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       );
                     }),
                 DefaultTextField(
-                  title: '${LocaleKeys.full_name.tr()} *',
+                  title: '${context.localize(NavigatorLocaleKeys.full_name)} *',
                   maxLines: 1,
                   textInputAction: TextInputAction.done,
                   controller: firstNameController,
@@ -189,7 +190,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
                 const SizedBox(height: 16),
                 DefaultTextField(
-                  title: '${LocaleKeys.last_name.tr()} *',
+                  title: '${context.localize(NavigatorLocaleKeys.last_name)} *',
                   maxLines: 1,
                   textInputAction: TextInputAction.done,
                   controller: lastNameController,
@@ -212,7 +213,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    LocaleKeys.birthday.tr(),
+                    context.localize(NavigatorLocaleKeys.birthday),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontSize: 12,
                       color: AppColors.darkGray,
@@ -259,7 +260,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    LocaleKeys.gender.tr(),
+                    context.localize(NavigatorLocaleKeys.gender),
                     style: context.textTheme.titleMedium?.copyWith(
                       fontSize: 12,
                       color: AppColors.darkGray,
@@ -313,7 +314,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: LocaleKeys.profile_updated_successfully.tr(),
+                  message: context.localize(NavigatorLocaleKeys.profile_updated_successfully),
                 );
                 Navigator.pop(context);
               } else if (state.updateProfileStatus.isFailure) {
@@ -334,7 +335,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       photo: photo.value,
                     ));
               },
-              text: LocaleKeys.save.tr(),
+              text: context.localize(NavigatorLocaleKeys.save),
               isDisabled: (firstName.value.isEmpty || lastName.value.isEmpty) ||
                   state.user.firstName == firstName.value &&
                       state.user.lastName == lastName.value &&

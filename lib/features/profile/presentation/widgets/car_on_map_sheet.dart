@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -41,9 +42,7 @@ class CarOnMapSheet extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SheetHeaderWidget(
-                title: LocaleKeys.car_on_map.tr(),
-              ),
+              SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.car_on_map)),
               BlocBuilder<CarOnMapBloc, CarOnMapState>(
                 builder: (context, state) {
                   return ListView.separated(

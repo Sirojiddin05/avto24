@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -70,12 +71,12 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.are_you_owner_company.tr(),
+                      context.localize(NavigatorLocaleKeys.are_you_owner_company),
                       style: context.textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      LocaleKeys.leave_request_owner.tr(),
+                      context.localize(NavigatorLocaleKeys.leave_request_owner),
                       style: context.textTheme.labelMedium!.copyWith(
                         color: AppColors.tangaroa,
                       ),
@@ -88,7 +89,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                           onTap: onTapNo,
                           textColor: AppColors.black,
                           color: AppColors.lavender,
-                          text: LocaleKeys.no.tr(),
+                          text: context.localize(NavigatorLocaleKeys.no),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -96,7 +97,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                         child: WButton(
                           height: 36,
                           onTap: onTapTes,
-                          text: LocaleKeys.yes.tr(),
+                          text: context.localize(NavigatorLocaleKeys.yes),
                         ),
                       )
                     ])

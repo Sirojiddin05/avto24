@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -65,7 +66,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
         ),
         child: Scaffold(
           appBar: AppBarWrapper(
-            title: LocaleKeys.settings.tr(),
+            title: context.localize(NavigatorLocaleKeys.settings),
             hasBackButton: true,
           ),
           body: SingleChildScrollView(
@@ -202,7 +203,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                           return Column(
                             children: [
                               IconTextButton(
-                                title: LocaleKeys.car_on_map.tr(),
+                                title: context.localize(NavigatorLocaleKeys.car_on_map),
                                 icon: AppIcons.carOnMap,
                                 rippleColor: context.theme.splashColor,
                                 padding: !isAuthenticated
@@ -269,7 +270,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                   builder: (context, state) {
                                     final areNotificationsOn = state.user.isNotificationEnabled;
                                     return IconTextButton(
-                                      title: LocaleKeys.notifications.tr(),
+                                      title: context.localize(NavigatorLocaleKeys.notifications),
                                       icon: AppIcons.notificationsGrey,
                                       rippleColor: context.theme.splashColor,
                                       padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
@@ -308,9 +309,9 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: LocaleKeys.log_out_from_account.tr(),
-                      description: LocaleKeys.are_you_sure_you_want_to_log_out.tr(),
-                      confirmText: LocaleKeys.log_out.tr(),
+                      title: context.localize(NavigatorLocaleKeys.log_out_from_account),
+                      description:context.localize(NavigatorLocaleKeys.are_you_sure_you_want_to_log_out),
+                      confirmText: context.localize(NavigatorLocaleKeys.log_out),
                       confirmStyle: context.textTheme.titleLarge?.copyWith(color: AppColors.redOrange, fontSize: 17),
                       onConfirm: () {
                         context.read<AuthenticationBloc>().add(
@@ -327,7 +328,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        LocaleKeys.log_out.tr(),
+                      context.localize(NavigatorLocaleKeys.log_out),
                         style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
                       ),
                       const SizedBox(width: 4),

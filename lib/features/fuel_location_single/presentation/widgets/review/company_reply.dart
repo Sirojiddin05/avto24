@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -83,9 +84,8 @@ class CompanyReply extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      LocaleKeys.reacted.tr()
+                      context.localize(NavigatorLocaleKeys.reacted),
                       // context.watch<LocaleBloc>().state.localeEntity.reacted
-                      ,
                       style: context.textTheme.labelMedium!.copyWith(
                         color: AppColors.shuttleGrey,
                         fontFamily: 'Roboto',

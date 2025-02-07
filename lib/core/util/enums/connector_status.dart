@@ -4,11 +4,13 @@ import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
+import '../../config/locale_keys.dart';
+
 enum ConnectorStatus {
-  free(LocaleKeys.free, AppColors.deepSkyBlue, AppIcons.freeStatusIcon),
-  busy(LocaleKeys.busy, AppColors.jungleMist, ''),
-  booked(LocaleKeys.busy, AppColors.jungleMist, ''),
-  notWorking(LocaleKeys.does_not_work, AppColors.amaranth, AppIcons.notWorkingStatusIcon);
+  free(NavigatorLocaleKeys.free, AppColors.deepSkyBlue, AppIcons.freeStatusIcon),
+  busy(NavigatorLocaleKeys.busy, AppColors.jungleMist, ''),
+  booked(NavigatorLocaleKeys.busy, AppColors.jungleMist, ''),
+  notWorking(NavigatorLocaleKeys.does_not_work, AppColors.amaranth, AppIcons.notWorkingStatusIcon);
 
   final String title;
   final Color color;
@@ -17,8 +19,11 @@ enum ConnectorStatus {
   const ConnectorStatus(this.title, this.color, this.icon);
 
   bool get isFree => this == ConnectorStatus.free;
+
   bool get isBusy => this == ConnectorStatus.busy;
+
   bool get isBooked => this == ConnectorStatus.booked;
+
   bool get isNotWorking => this == ConnectorStatus.notWorking;
 
   static ConnectorStatus fromString(String status) {

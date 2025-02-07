@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -10,11 +11,13 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:meta/meta.dart';
 
 part 'sign_in_with_telegram_event.dart';
+
 part 'sign_in_with_telegram_state.dart';
 
 class SignInWithTelegramBloc extends Bloc<SignInWithTelegramEvent, SignInWithTelegramState> {
   final GetTelegramBotLinkUseCase getTelegramBotLinkUseCase;
   final LoginWithTelegramUseCase loginWithTelegramUseCase;
+
   SignInWithTelegramBloc({
     required this.getTelegramBotLinkUseCase,
     required this.loginWithTelegramUseCase,
@@ -40,7 +43,7 @@ class SignInWithTelegramBloc extends Bloc<SignInWithTelegramEvent, SignInWithTel
       emit(
         state.copyWith(
           getTelegramBotLinkStatus: FormzSubmissionStatus.failure,
-          getTelegramBotErrorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr() + LocaleKeys.try_again.tr(),
+          getTelegramBotErrorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request + NavigatorLocaleKeys.try_again,
         ),
       );
     }
@@ -81,7 +84,8 @@ class SignInWithTelegramBloc extends Bloc<SignInWithTelegramEvent, SignInWithTel
       emit(
         state.copyWith(
           resendBotLinkStratus: FormzSubmissionStatus.failure,
-          resendBotLinkErrorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr() + LocaleKeys.try_again.tr(),
+          resendBotLinkErrorMessage:
+              NavigatorLocaleKeys.did_not_manage_to_do_your_request.tr() + NavigatorLocaleKeys.try_again.tr(),
         ),
       );
     }

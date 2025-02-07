@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
@@ -45,7 +46,7 @@ class ChargeLocationAppealDataSourceImpl extends AppealDataSource {
             throw ServerException(
               error: "",
               statusCode: 400,
-              errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+              errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
             );
           }
         }

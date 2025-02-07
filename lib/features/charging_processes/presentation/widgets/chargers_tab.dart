@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -39,8 +40,8 @@ class ChargersTab extends StatelessWidget {
           ],
         ),
         tabs: [
-          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.in_process.tr())),
-          Padding(padding: const EdgeInsets.all(6), child: Text(LocaleKeys.history.tr())),
+          Padding(padding: const EdgeInsets.all(6), child: Text(context.localize(NavigatorLocaleKeys.in_process))),
+          Padding(padding: const EdgeInsets.all(6), child: Text(context.localize(NavigatorLocaleKeys.history))),
         ],
         dividerHeight: 0,
         labelColor: context.themedColors.cyprusToWhite,

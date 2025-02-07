@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
@@ -72,7 +73,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          LocaleKeys.search_stations.tr(),
+                          context.localize(NavigatorLocaleKeys.search_stations),
                           style: context.textTheme.headlineSmall!.copyWith(color: AppColors.blueBayoux),
                           overflow: TextOverflow.ellipsis,
                         ),

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,14 +32,14 @@ class LoginToSystemContainer extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.login_to_system.tr(),
+                      context.localize(NavigatorLocaleKeys.login_to_system),
                       style: context.theme.textTheme.headlineLarge?.copyWith(
                         fontSize: 18,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      LocaleKeys.you_are_not_authorized.tr(),
+                      context.localize(NavigatorLocaleKeys.you_are_not_authorized),
                       style: context.theme.textTheme.titleMedium?.copyWith(color: AppColors.amaranth),
                     ),
                   ],
@@ -67,7 +68,7 @@ class LoginToSystemContainer extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  LocaleKeys.login.tr(),
+                  context.localize(NavigatorLocaleKeys.login),
                   style: context.textTheme.bodySmall!.copyWith(
                     color: AppColors.white,
                   ),

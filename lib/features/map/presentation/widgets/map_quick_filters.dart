@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -51,7 +52,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
             children: [
               Expanded(
                 child: QuickFilterWidget(
-                  title: LocaleKeys.fuel.tr(),
+                  title: context.localize(NavigatorLocaleKeys.fuel),
                   icon: AppIcons.fuel,
                   onTap: () {
                     final petrol = context.read<MapBloc>().state.selectedPetrolTypes;
@@ -92,10 +93,10 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                     final isOpen = selectedWorkingModes.contains(WorkingModeEnum.open.key);
                     return QuickFilterWidget(
                       title: isAll || selectedWorkingModes.isEmpty
-                          ? LocaleKeys.all.tr()
+                          ? context.localize(NavigatorLocaleKeys.all)
                           : is24_7
-                              ? LocaleKeys.open_24.tr()
-                              : LocaleKeys.open.tr(),
+                              ? context.localize(NavigatorLocaleKeys.open_24)
+                              : context.localize(NavigatorLocaleKeys.open),
                       icon: AppIcons.clock,
                       onTap: () {
                         showModalBottomSheet(
@@ -138,7 +139,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                     builder: (context, state) {
                       final areFacilitiesActive = state.selectedFacilities.isNotEmpty;
                       return QuickFilterWidget(
-                        title: LocaleKeys.facilities.tr(),
+                        title: context.localize(NavigatorLocaleKeys.facilities),
                         icon: areFacilitiesActive ? AppIcons.wcActive : AppIcons.wc,
                         onTap: () {
                           final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
@@ -9,10 +10,12 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:meta/meta.dart';
 
 part 'manufacturers_event.dart';
+
 part 'manufacturers_state.dart';
 
 class ManufacturersBloc extends Bloc<ManufacturersEvent, ManufacturersState> {
   final GetManufacturersUseCase getManufacturersUseCase;
+
   ManufacturersBloc(this.getManufacturersUseCase) : super(const ManufacturersState()) {
     on<SearchManufacturers>((event, emit) {
       emit(state.copyWith(searchQuery: event.searchQuery));
@@ -24,7 +27,8 @@ class ManufacturersBloc extends Bloc<ManufacturersEvent, ManufacturersState> {
       if (result.isRight) {
         final newList = [...result.right.results];
         if (result.right.next == null) {
-          newList.add(IdNameEntity(id: 0, name: "${LocaleKeys.other_feminine.tr()} ${LocaleKeys.brand_small.tr()}"));
+          newList.add(
+              IdNameEntity(id: 0, name: "${NavigatorLocaleKeys.other_feminine.tr()} ${NavigatorLocaleKeys.brand_small.tr()}"));
         }
         emit(state.copyWith(
           getManufacturers: FormzSubmissionStatus.success,
@@ -47,7 +51,8 @@ class ManufacturersBloc extends Bloc<ManufacturersEvent, ManufacturersState> {
         final oldList = state.manufacturers;
         final newList = result.right.results;
         if (result.right.next == null) {
-          newList.add(IdNameEntity(id: 0, name: "${LocaleKeys.other_feminine.tr()} ${LocaleKeys.brand_small.tr()}"));
+          newList.add(
+              IdNameEntity(id: 0, name: "${NavigatorLocaleKeys.other_feminine.tr()} ${NavigatorLocaleKeys.brand_small.tr()}"));
         }
         emit(state.copyWith(
           getManufacturers: FormzSubmissionStatus.success,

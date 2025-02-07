@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -85,7 +86,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                 valueListenable: widget.tabIndex,
                 builder: (context, index, child) {
                   return Text(
-                    LocaleKeys.about_station.tr(),
+                    context.localize(NavigatorLocaleKeys.about_station),
                     style: context.textTheme.bodyLarge?.copyWith(color: index == 0 ? null : AppColors.eastBay),
                   );
                 }),
@@ -96,8 +97,10 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                 ValueListenableBuilder(
                   valueListenable: widget.tabIndex,
                   builder: (context, index, child) {
-                    return Text(LocaleKeys.review.tr(),
-                        style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay));
+                    return Text(
+                      context.localize(NavigatorLocaleKeys.review),
+                      style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay),
+                    );
                   },
                 ),
                 const SizedBox(width: 4),

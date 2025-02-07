@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -107,7 +108,10 @@ class FuelTypesCard extends StatelessWidget {
               children: [
                 SvgPicture.asset(AppIcons.send),
                 const SizedBox(width: 6),
-                Text(LocaleKeys.send_price.tr(), style: context.textTheme.bodySmall),
+                Text(
+                  context.localize(NavigatorLocaleKeys.send_price),
+                  style: context.textTheme.bodySmall,
+                ),
               ],
             ),
           ),

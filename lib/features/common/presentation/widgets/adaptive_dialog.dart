@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -127,7 +128,7 @@ class CustomAdaptiveDialog extends StatelessWidget {
                     letterSpacing: 0,
                   ),
               child: Text(
-                cancelText ?? LocaleKeys.cancel.tr(),
+                cancelText ?? context.localize(NavigatorLocaleKeys.cancel),
                 style: cancelStyle?.copyWith(
                       letterSpacing: 0,
                     ) ??
@@ -196,7 +197,7 @@ class CustomAdaptiveDialog extends StatelessWidget {
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   onPressed: onCancel ?? () => Navigator.pop(context),
                   child: Text(
-                    cancelText ?? LocaleKeys.cancel.tr(),
+                    cancelText ?? context.localize(NavigatorLocaleKeys.cancel),
                     style: cancelStyle ??
                         context.textTheme.headlineSmall?.copyWith(
                           color: context.textTheme.titleSmall?.color,

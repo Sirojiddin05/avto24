@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -79,7 +81,8 @@ class _SingleProcessState extends State<SingleProcess> {
               context.showPopUp(
                 context,
                 PopUpStatus.failure,
-                message: state.stopProcessErrorMessage,
+                // bloc send 2 key in 1 value
+                message: context.watch<LanguageBloc>().getSplitErrorMessage(state.stopProcessErrorMessage),
               );
             } else if (state.stopProcessStatus.isInProgress) {
               showCommonLoaderDialog(ctx);
@@ -137,7 +140,7 @@ class _SingleProcessState extends State<SingleProcess> {
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
-                                        getTitleText(process),
+                                        getTitleText(process, context),
                                         style: context.textTheme.headlineLarge!.copyWith(fontSize: 18),
                                       ),
                                     ],
@@ -153,10 +156,12 @@ class _SingleProcessState extends State<SingleProcess> {
                                   ),
                                   const SizedBox(height: 20),
                                   GridInfoCardsWidget(
-                                    currentPower: '${process.currentKwh} ${LocaleKeys.kW.tr()}',
+                                    currentPower: '${process.currentKwh} ${context.localize(NavigatorLocaleKeys.kW)}',
                                     timeLeft: process.estimatedTime,
-                                    charged: "${process.consumedKwh} ${LocaleKeys.kW.tr()}",
-                                    paid: process.money.isEmpty ? '-' : "${process.money} ${LocaleKeys.sum.tr()}",
+                                    charged: "${process.consumedKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
+                                    paid: process.money.isEmpty
+                                        ? '-'
+                                        : "${process.money} ${context.localize(NavigatorLocaleKeys.sum)}",
                                   ),
                                   const SizedBox(height: 12),
                                   if (process.status == ChargingProcessStatus.PARKING.name) ...{
@@ -177,9 +182,9 @@ class _SingleProcessState extends State<SingleProcess> {
                             onTap: () {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: LocaleKeys.stop_charging.tr(),
-                                description: LocaleKeys.with_this_action_you_stop_charging.tr(),
-                                confirmText: LocaleKeys.finish.tr(),
+                                title: context.localize(NavigatorLocaleKeys.stop_charging),
+                                description: context.localize(NavigatorLocaleKeys.with_this_action_you_stop_charging),
+                                confirmText: context.localize(NavigatorLocaleKeys.finish),
                                 onConfirm: () {
                                   context
                                       .read<ChargingProcessBloc>()
@@ -197,7 +202,7 @@ class _SingleProcessState extends State<SingleProcess> {
                                 SvgPicture.asset(AppIcons.stopCharging),
                                 const SizedBox(width: 6),
                                 Text(
-                                  LocaleKeys.stop_charging.tr(),
+                                  context.localize(NavigatorLocaleKeys.stop_charging),
                                   style: context.textTheme.headlineLarge?.copyWith(
                                     fontSize: 15,
                                     color: AppColors.amaranth,
@@ -207,7 +212,7 @@ class _SingleProcessState extends State<SingleProcess> {
                             ),
                           ),
                           secondChild: InfoContainer(
-                            infoText: LocaleKeys.parking_is_over_disconnect_connector.tr(),
+                            infoText: context.localize(NavigatorLocaleKeys.parking_is_over_disconnect_connector),
                             color: AppColors.brightSun3.withOpacity(0.16),
                             iconColor: AppColors.brightSun3,
                             margin: EdgeInsets.fromLTRB(16, 8, 16, context.padding.bottom + 16),
@@ -229,14 +234,14 @@ class _SingleProcessState extends State<SingleProcess> {
     );
   }
 
-  String getTitleText(ChargingProcessEntity process) {
+  String getTitleText(ChargingProcessEntity process, BuildContext context) {
     if (process.freeParkingMinutes != -1 && process.freeParkingMinutes != 0) {
-      return LocaleKeys.pause.tr();
+      return context.localize(NavigatorLocaleKeys.pause);
     } else if (process.batteryPercent == -1) {
-      return LocaleKeys.charging_is_starting.tr();
+      return context.localize(NavigatorLocaleKeys.charging_is_starting);
     } else if (process.batteryPercent == 100) {
-      return LocaleKeys.charging_is_ended.tr();
+      return context.localize(NavigatorLocaleKeys.charging_is_ended);
     }
-    return LocaleKeys.charging.tr();
+    return context.localize(NavigatorLocaleKeys.charging);
   }
 }

@@ -3,6 +3,7 @@ import 'package:avto_24_navigator_package/features/charging_processes/presentati
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -240,11 +241,15 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                         ),
                                         SliverPersistentHeader(
                                           delegate: LocationSingleHeaderAddress(
-                                            locationAddress: widget.address.isEmpty ? location.address : widget.address,
-                                            distance: location.distance == -1
-                                                ? ''
-                                                : MyFunctions.getDistanceValue(location.distance),
-                                          ),
+                                              locationAddress: widget.address.isEmpty ? location.address : widget.address,
+                                              distance: location.distance == -1
+                                                  ? ''
+                                                  : context.watch<LanguageBloc>().getHasDynamicValueText(
+                                                      MyFunctions.getDistanceValue(),
+                                                      ["${location.distance}"],
+                                                    )
+                                              // : MyFunctions.getDistanceValue(),
+                                              ),
                                         ),
                                         SliverPersistentHeader(
                                           pinned: true,
@@ -289,10 +294,8 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                               return MultiBlocProvider(
                                                                 providers: [
                                                                   BlocProvider.value(value: chargeLocationSingleBloc),
-                                                                  BlocProvider.value(
-                                                                      value: context.read<AuthenticationBloc>()),
-                                                                  BlocProvider.value(
-                                                                      value: context.read<ChargingProcessBloc>()),
+                                                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                                                  BlocProvider.value(value: context.read<ChargingProcessBloc>()),
                                                                   BlocProvider.value(
                                                                       value: context.read<ChargeLocationSingleBloc>()),
                                                                 ],
@@ -345,8 +348,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                         IsMyCompanyComponent(
                                                           margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                                                           companyId: location.sharhId,
-                                                          isMyCompany: ValueNotifier(
-                                                              StorageRepository.getBool(location.sharhId)),
+                                                          isMyCompany: ValueNotifier(StorageRepository.getBool(location.sharhId)),
                                                         ),
                                                       },
                                                       SizedBox(height: context.padding.bottom + 56),

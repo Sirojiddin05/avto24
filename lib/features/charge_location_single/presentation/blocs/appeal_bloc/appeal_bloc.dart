@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -29,7 +30,7 @@ class AppealBloc extends Bloc<AppealEvent, AppealState> {
       if (result.isRight) {
         final newList = [
           ...result.right.results,
-          IdNameEntity(name: LocaleKeys.other_neuter.tr(), id: 0),
+          IdNameEntity(name: NavigatorLocaleKeys.other_neuter, id: 0),
         ];
 
         emit(state.copyWith(
@@ -56,7 +57,13 @@ class AppealBloc extends Bloc<AppealEvent, AppealState> {
       if (result.isRight) {
         emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.success));
       } else {
-        emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.failure, sendErrorMessage: result.left.errorMessage));
+        if (result.left.errorMessage == NavigatorLocaleKeys.did_not_manage_to_do_your_request) {
+          emit(state.copyWith(
+              sendAppealStatus: FormzSubmissionStatus.failure,
+              sendErrorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request));
+        } else {
+          emit(state.copyWith(sendAppealStatus: FormzSubmissionStatus.failure, sendErrorMessage: result.left.errorMessage));
+        }
       }
     });
   }

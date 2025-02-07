@@ -34,8 +34,9 @@ import 'package:avto_24_navigator_package/features/list/data/repository_impl/cha
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 
-Future<void> showFuelLocationSingle(BuildContext context, int id,
-    {required String title, required String address}) async {
+import '../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+
+Future<void> showFuelLocationSingle(BuildContext context, int id, {required String title, required String address}) async {
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
@@ -69,9 +70,11 @@ class FuelLocationSingleSheet extends StatefulWidget {
   final int id;
 
   final String title;
+
   // final double avgScore;
   // final int commentCount;
   final String address;
+
   // final bool midSize;
   // final double distance;
   // final String latitude;
@@ -267,7 +270,11 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                   fuelBloc: fuelBloc,
                   companyDetail: state.fuelDetail,
                   tabIndex: tabIndex,
-                  distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
+                  // distance: MyFunctions.getDistanceValue(state.fuelDetail.distance),
+                  distance: context.watch<LanguageBloc>().getHasDynamicValueText(
+                    MyFunctions.getDistanceValue(),
+                    ["${state.fuelDetail.distance}"],
+                  ),
                 ),
               ),
             ],

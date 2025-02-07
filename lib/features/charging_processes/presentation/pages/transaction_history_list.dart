@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -49,8 +50,8 @@ class TransactionHistoryList extends StatelessWidget {
                   height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
                   child: Center(
                     child: EmptyStateWidget(
-                      title: LocaleKeys.there_is_nothing_here_yet.tr(),
-                      subtitle: LocaleKeys.there_is_nothing_here_yet.tr(),
+                      title: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
+                      subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
                       icon: AppImages.emptyTransaction,
                     ),
                   ),
@@ -119,11 +120,7 @@ class TransactionHistoryList extends StatelessWidget {
                                       );
                                     }
                                     if (state.getSingleTransactionHistoryStatus.isFailure) {
-                                      return Center(
-                                        child: Text(
-                                          LocaleKeys.failure_in_loading.tr(),
-                                        ),
-                                      );
+                                      return Center(child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)));
                                     }
                                     return const SizedBox.shrink();
                                   },

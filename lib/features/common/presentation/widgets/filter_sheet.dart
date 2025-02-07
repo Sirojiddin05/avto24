@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -148,7 +149,7 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
                     sizeFactor: buttonSizeController,
                     axisAlignment: -1,
                     child: ApplyFilterButton(
-                      text: LocaleKeys.apply.tr(),
+                      text: context.localize(NavigatorLocaleKeys.apply),
                       onTap: () {
                         context.read<FilterBloc>().add(SetFilterEvent());
                         Navigator.pop(context);

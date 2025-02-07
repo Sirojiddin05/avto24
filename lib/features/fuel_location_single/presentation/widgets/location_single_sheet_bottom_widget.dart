@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
@@ -192,7 +193,9 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    value == 1 ? LocaleKeys.leave_a_review.tr() : LocaleKeys.route.tr(),
+                                    value == 1
+                                        ? context.localize(NavigatorLocaleKeys.leave_a_review)
+                                        : context.localize(NavigatorLocaleKeys.route),
                                     style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                                   ),
                                   const Spacer(),
@@ -214,8 +217,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           const SizedBox(width: 2),
                                           Text(
                                             widget.distance ?? '',
-                                            style: context.textTheme.titleMedium
-                                                ?.copyWith(fontSize: 12, color: AppColors.white),
+                                            style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
                                           ),
                                         ],
                                       ),

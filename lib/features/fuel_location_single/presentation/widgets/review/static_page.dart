@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -17,6 +18,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 class StaticPage extends StatefulWidget {
   final String title;
   final StaticPagesEnum page;
+
   const StaticPage({required this.title, required this.page, super.key});
 
   @override
@@ -92,13 +94,10 @@ class _StaticPageState extends State<StaticPage> {
                           );
                         } else {
                           return Center(
-                              child: Text(LocaleKeys.some_thing_went_wrong.tr()
-                                  // context
-                                  //   .read<LocaleBloc>()
-                                  //   .state
-                                  //   .localeEntity
-                                  //   .somethingWentWrong
-                                  ));
+                            child: Text(
+                              context.localize(NavigatorLocaleKeys.some_thing_went_wrong),
+                            ),
+                          );
                         }
                       },
                     ),

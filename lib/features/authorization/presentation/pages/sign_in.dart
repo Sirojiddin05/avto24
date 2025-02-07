@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/social_auth_enum.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -19,6 +20,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/b
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/phone_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -85,8 +87,8 @@ class _SignInPageState extends State<SignInPage> {
         ],
         child: BaseAuthWrapper(
           icon: AppIcons.signIn,
-          title: LocaleKeys.authorization.tr(),
-          subtitle: LocaleKeys.you_need_input_phone_number_for_login.tr(),
+          title: context.localize(NavigatorLocaleKeys.authorization),
+          subtitle: context.localize(NavigatorLocaleKeys.you_need_input_phone_number_for_login),
           bodyWidgets: [
             const SizedBox(height: 20),
             BlocListener<SignInWithPhoneNumberBloc, SignInWithPhoneNumberState>(
@@ -158,7 +160,7 @@ class _SignInPageState extends State<SignInPage> {
               builder: (context, state) {
                 return WButton(
                   margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  text: LocaleKeys.resume.tr(),
+                  text: context.localize(NavigatorLocaleKeys.resume),
                   isLoading: state.signInStatus.isInProgress,
                   isDisabled: state.tempPhone.length < 12,
                   onTap: () => signInWithPhoneNumberBloc.add(SignIn()),
@@ -183,7 +185,7 @@ class _SignInPageState extends State<SignInPage> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
                             child: Text(
-                              LocaleKeys.or_sign_in_with.tr(),
+                              context.localize(NavigatorLocaleKeys.or_sign_in_with),
                               style: context.textTheme.titleMedium?.copyWith(
                                 color: AppColors.raven,
                                 fontSize: 12,
@@ -221,7 +223,9 @@ class _SignInPageState extends State<SignInPage> {
                                     context.showPopUp(
                                       context,
                                       PopUpStatus.failure,
-                                      message: state.getTelegramBotErrorMessage,
+                                      // bloc send 2 key in 1 value
+                                      message:
+                                          context.watch<LanguageBloc>().getSplitErrorMessage(state.getTelegramBotErrorMessage),
                                     );
                                   }
                                 },

@@ -16,7 +16,7 @@ class SearchSliverDelegate extends SliverPersistentHeaderDelegate {
           searchIcon: AppIcons.searchLong,
           fillColor: context.themedColors.solitudeToSolitudeO4,
           onChanged: (v) {
-            context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));
+            // context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));
           },
         ),
       ),

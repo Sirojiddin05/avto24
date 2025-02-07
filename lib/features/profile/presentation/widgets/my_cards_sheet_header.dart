@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -22,7 +23,10 @@ class MyCardsSheetHeader extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
         child: Row(
           children: [
-            Text(LocaleKeys.my_cards.tr(), style: Theme.of(context).textTheme.displayMedium),
+            Text(
+              context.localize(NavigatorLocaleKeys.my_cards),
+              style: Theme.of(context).textTheme.displayMedium,
+            ),
             if (hasCards) const SizedBox(width: 6),
             if (hasCards && !editing)
               WScaleAnimation(
@@ -38,7 +42,7 @@ class MyCardsSheetHeader extends StatelessWidget {
                       SvgPicture.asset(AppIcons.edit),
                       const SizedBox(width: 4),
                       Text(
-                        LocaleKeys.edit.tr(),
+                        context.localize(NavigatorLocaleKeys.edit),
                         style: context.textTheme.labelLarge?.copyWith(color: AppColors.dodgerBlue),
                       ),
                     ],

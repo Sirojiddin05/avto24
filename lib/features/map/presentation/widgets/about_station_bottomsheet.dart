@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -28,46 +29,46 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
     super.initState();
     stationTypes = [
       StationCategoryEntity(
-        name: LocaleKeys.station_gasoline.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_gasoline),
         icon: AppIcons.stationGasoline,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_metan.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_metan),
         icon: AppIcons.stationMetan,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_propan.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_propan),
         icon: AppIcons.stationPropan,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_electric.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_electric),
         icon: AppIcons.stationElectric,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_fast_electric.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_fast_electric),
         icon: AppIcons.stationFastElectric,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_diesel.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_diesel),
         icon: AppIcons.stationDiesel,
       ),
     ];
     stationStatuses = [
       StationCategoryEntity(
-        name: LocaleKeys.station_cheapest.tr(),
+        name: context.localize(NavigatorLocaleKeys.station_cheapest),
         icon: AppIcons.stationCheapest,
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_has_discount.tr(),
         icon: AppIcons.stationHasDiscount,
+        name: context.localize(NavigatorLocaleKeys.station_has_discount),
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_simple.tr(),
         icon: AppIcons.stationSimple,
+        name: context.localize(NavigatorLocaleKeys.station_simple),
       ),
       StationCategoryEntity(
-        name: LocaleKeys.station_not_working.tr(),
         icon: AppIcons.stationNotWorking,
+        name: context.localize(NavigatorLocaleKeys.station_not_working),
       ),
     ];
   }
@@ -90,7 +91,7 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SheetHeaderWidget(
-                  title: LocaleKeys.information_about_characters.tr(),
+                  title: context.localize(NavigatorLocaleKeys.information_about_characters),
                 ),
                 Flexible(
                   child: SingleChildScrollView(
@@ -100,7 +101,7 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
                         Padding(
                           padding: const EdgeInsets.all(16),
                           child: Text(
-                            LocaleKeys.stations.tr(),
+                            context.localize(NavigatorLocaleKeys.station),
                             style: context.textTheme.bodyMedium!.copyWith(
                               fontWeight: FontWeight.w600,
                             ),
@@ -147,7 +148,7 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
                         Padding(
                           padding: const EdgeInsets.all(16),
                           child: Text(
-                            LocaleKeys.stations_statuses.tr(),
+                            context.localize(NavigatorLocaleKeys.stations_statuses),
                             style: context.textTheme.bodyMedium!.copyWith(
                               fontWeight: FontWeight.w600,
                             ),

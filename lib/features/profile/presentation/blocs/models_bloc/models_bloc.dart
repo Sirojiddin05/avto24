@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
@@ -9,10 +10,12 @@ import 'package:avto_24_navigator_package/features/profile/domain/usecases/get_m
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 part 'models_event.dart';
+
 part 'models_state.dart';
 
 class ModelsBloc extends Bloc<ModelsEvent, ModelsState> {
   final GetModelsUseCase getModelsUseCase;
+
   ModelsBloc(this.getModelsUseCase) : super(const ModelsState()) {
     on<GetModels>((event, emit) async {
       emit(state.copyWith(getModelsStatus: FormzSubmissionStatus.inProgress));
@@ -24,7 +27,7 @@ class ModelsBloc extends Bloc<ModelsEvent, ModelsState> {
             ...result.right.results,
             IdNameEntity(
               id: 0,
-              name: LocaleKeys.other_neuter.tr(),
+              name: NavigatorLocaleKeys.other_neuter.tr(),
             ),
           ],
         ));

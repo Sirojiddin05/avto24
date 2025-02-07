@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,32 +13,19 @@ class SureLeaveDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CupertinoAlertDialog(
-      title: Text(LocaleKeys.are_you_sure.tr()
-          // context.read<LocaleBloc>().state.localeEntity.areYouSure
-          ),
-      content: Text(LocaleKeys.not_save.tr()
-          // "Введенная вами информация не будет сохранена"
-          // context
-          //   .read<LocaleBloc>()
-          //   .state
-          //   .localeEntity
-          //   .yourChangesWillBeRemoved
-          ),
+      title: Text(context.localize(NavigatorLocaleKeys.are_you_sure)),
+      content: Text(context.localize(NavigatorLocaleKeys.not_save)),
       actions: [
         CupertinoDialogAction(
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text(LocaleKeys.no.tr()
-              // context.read<LocaleBloc>().state.localeEntity.no
-              ),
+          child: Text(context.localize(NavigatorLocaleKeys.no)),
         ),
         CupertinoDialogAction(
           onPressed: onTapYes,
           isDestructiveAction: true,
-          child: Text(LocaleKeys.yes.tr()
-              // context.read<LocaleBloc>().state.localeEntity.yes
-              ),
+          child: Text(context.localize(NavigatorLocaleKeys.yes)),
         ),
       ],
     );

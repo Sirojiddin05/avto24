@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
         backgroundColor: context.appBarTheme.backgroundColor,
         appBar: AppBarWrapper(
           hasBackButton: true,
-          title: LocaleKeys.notifications.tr(),
+          title: context.localize(NavigatorLocaleKeys.notifications),
           actions: [
             BlocBuilder<ProfileBloc, ProfileState>(builder: (ctx, state) {
               if (state.user.notificationCount > 0) {
@@ -52,10 +53,10 @@ class _NotificationsPageState extends State<NotificationsPage> {
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: LocaleKeys.mark_everything_as_read.tr(),
-                      description: LocaleKeys.mark_everything_as_read_description.tr(),
-                      cancelText: LocaleKeys.cancel.tr(),
-                      confirmText: LocaleKeys.mark.tr(),
+                      title: context.localize(NavigatorLocaleKeys.mark_everything_as_read),
+                      description: context.localize(NavigatorLocaleKeys.mark_everything_as_read_description),
+                      cancelText: context.localize(NavigatorLocaleKeys.cancel),
+                      confirmText: context.localize(NavigatorLocaleKeys.mark),
                       onConfirm: () {
                         context.read<ProfileBloc>().add(UpdateProfileLocally(notificationCount: 0));
                         bloc.add(const ReadAllNotifications());
@@ -95,8 +96,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
                     child: Center(
                       child: EmptyStateWidget(
                         icon: AppImages.notificationsEmpty,
-                        title: LocaleKeys.there_is_no_notifications_yet.tr(),
-                        subtitle: LocaleKeys.notifications_empty_subtitle.tr(),
+                        title: context.localize(NavigatorLocaleKeys.there_is_no_notifications_yet),
+                        subtitle: context.localize(NavigatorLocaleKeys.notifications_empty_subtitle),
                       ),
                     ),
                   ),
@@ -124,7 +125,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32),
-                  child: Text(LocaleKeys.failure_in_loading.tr()),
+                  child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                 ),
               );
             }

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -74,10 +75,26 @@ class _AppealsListState extends State<AppealsList> {
         child: BlocConsumer<AppealBloc, AppealState>(
           listener: (context, state) {
             if (state.sendAppealStatus.isFailure) {
-              context.showPopUp(context, PopUpStatus.failure, message: state.sendErrorMessage);
+              if (state.sendErrorMessage == NavigatorLocaleKeys.did_not_manage_to_do_your_request) {
+                context.showPopUp(
+                  context,
+                  PopUpStatus.failure,
+                  message: context.localize(NavigatorLocaleKeys.did_not_manage_to_do_your_request),
+                );
+              } else {
+                context.showPopUp(
+                  context,
+                  PopUpStatus.failure,
+                  message: state.sendErrorMessage,
+                );
+              }
             } else if (state.sendAppealStatus.isSuccess) {
               Navigator.pop(context);
-              context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.appeal_successfully_sent.tr());
+              context.showPopUp(
+                context,
+                PopUpStatus.success,
+                message: context.localize(NavigatorLocaleKeys.appeal_successfully_sent),
+              );
             }
           },
           builder: (ctx, state) {
@@ -86,15 +103,12 @@ class _AppealsListState extends State<AppealsList> {
                 top: MediaQueryData.fromView(View.of(context)).padding.top,
               ),
               decoration: BoxDecoration(
-                  color: context.colorScheme.background,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+                  color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SheetHeaderWidget(
-                    title: LocaleKeys.to_complain.tr(),
-                  ),
+                  SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.to_complain)),
                   if (state.getAppealsStatus.isInProgress) ...{
                     Padding(
                         padding: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom),
@@ -135,7 +149,7 @@ class _AppealsListState extends State<AppealsList> {
                                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
                                             child: DefaultTextField(
                                               controller: appealController,
-                                              hintText: LocaleKeys.input_appeal_reason.tr(),
+                                              hintText: context.localize(NavigatorLocaleKeys.input_appeal_reason),
                                               onChanged: (v) {
                                                 setState(() {});
                                               },
@@ -188,7 +202,7 @@ class _AppealsListState extends State<AppealsList> {
                           isLoading: state.sendAppealStatus.isInProgress,
                           margin: const EdgeInsets.only(bottom: 16, left: 16, right: 16),
                           isDisabled: appealController.text.isEmpty && appealNotifier.value == state.appeals.length - 1,
-                          text: LocaleKeys.send.tr(),
+                          text: context.localize(NavigatorLocaleKeys.send),
                           onTap: () {
                             ctx.read<AppealBloc>().add(
                                   SendAppealEvent(

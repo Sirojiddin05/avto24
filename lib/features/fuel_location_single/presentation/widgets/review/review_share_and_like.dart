@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -100,10 +101,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             SvgPicture.asset(AppIcons.share),
             const SizedBox(width: 4),
-            Text(
-                LocaleKeys.share.tr()
-                // context.watch<LocaleBloc>().state.localeEntity.share
-                ,
+            Text(context.localize(NavigatorLocaleKeys.share),
                 style: context.textTheme.labelMedium!.copyWith(color: AppColors.shuttleGrey))
           ])));
 
@@ -114,11 +112,8 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
             children: [
               SvgPicture.asset(AppIcons.likedUser),
               const SizedBox(width: 8),
-              Text("$likeCount ${LocaleKeys.people_liked.tr()}",
-
-                  // "$likeCount ${context.watch<LocaleBloc>().state.localeEntity.peopleLiked}",
-                  style: context.textTheme.labelMedium!
-                      .copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
+              Text("$likeCount ${context.localize(NavigatorLocaleKeys.people_liked)}",
+                  style: context.textTheme.labelMedium!.copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
             ],
           ),
         )
@@ -130,19 +125,18 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
               const SizedBox(width: 8),
               Text('',
                   // context.watch<LocaleBloc>().state.localeEntity.noRatedYet,
-                  style: context.textTheme.labelMedium!
-                      .copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
+                  style: context.textTheme.labelMedium!.copyWith(color: liked ? AppColors.dodgerBlue1 : AppColors.secondaryText)),
             ],
           ),
         );
+
   //const SizedBox();
 
   Widget get likeIconButton {
     return RepaintBoundary(
       child: LikeAnimation(
         onTap: onLikeTapped,
-        usefulText: LocaleKeys.useful.tr(),
-        // context.watch<LocaleBloc>().state.localeEntity.useful,
+        usefulText: context.localize(NavigatorLocaleKeys.useful),
         isLiked: liked,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 12, 12),

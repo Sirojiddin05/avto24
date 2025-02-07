@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -39,8 +40,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   void initState() {
     super.initState();
     language = LanguageEnum.values.firstWhere(
-      (element) =>
-          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+      (element) => element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
     );
     changeLanguageBloc = context.read<LanguageBloc>();
   }
@@ -62,7 +62,7 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SheetHeaderWidget(title: LocaleKeys.language.tr()),
+                SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.language)),
                 BlocConsumer<LanguageBloc, LanguageState>(
                   listenWhen: (o, n) => o.changeLanguageStatus != n.changeLanguageStatus,
                   listener: (context, state) {

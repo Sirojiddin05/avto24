@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -105,8 +106,8 @@ class _MyCardsSheetState extends State<MyCardsSheet> {
                         Center(
                           child: EmptyStateWidget(
                             icon: AppImages.creditCards,
-                            title: LocaleKeys.you_dont_have_a_card.tr(),
-                            subtitle: LocaleKeys.add_your_card_to_make_payment.tr(),
+                            title: context.localize(NavigatorLocaleKeys.you_dont_have_a_card),
+                            subtitle: context.localize(NavigatorLocaleKeys.add_your_card_to_make_payment),
                           ),
                         )
                       },
@@ -175,9 +176,7 @@ class _MyCardsSheetState extends State<MyCardsSheet> {
                       Padding(
                         padding: const EdgeInsets.all(32),
                         child: Center(
-                          child: Text(
-                            LocaleKeys.failure_in_loading.tr(),
-                          ),
+                          child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                         ),
                       )
                     },

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -35,9 +36,7 @@ class HelpSheet extends StatelessWidget {
               return Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SheetHeaderWidget(
-                    title: LocaleKeys.help.tr(),
-                  ),
+                  SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.help)),
                   WhiteWrapperContainer(
                     margin: EdgeInsets.fromLTRB(
                       16,
@@ -64,8 +63,7 @@ class HelpSheet extends StatelessWidget {
                             padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
                             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                             onTap: () {
-                              launchUrlString('tel:${state.help.helpPhoneNumber}',
-                                  mode: LaunchMode.externalApplication);
+                              launchUrlString('tel:${state.help.helpPhoneNumber}', mode: LaunchMode.externalApplication);
                             },
                           ),
                           Divider(height: 1, color: context.theme.dividerColor, thickness: 1, indent: 44),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/enums/app_theme.dart';
@@ -9,15 +10,18 @@ import 'package:avto_24_navigator_package/core/util/enums/car_number_type.dart';
 import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
 import 'package:avto_24_navigator_package/core/util/enums/location_permission_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/your_reports_entity.dart';
 import 'package:avto_24_navigator_package/features/list/domain/entities/charge_location_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_list_entity.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -94,9 +98,11 @@ class MyFunctions {
     return icon;
   }
 
-  static String getDistanceValue(double dist) {
-    final distance = dist.toStringAsFixed(1);
-    return '$distance ${LocaleKeys.km.tr()}';
+  static String getDistanceValue() {
+    // final distance = dist.toStringAsFixed(1);
+    // return context.watch<LanguageBloc>().getHasDynamicValueText(NavigatorLocaleKeys.km, [distance]);
+    // return '$distance ${LocaleKeys.km.tr()}';
+    return NavigatorLocaleKeys.km;
   }
 
   static SvgPicture getProTickIcon(int type) {
@@ -116,20 +122,39 @@ class MyFunctions {
       int minutes = DateTime.now().difference(DateTime.parse(date)).inMinutes;
       if (days < 4) {
         if (days > 365) {
-          return "${(days / 365).truncate()} ${LocaleKeys.year_ago.tr()}";
+          return context.watch<LanguageBloc>().getHasDynamicValueText(
+            NavigatorLocaleKeys.year_ago,
+            ["${(days / 365).truncate()}"],
+          );
+          // return "${(days / 365).truncate()} ${LocaleKeys.year_ago.tr()}";
           // "${(days / 365).truncate()} ${context.read<LocaleBloc>().state.localeEntity.year} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days > 30) {
-          return "${(days / 30).truncate()} ${LocaleKeys.month_ago.tr()}";
+          return context.watch<LanguageBloc>().getHasDynamicValueText(
+            NavigatorLocaleKeys.month_ago,
+            ["${(days / 365).truncate()}"],
+          );
+          // return "${(days / 30).truncate()} ${LocaleKeys.month_ago.tr()}";
           // "${(days / 30).truncate()} ${context.read<LocaleBloc>().state.localeEntity.month} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days != 0) {
-          return "$days ${LocaleKeys.day_ago.tr()}";
+          return context.watch<LanguageBloc>().getHasDynamicValueText(
+            NavigatorLocaleKeys.day_ago,
+            ["$days"],
+          );
+          // return "$days ${LocaleKeys.day_ago.tr()}";
           // "$days ${context.read<LocaleBloc>().state.localeEntity.day} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (hours != 0) {
-          return "$hours ${LocaleKeys.hours_ago.tr()}";
+          return context.watch<LanguageBloc>().getHasDynamicValueText(
+            NavigatorLocaleKeys.hours_ago,
+            ["$hours"],
+          );
+          // return "$hours ${LocaleKeys.hours_ago.tr()}";
           // "$hours ${context.read<LocaleBloc>().state.localeEntity.hour} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days < 1) {
-          return "${LocaleKeys.today.tr()} ${date.substring(11, 16)}";
-
+          return context.watch<LanguageBloc>().getHasDynamicValueText(
+            NavigatorLocaleKeys.today,
+            [(date.substring(11, 16))],
+          );
+          // return "${LocaleKeys.today.tr()} ${date.substring(11, 16)}";
           // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
       } else {
@@ -137,10 +162,15 @@ class MyFunctions {
         return formattedDate;
       }
       if (minutes > 0) {
-        return "$minutes ${LocaleKeys.minutes_ago.tr()}";
+        return context.watch<LanguageBloc>().getHasDynamicValueText(
+          NavigatorLocaleKeys.minutes_ago,
+          ["$minutes"],
+        );
+        // return "$minutes ${LocaleKeys.minutes_ago.tr()}";
         // "$minutes ${context.read<LocaleBloc>().state.localeEntity.minute} ${context.read<LocaleBloc>().state.localeEntity.ago}";
       } else {
-        return LocaleKeys.now.tr();
+        return context.localize(NavigatorLocaleKeys.now);
+        // return LocaleKeys.now.tr();
         // context.read<LocaleBloc>().state.localeEntity.now;
       }
     } else {
@@ -246,9 +276,9 @@ class MyFunctions {
 
   static String getParkingTitle(bool isPayedParkingStarted) {
     if (!isPayedParkingStarted) {
-      return LocaleKeys.payed_parking_will_start;
+      return NavigatorLocaleKeys.payed_parking_will_start;
     } else {
-      return LocaleKeys.payed_parking_is_going;
+      return NavigatorLocaleKeys.payed_parking_is_going;
     }
   }
 
@@ -273,7 +303,7 @@ class MyFunctions {
     return second.difference(first);
   }
 
-  static String getDifferenceBetweenDatesInString(Duration difference) {
+  static String getDifferenceBetweenDatesInString(Duration difference, BuildContext context) {
     StringBuffer sb = StringBuffer();
     final time = MyFunctions.getListOfIntFromDuration(difference);
     final days = time[0];
@@ -285,16 +315,16 @@ class MyFunctions {
       return '-';
     }
     if (days != 0) {
-      sb.write("$days ${MyFunctions.getDaysDueToQuantity(days).tr()} ");
+      sb.write("$days ${context.localize(MyFunctions.getDaysDueToQuantity(days))} ");
     }
     if (hours != 0) {
-      sb.write("$hours ${MyFunctions.getHoursDueToQuantity(hours).tr()} ");
+      sb.write("$hours ${context.localize(MyFunctions.getHoursDueToQuantity(hours))} ");
     }
     if (minutes != 0) {
-      sb.write("$minutes ${MyFunctions.getMinutesDueToQuantity(minutes).tr()} ");
+      sb.write("$minutes ${context.localize(MyFunctions.getMinutesDueToQuantity(minutes))} ");
     }
     if (seconds != 0) {
-      sb.write("$seconds ${MyFunctions.getSecondsDueToQuantity(seconds).tr()} ");
+      sb.write("$seconds ${context.localize(MyFunctions.getSecondsDueToQuantity(seconds))} ");
     }
     return sb.toString();
   }
@@ -302,76 +332,76 @@ class MyFunctions {
   static String getDaysDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.day_singular_nominative;
+      return NavigatorLocaleKeys.day_singular_nominative;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.day_singular_genitive;
+      return NavigatorLocaleKeys.day_singular_genitive;
     }
-    return LocaleKeys.day_plural_genitive;
+    return NavigatorLocaleKeys.day_plural_genitive;
   }
 
   static String getVotesDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.vote_singular_nominative;
+      return NavigatorLocaleKeys.vote_singular_nominative;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.vote_plural_nominative;
+      return NavigatorLocaleKeys.vote_plural_nominative;
     }
-    return LocaleKeys.vote_plural_genitive;
+    return NavigatorLocaleKeys.vote_plural_genitive;
   }
 
   static String getHoursDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.hour_singular_nominative;
+      return NavigatorLocaleKeys.hour_singular_nominative;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.hour_singular_genitive;
+      return NavigatorLocaleKeys.hour_singular_genitive;
     }
-    return LocaleKeys.hour_plural_genitive;
+    return NavigatorLocaleKeys.hour_plural_genitive;
   }
 
   static String getMinutesDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.minute_singular_nominative;
+      return NavigatorLocaleKeys.minute_singular_nominative;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.minute_plural_nominative;
+      return NavigatorLocaleKeys.minute_plural_nominative;
     }
-    return LocaleKeys.minute_plural_genitive;
+    return NavigatorLocaleKeys.minute_plural_genitive;
   }
 
   static String getSecondsDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.second_singular_nominative;
+      return NavigatorLocaleKeys.second_singular_nominative;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.second_plural_nominative;
+      return NavigatorLocaleKeys.second_plural_nominative;
     }
-    return LocaleKeys.second_plural_genitive;
+    return NavigatorLocaleKeys.second_plural_genitive;
   }
 
   static String getEventTime(String dateTime) {
@@ -385,8 +415,7 @@ class MyFunctions {
   }
 
   static String formatCurrency(String value) {
-    final String number =
-        NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ");
+    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ");
     final parts = number.split('.');
     return "${parts.last == '00' ? parts.first : number} UZS";
   }
@@ -439,7 +468,7 @@ class MyFunctions {
   static String getFormattedTime(DateTime dateTime) {
     Duration difference = DateTime.now().difference(dateTime);
     if (difference.inDays == 1) {
-      return LocaleKeys.yesterday.tr();
+      return NavigatorLocaleKeys.yesterday.tr();
     } else if (difference.inDays < 1) {
       return DateFormat('dd.MMM.yyyy').format(dateTime).toLowerCase();
     } else {
@@ -478,31 +507,31 @@ class MyFunctions {
   static String getStationDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.station_singular;
+      return NavigatorLocaleKeys.station_singular;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.station_plural_nominative;
+      return NavigatorLocaleKeys.station_plural_nominative;
     }
-    return LocaleKeys.station_plural_genitive;
+    return NavigatorLocaleKeys.station_plural_genitive;
   }
 
   static String getSpotsDueToQuantity(int quantity) {
     final isLastDigitOne = quantity % 10 == 1;
     if (isLastDigitOne && quantity != 11) {
-      return LocaleKeys.station_singular;
+      return NavigatorLocaleKeys.station_singular;
     }
     final isLastDigitTwo = quantity % 10 == 2;
     final isLastDigitThree = quantity % 10 == 3;
     final isLastDigitFour = quantity % 10 == 4;
     final isBetweenTenAndTwenty = quantity > 10 && quantity < 20;
     if ((isLastDigitTwo || isLastDigitThree || isLastDigitFour) && !isBetweenTenAndTwenty) {
-      return LocaleKeys.station_plural_nominative;
+      return NavigatorLocaleKeys.station_plural_nominative;
     }
-    return LocaleKeys.station_plural_genitive;
+    return NavigatorLocaleKeys.station_plural_genitive;
   }
 
   static Future<bool> needToUpdate(String newVersion) async {
@@ -742,6 +771,7 @@ class MyFunctions {
       return false;
     }
   }
+
   // // return AppIcons.petrolLocation;
   // //     }
   // //     if (fuelType == 'methane') {

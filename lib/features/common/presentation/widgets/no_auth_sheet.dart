@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/asset_bundle.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -13,6 +14,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class NoAuthSheet extends StatelessWidget {
   final Function() onConfirm;
+
   const NoAuthSheet(BuildContext ctx, {super.key, required this.onConfirm});
 
   @override
@@ -43,13 +45,13 @@ class NoAuthSheet extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      LocaleKeys.login.tr(),
+                      context.localize(NavigatorLocaleKeys.login),
                       textAlign: TextAlign.center,
                       style: context.textTheme.displayLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      LocaleKeys.login_description.tr(),
+                      context.localize(NavigatorLocaleKeys.login_description),
                       textAlign: TextAlign.center,
                       style: context.textTheme.titleLarge?.copyWith(color: AppColors.eastBay),
                     ),
@@ -67,7 +69,7 @@ class NoAuthSheet extends StatelessWidget {
                       color: AppColors.solitude,
                       borderRadius: 8,
                       margin: EdgeInsets.fromLTRB(0, 12, 5.5, context.padding.bottom + 10),
-                      text: LocaleKeys.cancel.tr(),
+                      text: context.localize(NavigatorLocaleKeys.cancel),
                       textColor: AppColors.cyprus,
                       rippleColor: AppColors.cyprus.withAlpha(30),
                     ),
@@ -78,7 +80,7 @@ class NoAuthSheet extends StatelessWidget {
                         Navigator.pop(context);
                         onConfirm();
                       },
-                      text: LocaleKeys.login.tr(),
+                      text: context.localize(NavigatorLocaleKeys.login),
                       borderRadius: 8,
                       margin: EdgeInsets.fromLTRB(5.5, 12, 0, context.padding.bottom + 10),
                     ),

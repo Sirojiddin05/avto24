@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,7 +21,7 @@ class BlockedSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           SheetHeaderWidget(
-            title: LocaleKeys.error.tr(),
+            title: context.localize(NavigatorLocaleKeys.error),
             onClose: () => Navigator.of(context)
               ..pop()
               ..pop(),
@@ -28,14 +29,15 @@ class BlockedSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 20, 32, 8),
             child: Text(
-              LocaleKeys.too_many_attempts.tr(),
+              // LocaleKeys.too_many_attempts.tr(),
+              context.localize(NavigatorLocaleKeys.too_many_attempts),
               style: context.textTheme.headlineLarge,
             ),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              LocaleKeys.you_entered_wrong_code_three_times.tr(),
+              context.localize(NavigatorLocaleKeys.you_entered_wrong_code_three_times),
               style: context.textTheme.labelMedium?.copyWith(color: AppColors.taxBreak),
             ),
           ),
@@ -47,7 +49,8 @@ class BlockedSheet extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: 16),
             child: Text(
-              LocaleKeys.support_service_number.tr(),
+              // LocaleKeys.support_service_number.tr(),
+              context.localize(NavigatorLocaleKeys.support_service_number),
               style: context.textTheme.labelMedium?.copyWith(color: AppColors.taxBreak),
             ),
           ),
