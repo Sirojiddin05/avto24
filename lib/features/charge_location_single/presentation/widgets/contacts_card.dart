@@ -64,7 +64,7 @@ class ContactsCard extends StatelessWidget {
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: context.localize(NavigatorLocaleKeys.copied_to_clipboard),
+                  message: context.readLocalize(NavigatorLocaleKeys.copied_to_clipboard),
                 );
               },
             ),
@@ -92,23 +92,24 @@ class ContactsCard extends StatelessWidget {
               runSpacing: 12,
               children: List.generate(
                 socialMedia.length,
-                (index) => WScaleAnimation(
-                  onTap: () {
-                    launchUrlString(socialMedia[index].name, mode: LaunchMode.externalApplication);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: AppColors.solitude,
+                    (index) =>
+                    WScaleAnimation(
+                      onTap: () {
+                        launchUrlString(socialMedia[index].name, mode: LaunchMode.externalApplication);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: AppColors.solitude,
+                        ),
+                        child: SvgPicture.network(
+                          socialMedia[index].icon,
+                          width: 20,
+                          height: 20,
+                        ),
+                      ),
                     ),
-                    child: SvgPicture.network(
-                      socialMedia[index].icon,
-                      width: 20,
-                      height: 20,
-                    ),
-                  ),
-                ),
               ),
             ),
           ],

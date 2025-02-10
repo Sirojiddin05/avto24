@@ -1,14 +1,13 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 Future showCustomAdaptiveDialog(
@@ -27,20 +26,23 @@ Future showCustomAdaptiveDialog(
 }) async {
   return await showAdaptiveDialog(
     context: context,
-    builder: (ctx) => Theme(
-      data: context.theme,
-      child: CustomAdaptiveDialog(
-        title: title,
-        titleStyle: titleStyle,
-        description: description,
-        descriptionStyle: descriptionStyle,
-        cancelText: cancelText,
-        cancelStyle: cancelStyle,
-        confirmText: confirmText,
-        confirmStyle: confirmStyle,
-        onConfirm: onConfirm,
-        onCancel: onCancel,
-        hasCancel: hasCancel,
+    builder: (ctx) => BlocProvider.value(
+      value: context.read<LanguageBloc>(),
+      child: Theme(
+        data: context.theme,
+        child: CustomAdaptiveDialog(
+          title: title,
+          titleStyle: titleStyle,
+          description: description,
+          descriptionStyle: descriptionStyle,
+          cancelText: cancelText,
+          cancelStyle: cancelStyle,
+          confirmText: confirmText,
+          confirmStyle: confirmStyle,
+          onConfirm: onConfirm,
+          onCancel: onCancel,
+          hasCancel: hasCancel,
+        ),
       ),
     ),
   );
@@ -59,6 +61,7 @@ Future showLoginSheet(
     builder: (ctx) => MultiBlocProvider(
       providers: [
         BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+        BlocProvider.value(value: context.read<LanguageBloc>())
       ],
       child: NoAuthSheet(context, onConfirm: onConfirm),
     ),

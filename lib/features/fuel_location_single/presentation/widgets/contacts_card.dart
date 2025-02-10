@@ -83,7 +83,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                   context.showPopUp(
                     context,
                     PopUpStatus.success,
-                    message: context.localize(NavigatorLocaleKeys.copied_to_clipboard),
+                    message: context.readLocalize(NavigatorLocaleKeys.copied_to_clipboard),
                   );
                 },
                 type: 'WEBSITE',

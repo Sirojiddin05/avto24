@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,20 +60,28 @@ class FuelTypesCard extends StatelessWidget {
           // if(isAllowedToVote)...{
           WButton(
             onTap: () {
-              final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+              final isAuthed = context
+                  .read<AuthenticationBloc>()
+                  .state
+                  .authenticationStatus
+                  .isAuthenticated;
               if (isAuthed) {
                 showCupertinoModalBottomSheet(
                   backgroundColor: AppColors.white,
                   context: context,
-                  builder: (_) => Theme(
-                    data: context.theme,
-                    child: SendFuelPriceBottomSheet(
-                      fuelDetail: fuelDetail,
-                      fuelBloc: fuelBloc,
-                      changedFuels: changedFuels,
-                      stationId: stationId,
-                    ),
-                  ),
+                  builder: (_) =>
+                      BlocProvider.value(
+                        value: context.read<LanguageBloc>(),
+                        child: Theme(
+                          data: context.theme,
+                          child: SendFuelPriceBottomSheet(
+                            fuelDetail: fuelDetail,
+                            fuelBloc: fuelBloc,
+                            changedFuels: changedFuels,
+                            stationId: stationId,
+                          ),
+                        ),
+                      ),
                 );
               } else {
                 showLoginSheet(

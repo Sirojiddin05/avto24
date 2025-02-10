@@ -1,10 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/data/repository_imlp/appeal_repository_impl.dart';
@@ -17,8 +12,12 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/p
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class FuelAppealsList extends StatefulWidget {
   const FuelAppealsList({super.key, required this.location});
@@ -62,8 +61,8 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: appealBloc,
+    return MultiBlocProvider(
+      providers: [BlocProvider.value(value: appealBloc)],
       child: WKeyboardDismisser(
         child: BlocConsumer<AppealBloc, AppealState>(
           listener: (context, state) {
@@ -74,17 +73,17 @@ class _FuelAppealsListState extends State<FuelAppealsList> {
               context.showPopUp(
                 context,
                 PopUpStatus.success,
-                message: context.localize(NavigatorLocaleKeys.appeal_successfully_sent),
+                message: context.readLocalize(NavigatorLocaleKeys.appeal_successfully_sent),
               );
             }
           },
           builder: (ctx, state) {
             return Container(
-              margin: EdgeInsets.only(
-                top: MediaQueryData.fromView(View.of(context)).padding.top,
-              ),
+              margin: EdgeInsets.only(top: MediaQueryData.fromView(View.of(context)).padding.top),
               decoration: BoxDecoration(
-                  color: context.colorScheme.background, borderRadius: const BorderRadius.vertical(top: Radius.circular(16))),
+                color: context.colorScheme.background,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,

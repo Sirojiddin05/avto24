@@ -1,18 +1,11 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/draggable_head.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_changed_fuels_use_case.dart';
@@ -33,6 +26,12 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 import '../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
@@ -49,6 +48,7 @@ Future<void> showFuelLocationSingle(BuildContext context, int id, {required Stri
           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
           BlocProvider.value(value: context.read<AboutUsBloc>()),
+          BlocProvider.value(value: context.read<LanguageBloc>()),
         ],
         child: AssetBundleWrapper(
           child: FuelLocationSingleSheet(
@@ -151,6 +151,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
         providers: [
           BlocProvider.value(value: fuelBloc),
           BlocProvider.value(value: reviewBloc),
+          BlocProvider.value(value: context.read<LanguageBloc>()),
         ],
         child: WKeyboardDismisser(
           child: Stack(

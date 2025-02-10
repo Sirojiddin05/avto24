@@ -48,7 +48,7 @@ class _AddCarBottomButtonState extends State<AddCarBottomButton> with TickerProv
               } else if (state.currentStep == 2) {
                 if (state.temporaryConnectorTypes.length > 3) {
                   context.showPopUp(context, PopUpStatus.warning,
-                      message: context.localize(NavigatorLocaleKeys.connector_type_limit));
+                      message: context.readLocalize(NavigatorLocaleKeys.connector_type_limit));
                 } else {
                   context.read<AddCarBloc>().add(SetConnectorTypes());
                 }

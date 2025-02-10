@@ -1,10 +1,8 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/work_times_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
 
 class WorkTimeDialog extends StatefulWidget {
   WorkTimeDialog({Key? key, required this.workingDays}) : super(key: key);
@@ -19,9 +17,8 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
   var today = DateTime.now();
   late List<String> weekDays;
 
-  @override
-  void initState() {
-    super.initState();
+  void init() {
+    debugPrint("init");
     weekDays = [
       context.localize(NavigatorLocaleKeys.monday),
       context.localize(NavigatorLocaleKeys.tuesday),
@@ -44,6 +41,7 @@ class _WorkTimeDialogState extends State<WorkTimeDialog> {
 
   @override
   Widget build(BuildContext context) {
+    init();
     return Container(
       decoration: const BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
       child: Column(

@@ -143,7 +143,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                       context.showPopUp(
                         context,
                         PopUpStatus.success,
-                        message: context.localize(NavigatorLocaleKeys.top_up_was_successful),
+                        message: context.readLocalize(NavigatorLocaleKeys.top_up_was_successful),
                       );
                     }
                   },

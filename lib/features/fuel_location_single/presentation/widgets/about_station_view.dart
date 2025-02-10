@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
@@ -87,8 +88,13 @@ class _AboutStationViewState extends State<AboutStationView> {
                       enableDrag: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return BlocProvider<FuelBloc>.value(
-                            value: context.read<FuelBloc>(), child: const FuelFacilitiesSheet());
+                        return MultiBlocProvider(
+                          providers: [
+                            BlocProvider.value(value: context.read<FuelBloc>()),
+                            BlocProvider.value(value: context.read<LanguageBloc>()),
+                          ],
+                          child: const FuelFacilitiesSheet(),
+                        );
                       },
                     );
                   },

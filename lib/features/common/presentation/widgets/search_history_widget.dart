@@ -47,13 +47,13 @@ class SearchHistoryWidget extends StatelessWidget {
                     onTap: () {
                       showCustomAdaptiveDialog(
                         context,
-                        title: context.localize(NavigatorLocaleKeys.clear_search_history),
-                        description: "${context.localize(NavigatorLocaleKeys.clear_search_history)}?",
+                        title: context.readLocalize(NavigatorLocaleKeys.clear_search_history),
+                        description: "${context.readLocalize(NavigatorLocaleKeys.clear_search_history)}?",
                         cancelStyle: context.textTheme.headlineLarge?.copyWith(
                           fontSize: 17,
                           color: AppColors.dodgerBlue,
                         ),
-                        confirmText: context.localize(NavigatorLocaleKeys.clear),
+                        confirmText: context.readLocalize(NavigatorLocaleKeys.clear),
                         confirmStyle: context.textTheme.titleLarge?.copyWith(
                           fontSize: 17,
                           color: AppColors.amaranth,
@@ -98,8 +98,8 @@ class SearchHistoryWidget extends StatelessWidget {
                             onTap: () {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: context.localize(NavigatorLocaleKeys.search_histories),
-                                description: context.watch<LanguageBloc>().getHasDynamicValueText(
+                                title: context.readLocalize(NavigatorLocaleKeys.search_histories),
+                                description: context.read<LanguageBloc>().getHasDynamicValueText(
                                   NavigatorLocaleKeys.delete_single_from_search_history,
                                   ["\"${searchHistory[index].stationName}\""],
                                 ),
@@ -108,7 +108,7 @@ class SearchHistoryWidget extends StatelessWidget {
                                   fontSize: 17,
                                   color: AppColors.dodgerBlue,
                                 ),
-                                confirmText: context.localize(NavigatorLocaleKeys.delete),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.delete),
                                 confirmStyle: context.textTheme.titleLarge?.copyWith(
                                   fontSize: 17,
                                   color: AppColors.amaranth,

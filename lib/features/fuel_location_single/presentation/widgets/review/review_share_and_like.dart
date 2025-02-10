@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -82,14 +83,18 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           onError: (bool isLiked) => generallyLocalChangeReviewLike(!isLiked)));
     } else {
       showModalBottomSheet(
-          context: context,
-          builder: (ctx) => NoAuthSheet(
-                ctx,
-                onConfirm: () {
-                  context.read<AuthenticationBloc>().add(CallLoginEvent());
-                  // Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
-                },
-              ));
+        context: context,
+        builder: (ctx) => BlocProvider(
+          create: (context) => context.read<LanguageBloc>(),
+          child: NoAuthSheet(
+            ctx,
+            onConfirm: () {
+              context.read<AuthenticationBloc>().add(CallLoginEvent());
+              // Navigator.of(context).push(MaterialPageRoute(builder: (_) => SignInPage()));
+            },
+          ),
+        ),
+      );
     }
   }
 

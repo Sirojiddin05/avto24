@@ -164,13 +164,13 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: context.localize(NavigatorLocaleKeys.delete_car),
-                  description: context.localize(NavigatorLocaleKeys.do_you_really_want_to_delete_this_car),
+                  title: context.readLocalize(NavigatorLocaleKeys.delete_car),
+                  description: context.readLocalize(NavigatorLocaleKeys.do_you_really_want_to_delete_this_car),
                   cancelStyle: context.textTheme.headlineLarge?.copyWith(
                     fontSize: 17,
                     color: AppColors.dodgerBlue,
                   ),
-                  confirmText: context.localize(NavigatorLocaleKeys.delete),
+                  confirmText: context.readLocalize(NavigatorLocaleKeys.delete),
                   confirmStyle: context.textTheme.titleLarge?.copyWith(
                     fontSize: 17,
                     color: AppColors.amaranth,

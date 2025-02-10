@@ -82,7 +82,7 @@ class _SingleProcessState extends State<SingleProcess> {
                 context,
                 PopUpStatus.failure,
                 // bloc send 2 key in 1 value
-                message: context.watch<LanguageBloc>().getSplitErrorMessage(state.stopProcessErrorMessage),
+                message: context.read<LanguageBloc>().getSplitErrorMessage(state.stopProcessErrorMessage),
               );
             } else if (state.stopProcessStatus.isInProgress) {
               showCommonLoaderDialog(ctx);
@@ -182,9 +182,9 @@ class _SingleProcessState extends State<SingleProcess> {
                             onTap: () {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: context.localize(NavigatorLocaleKeys.stop_charging),
-                                description: context.localize(NavigatorLocaleKeys.with_this_action_you_stop_charging),
-                                confirmText: context.localize(NavigatorLocaleKeys.finish),
+                                title: context.readLocalize(NavigatorLocaleKeys.stop_charging),
+                                description: context.readLocalize(NavigatorLocaleKeys.with_this_action_you_stop_charging),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.finish),
                                 onConfirm: () {
                                   context
                                       .read<ChargingProcessBloc>()

@@ -1,14 +1,12 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/charging_stations_bottom_widget.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/station_background.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/present_sheet_header.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'connector_card.dart';
 

@@ -42,8 +42,11 @@ class _ListScreenState extends State<ListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: locationsBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: locationsBloc),
+        BlocProvider.value(value: context.read<LanguageBloc>()),
+      ],
       child: MultiBlocListener(
         listeners: [
           BlocListener<FilterBloc, FilterState>(

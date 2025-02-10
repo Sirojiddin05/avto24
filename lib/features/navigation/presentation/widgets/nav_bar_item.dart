@@ -70,7 +70,7 @@ class NavBarItem extends StatelessWidget {
                   ? context.theme.bottomNavigationBarTheme.selectedLabelStyle!
                   : context.theme.bottomNavigationBarTheme.unselectedLabelStyle!,
               duration: AppConstants.animationDuration,
-              child: Text(navBar.title.tr()),
+              child: Text(context.localize(navBar.title)),
             ),
         ],
       ),

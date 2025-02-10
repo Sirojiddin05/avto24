@@ -174,7 +174,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                               context.showPopUp(
                                 context,
                                 PopUpStatus.success,
-                                message: context.localize(NavigatorLocaleKeys.card_is_added),
+                                message: context.readLocalize(NavigatorLocaleKeys.card_is_added),
                               );
                               Navigator.of(context)
                                 ..pop()

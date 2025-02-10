@@ -50,7 +50,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: widget.chargerDetail.sharhId.isEmpty ? 1 : 2, vsync: this)
+    tabController = TabController(length: 2, vsync: this)
       ..addListener(() {
         widget.onTab(tabController.index);
       });

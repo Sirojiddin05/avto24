@@ -140,7 +140,7 @@ class ConnectorCard extends StatelessWidget {
                     if (state.startProcessStatus.isFailure) {
                       context.showPopUp(context, PopUpStatus.failure,
                           // bloc send 2 key in 1 value
-                          message: context.watch<LanguageBloc>().getSplitErrorMessage(state.startProcessErrorMessage));
+                          message: context.read<LanguageBloc>().getSplitErrorMessage(state.startProcessErrorMessage));
                     } else if (state.startProcessStatus.isSuccess) {
                       Navigator.popUntil(context, (route) => route.isFirst);
                       showCupertinoModalBottomSheet(

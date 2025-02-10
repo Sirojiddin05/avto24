@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -93,13 +94,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: context.localize(NavigatorLocaleKeys.delete_account),
-                      description: context.localize(NavigatorLocaleKeys.do_you_really_want_to_delete_your_account),
+                      title: context.readLocalize(NavigatorLocaleKeys.delete_account),
+                      description: context.readLocalize(NavigatorLocaleKeys.do_you_really_want_to_delete_your_account),
                       cancelStyle: context.textTheme.headlineLarge?.copyWith(
                         fontSize: 17,
                         color: AppColors.dodgerBlue,
                       ),
-                      confirmText: context.localize(NavigatorLocaleKeys.delete),
+                      confirmText: context.readLocalize(NavigatorLocaleKeys.delete),
                       confirmStyle: context.textTheme.titleLarge?.copyWith(
                         fontSize: 17,
                         color: AppColors.amaranth,
@@ -230,13 +231,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             context: context,
                             isScrollControlled: true,
                             builder: (ctx) {
-                              return CupertinoDatePickerSheet(
-                                initialDate: DateFormat("yyyy-MM-dd").tryParse(value),
-                                onDateTimeChanged: (newValue) {
-                                  dateOfBirth.value = DateFormat("yyyy-MM-dd").format(newValue);
-                                  setState(() {});
-                                  Navigator.pop(ctx);
-                                },
+                              return BlocProvider.value(
+                                value: context.read<LanguageBloc>(),
+                                child: CupertinoDatePickerSheet(
+                                  initialDate: DateFormat("yyyy-MM-dd").tryParse(value),
+                                  onDateTimeChanged: (newValue) {
+                                    dateOfBirth.value = DateFormat("yyyy-MM-dd").format(newValue);
+                                    setState(() {});
+                                    Navigator.pop(ctx);
+                                  },
+                                ),
                               );
                             },
                           );
@@ -314,7 +318,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: context.localize(NavigatorLocaleKeys.profile_updated_successfully),
+                  message: context.readLocalize(NavigatorLocaleKeys.profile_updated_successfully),
                 );
                 Navigator.pop(context);
               } else if (state.updateProfileStatus.isFailure) {

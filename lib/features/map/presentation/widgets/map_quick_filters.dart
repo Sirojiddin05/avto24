@@ -55,25 +55,34 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                   title: context.localize(NavigatorLocaleKeys.fuel),
                   icon: AppIcons.fuel,
                   onTap: () {
-                    final petrol = context.read<MapBloc>().state.selectedPetrolTypes;
-                    final otherFuelTypes = context.read<MapBloc>().state.selectedOtherFuelTypes;
+                    final petrol = context
+                        .read<MapBloc>()
+                        .state
+                        .selectedPetrolTypes;
+                    final otherFuelTypes = context
+                        .read<MapBloc>()
+                        .state
+                        .selectedOtherFuelTypes;
                     showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
                       builder: (ctx) {
-                        return FuelTypesSheet(
-                          selectedPetrol: petrol,
-                          selectedOtherFuelTypes: otherFuelTypes,
-                          onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
-                            context.read<FilterBloc>().add(
-                                  SetFuelTypesEvent(
-                                    petrolTypes: selectedPetrol,
-                                    otherFuelTypes: selectedOtherFuelTypes,
-                                  ),
-                                );
-                          },
+                        return BlocProvider.value(
+                          value: context.read<LanguageBloc>(),
+                          child: FuelTypesSheet(
+                            selectedPetrol: petrol,
+                            selectedOtherFuelTypes: otherFuelTypes,
+                            onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
+                              context.read<FilterBloc>().add(
+                                SetFuelTypesEvent(
+                                  petrolTypes: selectedPetrol,
+                                  otherFuelTypes: selectedOtherFuelTypes,
+                                ),
+                              );
+                            },
+                          ),
                         );
                       },
                     );
@@ -95,8 +104,8 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                       title: isAll || selectedWorkingModes.isEmpty
                           ? context.localize(NavigatorLocaleKeys.all)
                           : is24_7
-                              ? context.localize(NavigatorLocaleKeys.open_24)
-                              : context.localize(NavigatorLocaleKeys.open),
+                          ? context.localize(NavigatorLocaleKeys.open_24)
+                          : context.localize(NavigatorLocaleKeys.open),
                       icon: AppIcons.clock,
                       onTap: () {
                         showModalBottomSheet(
@@ -105,15 +114,18 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                           useRootNavigator: true,
                           backgroundColor: Colors.transparent,
                           builder: (ctx) {
-                            return WorkingModeSheet(
-                              selectedWorkingModes: selectedWorkingModes,
-                              onWorkingModeChanged: (List<String> modes) {
-                                context.read<MapBloc>().add(
-                                      LocationsFilteredByWorkingModes(
-                                        workingModes: modes,
-                                      ),
-                                    );
-                              },
+                            return BlocProvider.value(
+                              value: context.read<LanguageBloc>(),
+                              child: WorkingModeSheet(
+                                selectedWorkingModes: selectedWorkingModes,
+                                onWorkingModeChanged: (List<String> modes) {
+                                  context.read<MapBloc>().add(
+                                    LocationsFilteredByWorkingModes(
+                                      workingModes: modes,
+                                    ),
+                                  );
+                                },
+                              ),
                             );
                           },
                         );
@@ -142,7 +154,10 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                         title: context.localize(NavigatorLocaleKeys.facilities),
                         icon: areFacilitiesActive ? AppIcons.wcActive : AppIcons.wc,
                         onTap: () {
-                          final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
+                          final selectedFacilities = context
+                              .read<MapBloc>()
+                              .state
+                              .selectedFacilities;
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
@@ -152,6 +167,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                               return MultiBlocProvider(
                                 providers: [
                                   BlocProvider.value(value: context.read<FacilitiesBloc>()),
+                                  BlocProvider.value(value: context.read<LanguageBloc>())
                                 ],
                                 child: FacilitiesListSheet(
                                   selectedFacilityTypes: selectedFacilities,

@@ -82,7 +82,7 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: context.localize(NavigatorLocaleKeys.car_is_successfully_added),
+                  message: context.readLocalize(NavigatorLocaleKeys.car_is_successfully_added),
                 );
               }
             },

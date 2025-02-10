@@ -214,9 +214,9 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: context.localize(NavigatorLocaleKeys.do_you_confirm),
-                                description: context.localize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
-                                confirmText: context.localize(NavigatorLocaleKeys.confirm),
+                                title: context.readLocalize(NavigatorLocaleKeys.do_you_confirm),
+                                description: context.readLocalize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.confirm),
                                 onConfirm: () {
                                   tappedButton = 0;
                                   context.read<FuelBloc>().add(
@@ -227,7 +227,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                             context.showPopUp(
                                               context,
                                               PopUpStatus.success,
-                                              message: context.localize(NavigatorLocaleKeys.successfully_sent),
+                                              message: context.readLocalize(NavigatorLocaleKeys.successfully_sent),
                                             );
                                             tappedButton = -1;
                                           },
@@ -267,9 +267,9 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: context.localize(NavigatorLocaleKeys.do_you_confirm),
-                                description: context.localize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
-                                confirmText: context.localize(NavigatorLocaleKeys.confirm),
+                                title: context.readLocalize(NavigatorLocaleKeys.do_you_confirm),
+                                description: context.readLocalize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.confirm),
                                 onConfirm: () {
                                   tappedButton = 1;
                                   context.read<FuelBloc>().add(
@@ -280,7 +280,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                             context.showPopUp(
                                               context,
                                               PopUpStatus.success,
-                                              message: context.localize(NavigatorLocaleKeys.successfully_sent),
+                                              message: context.readLocalize(NavigatorLocaleKeys.successfully_sent),
                                             );
                                             tappedButton = -1;
                                           },
