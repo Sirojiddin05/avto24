@@ -1,14 +1,12 @@
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/active_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/cupertino_date_picker_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/not_active_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/option_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
 
 class DatePickerWidget extends StatefulWidget {
   final ValueChanged<DateTime> onChanged;

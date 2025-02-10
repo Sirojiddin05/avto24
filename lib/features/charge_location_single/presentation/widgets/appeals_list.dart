@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -69,8 +70,8 @@ class _AppealsListState extends State<AppealsList> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: appealBloc,
+    return MultiBlocProvider(
+      providers: [BlocProvider.value(value: appealBloc)],
       child: WKeyboardDismisser(
         child: BlocConsumer<AppealBloc, AppealState>(
           listener: (context, state) {
@@ -79,7 +80,7 @@ class _AppealsListState extends State<AppealsList> {
                 context.showPopUp(
                   context,
                   PopUpStatus.failure,
-                  message: context.localize(NavigatorLocaleKeys.did_not_manage_to_do_your_request),
+                  message: context.readLocalize(NavigatorLocaleKeys.did_not_manage_to_do_your_request),
                 );
               } else {
                 context.showPopUp(
@@ -93,7 +94,7 @@ class _AppealsListState extends State<AppealsList> {
               context.showPopUp(
                 context,
                 PopUpStatus.success,
-                message: context.localize(NavigatorLocaleKeys.appeal_successfully_sent),
+                message: context.readLocalize(NavigatorLocaleKeys.appeal_successfully_sent),
               );
             }
           },

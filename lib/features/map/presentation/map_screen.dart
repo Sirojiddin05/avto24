@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
@@ -56,12 +57,9 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider<LocationsBloc>.value(
-          value: locationsBloc,
-        ),
-        BlocProvider<UserLocationBloc>.value(
-          value: userLocationBloc,
-        ),
+        BlocProvider<LocationsBloc>.value(value: locationsBloc),
+        BlocProvider<UserLocationBloc>.value(value: userLocationBloc),
+        BlocProvider.value(value: context.read<LanguageBloc>()),
       ],
       child: Scaffold(
         resizeToAvoidBottomInset: false,

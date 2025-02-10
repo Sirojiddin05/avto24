@@ -78,12 +78,9 @@ class _SignInPageState extends State<SignInPage> {
     return AssetBundleWrapper(
       child: MultiBlocProvider(
         providers: [
-          BlocProvider<SignInWithPhoneNumberBloc>.value(
-            value: signInWithPhoneNumberBloc,
-          ),
-          BlocProvider<SignInWithTelegramBloc>.value(
-            value: signInWithTelegramBloc,
-          ),
+          BlocProvider<SignInWithPhoneNumberBloc>.value(value: signInWithPhoneNumberBloc),
+          BlocProvider<SignInWithTelegramBloc>.value(value: signInWithTelegramBloc),
+          BlocProvider<LanguageBloc>.value(value: context.read<LanguageBloc>()),
         ],
         child: BaseAuthWrapper(
           icon: AppIcons.signIn,
@@ -141,6 +138,7 @@ class _SignInPageState extends State<SignInPage> {
                         providers: [
                           BlocProvider.value(value: context.read<AuthenticationBloc>()),
                           BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                          BlocProvider.value(value: context.read<LanguageBloc>()),
                           BlocProvider<SignInWithPhoneNumberBloc>.value(value: signInWithPhoneNumberBloc),
                         ],
                         child: Theme(
@@ -225,7 +223,7 @@ class _SignInPageState extends State<SignInPage> {
                                       PopUpStatus.failure,
                                       // bloc send 2 key in 1 value
                                       message:
-                                          context.watch<LanguageBloc>().getSplitErrorMessage(state.getTelegramBotErrorMessage),
+                                          context.read<LanguageBloc>().getSplitErrorMessage(state.getTelegramBotErrorMessage),
                                     );
                                   }
                                 },

@@ -250,8 +250,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                                 BlocConsumer<ProfileBloc, ProfileState>(
                                   listenWhen: (o, n) {
-                                    final notificationsChanged =
-                                        o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                    final notificationsChanged = o.user.isNotificationEnabled != n.user.isNotificationEnabled;
                                     final updateStatusChanged = o.updateProfileStatus != n.updateProfileStatus;
                                     return notificationsChanged && updateStatusChanged;
                                   },
@@ -309,9 +308,9 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: context.localize(NavigatorLocaleKeys.log_out_from_account),
-                      description:context.localize(NavigatorLocaleKeys.are_you_sure_you_want_to_log_out),
-                      confirmText: context.localize(NavigatorLocaleKeys.log_out),
+                      title: context.readLocalize(NavigatorLocaleKeys.log_out_from_account),
+                      description: context.readLocalize(NavigatorLocaleKeys.are_you_sure_you_want_to_log_out),
+                      confirmText: context.readLocalize(NavigatorLocaleKeys.log_out),
                       confirmStyle: context.textTheme.titleLarge?.copyWith(color: AppColors.redOrange, fontSize: 17),
                       onConfirm: () {
                         context.read<AuthenticationBloc>().add(
@@ -328,7 +327,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                      context.localize(NavigatorLocaleKeys.log_out),
+                        context.localize(NavigatorLocaleKeys.log_out),
                         style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
                       ),
                       const SizedBox(width: 4),

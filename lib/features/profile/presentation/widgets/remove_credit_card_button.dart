@@ -43,9 +43,9 @@ class RemoveCreditCardButton extends StatelessWidget {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: context.localize(NavigatorLocaleKeys.you_sure_you_want_to_delete_card),
+                  title: context.readLocalize(NavigatorLocaleKeys.you_sure_you_want_to_delete_card),
                   cancelStyle: context.textTheme.headlineLarge?.copyWith(color: AppColors.dodgerBlue),
-                  confirmText: context.localize(NavigatorLocaleKeys.remove),
+                  confirmText: context.readLocalize(NavigatorLocaleKeys.remove),
                   confirmStyle: context.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w400, color: AppColors.amaranth),
                   onConfirm: () {
                     onRemove();

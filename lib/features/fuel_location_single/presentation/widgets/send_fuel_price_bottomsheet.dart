@@ -1,19 +1,17 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/info_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/changed_fuel_data_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/fuel_price_card.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class SendFuelPriceBottomSheet extends StatefulWidget {
   final FuelLocationSingleEntity fuelDetail;
@@ -112,7 +110,11 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             _availabilityStatuses[index] = _originalAvailabilityStatuses[index];
           }
           // Show success popup
-          context.showPopUp(context, PopUpStatus.success, message: context.localize(NavigatorLocaleKeys.fuel_has_been_sent));
+          context.showPopUp(
+            context,
+            PopUpStatus.success,
+            message: context.readLocalize(NavigatorLocaleKeys.fuel_has_been_sent),
+          );
           widget.fuelBloc.add(GetFuelDetailsEvent(id: widget.stationId));
           widget.fuelBloc.add(GetChangedFuelsEvent(widget.stationId.toString()));
           Navigator.pop(context);

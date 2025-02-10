@@ -13,6 +13,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/blocs/not
 import 'package:avto_24_navigator_package/features/common/presentation/pages/notifications_page.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/about_us.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/settings_page.dart';
@@ -226,7 +227,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     Navigator.of(context, rootNavigator: true).push(
                       MaterialWithModalsPageRoute(
                         builder: (ctx) => MultiBlocProvider(
-                          providers: [BlocProvider.value(value: context.read<AboutUsBloc>())],
+                          providers: [
+                            BlocProvider.value(value: context.read<AboutUsBloc>()),
+                            BlocProvider.value(value: context.read<LanguageBloc>())
+                          ],
                           child: Theme(data: context.theme, child: const AboutUsPage()),
                         ),
                       ),

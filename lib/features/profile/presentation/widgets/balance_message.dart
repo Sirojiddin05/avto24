@@ -44,10 +44,10 @@ class BalanceMessage extends StatelessWidget {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: context.localize(NavigatorLocaleKeys.attention),
-                  description: context.localize(NavigatorLocaleKeys.balance_usage),
-                  cancelText: context.localize(NavigatorLocaleKeys.cancel),
-                  confirmText: context.localize(NavigatorLocaleKeys.resume),
+                  title: context.readLocalize(NavigatorLocaleKeys.attention),
+                  description: context.readLocalize(NavigatorLocaleKeys.balance_usage),
+                  cancelText: context.readLocalize(NavigatorLocaleKeys.cancel),
+                  confirmText: context.readLocalize(NavigatorLocaleKeys.resume),
                   onConfirm: () {
                     showCupertinoModalBottomSheet(
                       context: context,

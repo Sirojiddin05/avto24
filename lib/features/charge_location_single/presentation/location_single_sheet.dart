@@ -63,6 +63,7 @@ Future<void> showChargeLocationSingle(
           BlocProvider.value(value: context.read<ChargingProcessBloc>()),
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
           BlocProvider.value(value: context.read<AboutUsBloc>()),
+          BlocProvider.value(value: context.read<LanguageBloc>()),
         ],
         child: ChargeLocationSingleSheet(
           id: id,
@@ -151,6 +152,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
         providers: [
           BlocProvider.value(value: chargeLocationSingleBloc),
           BlocProvider.value(value: reviewBloc),
+          BlocProvider.value(value: context.read<LanguageBloc>()),
         ],
         child: BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
           listenWhen: (o, n) => o.selectedStationIndex != n.selectedStationIndex,
@@ -222,7 +224,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                     }
                                   },
                                   buildWhen: (o, n) => o.getSingleStatus != n.getSingleStatus,
-                                  builder: (context, state) {
+                                  builder: (ctx, state) {
                                     final location = state.location;
                                     final vendor = location.vendor;
                                     final chargers = location.chargers;
@@ -244,7 +246,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                               locationAddress: widget.address.isEmpty ? location.address : widget.address,
                                               distance: location.distance == -1
                                                   ? ''
-                                                  : context.watch<LanguageBloc>().getHasDynamicValueText(
+                                                  : context.read<LanguageBloc>().getHasDynamicValueText(
                                                       MyFunctions.getDistanceValue(),
                                                       ["${location.distance}"],
                                                     )
@@ -296,6 +298,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                                   BlocProvider.value(value: chargeLocationSingleBloc),
                                                                   BlocProvider.value(value: context.read<AuthenticationBloc>()),
                                                                   BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                                                                  BlocProvider.value(value: context.read<LanguageBloc>()),
                                                                   BlocProvider.value(
                                                                       value: context.read<ChargeLocationSingleBloc>()),
                                                                 ],
@@ -317,10 +320,17 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                               enableDrag: true,
                                                               backgroundColor: Colors.transparent,
                                                               builder: (ctx) {
-                                                                return BlocProvider.value(
-                                                                  value: chargeLocationSingleBloc,
-                                                                  child: const FacilitiesSheet(),
+                                                                return MultiBlocProvider(
+                                                                  providers: [
+                                                                    BlocProvider.value(value: chargeLocationSingleBloc),
+                                                                    BlocProvider.value(value: context.read<LanguageBloc>()),
+                                                                  ],
+                                                                  child: FacilitiesSheet(),
                                                                 );
+                                                                // return BlocProvider.value(
+                                                                //   value: chargeLocationSingleBloc,
+                                                                //   child: const FacilitiesSheet(),
+                                                                // );
                                                               },
                                                             );
                                                           },
@@ -381,29 +391,32 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                   ),
                 ),
                 BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                  builder: (context, state) {
-                    return LocationSingleSheetBottomWidget(
-                      onChargeTap: () {
-                        showMaterialModalBottomSheet(
-                          context: context,
-                          isDismissible: true,
-                          enableDrag: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (ctx) {
-                            return MultiBlocProvider(
-                              providers: [
-                                BlocProvider.value(value: chargeLocationSingleBloc),
-                                BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-                                BlocProvider.value(value: context.read<ChargeLocationSingleBloc>()),
-                              ],
-                              child: StationSingleSheet(
-                                carouselController: carouselController,
-                              ),
-                            );
-                          },
-                        );
-                      },
+                  builder: (ctx, state) {
+                    return BlocProvider.value(
+                      value: context.read<LanguageBloc>(),
+                      child: LocationSingleSheetBottomWidget(
+                        onChargeTap: () {
+                          showMaterialModalBottomSheet(
+                            context: context,
+                            isDismissible: true,
+                            enableDrag: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (ctx) {
+                              return MultiBlocProvider(
+                                providers: [
+                                  BlocProvider<ChargeLocationSingleBloc>.value(value: chargeLocationSingleBloc),
+                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                  BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                                  BlocProvider.value(value: context.read<LanguageBloc>()),
+                                ],
+                                child: StationSingleSheet(
+                                  carouselController: carouselController,
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
                     );
                   },
                 ),

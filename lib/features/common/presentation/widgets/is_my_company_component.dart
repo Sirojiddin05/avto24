@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -39,8 +40,11 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
   void openControlBottomSheet() => showModalBottomSheet(
         backgroundColor: Colors.transparent,
         context: context,
-        builder: (ctx) => BlocProvider.value(
-          value: context.read<AboutUsBloc>(),
+        builder: (ctx) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: context.read<AboutUsBloc>()),
+            BlocProvider.value(value: context.read<LanguageBloc>())
+          ],
           child: BusinessBottomSheet(compaynId: widget.companyId),
         ),
       );

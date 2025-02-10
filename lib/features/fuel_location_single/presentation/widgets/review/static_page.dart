@@ -61,7 +61,7 @@ class _StaticPageState extends State<StaticPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   BottomSheetHeader(
-                    title: widget.title,
+                    title: context.localize(widget.title),
                     hasArrowLeft: false,
                   ),
                   Expanded(

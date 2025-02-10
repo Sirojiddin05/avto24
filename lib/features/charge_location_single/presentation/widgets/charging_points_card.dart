@@ -1,9 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -14,7 +10,10 @@ import 'package:avto_24_navigator_package/features/charge_location_single/presen
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/not_integrated_bottom_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ConnectorsCard extends StatefulWidget {
   final bool isIntegrated;
@@ -68,13 +67,11 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
       child: Column(
         children: List.generate(
           allConnectors.length,
-              (index) {
+          (index) {
             return WCustomTappableButton(
               onTap: () {
                 if (widget.isIntegrated) {
-                  context
-                      .read<ChargeLocationSingleBloc>()
-                      .add(ChangeSelectedStationIndexByConnectorId(allConnectors[index].id));
+                  context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndexByConnectorId(allConnectors[index].id));
                   widget.onTap();
                 } else {
                   showModalBottomSheet(
@@ -82,26 +79,27 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                     useRootNavigator: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    builder: (BuildContext context) =>
-                        NotIntegratedBottomSheet(
-                          locationName: widget.locationName,
-                          locationAddress: widget.locationAddress,
-                          distance: widget.distance,
-                          vendorLogo: widget.vendorLogo,
-                          vendorName: widget.vendorName,
-                          organizationName: widget.organizationName,
-                          appStoreUrl: widget.appStoreUrl,
-                          playMarketUrl: widget.playMarketUrl,
-                          appName: widget.appName,
-                        ),
+                    builder: (BuildContext context) => BlocProvider.value(
+                      value: context.read<LanguageBloc>(),
+                      child: NotIntegratedBottomSheet(
+                        locationName: widget.locationName,
+                        locationAddress: widget.locationAddress,
+                        distance: widget.distance,
+                        vendorLogo: widget.vendorLogo,
+                        vendorName: widget.vendorName,
+                        organizationName: widget.organizationName,
+                        appStoreUrl: widget.appStoreUrl,
+                        playMarketUrl: widget.playMarketUrl,
+                        appName: widget.appName,
+                      ),
+                    ),
                   );
                 }
               },
               borderRadius: getBorderRadius(index),
               rippleColor: AppColors.primaryRipple30,
               child: Padding(
-                padding:
-                index == 0 ? const EdgeInsets.fromLTRB(16, 16, 12, 10) : const EdgeInsets.fromLTRB(16, 10, 12, 10),
+                padding: index == 0 ? const EdgeInsets.fromLTRB(16, 16, 12, 10) : const EdgeInsets.fromLTRB(16, 10, 12, 10),
                 child: Row(
                   children: [
                     SvgPicture.network(
@@ -167,10 +165,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
     for (final charger in widget.chargers) {
       final connectorIds = List.generate(charger.connectors.length, (index) => charger.connectors[index].id);
       if (connectorIds.contains(id)) {
-        return MyFunctions.formatNumber(charger.price
-            .toString()
-            .split('.')
-            .first);
+        return MyFunctions.formatNumber(charger.price.toString().split('.').first);
       }
     }
     return '';

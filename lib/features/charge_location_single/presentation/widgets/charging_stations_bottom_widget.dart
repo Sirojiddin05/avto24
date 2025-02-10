@@ -1,16 +1,15 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_actions_wrapper.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/select_station_sheet.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:path/path.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
 class ChargingStationsBottomWidget extends StatelessWidget {
   const ChargingStationsBottomWidget({super.key});
@@ -51,8 +50,11 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                         context: context,
                         backgroundColor: Colors.transparent,
                         builder: (ctx) {
-                          return BlocProvider.value(
-                            value: BlocProvider.of<ChargeLocationSingleBloc>(context),
+                          return MultiBlocProvider(
+                            providers: [
+                              BlocProvider.value(value: BlocProvider.of<ChargeLocationSingleBloc>(context)),
+                              BlocProvider.value(value: context.read<LanguageBloc>()),
+                            ],
                             child: const SelectStationSheet(),
                           );
                         },

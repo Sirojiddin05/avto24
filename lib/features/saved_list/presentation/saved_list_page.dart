@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -46,8 +47,11 @@ class _SavedListScreenState extends State<SavedListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: locationsBloc,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: locationsBloc),
+        BlocProvider.value(value: context.read<LanguageBloc>()),
+      ],
       child: Scaffold(
         body: Padding(
           padding: EdgeInsets.only(top: context.padding.top),

@@ -1,15 +1,13 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/station_category_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class AboutStationBottomSheet extends StatefulWidget {
   const AboutStationBottomSheet({
@@ -21,13 +19,9 @@ class AboutStationBottomSheet extends StatefulWidget {
 }
 
 class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
-  late List<StationCategoryEntity> stationTypes;
-  late List<StationCategoryEntity> stationStatuses;
-
   @override
-  void initState() {
-    super.initState();
-    stationTypes = [
+  Widget build(BuildContext context) {
+    List<StationCategoryEntity> stationTypes = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_gasoline),
         icon: AppIcons.stationGasoline,
@@ -53,7 +47,7 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
         icon: AppIcons.stationDiesel,
       ),
     ];
-    stationStatuses = [
+    List<StationCategoryEntity> stationStatuses = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_cheapest),
         icon: AppIcons.stationCheapest,
@@ -71,10 +65,6 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
         name: context.localize(NavigatorLocaleKeys.station_not_working),
       ),
     ];
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return AssetBundleWrapper(
       child: AnnotatedRegion(
         value: SystemUiOverlayStyle.light.copyWith(

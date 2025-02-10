@@ -209,7 +209,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                   context.showPopUp(
                     context,
                     PopUpStatus.success,
-                    message: context.localize(NavigatorLocaleKeys.top_up_was_successful),
+                    message: context.readLocalize(NavigatorLocaleKeys.top_up_was_successful),
                   );
                 }
               },
