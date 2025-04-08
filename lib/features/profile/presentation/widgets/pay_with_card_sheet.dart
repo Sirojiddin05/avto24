@@ -1,6 +1,7 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
@@ -57,15 +58,14 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
     return AssetBundleWrapper(
       child: BlocBuilder<CreditCardsBloc, CreditCardsState>(
         buildWhen: (previous, current) =>
-            previous.creditCards != current.creditCards ||
-            previous.getCreditCardsStatus != current.getCreditCardsStatus,
+            previous.creditCards != current.creditCards || previous.getCreditCardsStatus != current.getCreditCardsStatus,
         builder: (context, creditCards) {
           return SheetWrapper(
             margin: EdgeInsets.only(top: MediaQueryData.fromView(View.of(context)).padding.top),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SheetHeaderWidget(title: LocaleKeys.payment.tr()),
+                SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.payment)),
                 Flexible(
                   child: SingleChildScrollView(
                     child: Padding(
@@ -99,8 +99,8 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                                   Center(
                                     child: EmptyStateWidget(
                                       icon: AppImages.creditCards,
-                                      title: LocaleKeys.you_dont_have_a_card.tr(),
-                                      subtitle: LocaleKeys.add_your_card_to_make_payment.tr(),
+                                      title: context.localize(NavigatorLocaleKeys.you_dont_have_a_card),
+                                      subtitle: context.localize(NavigatorLocaleKeys.add_your_card_to_make_payment),
                                     ),
                                   )
                                 },
@@ -108,9 +108,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                                 Padding(
                                   padding: const EdgeInsets.all(32),
                                   child: Center(
-                                    child: Text(
-                                      LocaleKeys.failure_in_loading.tr(),
-                                    ),
+                                    child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                                   ),
                                 )
                               },
@@ -127,7 +125,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                       margin: const EdgeInsets.fromLTRB(16, 6, 16, 36),
                       color: AppColors.amaranth.withOpacity(0.1),
                       icon: AppIcons.debtIcon,
-                      title: LocaleKeys.you_have_debt_of_amount.tr(),
+                      title: context.localize(NavigatorLocaleKeys.you_have_debt_of_amount),
                       titleTextStyle: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus),
                       infoText: '${state.user.balance} UZS',
                       infoTextStyle: context.textTheme.headlineMedium?.copyWith(color: AppColors.amaranth),
@@ -142,12 +140,16 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                     } else if (paymentState.payWithCardStatus.isSuccess) {
                       Navigator.pop(context);
                       context.read<ProfileBloc>().add(GetUserData());
-                      context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.top_up_was_successful.tr());
+                      context.showPopUp(
+                        context,
+                        PopUpStatus.success,
+                        message: context.readLocalize(NavigatorLocaleKeys.top_up_was_successful),
+                      );
                     }
                   },
                   builder: (context, state) {
                     return WButton(
-                      text: LocaleKeys.pay.tr(),
+                      text: context.localize(NavigatorLocaleKeys.pay),
                       isLoading: state.payWithCardStatus.isInProgress,
                       isDisabled: state.selectUserCardId == -1,
                       margin: EdgeInsets.fromLTRB(16, 0, 16, 12 + context.padding.bottom),

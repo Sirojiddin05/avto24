@@ -1,6 +1,7 @@
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/connector_types_bloc/connector_types_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -49,6 +50,7 @@ class FilterWidget extends StatelessWidget {
                     BlocProvider.value(value: context.read<LocationStatusesBloc>()),
                     BlocProvider.value(value: context.read<PowerTypesBloc>()),
                     BlocProvider.value(value: context.read<ConnectorTypesBloc>()),
+                    BlocProvider.value(value: context.read<LanguageBloc>())
                   ],
                   child: const FilterSheet(),
                 );

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
@@ -34,11 +35,11 @@ extension DioExceptionExtension on DioExceptionType {
 
   String get message {
     if (isConnectionError) {
-      return LocaleKeys.check_connection.tr();
+      return NavigatorLocaleKeys.check_connection.tr();
     } else if (isServerError) {
-      return LocaleKeys.server_problems.tr();
+      return NavigatorLocaleKeys.server_problems.tr();
     } else {
-      return LocaleKeys.request_canceled.tr();
+      return NavigatorLocaleKeys.request_canceled.tr();
     }
   }
 }

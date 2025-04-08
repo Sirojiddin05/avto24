@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -30,9 +31,7 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
     return SheetWrapper(
       child: Column(
         children: [
-          const ModalSheetHeaderWidget(
-            title: LocaleKeys.brand_capital,
-          ),
+          ModalSheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.brand_capital)),
           BlocBuilder<ManufacturersBloc, ManufacturersState>(
             buildWhen: (o, n) => o.getManufacturers != n.getManufacturers,
             builder: (context, state) {
@@ -51,8 +50,8 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                     child: Align(
                       alignment: Alignment.center,
                       child: EmptyStateWidget(
-                        title: LocaleKeys.nothing_found.tr(),
-                        subtitle: LocaleKeys.nothing_found_to_your_request.tr(),
+                        title: context.localize(NavigatorLocaleKeys.nothing_found),
+                        subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
                         icon: AppImages.searchEmpty,
                       ),
                     ),

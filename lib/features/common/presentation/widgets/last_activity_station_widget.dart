@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -58,7 +59,7 @@ class LastActivityStation extends StatelessWidget {
                         style: context.textTheme.headlineLarge,
                       ),
                       Text(
-                        LocaleKeys.last_open_at.tr(),
+                        context.localize(NavigatorLocaleKeys.last_open_at),
                         style: context.textTheme.labelMedium!.copyWith(
                           color: AppColors.tangaroa,
                         ),
@@ -82,7 +83,10 @@ class LastActivityStation extends StatelessWidget {
             },
             if (!warningAboutZapravkaInfo) ...{
               const SizedBox(height: 8),
-              _InfoCard(color: AppColors.sun, text: LocaleKeys.auto24_info_app.tr()),
+              _InfoCard(
+                color: AppColors.sun,
+                text: context.localize(NavigatorLocaleKeys.auto24_info_app),
+              ),
             }
           ],
         ),
@@ -92,6 +96,7 @@ class LastActivityStation extends StatelessWidget {
 class _InfoCard extends StatelessWidget {
   final String text;
   Color? color;
+
   _InfoCard({super.key, required this.text, this.color});
 
   @override

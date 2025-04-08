@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -23,10 +24,10 @@ class _AddCarSheetHeaderState extends State<AddCarSheetHeader> with TickerProvid
   late final AnimationController backButtonController;
 
   final List<String> titles = [
-    LocaleKeys.add_car,
-    LocaleKeys.choose_model,
-    LocaleKeys.connector_type,
-    LocaleKeys.additional_information,
+    NavigatorLocaleKeys.add_car,
+    NavigatorLocaleKeys.choose_model,
+    NavigatorLocaleKeys.connector_type,
+    NavigatorLocaleKeys.additional_information,
   ];
 
   @override
@@ -103,8 +104,8 @@ class _AddCarSheetHeaderState extends State<AddCarSheetHeader> with TickerProvid
                       );
                     },
                     child: Text(
-                      getTitle(state).tr(),
-                      key: ValueKey(titles[state.currentStep]),
+                      getTitle(state, context),
+                      key: ValueKey(context.localize(titles[state.currentStep])),
                       style: context.textTheme.displayMedium,
                     ),
                   ),
@@ -125,10 +126,10 @@ class _AddCarSheetHeaderState extends State<AddCarSheetHeader> with TickerProvid
     );
   }
 
-  String getTitle(AddCarState state) {
+  String getTitle(AddCarState state, BuildContext context) {
     if (state.currentStep == 1 && state.car.model == 0) {
-      return "${LocaleKeys.other_feminine.tr()} ${LocaleKeys.brand_small.tr()}";
+      return "${context.localize(NavigatorLocaleKeys.other_feminine)} ${context.localize(NavigatorLocaleKeys.brand_small)}";
     }
-    return titles[state.currentStep];
+    return context.localize(titles[state.currentStep]);
   }
 }

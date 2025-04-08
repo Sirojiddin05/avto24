@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/blocs/abo
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/about_us.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/settings_page.dart';
@@ -42,7 +44,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
             child: Column(
               children: [
                 IconTextButton(
-                  title: LocaleKeys.settings.tr(),
+                  title: context.localize(NavigatorLocaleKeys.settings),
                   icon: AppIcons.settings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
@@ -64,7 +66,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.usage_instructions.tr(),
+                  title: context.localize(NavigatorLocaleKeys.usage_instructions),
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
@@ -75,6 +77,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       builder: (ctx) => MultiBlocProvider(
                         providers: [
                           BlocProvider.value(value: context.read<InstructionsBloc>()),
+                          BlocProvider.value(value: context.read<LanguageBloc>()),
                         ],
                         child: BlocBuilder<InstructionsBloc, InstructionsState>(
                           builder: (context, state) {
@@ -88,7 +91,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.help.tr(),
+                  title: context.localize(NavigatorLocaleKeys.help),
                   icon: AppIcons.help,
                   onTap: () {
                     showModalBottomSheet(
@@ -97,6 +100,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       builder: (ctx) => MultiBlocProvider(
                         providers: [
                           BlocProvider.value(value: context.read<AboutUsBloc>()),
+                          BlocProvider.value(value: context.read<LanguageBloc>()),
                         ],
                         child: const HelpSheet(),
                       ),
@@ -105,7 +109,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.about_us.tr(),
+                  title: context.localize(NavigatorLocaleKeys.about_us),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius: const BorderRadius.only(

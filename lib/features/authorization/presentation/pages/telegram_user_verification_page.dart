@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,11 +44,11 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
       icon: AppIcons.signIn,
-      title: LocaleKeys.verification_code.tr(),
+      title: context.localize(NavigatorLocaleKeys.verification_code),
       subtitleWidget: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 16, 0),
         child: TextHighlight(
-          text: LocaleKeys.input_code_from_telegram.tr(),
+          text: context.localize(NavigatorLocaleKeys.input_code_from_telegram),
           textAlign: TextAlign.end,
           textStyle: context.textTheme.titleSmall?.copyWith(color: AppColors.eastBay),
           words: {
@@ -155,7 +156,7 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
             return WButton(
               key: UniqueKey(),
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              text: LocaleKeys.resume.tr(),
+              text: context.localize(NavigatorLocaleKeys.resume),
               isLoading: state.verifyUserStatus.isInProgress,
               isDisabled: state.code.length < 6,
               onTap: () => context.read<SignInWithTelegramBloc>().add(const VerifyTelegramUserEvent()),

@@ -1,10 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/cupertino.dart';
 
 class CupertinoDatePickerSheet extends StatefulWidget {
   final DateTime? initialDate;
@@ -35,9 +34,7 @@ class _CupertinoDatePickerSheetState extends State<CupertinoDatePickerSheet> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SheetHeaderWidget(
-            title: LocaleKeys.select_date.tr(),
-          ),
+          SheetHeaderWidget(title: context.localize(NavigatorLocaleKeys.select_date)),
           SizedBox(
             height: 216,
             child: CupertinoDatePicker(
@@ -50,7 +47,7 @@ class _CupertinoDatePickerSheetState extends State<CupertinoDatePickerSheet> {
           ),
           WButton(
             onTap: () => widget.onDateTimeChanged(dateTime),
-            text: LocaleKeys.confirm.tr(),
+            text: context.localize(NavigatorLocaleKeys.confirm),
             margin: EdgeInsets.fromLTRB(
               16,
               8,

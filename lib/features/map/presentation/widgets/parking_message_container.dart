@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,14 +19,14 @@ class ParkingMessageContainer extends StatelessWidget {
         final processes = state.processes;
         final processInParking = processes.where((element) => element.status == 'PARKING').toList();
         return AnimatedScaleSizeWidget(
-          buttonText: LocaleKeys.more_details.tr(),
+          buttonText: context.localize(NavigatorLocaleKeys.more_details),
           onButtonTap: () {},
           iconPath: AppImages.parkingInProgress,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                LocaleKeys.parking_fees_apply.tr(),
+                context.localize(NavigatorLocaleKeys.parking_fees_apply),
                 style: context.textTheme.labelSmall!.copyWith(color: AppColors.blueBayoux, fontSize: 12),
               ),
               const SizedBox(height: 2),

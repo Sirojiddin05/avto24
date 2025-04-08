@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +48,7 @@ class _ChangePriceBottomSheetState extends State<ChangePriceBottomSheet> {
               child: DefaultTextField(
                 autoFocus: true,
                 keyboardType: TextInputType.number,
-                hintText: LocaleKeys.input_price.tr(),
+                hintText: context.localize(NavigatorLocaleKeys.input_price),
                 controller: widget.fuelController,
                 onChanged: (value) {
                   setState(() {});
@@ -61,7 +63,7 @@ class _ChangePriceBottomSheetState extends State<ChangePriceBottomSheet> {
                 Navigator.pop(context);
                 widget.onValueChanged(widget.fuelController.text);
               },
-              text: LocaleKeys.save.tr(),
+              text: context.localize(NavigatorLocaleKeys.save),
             ),
             SizedBox(height: 22 + MediaQuery.of(context).viewInsets.bottom),
           ],

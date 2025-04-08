@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -7,6 +8,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 class NavBarCharging extends StatelessWidget {
   final List<ChargingProcessEntity> processes;
   final int currentIndex = 2;
+
   const NavBarCharging({super.key, required this.processes});
 
   @override
@@ -26,7 +28,7 @@ class NavBarCharging extends StatelessWidget {
           Row(
             children: [
               Text(
-                LocaleKeys.charging.tr(),
+                context.localize(NavigatorLocaleKeys.charging),
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 maxLines: 1,

@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,15 +25,16 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
     ThemeMode.system,
   ];
   final List<String> themeTitles = [
-    LocaleKeys.light,
-    LocaleKeys.dark,
-    LocaleKeys.system,
+    NavigatorLocaleKeys.light,
+    NavigatorLocaleKeys.dark,
+    NavigatorLocaleKeys.system,
   ];
   final List<String> themeImages = [
     AppImages.lightTheme,
     AppImages.darkTheme,
     AppImages.systemTheme,
   ];
+
   @override
   Widget build(BuildContext context) {
     return WhiteWrapperContainer(
@@ -44,7 +47,7 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
               SvgPicture.asset(AppIcons.themeMode),
               const SizedBox(width: 8),
               Text(
-                LocaleKeys.app_mode.tr(),
+                context.localize(NavigatorLocaleKeys.app_mode),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ],
@@ -59,7 +62,7 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
                   (index) => ThemeModeContainer(
                     value: themes[index],
                     groupValue: state.selectedThemeMode,
-                    title: themeTitles[index],
+                    title: context.localize(themeTitles[index]),
                     image: themeImages[index],
                     onChanged: (mode) {
                       context.read<ThemeSwitcherBloc>().add(

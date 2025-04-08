@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/text_formatters/custom_phone_formatter.dart';
 import 'package:avto_24_navigator_package/core/util/text_formatters/formatter.dart';
@@ -13,6 +14,7 @@ class PhoneTextField extends StatelessWidget {
   final ValueChanged<String> onSubmitted;
   final bool hasError;
   final FocusNode? focusNode;
+
   const PhoneTextField({
     super.key,
     required this.controller,
@@ -28,7 +30,7 @@ class PhoneTextField extends StatelessWidget {
       maxLines: 1,
       prefixMaxWidth: 80,
       hintText: '00 000 00 00',
-      title: LocaleKeys.your_phone_number.tr(),
+      title: context.localize(NavigatorLocaleKeys.your_phone_number),
       titleStyle: context.textTheme.headlineSmall?.copyWith(color: AppColors.eastBay),
       controller: controller,
       onSubmitted: onSubmitted,

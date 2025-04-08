@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,15 +36,16 @@ class AddCarPresentSheet extends StatefulWidget {
 class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
   late final AddCarBloc addCarBloc;
   late final PageController pageController;
-  late final ManufacturersBloc manufacturersBloc;
-  late final ModelsBloc modelsBloc;
+
+  // late final ManufacturersBloc manufacturersBloc;
+  // late final ModelsBloc modelsBloc;
 
   @override
   void initState() {
     super.initState();
     addCarBloc = AddCarBloc(AddCarUseCase(repository: navigatorServiceLocator<CarsRepositoryImpl>()));
-    manufacturersBloc = ManufacturersBloc(GetManufacturersUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
-    modelsBloc = ModelsBloc(GetModelsUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
+    // manufacturersBloc = ManufacturersBloc(GetManufacturersUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
+    // modelsBloc = ModelsBloc(GetModelsUseCase(navigatorServiceLocator<CarBrandsRepositoryImpl>()));
     pageController = PageController();
   }
 
@@ -54,20 +56,19 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
         BlocProvider.value(
           value: addCarBloc,
         ),
-        BlocProvider.value(
-          value: manufacturersBloc,
-        ),
-        BlocProvider.value(
-          value: modelsBloc,
-        ),
+        // BlocProvider.value(
+        //   value: manufacturersBloc,
+        // ),
+        // BlocProvider.value(
+        //   value: modelsBloc,
+        // ),
       ],
       child: MultiBlocListener(
         listeners: [
           BlocListener<AddCarBloc, AddCarState>(
             listenWhen: (o, n) => o.currentStep != n.currentStep,
             listener: (context, state) {
-              pageController.animateToPage(state.currentStep,
-                  duration: AppConstants.animationDuration, curve: Curves.linear);
+              pageController.animateToPage(state.currentStep, duration: AppConstants.animationDuration, curve: Curves.linear);
             },
           ),
           BlocListener<AddCarBloc, AddCarState>(
@@ -81,7 +82,7 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
                 context.showPopUp(
                   context,
                   PopUpStatus.success,
-                  message: LocaleKeys.car_is_successfully_added.tr(),
+                  message: context.readLocalize(NavigatorLocaleKeys.car_is_successfully_added),
                 );
               }
             },
@@ -101,7 +102,7 @@ class _AddCarPresentSheetState extends State<AddCarPresentSheet> {
                       controller: pageController,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
-                        const AddCarManufacturersList(),
+                        // const AddCarManufacturersList(),
                         const SecondStepSwitcher(),
                         BlocBuilder<AddCarBloc, AddCarState>(
                           buildWhen: (o, n) => o.temporaryConnectorTypes != n.temporaryConnectorTypes,

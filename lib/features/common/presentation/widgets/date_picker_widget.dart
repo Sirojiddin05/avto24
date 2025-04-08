@@ -1,15 +1,16 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/active_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/cupertino_date_picker_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/not_active_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/option_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
 
 class DatePickerWidget extends StatefulWidget {
   final ValueChanged<DateTime> onChanged;
+
   const DatePickerWidget({super.key, required this.onChanged});
 
   @override
@@ -18,19 +19,18 @@ class DatePickerWidget extends StatefulWidget {
 
 class _DatePickerWidgetState extends State<DatePickerWidget> {
   DateTime? selectedDateTime;
+
   @override
   Widget build(BuildContext context) {
     return OptionContainer(
-      title: '${LocaleKeys.birth_date.tr()} *',
+      title: '${context.localize(NavigatorLocaleKeys.birth_date)} *',
       icon: AppIcons.calendar,
       content: Builder(
         builder: (ctx) {
           if (selectedDateTime != null) {
             return ActiveText(text: MyFunctions.getFormattedDate(selectedDateTime!));
           }
-          return NotActiveText(
-            text: LocaleKeys.dd_mm_yyyy.tr(),
-          );
+          return NotActiveText(text: context.localize(NavigatorLocaleKeys.dd_mm_yyyy));
         },
       ),
       onTap: () {

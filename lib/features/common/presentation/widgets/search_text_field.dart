@@ -1,12 +1,11 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/clear_field_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SearchField extends StatefulWidget {
   final TextEditingController? controller;
@@ -86,7 +85,7 @@ class _SearchFieldState extends State<SearchField> {
           child: SvgPicture.asset(widget.searchIcon),
         ),
       ),
-      hintText: LocaleKeys.input_for_search.tr(),
+      hintText: context.localize(NavigatorLocaleKeys.input_for_search),
       suffix: ValueListenableBuilder<bool>(
         valueListenable: suffixVisibility,
         builder: (context, isVisible, child) {

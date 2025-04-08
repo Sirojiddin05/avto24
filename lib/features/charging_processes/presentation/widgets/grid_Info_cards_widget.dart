@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
@@ -33,7 +34,7 @@ class GridInfoCardsWidget extends StatelessWidget {
               Expanded(
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
-                  label: LocaleKeys.current_power.tr(),
+                  label: context.localize(NavigatorLocaleKeys.power),
                   value: currentPower,
                   icon: AppIcons.flash,
                   iconColor: context.theme.primaryColor,
@@ -44,7 +45,7 @@ class GridInfoCardsWidget extends StatelessWidget {
               Expanded(
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
-                  label: LocaleKeys.time_left.tr(),
+                  label: context.localize(NavigatorLocaleKeys.time_left),
                   value: timeLeft,
                   icon: AppIcons.timerYellow,
                   valueTextStyle: context.textTheme.headlineMedium,
@@ -58,7 +59,7 @@ class GridInfoCardsWidget extends StatelessWidget {
               Expanded(
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
-                  label: LocaleKeys.charged.tr(),
+                  label: context.localize(NavigatorLocaleKeys.charged),
                   value: charged,
                   icon: AppIcons.batteryChargeMinimalistic,
                   valueTextStyle: context.textTheme.headlineMedium,
@@ -68,7 +69,7 @@ class GridInfoCardsWidget extends StatelessWidget {
               Expanded(
                 child: ChargingInfoCard(
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
-                  label: LocaleKeys.payed.tr(),
+                  label: context.localize(NavigatorLocaleKeys.payed),
                   value: '$paid UZS',
                   icon: AppIcons.billCheck,
                   valueTextStyle: context.textTheme.headlineMedium,

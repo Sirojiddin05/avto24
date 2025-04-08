@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
@@ -69,8 +70,7 @@ class _SingleNotificationSheetState extends State<SingleNotificationSheet> {
                           if (state.getNotificationSingleStatus.isInProgress) ...{
                             const Center(
                                 child: Padding(
-                                    padding: EdgeInsets.symmetric(vertical: 16),
-                                    child: CircularProgressIndicator.adaptive()))
+                                    padding: EdgeInsets.symmetric(vertical: 16), child: CircularProgressIndicator.adaptive()))
                           } else if (state.getNotificationSingleStatus.isSuccess) ...{
                             if (state.notificationDetail.photo.isNotEmpty) ...{
                               Align(
@@ -107,9 +107,7 @@ class _SingleNotificationSheetState extends State<SingleNotificationSheet> {
                             Center(
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(vertical: 16),
-                                child: Text(
-                                  LocaleKeys.failure_in_loading.tr(),
-                                ),
+                                child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                               ),
                             ),
                           },

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -9,6 +10,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class GenderSelectorWidget extends StatefulWidget {
   final ValueChanged<Gender> onChanged;
+
   const GenderSelectorWidget({super.key, required this.onChanged});
 
   @override
@@ -17,6 +19,7 @@ class GenderSelectorWidget extends StatefulWidget {
 
 class _GenderSelectorWidgetState extends State<GenderSelectorWidget> {
   late final ValueNotifier<Gender> genderNotifier;
+
   @override
   void initState() {
     super.initState();
@@ -29,7 +32,7 @@ class _GenderSelectorWidgetState extends State<GenderSelectorWidget> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          LocaleKeys.your_gender.tr(),
+          context.localize(NavigatorLocaleKeys.your_gender),
           style: context.textTheme.titleMedium?.copyWith(
             fontSize: 12,
             color: AppColors.darkGray,

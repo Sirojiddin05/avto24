@@ -362,6 +362,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       }
       await _setLocations([...chargers, ...fuels]);
       emit(state.copyWith(getLocationsFromRemoteStatus: FormzSubmissionStatus.success));
+      chargers.clear();
+      fuels.clear();
     } catch (e, stackTrace) {
       print("#GetLocations  $e\n$stackTrace");
     }

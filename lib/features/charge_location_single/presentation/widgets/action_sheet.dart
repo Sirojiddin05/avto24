@@ -1,14 +1,9 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/appeals_list.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
@@ -17,7 +12,11 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/s
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -85,14 +84,17 @@ class ActionSheet extends StatelessWidget {
                         isScrollControlled: true,
                         useRootNavigator: true,
                         builder: (ctx) {
-                          return AvailableMapsSheet(
-                            availableMaps: maps,
-                            coordinates: Coords(
-                              double.tryParse(destinationLat) ?? 0,
-                              double.tryParse(destinationLong) ?? 0,
+                          return BlocProvider.value(
+                            value: context.read<LanguageBloc>(),
+                            child: AvailableMapsSheet(
+                              availableMaps: maps,
+                              coordinates: Coords(
+                                double.tryParse(destinationLat) ?? 0,
+                                double.tryParse(destinationLong) ?? 0,
+                              ),
+                              title: location.vendor.name + location.name,
+                              description: location.address,
                             ),
-                            title: location.vendor.name + location.name,
-                            description: location.address,
                           );
                         },
                       );
@@ -103,7 +105,7 @@ class ActionSheet extends StatelessWidget {
                         SvgPicture.asset(AppIcons.route),
                         const SizedBox(width: 12),
                         Text(
-                          LocaleKeys.route.tr(),
+                          context.localize(NavigatorLocaleKeys.route),
                           style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
                         ),
                       ],
@@ -120,9 +122,12 @@ class ActionSheet extends StatelessWidget {
                         isScrollControlled: true,
                         enableDrag: true,
                         backgroundColor: Colors.transparent,
-                        builder: (context) => AppealsList(
-                          location: location.id,
-                          stationType: 'charger',
+                        builder: (ctx) => BlocProvider.value(
+                          value: context.read<LanguageBloc>(),
+                          child: AppealsList(
+                            location: location.id,
+                            stationType: 'charger',
+                          ),
                         ),
                       );
                     } else {

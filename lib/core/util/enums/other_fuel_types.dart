@@ -4,37 +4,39 @@ import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
+import '../../config/locale_keys.dart';
+
 enum OtherFuelTypes {
   methane(
-    LocaleKeys.gas_metan,
+    NavigatorLocaleKeys.gas_metan,
     AppIcons.selectedPropan,
     AppIcons.unSelectedPropan,
     AppColors.limeGreen1,
     'METHANE',
   ),
   propane(
-    LocaleKeys.gas_propan,
+    NavigatorLocaleKeys.gas_propan,
     AppIcons.selectedMetan,
     AppIcons.unSelectedMetan,
     AppColors.internationOrange,
     'PROPANE',
   ),
   diesel(
-    LocaleKeys.diesel,
+    NavigatorLocaleKeys.diesel,
     AppIcons.diesel,
     AppIcons.unSelectedDiesel,
     AppColors.dodgerBlue,
     'DIESEL',
   ),
   dieselWinter(
-    LocaleKeys.diesel_winter,
+    NavigatorLocaleKeys.diesel_winter,
     AppIcons.diesel,
     AppIcons.unSelectedDiesel,
     AppColors.dodgerBlue,
     'DIESEL_WINTER',
   ),
   chargingStations(
-    LocaleKeys.charging_stations,
+    NavigatorLocaleKeys.charging_stations,
     AppIcons.selectedChargingStations,
     AppIcons.unSelectedChargingStations,
     AppColors.limeGreen1,

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,7 +89,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            getTitleText(),
+                            getTitleText(context),
                             style: context.textTheme.headlineLarge,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -100,7 +101,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          getSubtitleText(),
+                          getSubtitleText(context),
                           style: context.textTheme.titleLarge!.copyWith(color: AppColors.taxBreak),
                         ),
                         if (widget.process.freeParkingMinutes != -1) ...{
@@ -123,12 +124,12 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                     const SizedBox(height: 10),
                     IconDataRow(
                       icon: AppIcons.batteryChargeMinimalistic,
-                      value: "${widget.process.consumedKwh} ${LocaleKeys.kW.tr()}",
+                      value: "${widget.process.consumedKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       icon: AppIcons.flash,
-                      value: "${widget.process.currentKwh} ${LocaleKeys.kW.tr()}",
+                      value: "${widget.process.currentKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
@@ -170,20 +171,20 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
     return AppColors.limeGreen;
   }
 
-  String getTitleText() {
+  String getTitleText(BuildContext context) {
     if (widget.process.freeParkingMinutes != -1 && widget.process.freeParkingMinutes != 0) {
-      return LocaleKeys.pause.tr();
+      return context.localize(NavigatorLocaleKeys.pause);
     } else if (widget.process.batteryPercent == -1) {
-      return LocaleKeys.charging_is_starting.tr();
+      return context.localize(NavigatorLocaleKeys.charging_is_starting);
     } else if (widget.process.batteryPercent == 100) {
-      return LocaleKeys.charging_is_ended.tr();
+      return context.localize(NavigatorLocaleKeys.charging_is_ended);
     }
-    return LocaleKeys.charging.tr();
+    return context.localize(NavigatorLocaleKeys.charging);
   }
 
-  String getSubtitleText() {
+  String getSubtitleText(BuildContext context) {
     if (widget.process.freeParkingMinutes != -1) {
-      return MyFunctions.getParkingTitle(widget.process.isPayedParkingStarted).tr();
+      return context.localize(MyFunctions.getParkingTitle(widget.process.isPayedParkingStarted));
     } else {
       return widget.process.locationName;
     }

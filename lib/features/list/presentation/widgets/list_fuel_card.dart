@@ -1,5 +1,7 @@
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
@@ -162,7 +164,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   LocationCardDataRow(
                     icon: AppIcons.fuelStation,
                     value:
-                        "${widget.location.spotsCount} ${MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount).tr()}",
+                        "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount))}",
                   ),
                 },
                 if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{
@@ -171,7 +173,11 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                 if (widget.location.distance != -1) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.runner,
-                    value: MyFunctions.getDistanceValue(widget.location.distance),
+                    // value: MyFunctions.getDistanceValue(widget.location.distance),
+                    value: context.watch<LanguageBloc>().getHasDynamicValueText(
+                      MyFunctions.getDistanceValue(),
+                      ["${widget.location.distance}"],
+                    ),
                   ),
                 }
               ],

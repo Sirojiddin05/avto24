@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -80,7 +81,7 @@ class _CardsOffersAndTermsPageState extends State<CardsOffersAndTermsPage> {
                               ),
                             );
                           } else {
-                            return Center(child: Text(LocaleKeys.some_thing_went_wrong.tr()));
+                            return Center(child: Text(context.localize(NavigatorLocaleKeys.some_thing_went_wrong)));
                           }
                         },
                       ),

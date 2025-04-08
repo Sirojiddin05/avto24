@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -90,7 +91,7 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
             Padding(
               padding: const EdgeInsets.only(left: 16.0),
               child: Text(
-                LocaleKeys.connector_types.tr(),
+                context.localize(NavigatorLocaleKeys.connector_types),
                 style: context.textTheme.headlineMedium,
               ),
             ),
@@ -153,7 +154,7 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
               }
             },
             builder: (context, state) => WButton(
-              text: LocaleKeys.delete.tr(),
+              text: context.localize(NavigatorLocaleKeys.delete),
               rippleColor: AppColors.amaranth.withAlpha(20),
               border: Border.all(color: AppColors.amaranth),
               color: context.colorScheme.background,
@@ -163,13 +164,13 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
               onTap: () {
                 showCustomAdaptiveDialog(
                   context,
-                  title: LocaleKeys.delete_car.tr(),
-                  description: LocaleKeys.do_you_really_want_to_delete_this_car.tr(),
+                  title: context.readLocalize(NavigatorLocaleKeys.delete_car),
+                  description: context.readLocalize(NavigatorLocaleKeys.do_you_really_want_to_delete_this_car),
                   cancelStyle: context.textTheme.headlineLarge?.copyWith(
                     fontSize: 17,
                     color: AppColors.dodgerBlue,
                   ),
-                  confirmText: LocaleKeys.delete.tr(),
+                  confirmText: context.readLocalize(NavigatorLocaleKeys.delete),
                   confirmStyle: context.textTheme.titleLarge?.copyWith(
                     fontSize: 17,
                     color: AppColors.amaranth,

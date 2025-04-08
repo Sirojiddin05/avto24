@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -14,6 +15,7 @@ class ParkingCard extends StatefulWidget {
   final int payedParkingLasts;
   final int payedParkingWillStartAfter;
   final String parkingPrice;
+
   const ParkingCard({
     super.key,
     required this.payedParkingWillStartAfter,
@@ -66,7 +68,7 @@ class _ParkingCardState extends State<ParkingCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.time_passed.tr(),
+                      context.localize(NavigatorLocaleKeys.time_passed),
                       style: context.textTheme.titleSmall!.copyWith(color: AppColors.taxBreak, fontSize: 12),
                     ),
                     const SizedBox(height: 2),
@@ -88,7 +90,7 @@ class _ParkingCardState extends State<ParkingCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.total.tr(),
+                      context.localize(NavigatorLocaleKeys.total),
                       style: context.textTheme.titleSmall!.copyWith(color: AppColors.taxBreak, fontSize: 12),
                     ),
                     const SizedBox(height: 2),

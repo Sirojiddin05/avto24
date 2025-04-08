@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -86,8 +87,7 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
           return ReviewCard(
             review: state.reviewsList[i],
             margin: const EdgeInsets.symmetric(horizontal: 16).copyWith(
-                top: i == 0 ? 16 : null,
-                bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
+                top: i == 0 ? 16 : null, bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
             whenEdited: (updated) {
               _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
             },
@@ -112,8 +112,8 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
                 child: Center(
                   child: EmptyStateWidget(
                     icon: AppImages.reviewEmpty,
-                    title: LocaleKeys.there_is_no_comments.tr(),
-                    subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
+                    title: context.localize(NavigatorLocaleKeys.there_is_no_comments),
+                    subtitle: context.localize(NavigatorLocaleKeys.there_is_no_comments_for_this_place),
                   ),
                 ),
               ),

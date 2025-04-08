@@ -1,11 +1,13 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/url_launch.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 
 class BusinessBottomSheet extends StatelessWidget {
   final compaynId;
@@ -26,12 +28,12 @@ class BusinessBottomSheet extends StatelessWidget {
               SvgPicture.asset(AppIcons.manage),
               const SizedBox(height: 42),
               Text(
-                LocaleKeys.should_open_on_browser.tr(),
+                context.localize(NavigatorLocaleKeys.should_open_on_browser),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: 8),
               Text(
-                LocaleKeys.control_definition.tr(),
+                context.localize(NavigatorLocaleKeys.control_definition),
                 style: Theme.of(context).textTheme.labelMedium!.copyWith(
                       color: AppColors.tangaroa,
                     ),
@@ -39,9 +41,10 @@ class BusinessBottomSheet extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               WButton(
-                  onTap: () =>
-                      UrlLauncher.getUrl("https://business.commeta.uz/sharh/form?source=avto24&company_id=$compaynId"),
-                  text: LocaleKeys.go.tr()),
+                onTap: () => UrlLauncher.getUrl(context.read<AboutUsBloc>().state.telegramLink),
+                // UrlLauncher.getUrl("https://business.commeta.uz/sharh/form?source=avto24&company_id=$compaynId"),
+                text: context.localize(NavigatorLocaleKeys.go),
+              ),
               const SizedBox(height: 24),
             ],
           ),

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
@@ -13,14 +14,18 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 abstract class ChargingProcessDataSource {
   Future<CommandResultResponseModel> startChargingProcess({required StartProcessParamEntity params});
+
   Future<CommandResultResponseModel> stopChargingProcess({required int transactionId});
+
   Future<GenericPagination<InProgressChargingModel>> getChargingProcesses();
 }
 
 class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
   final Dio _dio;
   final ThirdPartySystemsAuthDataSource thirdPartySystemsAuthService;
+
   const ChargingProcessDataSourceImpl(this._dio, this.thirdPartySystemsAuthService);
+
   @override
   Future<CommandResultResponseModel> startChargingProcess({required StartProcessParamEntity params}) async {
     final iWattAccessToken = StorageRepository.getString(StorageKeys.iWattAccessToken);
@@ -30,7 +35,7 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
       if (!result) {
         throw ServerException(
           statusCode: 400,
-          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
           error: '',
         );
       }
@@ -70,7 +75,7 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
       if (!result) {
         throw ServerException(
           statusCode: 400,
-          errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+          errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
           error: '',
         );
       }
@@ -110,7 +115,7 @@ class ChargingProcessDataSourceImpl implements ChargingProcessDataSource {
         if (!result) {
           throw ServerException(
             statusCode: 400,
-            errorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr(),
+            errorMessage: NavigatorLocaleKeys.did_not_manage_to_do_your_request,
             error: '',
           );
         }

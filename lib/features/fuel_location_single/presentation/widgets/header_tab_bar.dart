@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -12,6 +13,7 @@ class FuelLocationSingleHeaderTabBar extends SliverPersistentHeaderDelegate {
   final ValueNotifier<int> tabIndex;
   final ValueChanged<int> onTab;
   final FuelLocationSingleEntity fuelDetail;
+
   const FuelLocationSingleHeaderTabBar({
     required this.tabIndex,
     required this.onTab,
@@ -37,6 +39,7 @@ class _HeaderTabBar extends StatefulWidget {
   final ValueChanged<int> onTab;
   final ValueNotifier<int> tabIndex;
   final FuelLocationSingleEntity fuelDetail;
+
   const _HeaderTabBar({required this.tabIndex, required this.fuelDetail, required this.onTab});
 
   @override
@@ -85,7 +88,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
               valueListenable: widget.tabIndex,
               builder: (context, index, child) {
                 return Text(
-                  LocaleKeys.about_station.tr(),
+                  context.localize(NavigatorLocaleKeys.about_station),
                   style: context.textTheme.bodyLarge?.copyWith(color: index == 0 ? null : AppColors.eastBay),
                 );
               },
@@ -97,7 +100,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                 valueListenable: widget.tabIndex,
                 builder: (context, index, child) {
                   return Text(
-                    LocaleKeys.review.tr(),
+                    context.localize(NavigatorLocaleKeys.review),
                     style: context.textTheme.bodyLarge?.copyWith(color: index == 1 ? null : AppColors.eastBay),
                   );
                 },

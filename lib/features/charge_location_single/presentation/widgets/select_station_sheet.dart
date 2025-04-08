@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,7 +42,7 @@ class _SelectStationSheetState extends State<SelectStationSheet> {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  LocaleKeys.select_station.tr(),
+                  context.localize(NavigatorLocaleKeys.select_station),
                   style: context.textTheme.displayMedium,
                 ),
               ),

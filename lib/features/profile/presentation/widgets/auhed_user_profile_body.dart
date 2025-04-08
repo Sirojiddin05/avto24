@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -12,6 +13,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/blocs/not
 import 'package:avto_24_navigator_package/features/common/presentation/pages/notifications_page.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/version_features_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/about_us.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/settings_page.dart';
@@ -62,7 +64,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
             child: Column(
               children: [
                 IconTextButton(
-                  title: LocaleKeys.charge.tr(),
+                  title: context.localize(NavigatorLocaleKeys.charge),
                   icon: AppIcons.chargings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
@@ -85,7 +87,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
-                  title: LocaleKeys.add_station.tr(),
+                  title: context.localize(NavigatorLocaleKeys.add_station),
                   icon: AppIcons.addStation,
                   onTap: () {
                     launchUrlString(
@@ -101,7 +103,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
-                  title: LocaleKeys.my_cards.tr(),
+                  title: context.localize(NavigatorLocaleKeys.my_cards),
                   icon: AppIcons.cardBlue,
                   onTap: () {
                     showMyCardsSheet(context);
@@ -109,7 +111,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.settings.tr(),
+                  title: context.localize(NavigatorLocaleKeys.settings),
                   icon: AppIcons.settings,
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
@@ -126,7 +128,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.notifications.tr(),
+                  title: context.localize(NavigatorLocaleKeys.notifications),
                   icon: AppIcons.notificationsBlue,
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
                     MaterialWithModalsPageRoute(
@@ -167,7 +169,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
-                  title: LocaleKeys.usage_instructions.tr(),
+                  title: context.localize(NavigatorLocaleKeys.usage_instructions),
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
@@ -191,7 +193,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.help.tr(),
+                  title: context.localize(NavigatorLocaleKeys.help),
                   icon: AppIcons.help,
                   onTap: () {
                     showModalBottomSheet(
@@ -208,11 +210,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
-                  title: LocaleKeys.about_us.tr(),
+                  title: context.localize(NavigatorLocaleKeys.about_us),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius:
-                      const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                  borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),
@@ -226,7 +227,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     Navigator.of(context, rootNavigator: true).push(
                       MaterialWithModalsPageRoute(
                         builder: (ctx) => MultiBlocProvider(
-                          providers: [BlocProvider.value(value: context.read<AboutUsBloc>())],
+                          providers: [
+                            BlocProvider.value(value: context.read<AboutUsBloc>()),
+                            BlocProvider.value(value: context.read<LanguageBloc>())
+                          ],
                           child: Theme(data: context.theme, child: const AboutUsPage()),
                         ),
                       ),

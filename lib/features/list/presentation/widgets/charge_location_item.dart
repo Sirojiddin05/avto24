@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,9 @@ import 'package:avto_24_navigator_package/features/list/presentation/widgets/loc
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_connector_statuses_widget.dart';
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_data_divider_circle.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
 class ChargeLocationCard extends StatelessWidget {
   final LocationEntity location;
@@ -129,29 +133,33 @@ class ChargeLocationCard extends StatelessWidget {
             ),
             Row(
               children: [
-                if (powerTypes.isNotEmpty) ...{
+                if (powerTypes(context).isNotEmpty) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.power,
-                    value: powerTypes,
+                    value: powerTypes(context),
                   ),
                 },
-                if (powerTypes.isNotEmpty && location.chargersCount > 0) ...{
+                if (powerTypes(context).isNotEmpty && location.chargersCount > 0) ...{
                   const LocationDataDividerCircle(),
                 },
                 if (location.chargersCount > 0) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.station,
                     value:
-                        "${location.chargersCount} ${MyFunctions.getStationDueToQuantity(location.chargersCount).tr()}",
+                        "${location.chargersCount} ${context.localize(MyFunctions.getStationDueToQuantity(location.chargersCount))}",
                   ),
                 },
-                if ((location.chargersCount > 0 || powerTypes.isNotEmpty) && location.distance != -1) ...{
+                if ((location.chargersCount > 0 || powerTypes(context).isNotEmpty) && location.distance != -1) ...{
                   const LocationDataDividerCircle(),
                 },
                 if (location.distance != -1) ...{
                   LocationCardDataRow(
                     icon: context.themedIcons.runner,
-                    value: MyFunctions.getDistanceValue(location.distance),
+                    // value: MyFunctions.getDistanceValue(location.distance),
+                    value: context.watch<LanguageBloc>().getHasDynamicValueText(
+                      MyFunctions.getDistanceValue(),
+                      ["${location.distance}"],
+                    ),
                   ),
                 }
               ],
@@ -162,8 +170,8 @@ class ChargeLocationCard extends StatelessWidget {
     );
   }
 
-  String get powerTypes {
-    final powerTypes = location.maxElectricPowers.map((e) => '$e ${LocaleKeys.kW.tr()}').toList();
+  String powerTypes(BuildContext context) {
+    final powerTypes = location.maxElectricPowers.map((e) => '$e ${context.localize(NavigatorLocaleKeys.kW)}').toList();
     return powerTypes.join(', ');
   }
 }

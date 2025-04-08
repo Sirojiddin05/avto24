@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -125,8 +126,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                                   children: [
                                     SvgPicture.asset(
                                       LanguageEnum.values
-                                          .firstWhere(
-                                              (element) => element.locale.languageCode == context.locale.languageCode)
+                                          .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
                                           .icon,
                                       width: 24,
                                       height: 24,
@@ -134,8 +134,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                                     const SizedBox(width: 8),
                                     Text(
                                       LanguageEnum.values
-                                          .firstWhere(
-                                              (element) => element.locale.languageCode == context.locale.languageCode)
+                                          .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
                                           .title,
                                       style: context.theme.textTheme.bodySmall,
                                     ),
@@ -148,7 +147,10 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                                     ),
                                   ],
                                 )
-                              : Text(LocaleKeys.to_back.tr(), style: context.textTheme.bodySmall),
+                              : Text(
+                                  context.localize(NavigatorLocaleKeys.to_back),
+                                  style: context.textTheme.bodySmall,
+                                ),
                         ),
                       ),
                     ),
@@ -164,7 +166,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                             Navigator.pop(context);
                           }
                         },
-                        text: LocaleKeys.next.tr(),
+                        text: context.localize(NavigatorLocaleKeys.next),
                         borderRadius: 8,
                         margin: EdgeInsets.fromLTRB(5.5, 12, 16, context.padding.bottom + 10),
                       ),

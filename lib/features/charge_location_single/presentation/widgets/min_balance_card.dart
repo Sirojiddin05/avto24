@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class MinBalanceCard extends StatelessWidget {
   final String minBalance;
+
   const MinBalanceCard({super.key, required this.minBalance});
 
   @override
@@ -26,7 +28,7 @@ class MinBalanceCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                LocaleKeys.minimum_balance_to_start.tr(),
+                context.localize(NavigatorLocaleKeys.minimum_balance_to_start),
                 style: context.textTheme.titleLarge!.copyWith(
                   fontSize: 13,
                 ),

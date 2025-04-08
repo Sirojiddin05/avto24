@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +32,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 16, left: 16),
                   child: Text(
-                    LocaleKeys.facilities.tr(),
+                    context.localize(NavigatorLocaleKeys.facilities),
                     style: context.textTheme.headlineLarge,
                   ),
                 ),
@@ -47,7 +48,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          LocaleKeys.all.tr(),
+                          context.localize(NavigatorLocaleKeys.all),
                           style: context.textTheme.headlineSmall!.copyWith(
                             color: AppColors.shuttleGrey,
                           ),
@@ -94,7 +95,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              "${LocaleKeys.yet.tr()} ${facilities.length - 8}",
+                              "${context.localize(NavigatorLocaleKeys.yet)} ${facilities.length - 8}",
                               style: context.textTheme.titleSmall!.copyWith(
                                 fontSize: 12,
                                 color: AppColors.white,

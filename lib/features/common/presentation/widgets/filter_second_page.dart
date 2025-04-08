@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -29,8 +30,7 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
   void initState() {
     super.initState();
     final isSwitched = context.read<FilterBloc>().state.temporaryOtherFuelTypes.contains(chargers.key);
-    sizeController =
-        AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: isSwitched ? 1 : 0);
+    sizeController = AnimationController(vsync: this, duration: const Duration(milliseconds: 250), value: isSwitched ? 1 : 0);
   }
 
   @override
@@ -59,7 +59,7 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
             builder: (ctx, state) {
               final isSelected = state.temporaryOtherFuelTypes.contains(chargers.key);
               return WSwitchTile(
-                title: LocaleKeys.see_charging_stations.tr(),
+                title: context.localize(NavigatorLocaleKeys.see_charging_stations),
                 isSelectedDefault: isSelected,
                 hasDivider: false,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -104,7 +104,7 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 16, 0, 6),
-                  child: FilterCategoryTitle(title: LocaleKeys.power.tr()),
+                  child: FilterCategoryTitle(title: context.localize(NavigatorLocaleKeys.power)),
                 ),
                 BlocBuilder<PowerTypesBloc, PowerTypesState>(
                   builder: (ctx, state) {
@@ -121,7 +121,7 @@ class _FilterSecondPageState extends State<FilterSecondPage> with SingleTickerPr
                               return WSwitchTile(
                                 icon: null,
                                 hasDivider: index != state.powerTypes.length - 1,
-                                title: '${power.maxElectricPower} ${LocaleKeys.kW.tr()}',
+                                title: '${power.maxElectricPower} ${context.localize(NavigatorLocaleKeys.kW)}',
                                 includeIcon: false,
                                 isSelectedDefault: powerTypes.contains(power.maxElectricPower),
                                 onSwitch: (val) {

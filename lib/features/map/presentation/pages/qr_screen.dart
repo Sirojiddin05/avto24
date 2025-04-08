@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -59,7 +60,7 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
               child: Column(
                 children: [
                   Text(
-                    LocaleKeys.scan_qr.tr(),
+                    context.localize(NavigatorLocaleKeys.scan_qr),
                     style: Theme.of(context).textTheme.titleSmall!.copyWith(
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -69,7 +70,7 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    LocaleKeys.point_the_camera_to_the_qr_where_it_is_located_at_the_station.tr(),
+                    context.localize(NavigatorLocaleKeys.point_the_camera_to_the_qr_where_it_is_located_at_the_station),
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleSmall!.copyWith(
                           fontSize: 14,
@@ -149,10 +150,7 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
         final code = scanData.code;
 
         ///  https://xn--ls8h.i-watt.uz/?location_id=3,station_id=3connector_id=2
-        if (code != null &&
-            code.contains("connector_id") &&
-            code.contains("station_id") &&
-            code.contains("connector_id")) {
+        if (code != null && code.contains("connector_id") && code.contains("station_id") && code.contains("connector_id")) {
           await qrController.pauseCamera();
           qrController.dispose();
           cleanedText = code

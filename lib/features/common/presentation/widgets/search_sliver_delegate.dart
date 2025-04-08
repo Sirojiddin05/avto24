@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/vendors_bloc/vendors_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_text_field.dart';
+import 'package:flutter/material.dart';
 
 class SearchSliverDelegate extends SliverPersistentHeaderDelegate {
   @override
@@ -16,7 +14,7 @@ class SearchSliverDelegate extends SliverPersistentHeaderDelegate {
           searchIcon: AppIcons.searchLong,
           fillColor: context.themedColors.solitudeToSolitudeO4,
           onChanged: (v) {
-            context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));
+            // context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));
           },
         ),
       ),

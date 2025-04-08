@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,10 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   const SizedBox(width: 16),
-                  Text(LocaleKeys.add_card.tr(), style: Theme.of(context).textTheme.displayMedium),
+                  Text(
+                    context.localize(NavigatorLocaleKeys.add_card),
+                    style: Theme.of(context).textTheme.displayMedium,
+                  ),
                   const Spacer(),
                   SheetCloseButton(
                     onTap: () => Navigator.of(context).pop(),
@@ -93,7 +97,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    LocaleKeys.we_send_otp_to_your_phone.tr(),
+                    context.localize(NavigatorLocaleKeys.we_send_otp_to_your_phone),
                     style: context.textTheme.labelLarge!.copyWith(
                       color: AppColors.blueBayoux,
                       fontWeight: FontWeight.w400,
@@ -114,7 +118,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                   ),
                   const SizedBox(height: 32),
                   Text(
-                    LocaleKeys.input_code.tr(),
+                    context.localize(NavigatorLocaleKeys.input_code),
                     style: context.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w500),
                   ),
                   const SizedBox(height: 8),
@@ -167,7 +171,11 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                             },
                             onSuccess: () {
                               context.read<CreditCardsBloc>().add(const GetCreditCards());
-                              context.showPopUp(context, PopUpStatus.success, message: LocaleKeys.card_is_added.tr());
+                              context.showPopUp(
+                                context,
+                                PopUpStatus.success,
+                                message: context.readLocalize(NavigatorLocaleKeys.card_is_added),
+                              );
                               Navigator.of(context)
                                 ..pop()
                                 ..pop();
@@ -177,7 +185,7 @@ class _CodeVerificationBottomSheetState extends State<CodeVerificationBottomShee
                         );
                   },
                   isLoading: state.confirmCardStatus.isInProgress,
-                  text: LocaleKeys.add.tr(),
+                  text: context.localize(NavigatorLocaleKeys.add),
                   rippleColor: Colors.white.withAlpha(50),
                 );
               },

@@ -1,9 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
@@ -11,10 +8,13 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/p
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/manufacturers_bloc/manufacturers_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/models_bloc/models_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/manufacturer_item.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class AddCarManufacturersList extends StatefulWidget {
   const AddCarManufacturersList({super.key});
@@ -36,11 +36,14 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
         children: [
           Padding(
             padding: const EdgeInsets.all(16),
-            child: SearchField(
-              searchIcon: AppIcons.searchLong,
-              onChanged: (v) {
-                context.read<ManufacturersBloc>().add(SearchManufacturers(v));
-              },
+            child: BlocProvider.value(
+              value: context.read<LanguageBloc>(),
+              child: SearchField(
+                searchIcon: AppIcons.searchLong,
+                onChanged: (v) {
+                  context.read<ManufacturersBloc>().add(SearchManufacturers(v));
+                },
+              ),
             ),
           ),
           BlocBuilder<ManufacturersBloc, ManufacturersState>(
@@ -61,8 +64,8 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
                     child: Align(
                       alignment: Alignment.center,
                       child: EmptyStateWidget(
-                        title: LocaleKeys.nothing_found.tr(),
-                        subtitle: LocaleKeys.nothing_found_to_your_request.tr(),
+                        title: context.localize(NavigatorLocaleKeys.nothing_found),
+                        subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
                         icon: AppImages.searchEmpty,
                       ),
                     ),

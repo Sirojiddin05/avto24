@@ -1,19 +1,19 @@
 import 'dart:io';
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class NotIntegratedBottomSheet extends StatelessWidget {
@@ -96,7 +96,9 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                       SvgPicture.asset(AppIcons.runner),
                       const SizedBox(width: 4),
                       Text(
-                        "$distance ${LocaleKeys.km.tr()}",
+                        "$distance ${context.localize(
+                          NavigatorLocaleKeys.km,
+                        )}",
                         style: context.textTheme.titleMedium!.copyWith(
                           fontSize: 12,
                         ),
@@ -115,7 +117,10 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   margin: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
                   child: Text(
-                    LocaleKeys.not_integrated_hint_text.tr(args: [vendorName]),
+                    // LocaleKeys.not_integrated_hint_text.tr(args: [vendorName]),
+                    context
+                        .watch<LanguageBloc>()
+                        .getHasDynamicValueText(NavigatorLocaleKeys.not_integrated_hint_text, [vendorName]),
                     style: context.textTheme.titleMedium?.copyWith(fontSize: 12),
                   ),
                 ),
@@ -145,11 +150,9 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                           Text(vendorName, style: context.textTheme.displayMedium),
                           if (organizationName.isNotEmpty) ...{
                             const SizedBox(height: 2),
-                            Text(organizationName,
-                                style: context.textTheme.labelMedium?.copyWith(color: AppColors.blueBayoux)),
+                            Text(organizationName, style: context.textTheme.labelMedium?.copyWith(color: AppColors.blueBayoux)),
                           },
-                          if ((Platform.isAndroid && playMarketUrl.isNotEmpty) ||
-                              (Platform.isIOS && appStoreUrl.isNotEmpty)) ...{
+                          if ((Platform.isAndroid && playMarketUrl.isNotEmpty) || (Platform.isIOS && appStoreUrl.isNotEmpty)) ...{
                             const SizedBox(height: 20),
                             WButton(
                               onTap: () {
@@ -163,7 +166,8 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                               borderRadius: 20,
                               height: 34,
                               padding: const EdgeInsets.symmetric(horizontal: 16),
-                              text: LocaleKeys.download.tr(),
+                              // text: LocaleKeys.download.tr(),
+                              text: context.localize(NavigatorLocaleKeys.download),
                             ),
                           }
                         ],

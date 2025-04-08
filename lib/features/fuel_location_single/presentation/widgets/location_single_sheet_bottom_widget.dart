@@ -1,7 +1,7 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
@@ -14,8 +14,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/add_review.dart';
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -137,47 +136,59 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             enableDrag: false,
                                             useRootNavigator: true,
                                             context: context,
-                                            builder: (__) => Theme(
-                                                  data: context.theme,
-                                                  child: AddReviewToCompanyProductPage(
-                                                      companyDetail: widget.companyDetail,
-                                                      parentContext: context,
-                                                      isCompany: true,
-                                                      whenAdded: (review) {}),
-                                                ))
+                                            builder: (__) => BlocProvider.value(
+                                              value: context.read<LanguageBloc>(),
+                                              child: Theme(
+                                                data: context.theme,
+                                                child: AddReviewToCompanyProductPage(
+                                                  companyDetail: widget.companyDetail,
+                                                  parentContext: context,
+                                                  isCompany: true,
+                                                  whenAdded: (review) {},
+                                                ),
+                                              ),
+                                            ),
+                                          )
                                         : showModalBottomSheet(
                                             context: context,
-                                            builder: (ctx) => NoAuthSheet(
-                                                  ctx,
-                                                  onConfirm: () {
-                                                    context.read<AuthenticationBloc>().add(CallLoginEvent());
-                                                    // Navigator.of(context).push(
-                                                    //   MaterialPageRoute(
-                                                    //     builder: (_) => MultiBlocProvider(
-                                                    //       providers: [
-                                                    //         BlocProvider.value(
-                                                    //             value: context.read<ThemeSwitcherBloc>()),
-                                                    //       ],
-                                                    //       child: SignInPage(),
-                                                    //     ),
-                                                    //   ),
-                                                    // );
-                                                  },
-                                                ))
+                                            builder: (ctx) => BlocProvider.value(
+                                              value: context.read<LanguageBloc>(),
+                                              child: NoAuthSheet(
+                                                ctx,
+                                                onConfirm: () {
+                                                  context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                                  // Navigator.of(context).push(
+                                                  //   MaterialPageRoute(
+                                                  //     builder: (_) => MultiBlocProvider(
+                                                  //       providers: [
+                                                  //         BlocProvider.value(
+                                                  //             value: context.read<ThemeSwitcherBloc>()),
+                                                  //       ],
+                                                  //       child: SignInPage(),
+                                                  //     ),
+                                                  //   ),
+                                                  // );
+                                                },
+                                              ),
+                                            ),
+                                          )
                                     : showModalBottomSheet(
                                         context: context,
                                         backgroundColor: Colors.transparent,
                                         isScrollControlled: true,
                                         useRootNavigator: true,
                                         builder: (ctx) {
-                                          return AvailableMapsSheet(
-                                            availableMaps: maps,
-                                            coordinates: Coords(
-                                              double.tryParse(destinationLat) ?? 0,
-                                              double.tryParse(destinationLong) ?? 0,
+                                          return BlocProvider.value(
+                                            value: context.read<LanguageBloc>(),
+                                            child: AvailableMapsSheet(
+                                              availableMaps: maps,
+                                              coordinates: Coords(
+                                                double.tryParse(destinationLat) ?? 0,
+                                                double.tryParse(destinationLong) ?? 0,
+                                              ),
+                                              title: widget.companyDetail.name,
+                                              description: widget.companyDetail.address,
                                             ),
-                                            title: widget.companyDetail.name,
-                                            description: widget.companyDetail.address,
                                           );
                                         },
                                       );
@@ -192,7 +203,9 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    value == 1 ? LocaleKeys.leave_a_review.tr() : LocaleKeys.route.tr(),
+                                    value == 1
+                                        ? context.localize(NavigatorLocaleKeys.leave_a_review)
+                                        : context.localize(NavigatorLocaleKeys.route),
                                     style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                                   ),
                                   const Spacer(),
@@ -214,8 +227,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           const SizedBox(width: 2),
                                           Text(
                                             widget.distance ?? '',
-                                            style: context.textTheme.titleMedium
-                                                ?.copyWith(fontSize: 12, color: AppColors.white),
+                                            style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
                                           ),
                                         ],
                                       ),
@@ -234,8 +246,11 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                             isScrollControlled: true,
                             enableDrag: true,
                             backgroundColor: Colors.transparent,
-                            builder: (context) => FuelAppealsList(
-                              location: state.fuelDetail.commonStationId,
+                            builder: (ctx) => BlocProvider.value(
+                              value: context.read<LanguageBloc>(),
+                              child: FuelAppealsList(
+                                location: state.fuelDetail.commonStationId,
+                              ),
                             ),
                           );
                         } else {

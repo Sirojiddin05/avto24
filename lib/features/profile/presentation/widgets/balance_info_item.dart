@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -70,9 +71,8 @@ class BalanceInfoItem extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          LocaleKeys.balance.tr(),
-                          style: context.textTheme.labelMedium
-                              ?.copyWith(color: AppColors.white.withOpacity(0.8), fontSize: 13),
+                          context.localize(NavigatorLocaleKeys.balance),
+                          style: context.textTheme.labelMedium?.copyWith(color: AppColors.white.withOpacity(0.8), fontSize: 13),
                         ),
                         const SizedBox(height: 2),
                         Text(

@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/charge_location_single_entity.dart';
@@ -85,8 +86,7 @@ class _ReviewScreenState extends State<ChargerReviewScreen> {
         itemBuilder: (_, i) {
           return ReviewCard(
             margin: const EdgeInsets.symmetric(horizontal: 16).copyWith(
-                top: i == 0 ? 16 : null,
-                bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
+                top: i == 0 ? 16 : null, bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
             review: state.reviewsList[i],
             whenEdited: (updated) {
               _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
@@ -126,8 +126,8 @@ class _ReviewScreenState extends State<ChargerReviewScreen> {
                 child: Center(
                   child: EmptyStateWidget(
                     icon: AppImages.reviewEmpty,
-                    title: LocaleKeys.there_is_no_comments.tr(),
-                    subtitle: LocaleKeys.there_is_no_comments_for_this_place.tr(),
+                    title: context.localize(NavigatorLocaleKeys.there_is_no_comments),
+                    subtitle: context.localize(NavigatorLocaleKeys.there_is_no_comments_for_this_place),
                   ),
                 ),
               ),

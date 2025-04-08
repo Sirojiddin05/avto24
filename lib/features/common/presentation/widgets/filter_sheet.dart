@@ -1,8 +1,5 @@
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/aplly_filter_button.dart';
@@ -10,7 +7,9 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/f
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_header.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_second_page.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_third_page.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FilterSheet extends StatefulWidget {
   const FilterSheet({
@@ -148,7 +147,7 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
                     sizeFactor: buttonSizeController,
                     axisAlignment: -1,
                     child: ApplyFilterButton(
-                      text: LocaleKeys.apply.tr(),
+                      text: context.localize(NavigatorLocaleKeys.apply),
                       onTap: () {
                         context.read<FilterBloc>().add(SetFilterEvent());
                         Navigator.pop(context);

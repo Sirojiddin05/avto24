@@ -1,6 +1,8 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -40,96 +42,99 @@ class _NotificationsPageState extends State<NotificationsPage> {
   @override
   Widget build(BuildContext context) {
     return AssetBundleWrapper(
-      child: Scaffold(
-        backgroundColor: context.appBarTheme.backgroundColor,
-        appBar: AppBarWrapper(
-          hasBackButton: true,
-          title: LocaleKeys.notifications.tr(),
-          actions: [
-            BlocBuilder<ProfileBloc, ProfileState>(builder: (ctx, state) {
-              if (state.user.notificationCount > 0) {
-                return GestureDetector(
-                  onTap: () {
-                    showCustomAdaptiveDialog(
-                      context,
-                      title: LocaleKeys.mark_everything_as_read.tr(),
-                      description: LocaleKeys.mark_everything_as_read_description.tr(),
-                      cancelText: LocaleKeys.cancel.tr(),
-                      confirmText: LocaleKeys.mark.tr(),
-                      onConfirm: () {
-                        context.read<ProfileBloc>().add(UpdateProfileLocally(notificationCount: 0));
-                        bloc.add(const ReadAllNotifications());
-                      },
-                    );
-                  },
-                  behavior: HitTestBehavior.opaque,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: SvgPicture.asset(AppIcons.checks),
-                  ),
-                );
+      child: BlocProvider(
+        create: (context) => context.read<LanguageBloc>(),
+        child: Scaffold(
+          backgroundColor: context.appBarTheme.backgroundColor,
+          appBar: AppBarWrapper(
+            hasBackButton: true,
+            title: context.localize(NavigatorLocaleKeys.notifications),
+            actions: [
+              BlocBuilder<ProfileBloc, ProfileState>(builder: (ctx, state) {
+                if (state.user.notificationCount > 0) {
+                  return GestureDetector(
+                    onTap: () {
+                      showCustomAdaptiveDialog(
+                        context,
+                        title: context.readLocalize(NavigatorLocaleKeys.mark_everything_as_read),
+                        description: context.readLocalize(NavigatorLocaleKeys.mark_everything_as_read_description),
+                        cancelText: context.readLocalize(NavigatorLocaleKeys.cancel),
+                        confirmText: context.readLocalize(NavigatorLocaleKeys.mark),
+                        onConfirm: () {
+                          context.read<ProfileBloc>().add(UpdateProfileLocally(notificationCount: 0));
+                          bloc.add(const ReadAllNotifications());
+                        },
+                      );
+                    },
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SvgPicture.asset(AppIcons.checks),
+                    ),
+                  );
+                }
+                return const SizedBox.shrink();
+              })
+            ],
+          ),
+          body: RefreshIndicator.adaptive(
+            backgroundColor: context.colorScheme.primaryContainer,
+            onRefresh: () async {
+              if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
+                Vibration.vibrate(amplitude: 32, duration: 40);
+              } else if (Platform.isIOS) {
+                HapticFeedback.lightImpact();
               }
-              return const SizedBox.shrink();
-            })
-          ],
-        ),
-        body: RefreshIndicator.adaptive(
-          backgroundColor: context.colorScheme.primaryContainer,
-          onRefresh: () async {
-            if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
-              Vibration.vibrate(amplitude: 32, duration: 40);
-            } else if (Platform.isIOS) {
-              HapticFeedback.lightImpact();
-            }
-            bloc.add(GetNotifications());
-          },
-          child: BlocBuilder<NotificationBloc, NotificationState>(builder: (ctx, state) {
-            if (state.getNotificationsStatus.isInProgress) {
-              return const NotificationsLoaderView();
-            } else if (state.getNotificationsStatus.isSuccess) {
-              if (state.notifications.isEmpty) {
-                return SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: SizedBox(
-                    height: context.sizeOf.height - context.padding.bottom - kToolbarHeight - context.padding.top,
-                    child: Center(
-                      child: EmptyStateWidget(
-                        icon: AppImages.notificationsEmpty,
-                        title: LocaleKeys.there_is_no_notifications_yet.tr(),
-                        subtitle: LocaleKeys.notifications_empty_subtitle.tr(),
+              bloc.add(GetNotifications());
+            },
+            child: BlocBuilder<NotificationBloc, NotificationState>(builder: (ctx, state) {
+              if (state.getNotificationsStatus.isInProgress) {
+                return const NotificationsLoaderView();
+              } else if (state.getNotificationsStatus.isSuccess) {
+                if (state.notifications.isEmpty) {
+                  return SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: SizedBox(
+                      height: context.sizeOf.height - context.padding.bottom - kToolbarHeight - context.padding.top,
+                      child: Center(
+                        child: EmptyStateWidget(
+                          icon: AppImages.notificationsEmpty,
+                          title: context.localize(NavigatorLocaleKeys.there_is_no_notifications_yet),
+                          subtitle: context.localize(NavigatorLocaleKeys.notifications_empty_subtitle),
+                        ),
                       ),
                     ),
+                  );
+                }
+                return Paginator(
+                  fetchMoreFunction: () {
+                    context.read<NotificationBloc>().add(GetMoreNotifications());
+                  },
+                  paginatorStatus: state.getNotificationsStatus,
+                  hasMoreToFetch: state.fetchMore,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  separatorBuilder: (context, index) {
+                    if (state.notifications.length == (index + 1)) {
+                      return const SizedBox.shrink();
+                    }
+                    return Divider(height: 1, color: context.theme.dividerColor, indent: 34);
+                  },
+                  itemCount: state.notifications.length,
+                  itemBuilder: (context, index) {
+                    return NotificationItem(notification: state.notifications[index]);
+                  },
+                );
+              } else if (state.getNotificationsStatus.isFailure) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)),
                   ),
                 );
               }
-              return Paginator(
-                fetchMoreFunction: () {
-                  context.read<NotificationBloc>().add(GetMoreNotifications());
-                },
-                paginatorStatus: state.getNotificationsStatus,
-                hasMoreToFetch: state.fetchMore,
-                physics: const AlwaysScrollableScrollPhysics(),
-                separatorBuilder: (context, index) {
-                  if (state.notifications.length == (index + 1)) {
-                    return const SizedBox.shrink();
-                  }
-                  return Divider(height: 1, color: context.theme.dividerColor, indent: 34);
-                },
-                itemCount: state.notifications.length,
-                itemBuilder: (context, index) {
-                  return NotificationItem(notification: state.notifications[index]);
-                },
-              );
-            } else if (state.getNotificationsStatus.isFailure) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Text(LocaleKeys.failure_in_loading.tr()),
-                ),
-              );
-            }
-            return const SizedBox();
-          }),
+              return const SizedBox();
+            }),
+          ),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -66,11 +67,13 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
     return AssetBundleWrapper(
       child: BaseAuthWrapper(
         icon: AppIcons.shieldAlt,
-        title: LocaleKeys.verification_code.tr(),
+        // title: LocaleKeys.verification_code.tr(),
+        title: context.localize(NavigatorLocaleKeys.verification_code),
         bodyWidgets: [
           const SizedBox(height: 20),
           Text(
-            LocaleKeys.we_send_otp_to_your_phone.tr(),
+            // LocaleKeys.we_send_otp_to_your_phone.tr(),
+            context.localize(NavigatorLocaleKeys.we_send_otp_to_your_phone),
             style: context.textTheme.headlineSmall?.copyWith(color: AppColors.eastBay),
           ),
           const SizedBox(height: 6),
@@ -185,8 +188,8 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                     ),
                   );
                 } else {
-                  context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
-                      authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+                  context.read<AuthenticationBloc>().add(
+                      AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
                   Navigator.of(context)
                     ..pop()
                     ..pop();
@@ -202,7 +205,8 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
               return WButton(
                 key: UniqueKey(),
                 margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                text: LocaleKeys.resume.tr(),
+                // text: LocaleKeys.resume.tr(),
+                text: context.localize(NavigatorLocaleKeys.resume),
                 isLoading: state.verifyCodeStatus.isInProgress,
                 isDisabled: state.otp.length < 6,
                 onTap: () => context.read<SignInWithPhoneNumberBloc>().add(const VerifyPhoneNumber()),

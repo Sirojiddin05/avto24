@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -95,7 +96,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                     child: Row(
                       children: [
                         Text(
-                          LocaleKeys.send_back.tr(),
+                          context.localize(NavigatorLocaleKeys.send_back),
                           style: context.textTheme.titleSmall?.copyWith(
                             fontSize: 13,
                             color: AppColors.white,

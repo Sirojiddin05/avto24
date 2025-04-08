@@ -41,6 +41,7 @@ import 'package:avto_24_navigator_package/features/common/domain/usecases/get_no
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_notification_detail.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_power_groups_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/get_search_history.dart';
+import 'package:avto_24_navigator_package/features/common/domain/usecases/get_telegram_link_use_case.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/meter_value_stream_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/parking_data_stream_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/post_search_history_usecase.dart';
@@ -90,12 +91,10 @@ import 'package:avto_24_navigator_package/features/profile/presentation/blocs/cr
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/payments_bloc/payments_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/splash/presentation/splash_sreen.dart';
-import 'package:avto_24_navigator_package/firebase_options.dart';
 import 'package:avto_24_navigator_package/generated/codegen_loader.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -110,13 +109,17 @@ Future<void> setUpNavigator() async {
   navigatorServiceLocator<ChargeLocationsDbHelper>().init();
   navigatorServiceLocator<FuelLocationsDbHelper>().init();
   navigatorServiceLocator<PinImagesDbHelper>().init();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
   // }, (error, stack) async {
   //   if (kDebugMode) {
   //     print("#App\n$error\n$stack");
   //   }
   //   await Sentry.captureException(error, stackTrace: stack);
   // });
+}
+
+disposeNavigator() {
+  navigatorServiceLocator.reset();
 }
 
 class Avto24Navigator extends StatefulWidget {
@@ -126,12 +129,15 @@ class Avto24Navigator extends StatefulWidget {
   final VoidCallback popFunction;
   final VoidCallback openActionSheet;
   final Locale locale;
+  final Map<String, String> language;
+
   const Avto24Navigator({
     super.key,
     required this.popFunction,
     required this.locale,
     required this.doPayment,
     this.token,
+    required this.language,
     required this.loginCallback,
     required this.openActionSheet,
   });
@@ -165,8 +171,10 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
         BlocProvider(create: (context) => ThemeSwitcherBloc()),
         BlocProvider(create: (context) => FilterBloc()),
         BlocProvider(
-            create: (context) =>
-                LanguageBloc(ChangeLanguageUseCase(navigatorServiceLocator<ChangeLanguageRepositoryImpl>()))),
+            create: (context) => LanguageBloc(
+                  ChangeLanguageUseCase(navigatorServiceLocator<ChangeLanguageRepositoryImpl>()),
+                  widget.language,
+                )),
         BlocProvider(create: (context) => InternetBloc(Connectivity())),
         BlocProvider(
           create: (context) => FacilitiesBloc(
@@ -266,7 +274,10 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
           create: (context) => AboutUsBloc(
             GetHelpUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
             GetAboutUsUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
-          )..add(GetHelpEvent()),
+            GetTelegramLinkUseCase(navigatorServiceLocator<AboutUsRepositoryImpl>()),
+          )
+            ..add(GetHelpEvent())
+            ..add(GetTelegramLinkEvent()),
           lazy: false,
         ),
         BlocProvider(
@@ -336,6 +347,7 @@ class MyApp extends StatefulWidget {
   final VoidCallback popFunction;
   final VoidCallback openActionSheet;
   final Future<bool> Function(String paymentId) doPayment;
+
   const MyApp({super.key, required this.popFunction, required this.doPayment, required this.openActionSheet});
 
   @override
@@ -355,6 +367,12 @@ class _MyAppState extends State<MyApp> {
     if (!onBoarding) {
       context.read<InstructionsBloc>().add(GetInstructionsEvent(InstructionsType.onboarding.name));
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    MyFunctions.preCacheNecessaryIcons(context);
+    super.didChangeDependencies();
   }
 
   @override

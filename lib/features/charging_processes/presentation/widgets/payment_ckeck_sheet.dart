@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -22,7 +23,7 @@ class _ChargingPaymentCheckState extends State<ChargingPaymentCheck> with Ticker
       child: Column(
         children: [
           PresentSheetHeader(
-            title: LocaleKeys.cheque.tr(),
+            title: context.localize(NavigatorLocaleKeys.cheque),
             titleFotSize: 18,
             hasCloseIcon: true,
             paddingOfCloseIcon: const EdgeInsets.all(16),
@@ -32,7 +33,7 @@ class _ChargingPaymentCheckState extends State<ChargingPaymentCheck> with Ticker
             child: widget.body,
           ),
           WButton(
-            text: LocaleKeys.to_back.tr(),
+            text: context.localize(NavigatorLocaleKeys.to_back),
             margin: EdgeInsets.fromLTRB(16, 8, 16, context.padding.bottom + 4),
             onTap: () => Navigator.of(context).pop(),
           )

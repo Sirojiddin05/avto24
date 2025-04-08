@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
@@ -7,6 +9,7 @@ import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 class MaxPowerAndPriceWidget extends StatelessWidget {
   final String maxPower;
   final String price;
+
   const MaxPowerAndPriceWidget({
     super.key,
     required this.maxPower,
@@ -21,16 +24,16 @@ class MaxPowerAndPriceWidget extends StatelessWidget {
         children: [
           Expanded(
             child: ChargingInfoCard(
-              label: LocaleKeys.max_power.tr(),
-              value: '$maxPower ${LocaleKeys.kW.tr()}',
+              label: context.localize(NavigatorLocaleKeys.max_power),
+              value: '$maxPower ${context.localize(NavigatorLocaleKeys.kW)}',
               icon: AppIcons.flash,
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: ChargingInfoCard(
-              label: LocaleKeys.price.tr(),
-              value: getPrice,
+              label: context.localize(NavigatorLocaleKeys.price),
+              value: getPrice(context),
               icon: AppIcons.tagPrice,
             ),
           ),
@@ -39,10 +42,16 @@ class MaxPowerAndPriceWidget extends StatelessWidget {
     );
   }
 
-  String get getPrice {
-    if (price == '-') {
+  String getPrice(BuildContext context) {
+    if (price == "-") {
       return price;
     }
-    return '$price ${LocaleKeys.sum.tr()}/${LocaleKeys.kW.tr()}';
+    return "$price ${context.localize(NavigatorLocaleKeys.sum)}/${context.localize(NavigatorLocaleKeys.kW)}'";
   }
+// String get getPrice {
+//   if (price == '-') {
+//     return price;
+//   }
+//   return '$price ${LocaleKeys.sum.tr()}/${LocaleKeys.kW.tr()}';
+// }
 }

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
@@ -23,7 +24,7 @@ class FilterActiveBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            LocaleKeys.filter_is_active.tr(),
+            context.localize(NavigatorLocaleKeys.filter_is_active),
             style: context.textTheme.labelLarge,
           ),
           if (count > 0) ...{

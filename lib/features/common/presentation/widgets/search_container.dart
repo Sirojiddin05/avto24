@@ -1,18 +1,19 @@
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/pages/search_page.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_filter_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/pages/search_page.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_filter_wrapper.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_widget.dart';
-import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class SearchFilterContainer extends StatefulWidget {
@@ -53,6 +54,8 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                         providers: [
                           BlocProvider.value(value: context.read<AuthenticationBloc>()),
                           BlocProvider.value(value: context.read<SearchHistoryBloc>()),
+                          BlocProvider.value(value: context.read<LocationTappedBloc>()),
+                          BlocProvider.value(value: context.read<LanguageBloc>()),
                         ],
                         child: HomeTabControllerProvider(
                           controller: HomeTabControllerProvider.of(context).controller,
@@ -70,7 +73,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          LocaleKeys.search_stations.tr(),
+                          context.localize(NavigatorLocaleKeys.search_stations),
                           style: context.textTheme.headlineSmall!.copyWith(color: AppColors.blueBayoux),
                           overflow: TextOverflow.ellipsis,
                         ),

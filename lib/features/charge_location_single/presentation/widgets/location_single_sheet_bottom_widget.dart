@@ -1,19 +1,20 @@
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/action_sheet.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/not_integrated_bottom_sheet.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class LocationSingleSheetBottomWidget extends StatefulWidget {
   final VoidCallback onChargeTap;
@@ -108,16 +109,19 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                                 useRootNavigator: true,
                                 isScrollControlled: true,
                                 backgroundColor: Colors.transparent,
-                                builder: (BuildContext context) => NotIntegratedBottomSheet(
-                                  locationName: state.location.name,
-                                  locationAddress: state.location.address,
-                                  distance: state.location.distance.toString(),
-                                  vendorLogo: state.location.vendor.logo,
-                                  vendorName: state.location.vendor.name,
-                                  organizationName: state.location.vendor.organizationName,
-                                  appStoreUrl: state.location.vendor.appStoreUrl,
-                                  playMarketUrl: state.location.vendor.playMarketUrl,
-                                  appName: state.location.vendor.appName,
+                                builder: (BuildContext context) => BlocProvider.value(
+                                  value: context.read<LanguageBloc>(),
+                                  child: NotIntegratedBottomSheet(
+                                    locationName: state.location.name,
+                                    locationAddress: state.location.address,
+                                    distance: state.location.distance.toString(),
+                                    vendorLogo: state.location.vendor.logo,
+                                    vendorName: state.location.vendor.name,
+                                    organizationName: state.location.vendor.organizationName,
+                                    appStoreUrl: state.location.vendor.appStoreUrl,
+                                    playMarketUrl: state.location.vendor.playMarketUrl,
+                                    appName: state.location.vendor.appName,
+                                  ),
                                 ),
                               );
                             }
@@ -128,7 +132,7 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                               SvgPicture.asset(AppIcons.stationWhite),
                               const SizedBox(width: 6),
                               Text(
-                                LocaleKeys.charge.tr(),
+                                context.localize(NavigatorLocaleKeys.charge),
                                 style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                               ),
                             ],
@@ -142,9 +146,15 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
                             barrierColor: Colors.black.withOpacity(.52),
-                            builder: (context) {
-                              return ActionSheet(
-                                location: state.location,
+                            builder: (ctx) {
+                              return MultiBlocProvider(
+                                providers: [
+                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                  BlocProvider.value(value: context.read<LanguageBloc>()),
+                                ],
+                                child: ActionSheet(
+                                  location: state.location,
+                                ),
                               );
                             },
                           );

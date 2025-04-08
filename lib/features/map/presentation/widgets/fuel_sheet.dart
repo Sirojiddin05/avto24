@@ -1,27 +1,25 @@
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
 import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypesSheet extends StatefulWidget {
   final List<String> selectedPetrol;
   final List<String> selectedOtherFuelTypes;
   final Function(List<String> selectedPetrol, List<String> selectedOtherFuelTypes) onFuelTypesChanged;
+
   const FuelTypesSheet(
-      {super.key,
-      required this.selectedOtherFuelTypes,
-      required this.selectedPetrol,
-      required this.onFuelTypesChanged});
+      {super.key, required this.selectedOtherFuelTypes, required this.selectedPetrol, required this.onFuelTypesChanged});
 
   @override
   State<FuelTypesSheet> createState() => _FuelTypesSheetState();
@@ -55,7 +53,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SheetHeaderWidget(
-                  title: LocaleKeys.fuel.tr(),
+                  title: context.localize(NavigatorLocaleKeys.fuel),
                 ),
                 Flexible(
                   child: SingleChildScrollView(
@@ -124,7 +122,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                     widget.onFuelTypesChanged(selectedGazolines, selectedOtherFuels);
                     Navigator.pop(context);
                   },
-                  text: LocaleKeys.save.tr(),
+                  text: context.localize(NavigatorLocaleKeys.save),
                   margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 4),
                 ),
               ],

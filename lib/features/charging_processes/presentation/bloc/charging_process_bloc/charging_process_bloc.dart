@@ -1,9 +1,6 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:equatable/equatable.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/usecases/base_usecase.dart';
 import 'package:avto_24_navigator_package/core/util/enums/charging_process_status.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/connector_entity.dart';
@@ -23,9 +20,12 @@ import 'package:avto_24_navigator_package/features/common/domain/usecases/parkin
 import 'package:avto_24_navigator_package/features/common/domain/usecases/start_command_result_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/stop_command_result_usecase.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/transaction_cheque_stream_usecase.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 part 'charging_process_event.dart';
+
 part 'charging_process_state.dart';
 
 class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessState> {
@@ -109,7 +109,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
       emit(
         state.copyWith(
           startProcessStatus: FormzSubmissionStatus.failure,
-          startProcessErrorMessage: '${LocaleKeys.did_not_manage_to_do_your_request.tr()} ${LocaleKeys.try_again.tr()}',
+          startProcessErrorMessage: '${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}',
         ),
       );
       add(DeleteChargingProcessEvent(state.processes.length - 1));
@@ -146,7 +146,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
       emit(
         state.copyWith(
           stopProcessStatus: FormzSubmissionStatus.failure,
-          stopProcessErrorMessage: LocaleKeys.did_not_manage_to_do_your_request.tr() + LocaleKeys.try_again.tr(),
+          stopProcessErrorMessage: "${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}",
         ),
       );
     }
@@ -198,7 +198,7 @@ class ChargingProcessBloc extends Bloc<ChargingProcessEvent, ChargingProcessStat
             state.copyWith(
               startProcessStatus: FormzSubmissionStatus.failure,
               startProcessErrorMessage:
-                  '${LocaleKeys.did_not_manage_to_do_your_request.tr()} ${LocaleKeys.try_again.tr()}',
+                  '${NavigatorLocaleKeys.did_not_manage_to_do_your_request} ${NavigatorLocaleKeys.try_again}',
             ),
           );
           add(DeleteChargingProcessEvent(state.processes.length - 1));

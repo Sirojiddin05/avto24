@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,7 +8,6 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FacilitiesCard extends StatelessWidget {
   final List<IdNameEntity> facilities;
@@ -30,7 +29,7 @@ class FacilitiesCard extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 16, left: 16),
                   child: Text(
-                    LocaleKeys.facilities.tr(),
+                    context.localize(NavigatorLocaleKeys.facilities),
                     style: context.textTheme.headlineLarge,
                   ),
                 ),
@@ -46,7 +45,7 @@ class FacilitiesCard extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          LocaleKeys.all.tr(),
+                          context.localize(NavigatorLocaleKeys.all),
                           style: context.textTheme.headlineSmall!.copyWith(
                             color: AppColors.shuttleGrey,
                           ),
@@ -89,7 +88,7 @@ class FacilitiesCard extends StatelessWidget {
                             SvgPicture.asset(AppIcons.plusWhite, width: 16, height: 16),
                             const SizedBox(width: 4),
                             Text(
-                              "${LocaleKeys.yet.tr()} ${facilities.length - 8}",
+                              "${context.localize(NavigatorLocaleKeys.yet)} ${facilities.length - 8}",
                               style: context.textTheme.titleSmall!.copyWith(
                                 fontSize: 12,
                                 color: AppColors.white,

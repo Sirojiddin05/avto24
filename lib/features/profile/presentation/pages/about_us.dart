@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -33,7 +34,7 @@ class AboutUsPage extends StatelessWidget {
         child: Scaffold(
           appBar: AppBarWrapper(
             hasBackButton: true,
-            title: LocaleKeys.about_us.tr(),
+            title: context.localize(NavigatorLocaleKeys.about_us),
             subtitle: MyFunctions.getCurrentVersionSync().replaceAll('V ', 'Version '),
           ),
           body: BlocBuilder<AboutUsBloc, AboutUsState>(
@@ -89,8 +90,7 @@ class AboutUsPage extends StatelessWidget {
                           }
                         },
                         borderRadius: BorderRadius.circular(12),
-                        rippleColor:
-                            (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
+                        rippleColor: (Theme.of(context).textTheme.displayLarge?.color ?? AppColors.cyprus).withOpacity(.15),
                         child: Container(
                           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                           decoration: BoxDecoration(
@@ -102,7 +102,10 @@ class AboutUsPage extends StatelessWidget {
                             children: [
                               SvgPicture.asset(AppIcons.star),
                               const SizedBox(width: 8),
-                              Text(LocaleKeys.rate_app.tr(), style: context.textTheme.headlineSmall),
+                              Text(
+                                context.localize(NavigatorLocaleKeys.rate_app),
+                                style: context.textTheme.headlineSmall,
+                              ),
                             ],
                           ),
                         ),

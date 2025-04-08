@@ -1,3 +1,5 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +24,12 @@ class ReceiveCodeAgainText extends StatelessWidget {
         if (state.resendBotLinkStratus.isSuccess) {
           launchUrlString(state.telegramBotLink);
         } else if (state.resendBotLinkStratus.isFailure) {
-          context.showPopUp(context, PopUpStatus.failure, message: state.resendBotLinkErrorMessage);
+          context.showPopUp(
+            context,
+            PopUpStatus.failure,
+            // bloc sen 2 key in 1 value
+            message: context.watch<LanguageBloc>().getSplitErrorMessage(state.resendBotLinkErrorMessage),
+          );
         }
       },
       buildWhen: (o, n) {
@@ -47,7 +54,7 @@ class ReceiveCodeAgainText extends StatelessWidget {
             child: state.resendBotLinkStratus.isInProgress
                 ? const CupertinoActivityIndicator(color: AppColors.blueBayoux)
                 : Text(
-                    LocaleKeys.receive_code_again.tr(),
+                    context.localize(NavigatorLocaleKeys.receive_code_again),
                     style: context.textTheme.titleSmall?.copyWith(fontSize: 13, color: AppColors.eastBay),
                   ),
           ),

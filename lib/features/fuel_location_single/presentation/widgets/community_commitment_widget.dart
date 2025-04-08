@@ -1,24 +1,21 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class CommunityCommitment extends StatefulWidget {
   final double openVotes;
@@ -111,7 +108,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                   Flexible(
                     flex: 2,
                     child: Text(
-                      LocaleKeys.community_commitment.tr(),
+                      context.localize(NavigatorLocaleKeys.community_commitment),
                       maxLines: 1,
                       style: context.textTheme.headlineLarge?.copyWith(color: AppColors.tangaroa),
                     ),
@@ -126,7 +123,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Text(
-                          '${widget.totalVotesCount} ${MyFunctions.getVotesDueToQuantity(widget.totalVotesCount).tr()}',
+                          '${widget.totalVotesCount} ${context.localize(MyFunctions.getVotesDueToQuantity(widget.totalVotesCount))}',
                           style: context.textTheme.labelMedium?.copyWith(
                             color: AppColors.eastBay,
                           ),
@@ -141,8 +138,8 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
               const SizedBox(height: 4),
               Text(
                 isAllowedToVote
-                    ? LocaleKeys.participate_in_voting.tr()
-                    : LocaleKeys.you_can_vote_after.tr(args: [remainingTime()]),
+                    ? context.localize(NavigatorLocaleKeys.participate_in_voting)
+                    : context.localize(NavigatorLocaleKeys.you_can_vote_after),
                 style: context.textTheme.labelMedium?.copyWith(
                   color: AppColors.eastBay,
                 ),
@@ -213,14 +210,13 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                         child: WButton(
                           loadingWidget: const CupertinoActivityIndicator(color: AppColors.amaranth),
                           onTap: () {
-                            final isAuthed =
-                                context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                            final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: LocaleKeys.do_you_confirm.tr(),
-                                description: LocaleKeys.dont_forget_others_will_be_affected.tr(),
-                                confirmText: LocaleKeys.confirm.tr(),
+                                title: context.readLocalize(NavigatorLocaleKeys.do_you_confirm),
+                                description: context.readLocalize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.confirm),
                                 onConfirm: () {
                                   tappedButton = 0;
                                   context.read<FuelBloc>().add(
@@ -228,8 +224,11 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                           isOpen: false,
                                           id: widget.id,
                                           onSuccess: () {
-                                            context.showPopUp(context, PopUpStatus.success,
-                                                message: LocaleKeys.successfully_sent.tr());
+                                            context.showPopUp(
+                                              context,
+                                              PopUpStatus.success,
+                                              message: context.readLocalize(NavigatorLocaleKeys.successfully_sent),
+                                            );
                                             tappedButton = -1;
                                           },
                                           onError: (String value) {
@@ -254,7 +253,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                           height: 32,
                           isLoading: tappedButton == 0 && widget.isOpenCloseLoading.isInProgress,
                           margin: const EdgeInsets.only(right: 8),
-                          text: LocaleKeys.closed.tr(),
+                          text: context.localize(NavigatorLocaleKeys.closed),
                           textColor: AppColors.amaranth,
                           color: AppColors.amaranth.withOpacity(0.12),
                           rippleColor: AppColors.amaranth.withAlpha(30),
@@ -264,14 +263,13 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                         child: WButton(
                           loadingWidget: const CupertinoActivityIndicator(color: AppColors.limeGreen),
                           onTap: () {
-                            final isAuthed =
-                                context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
+                            final isAuthed = context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated;
                             if (isAuthed) {
                               showCustomAdaptiveDialog(
                                 context,
-                                title: LocaleKeys.do_you_confirm.tr(),
-                                description: LocaleKeys.dont_forget_others_will_be_affected.tr(),
-                                confirmText: LocaleKeys.confirm.tr(),
+                                title: context.readLocalize(NavigatorLocaleKeys.do_you_confirm),
+                                description: context.readLocalize(NavigatorLocaleKeys.dont_forget_others_will_be_affected),
+                                confirmText: context.readLocalize(NavigatorLocaleKeys.confirm),
                                 onConfirm: () {
                                   tappedButton = 1;
                                   context.read<FuelBloc>().add(
@@ -279,8 +277,11 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                                           isOpen: true,
                                           id: widget.id,
                                           onSuccess: () {
-                                            context.showPopUp(context, PopUpStatus.success,
-                                                message: LocaleKeys.successfully_sent.tr());
+                                            context.showPopUp(
+                                              context,
+                                              PopUpStatus.success,
+                                              message: context.readLocalize(NavigatorLocaleKeys.successfully_sent),
+                                            );
                                             tappedButton = -1;
                                           },
                                           onError: (String value) {
@@ -305,7 +306,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
                           height: 32,
                           isLoading: tappedButton == 1 && widget.isOpenCloseLoading.isInProgress,
                           margin: const EdgeInsets.only(right: 8),
-                          text: LocaleKeys.open.tr(),
+                          text: context.localize(NavigatorLocaleKeys.open),
                           textColor: AppColors.limeGreen,
                           color: AppColors.limeGreen.withOpacity(0.12),
                           rippleColor: AppColors.limeGreen.withAlpha(30),
@@ -322,15 +323,15 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
     );
   }
 
-  String remainingTime() {
+  String remainingTime(BuildContext context) {
     final seconds = leftSeconds;
-    if (seconds <= 0) return "0 ${MyFunctions.getMinutesDueToQuantity(0).tr()}";
+    if (seconds <= 0) return "0 ${context.localize(MyFunctions.getMinutesDueToQuantity(0))}";
     int minutes = seconds ~/ 60;
     if (minutes < 60) {
-      return "$minutes ${MyFunctions.getMinutesDueToQuantity(minutes).tr()}";
+      return "$minutes ${context.localize(MyFunctions.getMinutesDueToQuantity(minutes))}";
     } else {
       int hours = minutes ~/ 60;
-      return "$hours ${MyFunctions.getHoursDueToQuantity(hours).tr()}";
+      return "$hours ${context.localize(MyFunctions.getHoursDueToQuantity(hours))}";
     }
   }
 

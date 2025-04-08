@@ -1,3 +1,6 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +10,7 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/business_bottom_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class IsMyCompanyComponent extends StatefulWidget {
   final String companyId;
@@ -34,9 +38,16 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
   }
 
   void openControlBottomSheet() => showModalBottomSheet(
-      backgroundColor: Colors.transparent,
-      context: context,
-      builder: (context) => BusinessBottomSheet(compaynId: widget.companyId));
+        backgroundColor: Colors.transparent,
+        context: context,
+        builder: (ctx) => MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: context.read<AboutUsBloc>()),
+            BlocProvider.value(value: context.read<LanguageBloc>())
+          ],
+          child: BusinessBottomSheet(compaynId: widget.companyId),
+        ),
+      );
 
   void onTapTes() async {
     openControlBottomSheet();
@@ -64,12 +75,12 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      LocaleKeys.are_you_owner_company.tr(),
+                      context.localize(NavigatorLocaleKeys.are_you_owner_company),
                       style: context.textTheme.bodyLarge,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      LocaleKeys.leave_request_owner.tr(),
+                      context.localize(NavigatorLocaleKeys.leave_request_owner),
                       style: context.textTheme.labelMedium!.copyWith(
                         color: AppColors.tangaroa,
                       ),
@@ -82,7 +93,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                           onTap: onTapNo,
                           textColor: AppColors.black,
                           color: AppColors.lavender,
-                          text: LocaleKeys.no.tr(),
+                          text: context.localize(NavigatorLocaleKeys.no),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -90,7 +101,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                         child: WButton(
                           height: 36,
                           onTap: onTapTes,
-                          text: LocaleKeys.yes.tr(),
+                          text: context.localize(NavigatorLocaleKeys.yes),
                         ),
                       )
                     ])

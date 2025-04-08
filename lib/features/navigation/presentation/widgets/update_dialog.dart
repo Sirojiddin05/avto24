@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -34,13 +35,15 @@ class UpdateDialog extends StatelessWidget {
               AssetBundleWrapper(child: SvgPicture.asset(AppImages.updateDialogVector)),
               const SizedBox(height: 24),
               Text(
-                LocaleKeys.update_app.tr(),
+                context.localize(NavigatorLocaleKeys.update_app),
                 textAlign: TextAlign.center,
                 style: context.textTheme.displaySmall,
               ),
               const SizedBox(height: 5),
               Text(
-                isRequired ? LocaleKeys.update_app_subtitle.tr() : LocaleKeys.update_app_subtitle_2.tr(),
+                isRequired
+                    ? context.localize(NavigatorLocaleKeys.update_app_subtitle)
+                    : context.localize(NavigatorLocaleKeys.update_app_subtitle_2),
                 textAlign: TextAlign.center,
                 style: context.textTheme.labelMedium?.copyWith(
                   color: context.textTheme.titleSmall?.color,
@@ -55,7 +58,7 @@ class UpdateDialog extends StatelessWidget {
                         height: 44,
                         rippleColor: AppColors.cyprusRipple30,
                         color: context.theme.scaffoldBackgroundColor,
-                        text: LocaleKeys.skip.tr(),
+                        text: context.localize(NavigatorLocaleKeys.skip),
                         textStyle: context.textTheme.bodyLarge,
                         onTap: () => Navigator.pop(context),
                       ),
@@ -65,7 +68,7 @@ class UpdateDialog extends StatelessWidget {
                   Expanded(
                     child: WButton(
                       height: 44,
-                      text: LocaleKeys.update.tr(),
+                      text: context.localize(NavigatorLocaleKeys.update),
                       onTap: () {
                         if (Platform.isIOS) {
                           launchUrlString('https://apps.apple.com/ru/app/avto24/id6737540368',

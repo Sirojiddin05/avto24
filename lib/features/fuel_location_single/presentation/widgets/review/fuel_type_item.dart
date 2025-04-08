@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -57,13 +58,13 @@ class FuelTypeItem extends StatelessWidget {
                             SvgPicture.asset(AppIcons.flash2),
                             const SizedBox(width: 2),
                             Text(
-                              LocaleKeys.the_cheapest.tr(),
+                              context.localize(NavigatorLocaleKeys.the_cheapest),
                               style: context.textTheme.titleMedium?.copyWith(fontSize: 11, color: AppColors.white),
                             ),
                           ],
                         )
                       : Text(
-                          LocaleKeys.not_exist_now.tr(),
+                          context.localize(NavigatorLocaleKeys.not_exist_now),
                           style: context.textTheme.titleMedium?.copyWith(
                             fontSize: 11,
                             color: AppColors.amaranth,
@@ -75,8 +76,7 @@ class FuelTypeItem extends StatelessWidget {
           const Spacer(),
           Container(
             padding: const EdgeInsets.only(right: 16),
-            foregroundDecoration:
-                BoxDecoration(color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8)),
+            foregroundDecoration: BoxDecoration(color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
