@@ -415,9 +415,20 @@ class MyFunctions {
   }
 
   static String formatCurrency(String value) {
-    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ");
+    final String number =
+        NumberFormat.decimalPatternDigits(decimalDigits: 2).format(num.parse(value)).replaceAll(",", " ");
     final parts = number.split('.');
     return "${parts.last == '00' ? parts.first : number} UZS";
+  }
+
+  static String formatDecimal(num value) {
+    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2).format(value).replaceAll(",", " ");
+    final parts = number.split('.');
+    return parts.last == '00'
+        ? parts.first
+        : parts.last.endsWith("0")
+            ? "${parts.first}.${parts.last.replaceAll("0", "")}"
+            : number;
   }
 
   static String formatNumber(String number) {

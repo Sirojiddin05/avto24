@@ -1,6 +1,3 @@
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/location_single_sheet.dart';
@@ -19,8 +16,10 @@ import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_header_widgets.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_locations_loading_indicator.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_quick_filters.dart';
-import 'package:avto_24_navigator_package/features/map/presentation/widgets/opacity_container.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 
 class MapScreen extends StatefulWidget {

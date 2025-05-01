@@ -8,6 +8,7 @@ class WRadio<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final Color? activeColor;
   final Color? inactiveColor;
+  final double size;
 
   const WRadio({
     required this.onChanged,
@@ -15,6 +16,7 @@ class WRadio<T> extends StatelessWidget {
     required this.groupValue,
     this.activeColor,
     this.inactiveColor,
+    this.size = 22,
     super.key,
   });
 
@@ -26,8 +28,8 @@ class WRadio<T> extends StatelessWidget {
         },
         child: AnimatedContainer(
           duration: AppConstants.animationDuration,
-          height: 22,
-          width: 22,
+          height: size,
+          width: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border.all(
@@ -41,8 +43,8 @@ class WRadio<T> extends StatelessWidget {
           ),
           child: AnimatedContainer(
             duration: AppConstants.animationDuration,
-            height: value == groupValue ? 10 : 0,
-            width: value == groupValue ? 10 : 0,
+            height: value == groupValue ? (size * .52) : 0,
+            width: value == groupValue ? (size * .52) : 0,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: value == groupValue ? activeColor ?? context.theme.primaryColor : Colors.transparent,

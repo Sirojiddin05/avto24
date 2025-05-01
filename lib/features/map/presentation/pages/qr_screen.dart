@@ -1,16 +1,14 @@
 import 'dart:io' show Platform;
 
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:qr_code_scanner/qr_code_scanner.dart';
 
 class ScanStation extends StatefulWidget {
@@ -150,7 +148,10 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
         final code = scanData.code;
 
         ///  https://xn--ls8h.i-watt.uz/?location_id=3,station_id=3connector_id=2
-        if (code != null && code.contains("connector_id") && code.contains("station_id") && code.contains("connector_id")) {
+        if (code != null &&
+            code.contains("connector_id") &&
+            code.contains("station_id") &&
+            code.contains("connector_id")) {
           await qrController.pauseCamera();
           qrController.dispose();
           cleanedText = code

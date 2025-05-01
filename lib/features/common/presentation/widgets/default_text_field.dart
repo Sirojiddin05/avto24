@@ -120,6 +120,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
         SizedBox(
           height: widget.height ?? 48,
           child: TextField(
+            autocorrect: false,
             expands: widget.expands ?? false,
             maxLengthEnforcement: widget.maxLengthEnforcement,
             textAlignVertical: widget.textAlignVertical,

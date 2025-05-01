@@ -82,6 +82,7 @@ class AppColors {
   static const deepSkyBlue = Color(0xFF00C2FF);
   static const solitude1 = Color(0xFFDFE3E8);
   static const aliceBlue1 = Color(0xFFE9F2FE);
+  static const heather = Color(0xffACB7C1);
 
   static final cyprusRipple30 = AppColors.cyprus.withAlpha(30);
   static final primaryRipple30 = AppColors.dodgerBlue.withAlpha(30);

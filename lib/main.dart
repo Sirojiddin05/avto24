@@ -95,10 +95,13 @@ import 'package:avto_24_navigator_package/generated/codegen_loader.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+
+import 'firebase_options.dart';
 
 Future<void> setUpNavigator() async {
   // runZonedGuarded(() async {
@@ -109,7 +112,7 @@ Future<void> setUpNavigator() async {
   navigatorServiceLocator<ChargeLocationsDbHelper>().init();
   navigatorServiceLocator<FuelLocationsDbHelper>().init();
   navigatorServiceLocator<PinImagesDbHelper>().init();
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform, name: "navigator");
   // }, (error, stack) async {
   //   if (kDebugMode) {
   //     print("#App\n$error\n$stack");

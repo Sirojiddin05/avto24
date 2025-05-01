@@ -218,6 +218,7 @@ class AppIcons {
   static const deleteMedia = "assets/icons/delete_media.svg";
   static const infoCircle = 'assets/icons/info_circle.svg';
   static const arrowLeft = 'assets/icons/arrow_left.svg';
+  static const arrowRight = 'assets/icons/ic_arrow_right.svg';
   static const shareReview = 'assets/icons/share.svg';
   static const selectedMetan = 'assets/icons/ic_selected_metan.svg';
   static const unSelectedMetan = 'assets/icons/ic_unselected_metan.svg';
@@ -259,4 +260,5 @@ class AppIcons {
   static const chargerInActive = 'assets/icons/ic_charger_inactive.svg';
   static const manage = 'assets/icons/manage.svg';
   static const loader = 'assets/icons/loader.svg';
+  static const pointer = 'assets/icons/ic_pointer.svg';
 }
