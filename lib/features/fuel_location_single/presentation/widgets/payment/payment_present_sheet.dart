@@ -1,14 +1,18 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_fuel_station_data_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_transaction_id_use_case.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/enter_amount_of_fuel_view/enter_amount_of_fuel_view.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/select_fuel_type_view.dart';
+import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class PaymentPresentSheet extends StatefulWidget {
-  const PaymentPresentSheet({super.key});
+  final int id;
+  const PaymentPresentSheet({super.key, required this.id});
 
   @override
   State<PaymentPresentSheet> createState() => _PaymentPresentSheetState();
@@ -21,7 +25,10 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
   @override
   void initState() {
     super.initState();
-    bloc = FuelPaymentBloc();
+    bloc = FuelPaymentBloc(
+      getFuelStationDataUseCase: GetFuelStationDataUseCase(navigatorServiceLocator()),
+      getTransactionIdUseCase: GetTransactionIdUseCase(navigatorServiceLocator()),
+    )..add(GetStationColumnsEvent(widget.id));
   }
 
   @override
@@ -32,7 +39,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
         return PopScope(
           onPopInvokedWithResult: (didPop, result) {
             if (step == 0) {
-              Navigator.pop(context);
+              // Navigator.pop(context);
               return;
             }
             setState(() => step -= 1);
@@ -103,8 +110,8 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                 ),
               ),
               Expanded(
-                child: IndexedStack(
-                  index: step,
+                child: PageView(
+                  physics: NeverScrollableScrollPhysics(),
                   children: [
                     SelectFuelTypeView(onNext: () {
                       setState(() => step = 1);

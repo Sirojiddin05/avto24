@@ -1,22 +1,71 @@
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_fuel_station_data_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_transaction_id_use_case.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:formz/formz.dart';
 import 'package:meta/meta.dart';
 
 part 'fuel_payment_event.dart';
 part 'fuel_payment_state.dart';
 
 class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
-  num price = 8500;
-  FuelPaymentBloc() : super(FuelPaymentState()) {
+  final GetFuelStationDataUseCase getFuelStationDataUseCase;
+  final GetTransactionIdUseCase getTransactionIdUseCase;
+
+  FuelPaymentBloc({required this.getFuelStationDataUseCase, required this.getTransactionIdUseCase})
+      : super(FuelPaymentState()) {
     on<ChangeCurrentRowEvent>(_onChangeCurrentRowEvent);
     on<ChangeLitreEvent>(_onChangeLitreEvent);
+    on<GetStationColumnsEvent>(_onGetStationColumnsEvent);
+    on<GetTransactionIdEvent>(_onGetTransactionIdEvent);
   }
 
   Future<void> _onChangeCurrentRowEvent(ChangeCurrentRowEvent event, Emitter<FuelPaymentState> emit) async {
-    emit(state.copyWith(currentRow: event.row));
+    emit(state.copyWith(currentColumn: event.row));
   }
 
   Future<void> _onChangeLitreEvent(ChangeLitreEvent event, Emitter<FuelPaymentState> emit) async {
     emit(state.copyWith(litre: event.litre));
+  }
+
+  Future<void> _onGetStationColumnsEvent(GetStationColumnsEvent event, Emitter<FuelPaymentState> emit) async {
+    emit(state.copyWith(getStationColumnsStatus: FormzSubmissionStatus.inProgress));
+
+    final result = await getFuelStationDataUseCase.call(event.id);
+    if (result.isRight) {
+      emit(
+        state.copyWith(
+          getStationColumnsStatus: FormzSubmissionStatus.success,
+          stationColumns: result.right.results,
+          stationId: event.id,
+          currentColumn: result.right.results.first.id,
+        ),
+      );
+    } else if (result.isLeft) {
+      emit(state.copyWith(getStationColumnsStatus: FormzSubmissionStatus.failure));
+    }
+  }
+
+  Future<void> _onGetTransactionIdEvent(GetTransactionIdEvent event, Emitter<FuelPaymentState> emit) async {
+    emit(state.copyWith(getTransactionIdStatus: FormzSubmissionStatus.inProgress));
+
+    final result = await getTransactionIdUseCase.call((
+      columnId: state.currentColumn,
+      stationId: state.stationId,
+      litre: state.litre,
+      amount: state.litre * state.columnType.fuel.price,
+    ));
+    if (result.isRight) {
+      emit(
+        state.copyWith(
+          getTransactionIdStatus: FormzSubmissionStatus.success,
+          transactionId: result.right,
+        ),
+      );
+    } else if (result.isLeft) {
+      emit(state.copyWith(getTransactionIdStatus: FormzSubmissionStatus.failure));
+    }
   }
 }

@@ -66,6 +66,7 @@ MapStationDetailModel _$MapStationDetailModelFromJson(
           const [],
       warningAboutZapravkaInfo:
           json['warning_about_zapravka_info'] as bool? ?? false,
+      buyAvailable: json['buy_available'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$MapStationDetailModelToJson(
@@ -110,4 +111,5 @@ Map<String, dynamic> _$MapStationDetailModelToJson(
       'your_reports': instance.yourReports
           .map(const YourReportsConverter().toJson)
           .toList(),
+      'buy_available': instance.buyAvailable,
     };

@@ -7,16 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FuelRowCarousel extends StatelessWidget {
   final CarouselSliderController carouselController;
-  final int count;
 
-  const FuelRowCarousel({super.key, required this.carouselController, required this.count});
+  const FuelRowCarousel({super.key, required this.carouselController});
 
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FuelPaymentBloc, FuelPaymentState>(
-      listenWhen: (o, n) => o.currentRow != n.currentRow,
+      listenWhen: (o, n) => o.currentColumn != n.currentColumn,
       listener: (context, state) {
-        carouselController.animateToPage(state.currentRow - 1, duration: Duration(milliseconds: 150));
+        carouselController.animateToPage(state.currentColumn - 1, duration: Duration(milliseconds: 150));
       },
       builder: (context, state) {
         return Column(
@@ -28,7 +27,7 @@ class FuelRowCarousel extends StatelessWidget {
                 options: CarouselOptions(
                   onPageChanged: (index, reason) {
                     if (reason == CarouselPageChangedReason.manual) {
-                      context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(index + 1));
+                      context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.stationColumns[index].id));
                     }
                   },
                   enableInfiniteScroll: true,
@@ -37,22 +36,25 @@ class FuelRowCarousel extends StatelessWidget {
                   enlargeStrategy: CenterPageEnlargeStrategy.scale,
                   enlargeCenterPage: true,
                   enlargeFactor: .3,
-                  initialPage: state.currentRow,
+                  initialPage: state.currentColumn,
                 ),
-                items: List.generate(count, (index) => FuelRowContainer(count: index + 1)),
+                items: List.generate(
+                    state.stationColumns.length, (index) => FuelRowContainer(entity: state.stationColumns[index])),
               ),
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 6,
               children: List.generate(
-                count,
+                state.stationColumns.length,
                 (index) => Container(
                   width: 12,
                   height: 12,
                   decoration: ShapeDecoration(
                     shape: OvalBorder(),
-                    color: state.currentRow == (index + 1) ? AppColors.cyprus : AppColors.cyprus.withValues(alpha: .12),
+                    color: state.currentColumn == state.stationColumns[index].id
+                        ? AppColors.cyprus
+                        : AppColors.cyprus.withValues(alpha: .12),
                   ),
                 ),
               ),

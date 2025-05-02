@@ -45,6 +45,7 @@ class MapStationDetailModel extends FuelLocationSingleEntity {
     super.nextOpenStatusVoteAt,
     super.yourReports,
     super.warningAboutZapravkaInfo,
+    super.buyAvailable,
   });
 
   factory MapStationDetailModel.fromJson(Map<String, dynamic> json) => _$MapStationDetailModelFromJson(json);

@@ -30,7 +30,7 @@ class EnterAmountOfFuelView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Kolonka A${state.currentRow}",
+                            "Kolonka A${state.currentColumn}",
                             style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
                           ),
                           Text(

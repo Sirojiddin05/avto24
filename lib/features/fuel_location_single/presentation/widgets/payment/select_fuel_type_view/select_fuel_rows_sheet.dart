@@ -55,7 +55,7 @@ class SelectFuelRowsSheet extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: 5,
                 itemBuilder: (context, index) => SelectableRowItem(
-                  isSelected: state.currentRow == index + 1,
+                  isSelected: state.currentColumn == index + 1,
                   title: "№${index + 1}",
                   types: [("AI-80", false), ("AI-92", false), ("AI-95", true), ("AI-100", false)],
                   onTap: () {

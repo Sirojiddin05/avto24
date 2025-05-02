@@ -44,6 +44,7 @@ class FuelLocationSingleEntity {
     this.totalOpenStatusVotesCount = -1,
     this.nextOpenStatusVoteAt = '',
     this.yourReports = const [],
+    this.buyAvailable = false,
   });
 
   final int id;
@@ -85,6 +86,7 @@ class FuelLocationSingleEntity {
   final String nextOpenStatusVoteAt;
   @YourReportsConverter()
   final List<YourReportsEntity> yourReports;
+  final bool buyAvailable;
 
   FuelLocationSingleEntity copyWith({
     int? id,
@@ -122,6 +124,7 @@ class FuelLocationSingleEntity {
     int? totalOpenStatusVotesCount,
     String? nextOpenStatusVoteAt,
     List<YourReportsEntity>? yourReports,
+    bool? buyAvailable,
   }) {
     return FuelLocationSingleEntity(
       id: id ?? this.id,
@@ -159,6 +162,7 @@ class FuelLocationSingleEntity {
       totalOpenStatusVotesCount: totalOpenStatusVotesCount ?? this.totalOpenStatusVotesCount,
       nextOpenStatusVoteAt: nextOpenStatusVoteAt ?? this.nextOpenStatusVoteAt,
       yourReports: yourReports ?? this.yourReports,
+      buyAvailable: buyAvailable ?? this.buyAvailable,
     );
   }
 }

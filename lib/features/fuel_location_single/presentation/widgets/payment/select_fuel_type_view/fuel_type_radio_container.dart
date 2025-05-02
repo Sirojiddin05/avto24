@@ -2,18 +2,21 @@ import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_radio.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/cheapest_badge.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/not_available_badge.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypeRadioContainer extends StatelessWidget {
+  final StationColumnFuelEntity entity;
   final bool isSelected;
   final bool isAvailable;
   final bool isCheapest;
   final String discountPrice;
   const FuelTypeRadioContainer({
     super.key,
+    required this.entity,
     required this.isSelected,
     required this.isAvailable,
     required this.isCheapest,

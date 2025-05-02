@@ -1,11 +1,13 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/fuel_type_radio_container.dart';
 import 'package:flutter/material.dart';
 
 class FuelRowContainer extends StatelessWidget {
-  final int count;
-  const FuelRowContainer({super.key, required this.count});
+  final StationColumnEntity entity;
+  const FuelRowContainer({super.key, required this.entity});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +49,8 @@ class FuelRowContainer extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text("Kolonka", style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven)),
-                Text("№$count", style: context.textTheme.displayLarge?.copyWith(color: AppColors.cyprus, fontSize: 32)),
+                Text(entity.name,
+                    style: context.textTheme.displayLarge?.copyWith(color: AppColors.cyprus, fontSize: 32)),
               ],
             ),
             const SizedBox(height: 4),
@@ -61,12 +64,13 @@ class FuelRowContainer extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        for (int i = 1; i <= count; i++) ...{
+                        for (int i = 0; i < entity.fuels.length; i++) ...{
                           FuelTypeRadioContainer(
                             isSelected: i == 3,
                             isAvailable: i != 2,
                             isCheapest: i == 0,
                             discountPrice: i == 1 ? '15 800 UZS' : '',
+                            entity: entity.fuels[i],
                           ),
                         },
                       ],
@@ -77,7 +81,7 @@ class FuelRowContainer extends StatelessWidget {
                     right: 0,
                     top: 0,
                     child: Container(
-                      height: count > 4 ? 16 : 0,
+                      height: entity.fuels.length > 4 ? 16 : 0,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
@@ -96,7 +100,7 @@ class FuelRowContainer extends StatelessWidget {
                     right: 0,
                     bottom: 0,
                     child: Container(
-                      height: count > 4 ? 16 : 0,
+                      height: entity.fuels.length > 4 ? 16 : 0,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.bottomCenter,

@@ -2,6 +2,7 @@ import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/saved_icon_container.dart';
@@ -174,7 +175,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                       ),
                                     ),
                                   );
-                                } else {
+                                } else if (widget.companyDetail.buyAvailable) {
                                   showCupertinoModalBottomSheet(
                                     context: context,
                                     backgroundColor: AppColors.solitude,
@@ -185,31 +186,32 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                       value: context.read<LanguageBloc>(),
                                       child: Theme(
                                         data: context.theme,
-                                        child: PaymentPresentSheet(),
+                                        child: PaymentPresentSheet(id: widget.companyDetail.id),
                                       ),
                                     ),
                                   );
+                                } else {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    backgroundColor: Colors.transparent,
+                                    isScrollControlled: true,
+                                    useRootNavigator: true,
+                                    builder: (ctx) {
+                                      return BlocProvider.value(
+                                        value: context.read<LanguageBloc>(),
+                                        child: AvailableMapsSheet(
+                                          availableMaps: maps,
+                                          coordinates: Coords(
+                                            double.tryParse(destinationLat) ?? 0,
+                                            double.tryParse(destinationLong) ?? 0,
+                                          ),
+                                          title: widget.companyDetail.name,
+                                          description: widget.companyDetail.address,
+                                        ),
+                                      );
+                                    },
+                                  );
                                 }
-                                // : showModalBottomSheet(
-                                //     context: context,
-                                //     backgroundColor: Colors.transparent,
-                                //     isScrollControlled: true,
-                                //     useRootNavigator: true,
-                                //     builder: (ctx) {
-                                //       return BlocProvider.value(
-                                //         value: context.read<LanguageBloc>(),
-                                //         child: AvailableMapsSheet(
-                                //           availableMaps: maps,
-                                //           coordinates: Coords(
-                                //             double.tryParse(destinationLat) ?? 0,
-                                //             double.tryParse(destinationLong) ?? 0,
-                                //           ),
-                                //           title: widget.companyDetail.name,
-                                //           description: widget.companyDetail.address,
-                                //         ),
-                                //       );
-                                //     },
-                                //   );
                               },
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -225,34 +227,36 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                   Text(
                                     value == 1
                                         ? context.localize(NavigatorLocaleKeys.leave_a_review)
-                                        : context.localize(NavigatorLocaleKeys.payment),
+                                        : context.localize(widget.companyDetail.buyAvailable
+                                            ? NavigatorLocaleKeys.payment
+                                            : NavigatorLocaleKeys.route),
                                     style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                                   ),
                                   const Spacer(),
-                                  if (value == 0) ...{
-                                    // Container(
-                                    //   padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
-                                    //   decoration: BoxDecoration(
-                                    //     color: AppColors.white.withOpacity(.1),
-                                    //     borderRadius: BorderRadius.circular(16),
-                                    //   ),
-                                    //   child: Row(
-                                    //     children: [
-                                    //       SvgPicture.asset(
-                                    //         AppIcons.runner,
-                                    //         width: 16,
-                                    //         height: 16,
-                                    //         colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
-                                    //       ),
-                                    //       const SizedBox(width: 2),
-                                    //       Text(
-                                    //         widget.distance ?? '',
-                                    //         style: context.textTheme.titleMedium
-                                    //             ?.copyWith(fontSize: 12, color: AppColors.white),
-                                    //       ),
-                                    //     ],
-                                    //   ),
-                                    // ),
+                                  if (value == 0 && !widget.companyDetail.buyAvailable) ...{
+                                    Container(
+                                      padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.white.withOpacity(.1),
+                                        borderRadius: BorderRadius.circular(16),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          SvgPicture.asset(
+                                            AppIcons.runner,
+                                            width: 16,
+                                            height: 16,
+                                            colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
+                                          ),
+                                          const SizedBox(width: 2),
+                                          Text(
+                                            widget.distance ?? '',
+                                            style: context.textTheme.titleMedium
+                                                ?.copyWith(fontSize: 12, color: AppColors.white),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   },
                                 ],
                               ),

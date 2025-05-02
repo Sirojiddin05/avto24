@@ -1,6 +1,4 @@
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/answer_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/fuels_entity.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'fuels_model.g.dart';

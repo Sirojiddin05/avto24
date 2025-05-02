@@ -37,9 +37,12 @@ import 'package:avto_24_navigator_package/features/common/data/repositories_impl
 import 'package:avto_24_navigator_package/features/common/data/repositories_impl/send_contact_detail_impl.dart';
 import 'package:avto_24_navigator_package/features/common/data/repositories_impl/socket_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/data/datasources/data_source.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/datasources/fuel_payment_data_source.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/data/datasources/review_data_source.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/fuel_payment_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/fuel_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/data/repository_impl/review_repository_impl.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/repositories/fuel_payment_repository.dart';
 import 'package:avto_24_navigator_package/features/list/data/datasources/charge_locations_data_source.dart';
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/map/data/datasource/map_local_data_source.dart';
@@ -213,6 +216,10 @@ Future<void> setupLocator() async {
       .registerLazySingleton(() => PaymentDataSourceImpl(dio: navigatorServiceLocator<DioSettings>().dio));
   navigatorServiceLocator
       .registerLazySingleton(() => PaymentRepositoryImpl(navigatorServiceLocator<PaymentDataSourceImpl>()));
+  navigatorServiceLocator.registerLazySingleton<FuelPaymentDataSource>(
+      () => FuelPaymentDataSourceImpl(dio: navigatorServiceLocator<DioSettings>().dio));
+  navigatorServiceLocator.registerLazySingleton<FuelPaymentRepository>(
+      () => FuelPaymentRepositoryImpl(navigatorServiceLocator<FuelPaymentDataSource>()));
   navigatorServiceLocator
       .registerLazySingleton(() => TransactionHistoryDatasourceImpl(navigatorServiceLocator<DioSettings>().iWattDio));
   navigatorServiceLocator.registerLazySingleton(

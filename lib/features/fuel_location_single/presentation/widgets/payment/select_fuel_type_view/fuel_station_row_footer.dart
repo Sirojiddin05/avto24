@@ -23,10 +23,10 @@ class FuelStationRowFooter extends StatelessWidget {
             children: [
               LocationSingleActionsWrapper(
                 onTap: () {
-                  if (state.currentRow == 1) {
+                  if (state.currentColumn == 1) {
                     context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(5));
                   } else {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentRow - 1));
+                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentColumn - 1));
                   }
                 },
                 child: SvgPicture.asset(
@@ -59,7 +59,7 @@ class FuelStationRowFooter extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            "Kolonka №${state.currentRow}",
+                            "Kolonka №${state.currentColumn}",
                             style: context.textTheme.headlineLarge,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -77,10 +77,10 @@ class FuelStationRowFooter extends StatelessWidget {
               ),
               LocationSingleActionsWrapper(
                 onTap: () {
-                  if (state.currentRow == 5) {
+                  if (state.currentColumn == 5) {
                     context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(1));
                   } else {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentRow + 1));
+                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentColumn + 1));
                   }
                 },
                 child: SvgPicture.asset(

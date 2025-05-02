@@ -24,7 +24,8 @@ class _AmountFieldsState extends State<AmountFields> {
   void initState() {
     super.initState();
     bloc = context.read<FuelPaymentBloc>();
-    _priceAmountController = TextEditingController(text: MyFunctions.formatDecimal(bloc.price * bloc.state.litre));
+    _priceAmountController =
+        TextEditingController(text: MyFunctions.formatDecimal(bloc.state.columnType.fuel.price * bloc.state.litre));
     _litreAmountController = TextEditingController(text: "${bloc.state.litre}");
   }
 
@@ -34,7 +35,7 @@ class _AmountFieldsState extends State<AmountFields> {
       listenWhen: (o, n) => o.litre != n.litre,
       listener: (context, state) {
         final text = _priceAmountController.text;
-        final priceValue = MyFunctions.formatDecimal(bloc.price * state.litre);
+        final priceValue = MyFunctions.formatDecimal(state.columnType.fuel.price * state.litre);
         final differance = text.length - text.length;
         _priceAmountController.value = TextEditingValue(
           text: priceValue,
@@ -102,13 +103,13 @@ class _AmountFieldsState extends State<AmountFields> {
                     textInputAction: TextInputAction.done,
                     keyboardType: TextInputType.number,
                     inputFormatters: [
-                      DigitSpaceWithRangeFormatter(min: 0, max: 500 * bloc.price),
+                      DigitSpaceWithRangeFormatter(min: 0, max: 500 * bloc.state.columnType.fuel.price),
                     ],
                     maxLines: 1,
                     controller: _priceAmountController,
                     onChanged: (value) {
                       num n = num.tryParse(value.replaceAll(" ", "")) ?? 0;
-                      bloc.add(ChangeLitreEvent(n / bloc.price));
+                      bloc.add(ChangeLitreEvent(n / bloc.state.columnType.fuel.price));
                     },
                     style: context.textTheme.headlineLarge,
                     suffix: Padding(

@@ -44,6 +44,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
     });
     final pos = ((500 * (1 - _dragPercentage)) / 1).round() * 1;
 
+    if (context.read<FuelPaymentBloc>().state.litre != pos) HapticFeedback.lightImpact();
     context.read<FuelPaymentBloc>().add(ChangeLitreEvent(pos));
 
     // if (pos.toString().endsWith('0') || pos.toString().endsWith('5'))
@@ -142,7 +143,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
                           return Column(
                             children: [
                               Text(
-                                MyFunctions.formatDecimal(state.litre * context.read<FuelPaymentBloc>().price),
+                                MyFunctions.formatDecimal(state.litre * state.columnType.fuel.price),
                                 style: context.textTheme.labelLarge?.copyWith(color: AppColors.cyprus, height: 1.2),
                                 textAlign: TextAlign.center,
                               ),
