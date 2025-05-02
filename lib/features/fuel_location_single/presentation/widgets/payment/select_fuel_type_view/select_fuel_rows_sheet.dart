@@ -8,7 +8,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SelectFuelRowsSheet extends StatelessWidget {
-  const SelectFuelRowsSheet({super.key});
+  final Function({int? index, bool? next}) onChanged;
+  const SelectFuelRowsSheet({super.key, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -53,13 +54,13 @@ class SelectFuelRowsSheet extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
-                itemCount: 5,
+                itemCount: state.stationColumns.length,
                 itemBuilder: (context, index) => SelectableRowItem(
-                  isSelected: state.currentColumn == index + 1,
-                  title: "№${index + 1}",
-                  types: [("AI-80", false), ("AI-92", false), ("AI-95", true), ("AI-100", false)],
+                  isSelected: state.currentColumn == state.stationColumns[index].id,
+                  title: state.stationColumns[index].name,
+                  types: state.stationColumns[index].fuels.map((e) => (e.fuel.name, e.fuel.available)).toList(),
                   onTap: () {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(index + 1));
+                    onChanged(index: index);
                     Navigator.pop(context);
                   },
                 ),

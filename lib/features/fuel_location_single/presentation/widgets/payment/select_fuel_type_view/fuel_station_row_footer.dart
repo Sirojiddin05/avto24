@@ -11,7 +11,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
 class FuelStationRowFooter extends StatelessWidget {
-  const FuelStationRowFooter({super.key});
+  final void Function({int? index, bool? next}) onChanged;
+  const FuelStationRowFooter({super.key, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +24,7 @@ class FuelStationRowFooter extends StatelessWidget {
             children: [
               LocationSingleActionsWrapper(
                 onTap: () {
-                  if (state.currentColumn == 1) {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(5));
-                  } else {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentColumn - 1));
-                  }
+                  onChanged(next: false);
                 },
                 child: SvgPicture.asset(
                   AppIcons.chevronLeftBlack,
@@ -48,7 +45,7 @@ class FuelStationRowFooter extends StatelessWidget {
                               BlocProvider.value(value: context.read<FuelPaymentBloc>()),
                               BlocProvider.value(value: context.read<LanguageBloc>()),
                             ],
-                            child: SelectFuelRowsSheet(),
+                            child: SelectFuelRowsSheet(onChanged: onChanged),
                           );
                         },
                       );
@@ -59,7 +56,7 @@ class FuelStationRowFooter extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            "Kolonka №${state.currentColumn}",
+                            "Kolonka ${state.column.name}",
                             style: context.textTheme.headlineLarge,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -77,11 +74,7 @@ class FuelStationRowFooter extends StatelessWidget {
               ),
               LocationSingleActionsWrapper(
                 onTap: () {
-                  if (state.currentColumn == 5) {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(1));
-                  } else {
-                    context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.currentColumn + 1));
-                  }
+                  onChanged(next: true);
                 },
                 child: SvgPicture.asset(
                   AppIcons.chevronRightGrey,

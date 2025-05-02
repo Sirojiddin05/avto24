@@ -12,53 +12,56 @@ class FuelRowCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<FuelPaymentBloc, FuelPaymentState>(
-      listenWhen: (o, n) => o.currentColumn != n.currentColumn,
-      listener: (context, state) {
-        carouselController.animateToPage(state.currentColumn - 1, duration: Duration(milliseconds: 150));
-      },
+    return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
       builder: (context, state) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(
-              child: CarouselSlider(
-                carouselController: carouselController,
-                options: CarouselOptions(
-                  onPageChanged: (index, reason) {
-                    if (reason == CarouselPageChangedReason.manual) {
-                      context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.stationColumns[index].id));
-                    }
-                  },
-                  enableInfiniteScroll: true,
-                  viewportFraction: .8,
-                  disableCenter: true,
-                  enlargeStrategy: CenterPageEnlargeStrategy.scale,
-                  enlargeCenterPage: true,
-                  enlargeFactor: .3,
-                  initialPage: state.currentColumn,
-                ),
-                items: List.generate(
-                    state.stationColumns.length, (index) => FuelRowContainer(entity: state.stationColumns[index])),
-              ),
+              child: state.stationColumns.length > 1
+                  ? CarouselSlider(
+                      carouselController: carouselController,
+                      options: CarouselOptions(
+                        onPageChanged: (index, reason) {
+                          if (reason == CarouselPageChangedReason.controller ||
+                              reason == CarouselPageChangedReason.manual) {
+                            context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(state.stationColumns[index].id));
+                          }
+                        },
+                        enableInfiniteScroll: true,
+                        viewportFraction: .8,
+                        disableCenter: true,
+                        enlargeStrategy: CenterPageEnlargeStrategy.scale,
+                        enlargeCenterPage: true,
+                        enlargeFactor: .3,
+                        initialPage: state.currentColumn,
+                      ),
+                      items: List.generate(state.stationColumns.length,
+                          (index) => FuelRowContainer(entity: state.stationColumns[index])),
+                    )
+                  : FractionallySizedBox(
+                      widthFactor: .8,
+                      child: FuelRowContainer(entity: state.stationColumns.first),
+                    ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 6,
-              children: List.generate(
-                state.stationColumns.length,
-                (index) => Container(
-                  width: 12,
-                  height: 12,
-                  decoration: ShapeDecoration(
-                    shape: OvalBorder(),
-                    color: state.currentColumn == state.stationColumns[index].id
-                        ? AppColors.cyprus
-                        : AppColors.cyprus.withValues(alpha: .12),
+            if (state.stationColumns.length > 1)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 6,
+                children: List.generate(
+                  state.stationColumns.length,
+                  (index) => Container(
+                    width: 12,
+                    height: 12,
+                    decoration: ShapeDecoration(
+                      shape: OvalBorder(),
+                      color: state.currentColumn == state.stationColumns[index].id
+                          ? AppColors.cyprus
+                          : AppColors.cyprus.withValues(alpha: .12),
+                    ),
                   ),
                 ),
               ),
-            ),
           ],
         );
       },

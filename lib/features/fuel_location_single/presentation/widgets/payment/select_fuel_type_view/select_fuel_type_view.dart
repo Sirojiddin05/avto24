@@ -48,7 +48,7 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                       width: context.sizeOf.width * .6,
                       borderRadius: 12,
                       margin: EdgeInsets.only(top: 32),
-                      isDisabled: state.currentColumn == -1 || state.selectedType == -1,
+                      isDisabled: state.currentColumn == -1 || state.currentFuelType == -1,
                       onTap: widget.onNext,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -61,7 +61,7 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                             width: 20,
                             height: 20,
                             colorFilter: ColorFilter.mode(
-                              state.currentColumn == -1 || state.selectedType == -1
+                              state.currentColumn == -1 || state.currentFuelType == -1
                                   ? AppColors.geyser
                                   : AppColors.white,
                               BlendMode.srcIn,
@@ -75,7 +75,17 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
               ],
             ),
           ),
-          FuelStationRowFooter(),
+          FuelStationRowFooter(onChanged: ({int? index, bool? next}) {
+            if (index != null) {
+              carouselController.animateToPage(index);
+              return;
+            }
+            if (next!) {
+              carouselController.nextPage();
+            } else {
+              carouselController.previousPage();
+            }
+          }),
         ],
       ),
     );

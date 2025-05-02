@@ -65,13 +65,7 @@ class FuelRowContainer extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         for (int i = 0; i < entity.fuels.length; i++) ...{
-                          FuelTypeRadioContainer(
-                            isSelected: i == 3,
-                            isAvailable: i != 2,
-                            isCheapest: i == 0,
-                            discountPrice: i == 1 ? '15 800 UZS' : '',
-                            entity: entity.fuels[i],
-                          ),
+                          FuelTypeRadioContainer(columnId: entity.id, entity: entity.fuels[i]),
                         },
                       ],
                     ),

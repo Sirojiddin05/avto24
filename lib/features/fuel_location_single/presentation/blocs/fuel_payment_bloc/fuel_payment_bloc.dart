@@ -17,6 +17,7 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
   FuelPaymentBloc({required this.getFuelStationDataUseCase, required this.getTransactionIdUseCase})
       : super(FuelPaymentState()) {
     on<ChangeCurrentRowEvent>(_onChangeCurrentRowEvent);
+    on<ChangeCurrentFuelTypeEvent>(_onChangeCurrentFuelTypeEvent);
     on<ChangeLitreEvent>(_onChangeLitreEvent);
     on<GetStationColumnsEvent>(_onGetStationColumnsEvent);
     on<GetTransactionIdEvent>(_onGetTransactionIdEvent);
@@ -24,6 +25,10 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
 
   Future<void> _onChangeCurrentRowEvent(ChangeCurrentRowEvent event, Emitter<FuelPaymentState> emit) async {
     emit(state.copyWith(currentColumn: event.row));
+  }
+
+  Future<void> _onChangeCurrentFuelTypeEvent(ChangeCurrentFuelTypeEvent event, Emitter<FuelPaymentState> emit) async {
+    emit(state.copyWith(currentFuelType: event.id));
   }
 
   Future<void> _onChangeLitreEvent(ChangeLitreEvent event, Emitter<FuelPaymentState> emit) async {
@@ -41,6 +46,10 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
           stationColumns: result.right.results,
           stationId: event.id,
           currentColumn: result.right.results.first.id,
+          currentFuelType: -1,
+          transactionId: '',
+          litre: 20,
+          getTransactionIdStatus: FormzSubmissionStatus.initial,
         ),
       );
     } else if (result.isLeft) {

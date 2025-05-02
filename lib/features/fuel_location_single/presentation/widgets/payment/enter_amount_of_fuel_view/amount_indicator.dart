@@ -42,7 +42,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
       _dragPosition = (height - tempDragPosition) <= 6 ? (height - 6) : tempDragPosition;
       _dragPercentage = _dragPosition / (height - 6);
     });
-    final pos = ((500 * (1 - _dragPercentage)) / 1).round() * 1;
+    final pos = ((context.read<FuelPaymentBloc>().state.columnType.barSize * (1 - _dragPercentage)) / 1).round() * 1;
 
     if (context.read<FuelPaymentBloc>().state.litre != pos) HapticFeedback.lightImpact();
     context.read<FuelPaymentBloc>().add(ChangeLitreEvent(pos));
@@ -55,7 +55,8 @@ class _AmountIndicatorState extends State<AmountIndicator> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((duration) {
-      final percentage = context.read<FuelPaymentBloc>().state.litre / 500;
+      final percentage =
+          context.read<FuelPaymentBloc>().state.litre / context.read<FuelPaymentBloc>().state.columnType.barSize;
       final height = context.sizeOf.width * .65;
       final h = (height - 6);
       final tempDragPosition = h - (h * percentage);
@@ -129,7 +130,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
                       child: BlocConsumer<FuelPaymentBloc, FuelPaymentState>(
                         listenWhen: (o, n) => o.litre != n.litre,
                         listener: (context, state) {
-                          final percentage = state.litre / 500;
+                          final percentage = state.litre / state.columnType.barSize;
                           final height = context.sizeOf.width * .65;
                           final h = (height - 6);
                           final tempDragPosition = h - (h * percentage);

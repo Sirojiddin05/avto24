@@ -1,34 +1,33 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_radio.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/cheapest_badge.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/not_available_badge.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypeRadioContainer extends StatelessWidget {
+  final int columnId;
   final StationColumnFuelEntity entity;
-  final bool isSelected;
-  final bool isAvailable;
-  final bool isCheapest;
-  final String discountPrice;
-  const FuelTypeRadioContainer({
-    super.key,
-    required this.entity,
-    required this.isSelected,
-    required this.isAvailable,
-    required this.isCheapest,
-    required this.discountPrice,
-  });
+  const FuelTypeRadioContainer({super.key, required this.entity, required this.columnId});
 
   @override
   Widget build(BuildContext context) {
+    final isAvailable = entity.fuel.available;
+    final isCheapest = entity.fuel.cheapest;
+    final hasDiscount = entity.fuel.discount;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: WCustomTappableButton(
-        onTap: () {},
+        onTap: () {
+          context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(columnId));
+          context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id));
+        },
         rippleColor: AppColors.cyprus.withAlpha(20),
         borderRadius: BorderRadius.circular(12),
         child: Container(
@@ -51,7 +50,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
                           padding: EdgeInsets.symmetric(vertical: isAvailable && !isCheapest ? 11 : 0),
                           child: Row(
                             children: [
-                              Text("AI-80",
+                              Text(entity.fuel.name,
                                   style: context.textTheme.headlineMedium?.copyWith(color: AppColors.tangaroa)),
                               const SizedBox(width: 4),
                               SvgPicture.asset(isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle),
@@ -64,12 +63,12 @@ class FuelTypeRadioContainer extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text("12 800 UZS",
+                        Text(MyFunctions.formatCurrency("${entity.fuel.price}"),
                             style: context.textTheme.headlineMedium?.copyWith(color: AppColors.tangaroa)),
-                        if (discountPrice.isNotEmpty) ...{
+                        if (hasDiscount) ...{
                           const SizedBox(height: 2),
                           Text(
-                            discountPrice,
+                            MyFunctions.formatCurrency("${entity.fuel.price}"),
                             style: context.textTheme.titleLarge?.copyWith(
                               fontSize: 12,
                               color: AppColors.amaranth,
@@ -84,7 +83,14 @@ class FuelTypeRadioContainer extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              WRadio(onChanged: (value) {}, value: true, groupValue: isSelected),
+              WRadio(
+                onChanged: (value) {
+                  context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(columnId));
+                  context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id));
+                },
+                value: true,
+                groupValue: entity.id == context.watch<FuelPaymentBloc>().state.currentFuelType,
+              ),
             ],
           ),
         ),
