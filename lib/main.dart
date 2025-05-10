@@ -62,6 +62,9 @@ import 'package:avto_24_navigator_package/features/common/presentation/blocs/not
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_fuel_station_data_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_transaction_id_use_case.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/map/data/repositories_impl/map_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/map/domain/usecases/get_fuel_locations_from_local%20_source_usecase.dart';
 import 'package:avto_24_navigator_package/features/map/domain/usecases/get_fuel_locations_usecase.dart';
@@ -219,6 +222,13 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
           )..add(InAppUserAuthenticated(widget.token)),
         ),
         BlocProvider(
+          create: (context) => FuelPaymentBloc(
+            getFuelStationDataUseCase: GetFuelStationDataUseCase(navigatorServiceLocator()),
+            getTransactionIdUseCase: GetTransactionIdUseCase(navigatorServiceLocator()),
+            paymentCallback: widget.doPayment,
+          ),
+        ),
+        BlocProvider(
           create: (context) => ChargingProcessBloc(
             startChargingProcessUseCase: StartChargingProcessUseCase(
               navigatorServiceLocator<ChargingProcessRepositoryImpl>(),
@@ -328,17 +338,23 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
       ],
       child: DefaultAssetBundle(
         bundle: Avto24NavigatorAssetBundle(),
-        child: EasyLocalization(
-          path: 'assets/translations',
-          assetLoader: const CodegenLoader(),
-          supportedLocales: _supportedLocales,
-          fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
-          startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
-          saveLocale: true,
-          child: MyApp(
-            popFunction: widget.popFunction,
-            doPayment: widget.doPayment,
-            openActionSheet: widget.openActionSheet,
+        child: WillPopScope(
+          onWillPop: () async {
+            widget.popFunction();
+            return true;
+          },
+          child: EasyLocalization(
+            path: 'assets/translations',
+            assetLoader: const CodegenLoader(),
+            supportedLocales: _supportedLocales,
+            fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
+            startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
+            saveLocale: true,
+            child: MyApp(
+              popFunction: widget.popFunction,
+              doPayment: widget.doPayment,
+              openActionSheet: widget.openActionSheet,
+            ),
           ),
         ),
       ),

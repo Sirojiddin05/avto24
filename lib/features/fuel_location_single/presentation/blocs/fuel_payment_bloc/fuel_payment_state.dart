@@ -3,9 +3,11 @@ part of 'fuel_payment_bloc.dart';
 class FuelPaymentState extends Equatable {
   final FormzSubmissionStatus getStationColumnsStatus;
   final String getStationColumnsErrorMessage;
+  final String getTransactionIdErrorMessage;
   final List<StationColumnEntity> stationColumns;
   final int currentColumn;
   final int currentFuelType;
+  final int carouselIndex;
   final num litre;
   final FormzSubmissionStatus getTransactionIdStatus;
   final String transactionId;
@@ -15,7 +17,9 @@ class FuelPaymentState extends Equatable {
   StationColumnFuelEntity get columnType => column.fuels.firstWhere((e) => e.id == currentFuelType);
 
   const FuelPaymentState({
+    this.carouselIndex = 0,
     this.getStationColumnsErrorMessage = '',
+    this.getTransactionIdErrorMessage = '',
     this.getStationColumnsStatus = FormzSubmissionStatus.initial,
     this.getTransactionIdStatus = FormzSubmissionStatus.initial,
     this.transactionId = '',
@@ -27,7 +31,9 @@ class FuelPaymentState extends Equatable {
   });
 
   FuelPaymentState copyWith({
+    int? carouselIndex,
     String? getStationColumnsErrorMessage,
+    String? getTransactionIdErrorMessage,
     FormzSubmissionStatus? getStationColumnsStatus,
     FormzSubmissionStatus? getTransactionIdStatus,
     String? transactionId,
@@ -38,6 +44,8 @@ class FuelPaymentState extends Equatable {
     int? stationId,
   }) =>
       FuelPaymentState(
+        getTransactionIdErrorMessage: getTransactionIdErrorMessage ?? this.getTransactionIdErrorMessage,
+        carouselIndex: carouselIndex ?? this.carouselIndex,
         getStationColumnsErrorMessage: getStationColumnsErrorMessage ?? this.getStationColumnsErrorMessage,
         getStationColumnsStatus: getStationColumnsStatus ?? this.getStationColumnsStatus,
         getTransactionIdStatus: getTransactionIdStatus ?? this.getTransactionIdStatus,
@@ -51,6 +59,8 @@ class FuelPaymentState extends Equatable {
 
   @override
   List<Object?> get props => [
+        getTransactionIdErrorMessage,
+        carouselIndex,
         getStationColumnsErrorMessage,
         stationColumns,
         currentColumn,

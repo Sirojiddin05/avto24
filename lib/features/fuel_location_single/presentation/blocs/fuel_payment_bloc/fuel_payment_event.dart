@@ -11,16 +11,17 @@ class GetStationColumnsEvent extends FuelPaymentEvent {
 
 class GetTransactionIdEvent extends FuelPaymentEvent {}
 
-class ChangeCurrentRowEvent extends FuelPaymentEvent {
-  final int row;
+class ChangeCarouselIndexEvent extends FuelPaymentEvent {
+  final int index;
 
-  ChangeCurrentRowEvent(this.row);
+  ChangeCarouselIndexEvent(this.index);
 }
 
 class ChangeCurrentFuelTypeEvent extends FuelPaymentEvent {
   final int id;
+  final int row;
 
-  ChangeCurrentFuelTypeEvent(this.id);
+  ChangeCurrentFuelTypeEvent(this.id, this.row);
 }
 
 class ChangeLitreEvent extends FuelPaymentEvent {

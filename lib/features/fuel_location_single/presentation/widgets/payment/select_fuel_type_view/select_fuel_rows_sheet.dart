@@ -56,7 +56,7 @@ class SelectFuelRowsSheet extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: state.stationColumns.length,
                 itemBuilder: (context, index) => SelectableRowItem(
-                  isSelected: state.currentColumn == state.stationColumns[index].id,
+                  isSelected: state.carouselIndex == index,
                   title: state.stationColumns[index].name,
                   types: state.stationColumns[index].fuels.map((e) => (e.fuel.name, e.fuel.available)).toList(),
                   onTap: () {

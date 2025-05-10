@@ -10,8 +10,6 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/s
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_fuel_station_data_use_case.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/get_transaction_id_use_case.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/appeals_list.dart';
@@ -20,7 +18,6 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -48,15 +45,10 @@ class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
 
 class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingleSheetBottomWidget> {
   late ValueNotifier<int> buttonState;
-  late FuelPaymentBloc fuelPaymentBloc;
 
   @override
   void initState() {
     super.initState();
-    fuelPaymentBloc = FuelPaymentBloc(
-      getFuelStationDataUseCase: GetFuelStationDataUseCase(navigatorServiceLocator()),
-      getTransactionIdUseCase: GetTransactionIdUseCase(navigatorServiceLocator()),
-    );
     buttonState = ValueNotifier(0);
     widget.tabIndex.addListener(() {
       buttonState.value = widget.tabIndex.value;
@@ -65,73 +57,82 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => fuelPaymentBloc,
-      child: Builder(builder: (context) {
-        return Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: BlocBuilder<FuelBloc, FuelSingleState>(
-            buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
-            builder: (context, state) {
-              return Stack(
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Builder(builder: (context) {
+      return Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: BlocBuilder<FuelBloc, FuelSingleState>(
+          buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
+          builder: (context, state) {
+            return Stack(
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      height: 12,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            AppColors.solitude.withOpacity(0),
+                            AppColors.solitude,
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      height: context.padding.bottom + 50,
+                      width: double.infinity,
+                      color: AppColors.solitude,
+                    ),
+                  ],
+                ),
+                Container(
+                  padding: EdgeInsets.only(bottom: context.padding.bottom),
+                  child: Row(
                     children: [
-                      Container(
-                        height: 12,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              AppColors.solitude.withOpacity(0),
-                              AppColors.solitude,
-                            ],
+                      SavedUnSaveButton(
+                        size: 24,
+                        location: LocationEntity(
+                          type: LocationType.FUEL.name,
+                          id: widget.companyDetail.id,
+                          name: widget.companyDetail.name,
+                          address: widget.companyDetail.address,
+                          spotsCount: widget.companyDetail.spotsCount,
+                          isOpenNow: widget.companyDetail.isOpenNow,
+                          isOpen_24_7: widget.companyDetail.isOpen_24_7,
+                          latitude: widget.companyDetail.latitude,
+                          longitude: widget.companyDetail.longitude,
+                          logo: widget.companyDetail.logo,
+                          fuels: List.generate(
+                            widget.companyDetail.fuels.length,
+                            (index) {
+                              return widget.companyDetail.fuels[index].type;
+                            },
                           ),
+                          distance: widget.companyDetail.distance,
+                          commonStationId: widget.companyDetail.commonStationId,
+                          legalName: widget.companyDetail.legalName,
+                          isFavorite: widget.companyDetail.isFavorite,
                         ),
                       ),
-                      Container(
-                        height: context.padding.bottom + 50,
-                        width: double.infinity,
-                        color: AppColors.solitude,
-                      ),
-                    ],
-                  ),
-                  Container(
-                    padding: EdgeInsets.only(bottom: context.padding.bottom),
-                    child: Row(
-                      children: [
-                        SavedUnSaveButton(
-                          size: 24,
-                          location: LocationEntity(
-                            type: LocationType.FUEL.name,
-                            id: widget.companyDetail.id,
-                            name: widget.companyDetail.name,
-                            address: widget.companyDetail.address,
-                            spotsCount: widget.companyDetail.spotsCount,
-                            isOpenNow: widget.companyDetail.isOpenNow,
-                            isOpen_24_7: widget.companyDetail.isOpen_24_7,
-                            latitude: widget.companyDetail.latitude,
-                            longitude: widget.companyDetail.longitude,
-                            logo: widget.companyDetail.logo,
-                            fuels: List.generate(
-                              widget.companyDetail.fuels.length,
-                              (index) {
-                                return widget.companyDetail.fuels[index].type;
-                              },
-                            ),
-                            distance: widget.companyDetail.distance,
-                            commonStationId: widget.companyDetail.commonStationId,
-                            legalName: widget.companyDetail.legalName,
-                            isFavorite: widget.companyDetail.isFavorite,
-                          ),
-                        ),
-                        Expanded(
+                      Expanded(
+                        child: BlocListener<FuelPaymentBloc, FuelPaymentState>(
+                          listenWhen: (o, n) => o.getTransactionIdStatus != n.getTransactionIdStatus,
+                          listener: (context, state) {
+                            if (state.getTransactionIdStatus.isFailure) {
+                              context.showPopUp(
+                                context,
+                                PopUpStatus.failure,
+                                message: state.getTransactionIdErrorMessage,
+                              );
+                            }
+                          },
                           child: BlocConsumer<FuelPaymentBloc, FuelPaymentState>(
                             buildWhen: (o, n) => o.getStationColumnsStatus != n.getStationColumnsStatus,
                             listenWhen: (o, n) => o.getStationColumnsStatus != n.getStationColumnsStatus,
@@ -146,7 +147,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                   builder: (ctx) => MultiBlocProvider(
                                     providers: [
                                       BlocProvider.value(value: context.read<LanguageBloc>()),
-                                      BlocProvider.value(value: fuelPaymentBloc),
+                                      BlocProvider.value(value: context.read<FuelPaymentBloc>()),
                                     ],
                                     child: Theme(
                                       data: context.theme,
@@ -228,7 +229,9 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             ),
                                           );
                                         } else if (widget.companyDetail.buyAvailable) {
-                                          fuelPaymentBloc.add(GetStationColumnsEvent(widget.companyDetail.id));
+                                          context
+                                              .read<FuelPaymentBloc>()
+                                              .add(GetStationColumnsEvent(widget.companyDetail.id));
                                         } else {
                                           showModalBottomSheet(
                                             context: context,
@@ -305,52 +308,52 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                             },
                           ),
                         ),
-                        WScaleAnimation(
-                          onTap: () async {
-                            if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                enableDrag: true,
-                                backgroundColor: Colors.transparent,
-                                builder: (ctx) => BlocProvider.value(
-                                  value: context.read<LanguageBloc>(),
-                                  child: FuelAppealsList(
-                                    location: state.fuelDetail.commonStationId,
-                                  ),
+                      ),
+                      WScaleAnimation(
+                        onTap: () async {
+                          if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
+                            showModalBottomSheet(
+                              context: context,
+                              isScrollControlled: true,
+                              enableDrag: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (ctx) => BlocProvider.value(
+                                value: context.read<LanguageBloc>(),
+                                child: FuelAppealsList(
+                                  location: state.fuelDetail.commonStationId,
                                 ),
-                              );
-                            } else {
-                              showLoginSheet(context, onConfirm: () {
-                                context.read<AuthenticationBloc>().add(CallLoginEvent());
-                                // Navigator.of(context).push(MaterialPageRoute(
-                                //   builder: (ctx) => MultiBlocProvider(
-                                //     providers: [
-                                //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                                //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                //     ],
-                                //     child: Theme(data: context.theme, child: const SignInPage()),
-                                //   ),
-                                // ));
-                              });
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
-                            child: SvgPicture.asset(
-                              AppIcons.dotsHorizontal,
-                            ),
+                              ),
+                            );
+                          } else {
+                            showLoginSheet(context, onConfirm: () {
+                              context.read<AuthenticationBloc>().add(CallLoginEvent());
+                              // Navigator.of(context).push(MaterialPageRoute(
+                              //   builder: (ctx) => MultiBlocProvider(
+                              //     providers: [
+                              //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                              //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                              //     ],
+                              //     child: Theme(data: context.theme, child: const SignInPage()),
+                              //   ),
+                              // ));
+                            });
+                          }
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
+                          child: SvgPicture.asset(
+                            AppIcons.dotsHorizontal,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                ],
-              );
-            },
-          ),
-        );
-      }),
-    );
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    });
   }
 }

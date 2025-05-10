@@ -114,7 +114,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                           duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
                     }),
                     EnterAmountOfFuelView(onNext: () {
-                      // call payment
+                      context.read<FuelPaymentBloc>().add(GetTransactionIdEvent());
                     }),
                   ],
                 ),

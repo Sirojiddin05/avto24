@@ -45,9 +45,12 @@ class FuelPaymentDataSourceImpl implements FuelPaymentDataSource {
   @override
   Future<String> getTransactionId(GetTransactionIdParams params) async {
     try {
-      final response = await dio.get('zapravka/StationColumn/CreateCheck');
+      final response = await dio.post(
+        'zapravka/StationColumn/CreateCheck',
+        data: {"column_fuel_id": params.columnFuelId, "amount": params.amount, "litr": params.litre},
+      );
       if (response.statusCode! >= 200 && response.statusCode! < 300) {
-        return response.data;
+        return response.data["cheque_id"];
       } else {
         final error = GenericErrorModel.fromJson(response.data);
         throw ServerException(

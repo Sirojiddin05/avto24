@@ -77,14 +77,16 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvoked: (didPop) {
-        if (!didPop) {
-          return;
-        }
+    return WillPopScope(
+      onWillPop: () async {
+        // if (!didPop) {
+        //   return;
+        // }
         if (pageController.page == 1) {
           pageController.previousPage(duration: const Duration(milliseconds: 200), curve: Curves.linear);
+          return false;
         }
+        return true;
       },
       child: BlocProvider<FilterBloc>.value(
         value: filterBloc,

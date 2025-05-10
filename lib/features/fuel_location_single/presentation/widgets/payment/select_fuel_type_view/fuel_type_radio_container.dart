@@ -25,8 +25,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: WCustomTappableButton(
         onTap: () {
-          context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(columnId));
-          context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id));
+          context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id, columnId));
         },
         rippleColor: AppColors.cyprus.withAlpha(20),
         borderRadius: BorderRadius.circular(12),
@@ -85,8 +84,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
               const SizedBox(width: 4),
               WRadio(
                 onChanged: (value) {
-                  context.read<FuelPaymentBloc>().add(ChangeCurrentRowEvent(columnId));
-                  context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id));
+                  context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id, columnId));
                 },
                 value: true,
                 groupValue: entity.id == context.watch<FuelPaymentBloc>().state.currentFuelType,

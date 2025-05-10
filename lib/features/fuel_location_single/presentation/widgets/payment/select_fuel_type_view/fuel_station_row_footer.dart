@@ -56,7 +56,7 @@ class FuelStationRowFooter extends StatelessWidget {
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
-                            "Kolonka ${state.column.name}",
+                            state.column.name,
                             style: context.textTheme.headlineLarge,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,

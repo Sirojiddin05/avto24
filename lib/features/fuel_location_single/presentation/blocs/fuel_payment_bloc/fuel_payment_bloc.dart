@@ -13,18 +13,20 @@ part 'fuel_payment_state.dart';
 class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
   final GetFuelStationDataUseCase getFuelStationDataUseCase;
   final GetTransactionIdUseCase getTransactionIdUseCase;
+  final Future<bool> Function(String paymentId) paymentCallback;
 
-  FuelPaymentBloc({required this.getFuelStationDataUseCase, required this.getTransactionIdUseCase})
+  FuelPaymentBloc(
+      {required this.getFuelStationDataUseCase, required this.getTransactionIdUseCase, required this.paymentCallback})
       : super(FuelPaymentState()) {
-    on<ChangeCurrentRowEvent>(_onChangeCurrentRowEvent);
+    on<ChangeCarouselIndexEvent>(_onChangeCarouselIndexEvent);
     on<ChangeCurrentFuelTypeEvent>(_onChangeCurrentFuelTypeEvent);
     on<ChangeLitreEvent>(_onChangeLitreEvent);
     on<GetStationColumnsEvent>(_onGetStationColumnsEvent);
     on<GetTransactionIdEvent>(_onGetTransactionIdEvent);
   }
 
-  Future<void> _onChangeCurrentRowEvent(ChangeCurrentRowEvent event, Emitter<FuelPaymentState> emit) async {
-    emit(state.copyWith(currentColumn: event.row));
+  Future<void> _onChangeCarouselIndexEvent(ChangeCarouselIndexEvent event, Emitter<FuelPaymentState> emit) async {
+    emit(state.copyWith(carouselIndex: event.index));
   }
 
   Future<void> _onChangeCurrentFuelTypeEvent(ChangeCurrentFuelTypeEvent event, Emitter<FuelPaymentState> emit) async {
@@ -61,8 +63,7 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
     emit(state.copyWith(getTransactionIdStatus: FormzSubmissionStatus.inProgress));
 
     final result = await getTransactionIdUseCase.call((
-      columnId: state.currentColumn,
-      stationId: state.stationId,
+      columnFuelId: state.currentFuelType,
       litre: state.litre,
       amount: state.litre * state.columnType.fuel.price,
     ));
@@ -73,8 +74,12 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
           transactionId: result.right,
         ),
       );
+      paymentCallback(result.right);
     } else if (result.isLeft) {
-      emit(state.copyWith(getTransactionIdStatus: FormzSubmissionStatus.failure));
+      emit(state.copyWith(
+        getTransactionIdStatus: FormzSubmissionStatus.failure,
+        getTransactionIdErrorMessage: result.left.errorMessage,
+      ));
     }
   }
 }

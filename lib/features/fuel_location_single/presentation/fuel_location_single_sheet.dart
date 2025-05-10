@@ -14,6 +14,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/domain/u
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_open_closed_usecase.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/usecases/send_save_use_case.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/fuel_review_screen.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/about_station_view.dart';
@@ -35,7 +36,8 @@ import 'package:formz/formz.dart';
 
 import '../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
-Future<void> showFuelLocationSingle(BuildContext context, int id, {required String title, required String address}) async {
+Future<void> showFuelLocationSingle(BuildContext context, int id,
+    {required String title, required String address}) async {
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
@@ -49,6 +51,7 @@ Future<void> showFuelLocationSingle(BuildContext context, int id, {required Stri
           BlocProvider.value(value: context.read<AuthenticationBloc>()),
           BlocProvider.value(value: context.read<AboutUsBloc>()),
           BlocProvider.value(value: context.read<LanguageBloc>()),
+          BlocProvider.value(value: context.read<FuelPaymentBloc>()),
         ],
         child: AssetBundleWrapper(
           child: FuelLocationSingleSheet(

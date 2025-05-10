@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
@@ -8,6 +9,7 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/enter_amount_of_fuel_view/amount_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class EnterAmountOfFuelView extends StatelessWidget {
   final VoidCallback onNext;
@@ -30,11 +32,11 @@ class EnterAmountOfFuelView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "Kolonka A${state.currentColumn}",
+                            state.column.name,
                             style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
                           ),
                           Text(
-                            "AI-100",
+                            state.columnType.fuel.name,
                             style: context.textTheme.headlineLarge?.copyWith(fontSize: 24),
                           ),
                           const SizedBox(height: 16),
@@ -50,6 +52,8 @@ class EnterAmountOfFuelView extends StatelessWidget {
                   ),
                 ),
                 WButton(
+                  isDisabled: state.litre <= 0,
+                  isLoading: state.getTransactionIdStatus.isInProgress,
                   onTap: onNext,
                   text: context.localize(NavigatorLocaleKeys.next),
                   margin: EdgeInsets.fromLTRB(16, 16, 16, 4 + context.viewInsets.bottom),
