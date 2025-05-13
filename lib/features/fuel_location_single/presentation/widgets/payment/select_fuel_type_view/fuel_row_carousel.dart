@@ -14,11 +14,12 @@ class FuelRowCarousel extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
       builder: (context, state) {
+        final columns = [...(state.stationColumns.where((e) => e.fuels.isNotEmpty))];
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Expanded(
-              child: state.stationColumns.length > 1
+              child: columns.length > 1
                   ? CarouselSlider(
                       carouselController: carouselController,
                       options: CarouselOptions(
@@ -36,20 +37,19 @@ class FuelRowCarousel extends StatelessWidget {
                         enlargeFactor: .3,
                         initialPage: state.carouselIndex,
                       ),
-                      items: List.generate(state.stationColumns.length,
-                          (index) => FuelRowContainer(entity: state.stationColumns[index])),
+                      items: List.generate(columns.length, (index) => FuelRowContainer(entity: columns[index])),
                     )
                   : FractionallySizedBox(
                       widthFactor: .8,
-                      child: FuelRowContainer(entity: state.stationColumns.first),
+                      child: FuelRowContainer(entity: columns.first),
                     ),
             ),
-            if (state.stationColumns.length > 1)
+            if (columns.length > 1)
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 6,
                 children: List.generate(
-                  state.stationColumns.length,
+                  columns.length,
                   (index) => Container(
                     width: 12,
                     height: 12,

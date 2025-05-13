@@ -1,12 +1,7 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
@@ -14,9 +9,13 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/f
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_category_title.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_count_badge.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/fuel_type_item.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/station_status_switches.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FilterFirstPage extends StatefulWidget {
   final ScrollController controller;
@@ -103,12 +102,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
                 },
               ),
             ),
-            Divider(
-              color: context.theme.dividerColor,
-              thickness: 1,
-              height: 1,
-              indent: 68,
-            ),
+            Divider(color: context.theme.dividerColor, thickness: 1, height: 1, indent: 68),
             BlocBuilder<FilterBloc, FilterState>(
               buildWhen: (previous, current) => previous.temporaryOtherFuelTypes != current.temporaryOtherFuelTypes,
               builder: (ctx, state) {
