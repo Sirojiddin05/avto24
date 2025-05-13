@@ -9,7 +9,11 @@ class GetStationColumnsEvent extends FuelPaymentEvent {
   GetStationColumnsEvent(this.id);
 }
 
-class GetTransactionIdEvent extends FuelPaymentEvent {}
+class GetTransactionIdEvent extends FuelPaymentEvent {
+  final Function(bool result) onSuccess;
+
+  GetTransactionIdEvent({required this.onSuccess});
+}
 
 class ChangeCarouselIndexEvent extends FuelPaymentEvent {
   final int index;

@@ -74,7 +74,7 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
           transactionId: result.right,
         ),
       );
-      paymentCallback(result.right);
+      await paymentCallback(result.right).then((value) => event.onSuccess(value));
     } else if (result.isLeft) {
       emit(state.copyWith(
         getTransactionIdStatus: FormzSubmissionStatus.failure,
