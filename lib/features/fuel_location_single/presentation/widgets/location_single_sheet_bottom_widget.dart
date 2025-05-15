@@ -12,6 +12,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/w
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/action_sheet.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/appeals_list.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/payment_present_sheet.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/add_review.dart';
@@ -62,9 +63,15 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
         left: 0,
         right: 0,
         bottom: 0,
-        child: BlocBuilder<FuelBloc, FuelSingleState>(
+        child: BlocConsumer<FuelBloc, FuelSingleState>(
+          listenWhen: (o, n) => o.fuelDetailStatus != n.fuelDetailStatus,
+          listener: (context, state) {
+            if (state.fuelDetail.buyAvailable && state.fuelDetail.id != -1) {
+              context.read<FuelPaymentBloc>().add(GetStationColumnsEvent(state.fuelDetail.id));
+            }
+          },
           buildWhen: (o, n) => o.fuelDetail != n.fuelDetail,
-          builder: (context, state) {
+          builder: (context, fuelState) {
             return Stack(
               children: [
                 Column(
@@ -137,26 +144,26 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                             buildWhen: (o, n) => o.getStationColumnsStatus != n.getStationColumnsStatus,
                             listenWhen: (o, n) => o.getStationColumnsStatus != n.getStationColumnsStatus,
                             listener: (context, state) {
-                              if (state.getStationColumnsStatus.isSuccess) {
-                                showCupertinoModalBottomSheet(
-                                  context: context,
-                                  backgroundColor: AppColors.solitude,
-                                  // isScrollControlled: true,
-                                  closeProgressThreshold: .7,
-                                  useRootNavigator: true,
-                                  builder: (ctx) => MultiBlocProvider(
-                                    providers: [
-                                      BlocProvider.value(value: context.read<LanguageBloc>()),
-                                      BlocProvider.value(value: context.read<FuelPaymentBloc>()),
-                                    ],
-                                    child: Theme(
-                                      data: context.theme,
-                                      child: PaymentPresentSheet(),
-                                    ),
-                                  ),
-                                );
-                                return;
-                              }
+                              // if (state.columns.isNotEmpty) {
+                              //   showCupertinoModalBottomSheet(
+                              //     context: context,
+                              //     backgroundColor: AppColors.solitude,
+                              //     // isScrollControlled: true,
+                              //     closeProgressThreshold: .7,
+                              //     useRootNavigator: true,
+                              //     builder: (ctx) => MultiBlocProvider(
+                              //       providers: [
+                              //         BlocProvider.value(value: context.read<LanguageBloc>()),
+                              //         BlocProvider.value(value: context.read<FuelPaymentBloc>()),
+                              //       ],
+                              //       child: Theme(
+                              //         data: context.theme,
+                              //         child: PaymentPresentSheet(),
+                              //       ),
+                              //     ),
+                              //   );
+                              //   return;
+                              // }
                               if (state.getStationColumnsStatus.isFailure) {
                                 context.showPopUp(
                                   context,
@@ -175,84 +182,105 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                       borderRadius: 20,
                                       color: AppColors.dodgerBlue,
                                       rippleColor: AppColors.white.withAlpha(30),
-                                      isLoading: state.getStationColumnsStatus.isInProgress,
                                       onTap: () async {
-                                        final maps = await MapLauncher.installedMaps;
-                                        final destinationLat = widget.companyDetail.latitude;
-                                        final destinationLong = widget.companyDetail.longitude;
-                                        if (!context
-                                            .read<AuthenticationBloc>()
-                                            .state
-                                            .authenticationStatus
-                                            .isAuthenticated) {
-                                          showModalBottomSheet(
-                                            context: context,
-                                            builder: (ctx) => BlocProvider.value(
-                                              value: context.read<LanguageBloc>(),
-                                              child: NoAuthSheet(
-                                                ctx,
-                                                onConfirm: () {
-                                                  context.read<AuthenticationBloc>().add(CallLoginEvent());
-                                                  // Navigator.of(context).push(
-                                                  //   MaterialPageRoute(
-                                                  //     builder: (_) => MultiBlocProvider(
-                                                  //       providers: [
-                                                  //         BlocProvider.value(
-                                                  //             value: context.read<ThemeSwitcherBloc>()),
-                                                  //       ],
-                                                  //       child: SignInPage(),
-                                                  //     ),
-                                                  //   ),
-                                                  // );
-                                                },
-                                              ),
-                                            ),
-                                          );
-                                          return;
-                                        }
-                                        if (value == 1) {
-                                          showCupertinoModalBottomSheet(
-                                            enableDrag: false,
-                                            useRootNavigator: true,
-                                            context: context,
-                                            builder: (__) => BlocProvider.value(
-                                              value: context.read<LanguageBloc>(),
-                                              child: Theme(
-                                                data: context.theme,
-                                                child: AddReviewToCompanyProductPage(
-                                                  companyDetail: widget.companyDetail,
-                                                  parentContext: context,
-                                                  isCompany: true,
-                                                  whenAdded: (review) {},
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        } else if (widget.companyDetail.buyAvailable) {
-                                          context
-                                              .read<FuelPaymentBloc>()
-                                              .add(GetStationColumnsEvent(widget.companyDetail.id));
-                                        } else {
-                                          showModalBottomSheet(
-                                            context: context,
-                                            backgroundColor: Colors.transparent,
-                                            isScrollControlled: true,
-                                            useRootNavigator: true,
-                                            builder: (ctx) {
-                                              return BlocProvider.value(
+                                        try {
+                                          final maps = await MapLauncher.installedMaps;
+                                          final destinationLat = widget.companyDetail.latitude;
+                                          final destinationLong = widget.companyDetail.longitude;
+                                          if (!context
+                                              .read<AuthenticationBloc>()
+                                              .state
+                                              .authenticationStatus
+                                              .isAuthenticated) {
+                                            showModalBottomSheet(
+                                              context: context,
+                                              builder: (ctx) => BlocProvider.value(
                                                 value: context.read<LanguageBloc>(),
-                                                child: AvailableMapsSheet(
-                                                  availableMaps: maps,
-                                                  coordinates: Coords(
-                                                    double.tryParse(destinationLat) ?? 0,
-                                                    double.tryParse(destinationLong) ?? 0,
-                                                  ),
-                                                  title: widget.companyDetail.name,
-                                                  description: widget.companyDetail.address,
+                                                child: NoAuthSheet(
+                                                  ctx,
+                                                  onConfirm: () {
+                                                    context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                                    // Navigator.of(context).push(
+                                                    //   MaterialPageRoute(
+                                                    //     builder: (_) => MultiBlocProvider(
+                                                    //       providers: [
+                                                    //         BlocProvider.value(
+                                                    //             value: context.read<ThemeSwitcherBloc>()),
+                                                    //       ],
+                                                    //       child: SignInPage(),
+                                                    //     ),
+                                                    //   ),
+                                                    // );
+                                                  },
                                                 ),
-                                              );
-                                            },
-                                          );
+                                              ),
+                                            );
+                                            return;
+                                          }
+                                          if (value == 1) {
+                                            showCupertinoModalBottomSheet(
+                                              enableDrag: false,
+                                              useRootNavigator: true,
+                                              context: context,
+                                              builder: (__) => BlocProvider.value(
+                                                value: context.read<LanguageBloc>(),
+                                                child: Theme(
+                                                  data: context.theme,
+                                                  child: AddReviewToCompanyProductPage(
+                                                    companyDetail: widget.companyDetail,
+                                                    parentContext: context,
+                                                    isCompany: true,
+                                                    whenAdded: (review) {},
+                                                  ),
+                                                ),
+                                              ),
+                                            );
+                                          } else if (widget.companyDetail.buyAvailable && state.columns.isNotEmpty) {
+                                            showCupertinoModalBottomSheet(
+                                              context: context,
+                                              backgroundColor: AppColors.solitude,
+                                              // isScrollControlled: true,
+                                              closeProgressThreshold: .7,
+                                              useRootNavigator: true,
+                                              builder: (ctx) => MultiBlocProvider(
+                                                providers: [
+                                                  BlocProvider.value(value: context.read<LanguageBloc>()),
+                                                  BlocProvider.value(value: context.read<FuelPaymentBloc>()),
+                                                ],
+                                                child: Theme(
+                                                  data: context.theme,
+                                                  child: PaymentPresentSheet(),
+                                                ),
+                                              ),
+                                            ).then((value) {
+                                              context
+                                                  .read<FuelPaymentBloc>()
+                                                  .add(GetStationColumnsEvent(fuelState.fuelDetail.id));
+                                            });
+                                          } else {
+                                            showModalBottomSheet(
+                                              context: context,
+                                              backgroundColor: Colors.transparent,
+                                              isScrollControlled: true,
+                                              useRootNavigator: true,
+                                              builder: (ctx) {
+                                                return BlocProvider.value(
+                                                  value: context.read<LanguageBloc>(),
+                                                  child: AvailableMapsSheet(
+                                                    availableMaps: maps,
+                                                    coordinates: Coords(
+                                                      double.tryParse(destinationLat) ?? 0,
+                                                      double.tryParse(destinationLong) ?? 0,
+                                                    ),
+                                                    title: widget.companyDetail.name,
+                                                    description: widget.companyDetail.address,
+                                                  ),
+                                                );
+                                              },
+                                            );
+                                          }
+                                        } catch (e, stackTrace) {
+                                          print("$e\n$stackTrace");
                                         }
                                       },
                                       child: Row(
@@ -269,13 +297,15 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           Text(
                                             value == 1
                                                 ? context.localize(NavigatorLocaleKeys.leave_a_review)
-                                                : context.localize(widget.companyDetail.buyAvailable
-                                                    ? NavigatorLocaleKeys.payment
-                                                    : NavigatorLocaleKeys.route),
+                                                : context.localize(
+                                                    widget.companyDetail.buyAvailable && state.columns.isNotEmpty
+                                                        ? NavigatorLocaleKeys.payment
+                                                        : NavigatorLocaleKeys.route),
                                             style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                                           ),
                                           const Spacer(),
-                                          if (value == 0 && !widget.companyDetail.buyAvailable) ...{
+                                          if (value == 0 && !widget.companyDetail.buyAvailable ||
+                                              !state.columns.isNotEmpty) ...{
                                             Container(
                                               padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
                                               decoration: BoxDecoration(
@@ -311,32 +341,45 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                       ),
                       WScaleAnimation(
                         onTap: () async {
-                          if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
+                          if (widget.companyDetail.buyAvailable &&
+                              context.read<FuelPaymentBloc>().state.columns.isNotEmpty) {
                             showModalBottomSheet(
                               context: context,
-                              isScrollControlled: true,
-                              enableDrag: true,
-                              backgroundColor: Colors.transparent,
                               builder: (ctx) => BlocProvider.value(
                                 value: context.read<LanguageBloc>(),
-                                child: FuelAppealsList(
-                                  location: state.fuelDetail.commonStationId,
+                                child: FuelActionSheet(
+                                  fuelDetail: fuelState.fuelDetail,
                                 ),
                               ),
                             );
                           } else {
-                            showLoginSheet(context, onConfirm: () {
-                              context.read<AuthenticationBloc>().add(CallLoginEvent());
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (ctx) => MultiBlocProvider(
-                              //     providers: [
-                              //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                              //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                              //     ],
-                              //     child: Theme(data: context.theme, child: const SignInPage()),
-                              //   ),
-                              // ));
-                            });
+                            if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                enableDrag: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (ctx) => BlocProvider.value(
+                                  value: context.read<LanguageBloc>(),
+                                  child: FuelAppealsList(
+                                    location: fuelState.fuelDetail.commonStationId,
+                                  ),
+                                ),
+                              );
+                            } else {
+                              showLoginSheet(context, onConfirm: () {
+                                context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                // Navigator.of(context).push(MaterialPageRoute(
+                                //   builder: (ctx) => MultiBlocProvider(
+                                //     providers: [
+                                //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                                //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                //     ],
+                                //     child: Theme(data: context.theme, child: const SignInPage()),
+                                //   ),
+                                // ));
+                              });
+                            }
                           }
                         },
                         child: Padding(

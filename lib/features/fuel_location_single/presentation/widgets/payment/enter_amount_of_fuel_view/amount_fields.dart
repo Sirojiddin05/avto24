@@ -3,7 +3,7 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/enter_amount_of_fuel_view/digit_space_with_range_formatter.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/enter_amount_of_fuel_view/range_input_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,31 +31,74 @@ class _AmountFieldsState extends State<AmountFields> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<FuelPaymentBloc, FuelPaymentState>(
+    return BlocConsumer<FuelPaymentBloc, FuelPaymentState>(
       listenWhen: (o, n) => o.litre != n.litre,
       listener: (context, state) {
         final text = _priceAmountController.text;
         final priceValue = MyFunctions.formatDecimal(state.columnType.fuel.price * state.litre);
-        final differance = text.length - text.length;
+        final lengthDiff = (priceValue.length - text.length).abs();
+        final keepCursor = lengthDiff <= 1;
+
         _priceAmountController.value = TextEditingValue(
           text: priceValue,
-          selection: differance < 2 || -2 > differance
-              ? _priceAmountController.selection
-              : const TextSelection.collapsed(offset: -1),
-          // composing: _priceAmountController.value.composing,
+          selection: keepCursor ? _priceAmountController.selection : TextSelection.collapsed(offset: priceValue.length),
         );
 
         final litreText = _litreAmountController.text;
         final litreValue = MyFunctions.formatDecimal(state.litre);
-        final litreDifferance = litreValue.length - litreText.length;
+        final litreLengthDiff = (litreValue.length - litreText.length).abs();
+        final litreKeepCursor = litreLengthDiff <= 1;
+
         _litreAmountController.value = TextEditingValue(
           text: litreValue,
-          selection: litreDifferance < 2 || -2 > litreDifferance
-              ? _litreAmountController.selection
-              : const TextSelection.collapsed(offset: -1),
+          selection:
+              litreKeepCursor ? _litreAmountController.selection : TextSelection.collapsed(offset: litreValue.length),
         );
+
+        // final text = _priceAmountController.text;
+        // final priceValue = MyFunctions.formatDecimal(state.columnType.fuel.price * state.litre);
+        // final differance = priceValue.length - text.length;
+        // _priceAmountController.value = TextEditingValue(
+        //   text: priceValue,
+        //   selection: differance < 2 || -2 > differance
+        //       ? _priceAmountController.selection
+        //       : const TextSelection.collapsed(offset: -1),
+        //   // composing: _priceAmountController.value.composing,
+        // );
+        // final text = _priceAmountController.text;
+        // final priceValue = MyFunctions.formatDecimal(state.columnType.fuel.price * state.litre);
+        // final lengthDiff = (priceValue.length - text.length).abs();
+        // final keepCursor = lengthDiff <= 1;
+        //
+        // _priceAmountController.value = TextEditingValue(
+        //   text: priceValue,
+        //   selection: keepCursor ? _priceAmountController.selection : TextSelection.collapsed(offset: priceValue.length),
+        // );
+        // _priceAmountController.text = "${(state.columnType.fuel.price * state.litre).round()}";
+        // _litreAmountController.text = MyFunctions.formatDecimal(state.litre);
+
+        // final litreText = _litreAmountController.text;
+        // final litreValue = MyFunctions.formatDecimal(state.litre);
+        // final litreLengthDiff = (litreValue.length - litreText.length).abs();
+        // final litreKeepCursor = litreLengthDiff <= 1;
+        //
+        // _litreAmountController.value = TextEditingValue(
+        //   text: litreValue,
+        //   selection:
+        //       litreKeepCursor ? _litreAmountController.selection : TextSelection.collapsed(offset: litreValue.length),
+        // );
+
+        // final litreText = _litreAmountController.text;
+        // final litreValue = MyFunctions.formatDecimal(state.litre);
+        // final litreDifferance = litreValue.length - litreText.length;
+        // _litreAmountController.value = TextEditingValue(
+        //   text: litreValue,
+        //   selection: litreDifferance < 2 || -2 > litreDifferance
+        //       ? _litreAmountController.selection
+        //       : const TextSelection.collapsed(offset: -1),
+        // );
       },
-      child: Material(
+      builder: (context, state) => Material(
         color: Colors.transparent,
         child: Container(
           padding: EdgeInsets.all(16),
@@ -101,14 +144,25 @@ class _AmountFieldsState extends State<AmountFields> {
                     fill: true,
                     fillColor: AppColors.solitude,
                     textInputAction: TextInputAction.done,
-                    keyboardType: TextInputType.number,
+                    keyboardType: TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [
-                      DigitSpaceWithRangeFormatter(min: 0, max: 500 * bloc.state.columnType.fuel.price),
+                      RangeNumberInputFormatter(min: 0, max: (500 * bloc.state.columnType.fuel.price).toDouble()),
                     ],
                     maxLines: 1,
                     controller: _priceAmountController,
                     onChanged: (value) {
                       num n = num.tryParse(value.replaceAll(" ", "")) ?? 0;
+                      // final litreText = _litreAmountController.text;
+                      // final litreValue = MyFunctions.formatDecimal(n / bloc.state.columnType.fuel.price);
+                      // final litreLengthDiff = (litreValue.length - litreText.length).abs();
+                      // final litreKeepCursor = litreLengthDiff <= 1;
+                      //
+                      // _litreAmountController.value = TextEditingValue(
+                      //   text: litreValue,
+                      //   selection: litreKeepCursor
+                      //       ? _litreAmountController.selection
+                      //       : TextSelection.collapsed(offset: litreValue.length),
+                      // );
                       bloc.add(ChangeLitreEvent(n / bloc.state.columnType.fuel.price));
                     },
                     style: context.textTheme.headlineLarge,
@@ -136,9 +190,23 @@ class _AmountFieldsState extends State<AmountFields> {
                     keyboardType: TextInputType.numberWithOptions(decimal: true),
                     inputFormatters: [
                       LengthLimitingTextInputFormatter(3),
-                      DigitSpaceWithRangeFormatter(min: 0, max: 500),
+                      RangeNumberInputFormatter(min: 0, max: 500),
                     ],
                     onChanged: (value) {
+                      // _priceAmountController.text =
+                      //     "${state.columnType.fuel.price * (num.tryParse(value.replaceAll(" ", "")) ?? 0)}";
+                      // final text = _priceAmountController.text;
+                      // final priceValue = MyFunctions.formatDecimal(
+                      //     state.columnType.fuel.price * (num.tryParse(value.replaceAll(" ", "")) ?? 0));
+                      // final lengthDiff = (priceValue.length - text.length).abs();
+                      // final keepCursor = lengthDiff <= 1;
+                      //
+                      // _priceAmountController.value = TextEditingValue(
+                      //   text: priceValue,
+                      //   selection: keepCursor
+                      //       ? _priceAmountController.selection
+                      //       : TextSelection.collapsed(offset: priceValue.length),
+                      // );
                       bloc.add(ChangeLitreEvent(num.tryParse(value.replaceAll(" ", "")) ?? 0));
                     },
                     style: context.textTheme.headlineLarge,

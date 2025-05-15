@@ -1,6 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
@@ -56,7 +55,7 @@ class EnterAmountOfFuelView extends StatelessWidget {
                   isLoading: state.getTransactionIdStatus.isInProgress,
                   onTap: onNext,
                   text: context.localize(NavigatorLocaleKeys.next),
-                  margin: EdgeInsets.fromLTRB(16, 16, 16, 4 + context.viewInsets.bottom),
+                  margin: EdgeInsets.fromLTRB(16, 8, 16, 12 + context.viewInsets.bottom),
                 ),
               ],
             ),

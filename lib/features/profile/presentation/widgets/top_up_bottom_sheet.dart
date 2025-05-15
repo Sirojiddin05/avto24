@@ -83,7 +83,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                             title: context.localize(NavigatorLocaleKeys.input_the_sum),
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
-                              const ThousandsSeparatorInputFormatter(),
+                              ThousandsSeparatorInputFormatter(),
                             ],
                             onChanged: (value) {},
                             hintText: '0',
@@ -114,7 +114,8 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                         ),
                         Divider(color: context.theme.dividerColor, height: 1, thickness: 1),
                         BlocBuilder<CreditCardsBloc, CreditCardsState>(
-                          buildWhen: (p, c) => p.getCreditCardsStatus != c.getCreditCardsStatus || p.creditCards != c.creditCards,
+                          buildWhen: (p, c) =>
+                              p.getCreditCardsStatus != c.getCreditCardsStatus || p.creditCards != c.creditCards,
                           builder: (context, creditCards) {
                             return Padding(
                               padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),

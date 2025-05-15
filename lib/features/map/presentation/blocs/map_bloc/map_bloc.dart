@@ -149,7 +149,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     await _addSingleImageToMap('cluster-icon', imageData);
   }
 
-  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates) async {
+  void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates, String layerId) async {
     final res = await mapController.queryRenderedFeatures(
         point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;

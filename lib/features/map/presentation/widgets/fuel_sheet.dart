@@ -92,7 +92,6 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                   onTap: () {
                                     pageController.animateToPage(0,
                                         duration: Duration(milliseconds: 150), curve: Curves.easeInToLinear);
-                                    // context.read<FilterBloc>().add(const SetPageEvent(page: 0));
                                     WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
                                   },
                                   behavior: HitTestBehavior.opaque,
@@ -102,7 +101,22 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                   ),
                                 ),
                         ),
-                        SheetTitleText(title: context.localize(NavigatorLocaleKeys.fuel)),
+                        GestureDetector(
+                          onTap: () {
+                            if ((pageController.hasClients ? pageController.page == 0 : true)) return;
+                            pageController.animateToPage(0,
+                                duration: Duration(milliseconds: 150), curve: Curves.easeInToLinear);
+                            WidgetsBinding.instance.focusManager.primaryFocus?.unfocus();
+                          },
+                          behavior: HitTestBehavior.opaque,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(8, 8, 16, 16),
+                            child: Text(
+                              context.localize(NavigatorLocaleKeys.fuel),
+                              style: Theme.of(context).textTheme.displayMedium,
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

@@ -14,7 +14,7 @@ class FuelRowCarousel extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
       builder: (context, state) {
-        final columns = [...(state.stationColumns.where((e) => e.fuels.isNotEmpty))];
+        final columns = [...state.columns];
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

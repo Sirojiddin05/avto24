@@ -15,6 +15,7 @@ class FuelPaymentState extends Equatable {
 
   StationColumnEntity get column => stationColumns.firstWhere((e) => e.id == currentColumn);
   StationColumnFuelEntity get columnType => column.fuels.firstWhere((e) => e.id == currentFuelType);
+  List<StationColumnEntity> get columns => (stationColumns.where((e) => e.fuels.isNotEmpty)).toList();
 
   const FuelPaymentState({
     this.carouselIndex = 0,
