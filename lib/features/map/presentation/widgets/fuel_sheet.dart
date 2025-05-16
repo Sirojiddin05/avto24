@@ -9,7 +9,6 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/f
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/fuel_type_item.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_title.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
@@ -87,7 +86,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                             );
                           },
                           child: (pageController.hasClients ? pageController.page == 0 : true)
-                              ? SizedBox(height: 24 + 12 + 18)
+                              ? SizedBox(width: 8, height: 42)
                               : GestureDetector(
                                   onTap: () {
                                     pageController.animateToPage(0,
@@ -96,8 +95,14 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                   },
                                   behavior: HitTestBehavior.opaque,
                                   child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(16, 12, 0, 18),
-                                    child: AssetBundleWrapper(child: SvgPicture.asset(AppIcons.backButton)),
+                                    padding: const EdgeInsets.fromLTRB(16, 8, 0, 18),
+                                    child: AssetBundleWrapper(
+                                      child: SvgPicture.asset(
+                                        AppIcons.backButton,
+                                        width: 24,
+                                        height: 24,
+                                      ),
+                                    ),
                                   ),
                                 ),
                         ),

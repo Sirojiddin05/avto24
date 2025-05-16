@@ -55,7 +55,7 @@ class EnterAmountOfFuelView extends StatelessWidget {
                   isLoading: state.getTransactionIdStatus.isInProgress,
                   onTap: onNext,
                   text: context.localize(NavigatorLocaleKeys.next),
-                  margin: EdgeInsets.fromLTRB(16, 8, 16, 12 + context.viewInsets.bottom),
+                  margin: EdgeInsets.fromLTRB(16, 0, 16, 12 + context.viewInsets.bottom),
                 ),
               ],
             ),
