@@ -41,7 +41,7 @@ class _AmountFieldsState extends State<AmountFields> {
         final keepCursor = lengthDiff <= 1;
 
         _priceAmountController.value = TextEditingValue(
-          text: priceValue,
+          text: priceValue == '0' ? '' : priceValue,
           selection: keepCursor ? _priceAmountController.selection : TextSelection.collapsed(offset: priceValue.length),
         );
 
@@ -51,7 +51,7 @@ class _AmountFieldsState extends State<AmountFields> {
         final litreKeepCursor = litreLengthDiff <= 1;
 
         _litreAmountController.value = TextEditingValue(
-          text: litreValue,
+          text: state.litre == 0 ? '' : litreValue,
           selection:
               litreKeepCursor ? _litreAmountController.selection : TextSelection.collapsed(offset: litreValue.length),
         );
@@ -99,6 +99,7 @@ class _AmountFieldsState extends State<AmountFields> {
               children: [
                 Expanded(
                   child: DefaultTextField(
+                    hintText: '0',
                     fill: true,
                     fillColor: AppColors.solitude,
                     onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
@@ -130,6 +131,7 @@ class _AmountFieldsState extends State<AmountFields> {
                 ),
                 Expanded(
                   child: DefaultTextField(
+                    hintText: '0',
                     fill: true,
                     fillColor: AppColors.solitude,
                     maxLines: 1,

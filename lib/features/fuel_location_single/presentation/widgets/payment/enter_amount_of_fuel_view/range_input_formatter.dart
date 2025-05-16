@@ -1,39 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-class RangeClampInputFormatter extends TextInputFormatter {
-  final int min;
-  final int max;
-
-  RangeClampInputFormatter({required this.min, required this.max}) : assert(min <= max, 'min must be <= max');
-
-  @override
-  TextEditingValue formatEditUpdate(
-    TextEditingValue oldValue,
-    TextEditingValue newValue,
-  ) {
-    final text = newValue.text;
-
-    // Allow empty input (optional)
-    if (text.isEmpty) return newValue;
-
-    final intValue = int.tryParse(text);
-    if (intValue == null) {
-      return oldValue; // Reject non-numeric
-    }
-
-    final clampedValue = intValue.clamp(min, max);
-
-    // Convert clamped int back to string
-    final newText = clampedValue.toString();
-
-    return TextEditingValue(
-      text: newText,
-      selection: TextSelection.collapsed(offset: newText.length),
-    );
-  }
-}
-
 class RangeNumberInputFormatter extends TextInputFormatter {
   final double min;
   final double max;

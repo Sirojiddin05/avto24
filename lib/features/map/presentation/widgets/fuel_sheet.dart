@@ -95,7 +95,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                   },
                                   behavior: HitTestBehavior.opaque,
                                   child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(16, 8, 0, 18),
+                                    padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
                                     child: AssetBundleWrapper(
                                       child: SvgPicture.asset(
                                         AppIcons.backButton,
