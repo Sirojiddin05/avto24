@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
@@ -48,7 +49,8 @@ class FuelRowContainer extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text("Kolonka", style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven)),
+                Text(context.localize(NavigatorLocaleKeys.column),
+                    style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven)),
                 Text(entity.name,
                     style: context.textTheme.displayLarge?.copyWith(color: AppColors.cyprus, fontSize: 32)),
               ],

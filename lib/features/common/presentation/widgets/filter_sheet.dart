@@ -77,30 +77,30 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        // if (!didPop) {
-        //   return;
-        // }
-        if (pageController.page == 1) {
-          pageController.previousPage(duration: const Duration(milliseconds: 200), curve: Curves.linear);
-          return false;
-        }
-        return true;
-      },
-      child: BlocProvider<FilterBloc>.value(
-        value: filterBloc,
-        child: BlocListener<FilterBloc, FilterState>(
-          listenWhen: (previous, current) => previous.page != current.page,
-          listener: (context, state) {
-            pageController.animateToPage(
-              state.page,
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.decelerate,
-            );
-            if (state.page == 0) {
-              haShadow.value = false;
+    return BlocProvider<FilterBloc>.value(
+      value: filterBloc,
+      child: BlocListener<FilterBloc, FilterState>(
+        listenWhen: (previous, current) => previous.page != current.page,
+        listener: (context, state) {
+          pageController.animateToPage(
+            state.page,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.decelerate,
+          );
+          if (state.page == 0) {
+            haShadow.value = false;
+          }
+        },
+        child: WillPopScope(
+          onWillPop: () async {
+            // if (!didPop) {
+            //   return;
+            // }
+            if (pageController.page == 1) {
+              context.read<FilterBloc>().add(const SetPageEvent(page: 0));
+              return false;
             }
+            return true;
           },
           child: Container(
             decoration: BoxDecoration(

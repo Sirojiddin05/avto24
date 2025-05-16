@@ -39,6 +39,7 @@ class DefaultTextField extends StatefulWidget {
   final Color? fillColor;
   final Widget? Function(BuildContext, {required int currentLength, required bool isFocused, required int? maxLength})?
       buildCounter;
+  final void Function(PointerDownEvent)? onTapOutside;
 
   const DefaultTextField({
     this.autoFocus = false,
@@ -76,6 +77,7 @@ class DefaultTextField extends StatefulWidget {
     this.onSubmitted,
     this.fill = false,
     this.fillColor,
+    this.onTapOutside,
   });
 
   @override
@@ -120,6 +122,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
         SizedBox(
           height: widget.height ?? 48,
           child: TextField(
+            onTapOutside: widget.onTapOutside,
             autocorrect: false,
             expands: widget.expands ?? false,
             maxLengthEnforcement: widget.maxLengthEnforcement,

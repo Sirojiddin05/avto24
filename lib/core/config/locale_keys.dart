@@ -212,7 +212,8 @@ class NavigatorLocaleKeys {
   static const String mark = "mark";
   static const String yesterday = "yesterday";
   static const String product_is_developed_by_company = "product_is_developed_by_company";
-  static const String there_was_a_problem_with_the_server_adding_the_card = "there_was_a_problem_with_the_server_adding_the_card";
+  static const String there_was_a_problem_with_the_server_adding_the_card =
+      "there_was_a_problem_with_the_server_adding_the_card";
   static const String rate_app = "rate_app";
   static const String card_added = "card_added";
   static const String card_not_found = "card_not_found";
@@ -252,7 +253,8 @@ class NavigatorLocaleKeys {
   static const String connect_car = "connect_car";
   static const String you_dont_have_a_card = "you_dont_have_a_card";
   static const String add_your_card_to_make_payment = "add_your_card_to_make_payment";
-  static const String by_clicking_add_you_agree_to_the_privacy_policy = "by_clicking_add_you_agree_to_the_privacy_policy";
+  static const String by_clicking_add_you_agree_to_the_privacy_policy =
+      "by_clicking_add_you_agree_to_the_privacy_policy";
   static const String add = "add";
   static const String supported_cards = "supported_cards";
   static const String cvv_code = "cvv_code";
@@ -481,4 +483,9 @@ class NavigatorLocaleKeys {
   static const String october = 'october';
   static const String OK = 'OK';
   static const String vote = 'vote';
+  static const String litre = 'litre';
+  static const String column_and_fuel = 'column_and_fuel';
+  static const String select_column = 'select_column';
+  static const String column = 'column';
+  static const String cheapest = 'cheapest';
 }

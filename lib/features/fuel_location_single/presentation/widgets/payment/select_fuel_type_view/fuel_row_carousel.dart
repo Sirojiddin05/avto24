@@ -26,7 +26,7 @@ class FuelRowCarousel extends StatelessWidget {
                         onPageChanged: (index, reason) {
                           if (reason == CarouselPageChangedReason.controller ||
                               reason == CarouselPageChangedReason.manual) {
-                            context.read<FuelPaymentBloc>().add(ChangeCarouselIndexEvent(index));
+                            context.read<FuelPaymentBloc>().add(ChangeCurrentColumnEvent(state.columns[index].id));
                           }
                         },
                         enableInfiniteScroll: true,
@@ -35,7 +35,7 @@ class FuelRowCarousel extends StatelessWidget {
                         enlargeStrategy: CenterPageEnlargeStrategy.scale,
                         enlargeCenterPage: true,
                         enlargeFactor: .3,
-                        initialPage: state.carouselIndex,
+                        initialPage: columns.indexWhere((e) => e.id == state.currentColumn),
                       ),
                       items: List.generate(columns.length, (index) => FuelRowContainer(entity: columns[index])),
                     )
@@ -55,7 +55,9 @@ class FuelRowCarousel extends StatelessWidget {
                     height: 12,
                     decoration: ShapeDecoration(
                       shape: OvalBorder(),
-                      color: state.carouselIndex == index ? AppColors.cyprus : AppColors.cyprus.withValues(alpha: .12),
+                      color: columns[index].id == state.currentColumn
+                          ? AppColors.cyprus
+                          : AppColors.cyprus.withValues(alpha: .12),
                     ),
                   ),
                 ),

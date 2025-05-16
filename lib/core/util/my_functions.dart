@@ -16,7 +16,6 @@ import 'package:avto_24_navigator_package/features/list/domain/entities/charge_l
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/fuel_list_entity.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';

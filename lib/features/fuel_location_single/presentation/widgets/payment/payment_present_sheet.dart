@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/enter_amount_of_fuel_view/enter_amount_of_fuel_view.dart';
@@ -28,14 +29,15 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (didPop, result) {
+    return WillPopScope(
+      onWillPop: () async {
         if (step == 0) {
           // Navigator.pop(context);
-          return;
+          return true;
         }
         setState(() => step -= 1);
         pageController.animateToPage(step, duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
+        return false;
       },
       child: Column(
         children: [
@@ -78,7 +80,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                     },
                     behavior: HitTestBehavior.opaque,
                     child: Text(
-                      "Kolonka va yoqilg‘i",
+                      context.localize(NavigatorLocaleKeys.column_and_fuel),
                       style: context.textTheme.displayMedium?.copyWith(height: 1),
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,

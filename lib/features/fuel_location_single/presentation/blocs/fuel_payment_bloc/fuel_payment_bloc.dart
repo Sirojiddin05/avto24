@@ -18,15 +18,15 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
   FuelPaymentBloc(
       {required this.getFuelStationDataUseCase, required this.getTransactionIdUseCase, required this.paymentCallback})
       : super(FuelPaymentState()) {
-    on<ChangeCarouselIndexEvent>(_onChangeCarouselIndexEvent);
+    on<ChangeCurrentColumnEvent>(_onChangeCurrentColumnEvent);
     on<ChangeCurrentFuelTypeEvent>(_onChangeCurrentFuelTypeEvent);
     on<ChangeLitreEvent>(_onChangeLitreEvent);
     on<GetStationColumnsEvent>(_onGetStationColumnsEvent);
     on<GetTransactionIdEvent>(_onGetTransactionIdEvent);
   }
 
-  Future<void> _onChangeCarouselIndexEvent(ChangeCarouselIndexEvent event, Emitter<FuelPaymentState> emit) async {
-    emit(state.copyWith(carouselIndex: event.index));
+  Future<void> _onChangeCurrentColumnEvent(ChangeCurrentColumnEvent event, Emitter<FuelPaymentState> emit) async {
+    emit(state.copyWith(currentColumn: event.id));
   }
 
   Future<void> _onChangeCurrentFuelTypeEvent(ChangeCurrentFuelTypeEvent event, Emitter<FuelPaymentState> emit) async {

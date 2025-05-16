@@ -15,10 +15,10 @@ class GetTransactionIdEvent extends FuelPaymentEvent {
   GetTransactionIdEvent({required this.onSuccess});
 }
 
-class ChangeCarouselIndexEvent extends FuelPaymentEvent {
-  final int index;
+class ChangeCurrentColumnEvent extends FuelPaymentEvent {
+  final int id;
 
-  ChangeCarouselIndexEvent(this.index);
+  ChangeCurrentColumnEvent(this.id);
 }
 
 class ChangeCurrentFuelTypeEvent extends FuelPaymentEvent {

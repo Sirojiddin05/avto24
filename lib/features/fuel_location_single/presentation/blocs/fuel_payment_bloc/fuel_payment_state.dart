@@ -7,7 +7,6 @@ class FuelPaymentState extends Equatable {
   final List<StationColumnEntity> stationColumns;
   final int currentColumn;
   final int currentFuelType;
-  final int carouselIndex;
   final num litre;
   final FormzSubmissionStatus getTransactionIdStatus;
   final String transactionId;
@@ -18,7 +17,6 @@ class FuelPaymentState extends Equatable {
   List<StationColumnEntity> get columns => (stationColumns.where((e) => e.fuels.isNotEmpty)).toList();
 
   const FuelPaymentState({
-    this.carouselIndex = 0,
     this.getStationColumnsErrorMessage = '',
     this.getTransactionIdErrorMessage = '',
     this.getStationColumnsStatus = FormzSubmissionStatus.initial,
@@ -32,7 +30,6 @@ class FuelPaymentState extends Equatable {
   });
 
   FuelPaymentState copyWith({
-    int? carouselIndex,
     String? getStationColumnsErrorMessage,
     String? getTransactionIdErrorMessage,
     FormzSubmissionStatus? getStationColumnsStatus,
@@ -46,7 +43,6 @@ class FuelPaymentState extends Equatable {
   }) =>
       FuelPaymentState(
         getTransactionIdErrorMessage: getTransactionIdErrorMessage ?? this.getTransactionIdErrorMessage,
-        carouselIndex: carouselIndex ?? this.carouselIndex,
         getStationColumnsErrorMessage: getStationColumnsErrorMessage ?? this.getStationColumnsErrorMessage,
         getStationColumnsStatus: getStationColumnsStatus ?? this.getStationColumnsStatus,
         getTransactionIdStatus: getTransactionIdStatus ?? this.getTransactionIdStatus,
@@ -61,7 +57,6 @@ class FuelPaymentState extends Equatable {
   @override
   List<Object?> get props => [
         getTransactionIdErrorMessage,
-        carouselIndex,
         getStationColumnsErrorMessage,
         stationColumns,
         currentColumn,

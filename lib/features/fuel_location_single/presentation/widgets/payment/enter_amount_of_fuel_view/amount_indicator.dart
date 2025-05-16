@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
@@ -144,12 +145,12 @@ class _AmountIndicatorState extends State<AmountIndicator> {
                           return Column(
                             children: [
                               Text(
-                                MyFunctions.formatDecimal(state.litre * state.columnType.fuel.price),
+                                "${MyFunctions.formatDecimal(state.litre * state.columnType.fuel.price)} UZS",
                                 style: context.textTheme.labelLarge?.copyWith(color: AppColors.cyprus, height: 1.2),
                                 textAlign: TextAlign.center,
                               ),
                               Text(
-                                "${MyFunctions.formatDecimal(state.litre)} litr",
+                                "${MyFunctions.formatDecimal(state.litre)} ${context.localize(NavigatorLocaleKeys.litre).toLowerCase()}",
                                 style: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus, height: 1.2),
                                 textAlign: TextAlign.center,
                               ),

@@ -1,4 +1,5 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
@@ -29,7 +30,7 @@ class SelectFuelRowsSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 8),
                 child: Text(
-                  "Kolonkani tanlang",
+                  context.localize(NavigatorLocaleKeys.select_column),
                   style: context.textTheme.displayMedium,
                 ),
               ),
@@ -56,7 +57,7 @@ class SelectFuelRowsSheet extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: state.columns.length,
                 itemBuilder: (context, index) => SelectableRowItem(
-                  isSelected: state.carouselIndex == index,
+                  isSelected: state.currentColumn == state.columns[index].id,
                   title: state.columns[index].name,
                   types: state.columns[index].fuels.map((e) => (e.fuel.name, e.fuel.available)).toList(),
                   onTap: () {
