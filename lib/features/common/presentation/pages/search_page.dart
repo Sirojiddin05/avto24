@@ -76,6 +76,13 @@ class _SearchPageState extends State<SearchPage> {
                           },
                         );
                       } else {
+                        if(state.getChargeLocationsStatus.isInProgress){
+                          return Expanded(
+                            child: Center(
+                              child: CircularProgressIndicator.adaptive(),
+                            ),
+                          );
+                        }
                         if (state.getChargeLocationsStatus.isSuccess) {
                           if (state.locations.isEmpty) {
                             return Expanded(child: SearchEmptyStateWidget(isForMap: widget.isForMap));

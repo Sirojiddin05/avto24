@@ -36,7 +36,9 @@ class _AmountFieldsState extends State<AmountFields> {
       listenWhen: (o, n) => o.litre != n.litre,
       listener: (context, state) {
         final text = _priceAmountController.text;
+        print("priceValue before: $text");
         final priceValue = MyFunctions.formatDecimal(state.columnType.fuel.price * state.litre);
+        print("priceValue after: $priceValue");
         final lengthDiff = (priceValue.length - text.length).abs();
         final keepCursor = lengthDiff <= 1;
 
@@ -46,7 +48,11 @@ class _AmountFieldsState extends State<AmountFields> {
         );
 
         final litreText = _litreAmountController.text;
+        print("litreValue before: $litreText");
+
         final litreValue = MyFunctions.formatDecimal(state.litre);
+        print("litreValue after: $litreValue");
+
         final litreLengthDiff = (litreValue.length - litreText.length).abs();
         final litreKeepCursor = litreLengthDiff <= 1;
 

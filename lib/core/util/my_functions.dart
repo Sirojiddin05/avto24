@@ -421,7 +421,7 @@ class MyFunctions {
   }
 
   static String formatDecimal(num value) {
-    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2).format(value).replaceAll(",", " ");
+    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2,locale: 'en_US').format(value).replaceAll(",", " ");
     final parts = number.split('.');
     return parts.last == '00'
         ? parts.first
@@ -429,6 +429,7 @@ class MyFunctions {
             ? "${parts.first}.${parts.last.replaceAll("0", "")}"
             : number;
   }
+
 
   static String formatNumber(String number) {
     final rNumber = number.replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '').split('').reversed.join();
