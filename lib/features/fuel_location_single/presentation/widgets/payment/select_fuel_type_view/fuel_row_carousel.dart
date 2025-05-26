@@ -13,6 +13,7 @@ class FuelRowCarousel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+      buildWhen: (o, n) => o.columns != n.columns,
       builder: (context, state) {
         final columns = [...state.columns];
         return Column(
