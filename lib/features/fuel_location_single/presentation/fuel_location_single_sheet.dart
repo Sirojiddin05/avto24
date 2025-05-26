@@ -73,31 +73,13 @@ class FuelLocationSingleSheet extends StatefulWidget {
   final int id;
 
   final String title;
-
-  // final double avgScore;
-  // final int commentCount;
   final String address;
-
-  // final bool midSize;
-  // final double distance;
-  // final String latitude;
-  // final String longitude;
-  // final int connectorId;
-  // final int stationId;
 
   const FuelLocationSingleSheet({
     super.key,
-    // this.midSize = false,
     required this.title,
-    // this.avgScore = -1,
-    // this.commentCount = -1,
     required this.address,
-    // this.distance = -1,
     required this.id,
-    // required this.latitude,
-    // required this.longitude,
-    // this.connectorId = -1,
-    // this.stationId = -1,
   });
 
   @override

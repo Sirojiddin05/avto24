@@ -73,11 +73,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     final isStatusesChanged = o.statuses != n.statuses;
                     final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
                     final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-                    return isConnectorTypesChanged ||
-                        isPowerTypesChanged ||
-                        isStatusesChanged ||
-                        isPetrolTypesChanged ||
-                        isOtherFuelTypesChanged;
+                    return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
                     mapBloc.add(
@@ -157,7 +153,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
               ],
               child: MapLibreMap(
-                styleString: 'https://demotiles.maplibre.org/style.json',
+                styleString: "https://api.maptiler.com/maps/streets/style.json?key=zYGnGnkBvJrj1a29Jd6q",
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
                     StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081),
