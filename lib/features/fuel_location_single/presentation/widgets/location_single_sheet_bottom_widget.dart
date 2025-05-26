@@ -182,6 +182,9 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                       borderRadius: 20,
                                       color: AppColors.dodgerBlue,
                                       rippleColor: AppColors.white.withAlpha(30),
+                                      isLoading: fuelState.fuelDetailStatus.isInProgress ||
+                                          fuelState.fuelDetailStatus.isInitial ||
+                                          state.getStationColumnsStatus.isInProgress,
                                       onTap: () async {
                                         try {
                                           final maps = await MapLauncher.installedMaps;
