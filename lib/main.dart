@@ -390,7 +390,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void didChangeDependencies() {
-    MyFunctions.preCacheNecessaryIcons(context);
+    // MyFunctions.preCacheNecessaryIcons(context);
     super.didChangeDependencies();
   }
 

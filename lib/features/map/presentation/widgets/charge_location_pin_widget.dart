@@ -9,7 +9,7 @@ import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/location_price_pin.dart';
 
-class ChargeLocationPinWidget extends StatelessWidget {
+class ChargeLocationPinWidget extends StatefulWidget {
   final List<ConnectorStatus> statuses;
   final bool adjustSaturation;
   final String price;
@@ -30,23 +30,33 @@ class ChargeLocationPinWidget extends StatelessWidget {
   });
 
   @override
+  State<ChargeLocationPinWidget> createState() => _ChargeLocationPinWidgetState();
+}
+
+class _ChargeLocationPinWidgetState extends State<ChargeLocationPinWidget> {
+  @override
+  void initState() {
+    SvgPicture.string(getIcon());
+    super.initState();
+  }
+  @override
   Widget build(BuildContext context) {
     return ColorFiltered(
-      colorFilter: ColorFilter.matrix(createSaturationMatrix(adjustSaturation ? 0 : 1)),
+      colorFilter: ColorFilter.matrix(createSaturationMatrix(widget.adjustSaturation ? 0 : 1)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          if (price.isNotEmpty) ...{
+          if (widget.price.isNotEmpty) ...{
             LocationPricePin(
-              price: price,
-              isOpen: isOpen,
-              isCheapest: isCheapest,
-              isDiscount: isDiscount,
+              price: widget.price,
+              isOpen: widget.isOpen,
+              isCheapest: widget.isCheapest,
+              isDiscount: widget.isDiscount,
             ),
           },
           CustomPaint(
-            foregroundPainter: _StatusIconPainter(statuses: statuses, isOpen: isOpen),
+            foregroundPainter: _StatusIconPainter(statuses: widget.statuses, isOpen: widget.isOpen),
             child: Container(
               clipBehavior: Clip.hardEdge,
               decoration: BoxDecoration(
@@ -66,11 +76,11 @@ class ChargeLocationPinWidget extends StatelessWidget {
                 width: 30,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: isOpen ? AppColors.deepSkyBlue : AppColors.jungleMist,
+                  color: widget.isOpen ? AppColors.deepSkyBlue : AppColors.jungleMist,
                 ),
                 alignment: Alignment.center,
-                child: SvgPicture.asset(
-                  "packages/${AppConstants.packageName}/${isFastCharger ? AppIcons.twoUnions : AppIcons.union}",
+                child: SvgPicture.string(
+                  "packages/${AppConstants.packageName}/${getIcon()}",
                 ),
               ),
             ),
@@ -108,6 +118,18 @@ class ChargeLocationPinWidget extends StatelessWidget {
       1,
       0,
     ];
+  }
+
+  String getIcon(){
+    if(widget.isFastCharger){
+      return '''<svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M8 10.9994H14.5273L11.6176 20.4878L19.6667 9.9763H13.1394L16.0491 0.487793L8 10.9994Z" fill="white"/>
+<path d="M0 13.9994H6.52731L3.61759 23.4878L11.6667 12.9763H5.13936L8.0491 3.48779L0 13.9994Z" fill="white"/>
+</svg>''';
+    }
+    return '''<svg width="12" height="20" viewBox="0 0 12 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.166992 10.5114H6.69431L3.78459 19.9998L11.8337 9.48832H5.30635L8.21609 -0.000183105L0.166992 10.5114Z" fill="white"/>
+</svg>''';
   }
 }
 

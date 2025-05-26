@@ -157,7 +157,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                 ),
               ],
               child: MapLibreMap(
-                styleString: 'https://maps-dev.commeta.io/styles/streets/style.json',
+                styleString: 'https://demotiles.maplibre.org/style.json',
                 initialCameraPosition: CameraPosition(
                   target: LatLng(
                     StorageRepository.getDouble(StorageKeys.latitude, defValue: 41.311081),

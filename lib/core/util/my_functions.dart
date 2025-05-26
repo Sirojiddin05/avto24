@@ -19,8 +19,10 @@ import 'package:avto_24_navigator_package/features/profile/presentation/blocs/ch
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart' as intl;
@@ -575,6 +577,7 @@ class MyFunctions {
     return currentVersion;
   }
 
+
   static String getCurrentVersionSync() {
     final version = StorageRepository.getString(StorageKeys.currentAppVersion);
     return 'V $version';
@@ -620,27 +623,37 @@ class MyFunctions {
   }
 
   static Future<Uint8List?> createImageFromWidget(
-    Widget widget, {
-    Size? logicalSize,
-    Size? imageSize,
-  }) async {
+      Widget widget, {
+        Size? logicalSize,
+        Size? imageSize,
+      }) async {
     final repaintBoundary = RenderRepaintBoundary();
+
     logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
     imageSize ??= ui.window.physicalSize;
-    assert(logicalSize.aspectRatio == imageSize.aspectRatio, 'logicalSize and imageSize must not be the same');
+
+    assert(
+    logicalSize.aspectRatio == imageSize.aspectRatio,
+    'logicalSize and imageSize must have the same aspect ratio',
+    );
+
     final renderView = RenderView(
-      // window: ui.window,
-      child: RenderPositionedBox(alignment: Alignment.center, child: repaintBoundary),
+      view: ui.window,
+      child: RenderPositionedBox(
+        alignment: Alignment.center,
+        child: repaintBoundary,
+      ),
       configuration: ViewConfiguration(
         devicePixelRatio: 1,
         logicalConstraints: BoxConstraints.tight(logicalSize),
       ),
-      view: ui.window,
     );
+
     final pipelineOwner = PipelineOwner();
     final buildOwner = BuildOwner(focusManager: FocusManager());
     pipelineOwner.rootNode = renderView;
     renderView.prepareInitialFrame();
+
     final rootElement = RenderObjectToWidgetAdapter<RenderBox>(
       container: repaintBoundary,
       child: Directionality(
@@ -648,73 +661,27 @@ class MyFunctions {
         child: widget,
       ),
     ).attachToRenderTree(buildOwner);
-    buildOwner.buildScope(rootElement);
+
     buildOwner
       ..buildScope(rootElement)
       ..finalizeTree();
+
     pipelineOwner
       ..flushLayout()
       ..flushCompositingBits()
       ..flushPaint();
-    // await Future.delayed(const Duration(milliseconds: 200));
-    final image = await repaintBoundary.toImage(pixelRatio: imageSize.width / logicalSize.width);
-    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
-    return byteData?.buffer.asUint8List();
-  }
 
-  // static ImageInfo getImage(String type,FuelEntity fuel,bool isOpenNow){
-  //   if(type=='petrol'){
-  //     if(isOpenNow){
-  //       return MapSources.petrolImages['inactive']!;
-  //     }
-  //     if(fuel.discount){
-  //       return MapSources.petrolImages['discount']!;
-  //     }
-  //     if(fuel.cheapest){
-  //       return MapSources.petrolImages['cheapest']!;
-  //     }
-  //     return MapSources.petrolImages['simple']!;
-  //   }
-  //   if(type=='methane'){
-  //     if(isOpenNow){
-  //       return MapSources.methaneImages['inactive']!;
-  //
-  //     }
-  //     if(fuel.discount){
-  //       return MapSources.methaneImages['discount']!;
-  //     }
-  //     if(fuel.cheapest){
-  //       return MapSources.methaneImages['cheapest']!;
-  //     }
-  //     return MapSources.methaneImages['simple']!;
-  //   }
-  //   if(type=='propane'){
-  //     if(isOpenNow){
-  //       return MapSources.propaneImages['inactive']!;
-  //
-  //     }
-  //     if(fuel.discount){
-  //       return MapSources.propaneImages['discount']!;
-  //     }
-  //     if(fuel.cheapest){
-  //       return MapSources.propaneImages['cheapest']!;
-  //     }
-  //     return MapSources.propaneImages['simple']!;
-  //   }
-  //   if(type=='diesel'){
-  //     if(isOpenNow){
-  //       return MapSources.dieselImages['inactive']!;
-  //     }
-  //     if(fuel.discount){
-  //       return MapSources.dieselImages['discount']!;
-  //     }
-  //     if(fuel.cheapest){
-  //       return MapSources.dieselImages['cheapest']!;
-  //     }
-  //     return MapSources.dieselImages['simple']!;
-  //   }
-  //   return MapSources.petrolImages['simple']!;
-  // }
+    await Future.microtask(() {});
+    await SchedulerBinding.instance.endOfFrame;
+
+    final image = await repaintBoundary.toImage(
+      pixelRatio: imageSize.width / logicalSize.width,
+    );
+    final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+    final result = byteData?.buffer.asUint8List();
+    image.dispose(); // Dispose to free native memory
+    return result;
+  }
 
   static Future<Position?> getCurrentLocation() async {
     try {

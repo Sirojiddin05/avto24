@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,6 +6,7 @@ import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 
 part 'filter_event.dart';
+
 part 'filter_state.dart';
 
 class FilterBloc extends Bloc<FilterEvent, FilterState> {
@@ -12,11 +14,9 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
       : super(
           FilterState(
             connectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-            temporaryConnectorTypes:
-                StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            temporaryConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
             powerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
-            temporaryPowerTypes:
-                StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            temporaryPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
             otherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
             temporaryOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
             petrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
@@ -130,12 +130,20 @@ class FilterBloc extends Bloc<FilterEvent, FilterState> {
 
   void _selectTemporaryOtherFuelType(SelectTemporaryOtherFuelTypeEvent event, Emitter<FilterState> emit) {
     final otherFuelTypes = [...state.temporaryOtherFuelTypes];
+    bool chargersCleared = false;
     if (otherFuelTypes.contains(event.otherFuelKey)) {
       otherFuelTypes.remove(event.otherFuelKey);
+      chargersCleared = event.otherFuelKey == OtherFuelTypes.chargingStations.key;
     } else {
       otherFuelTypes.add(event.otherFuelKey);
     }
-    emit(state.copyWith(temporaryOtherFuelTypes: [...otherFuelTypes]));
+    emit(state.copyWith(
+      temporaryOtherFuelTypes: [
+        ...otherFuelTypes,
+      ],
+      temporaryConnectorTypes: chargersCleared ? [] : null,
+      temporaryPowerTypes: chargersCleared ? [] : null,
+    ));
   }
 
   void _setPage(SetPageEvent event, Emitter<FilterState> emit) {

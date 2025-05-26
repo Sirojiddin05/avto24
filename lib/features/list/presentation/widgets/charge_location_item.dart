@@ -57,114 +57,117 @@ class ChargeLocationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return WCustomTappableButton(
-      onTap: onTap,
-      rippleColor: context.theme.splashColor,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(16, hasSavedIcon ? 0 : 16, hasSavedIcon ? 0 : 16, 8),
-        decoration: BoxDecoration(
-          color: context.colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [
-            BoxShadow(
-              offset: const Offset(0, 4),
-              blurRadius: 6,
-              spreadRadius: 0,
-              color: AppColors.black.withOpacity(.05),
-            ),
-            BoxShadow(
-              offset: const Offset(0, 1),
-              blurRadius: 0,
-              spreadRadius: 1,
-              color: AppColors.black.withOpacity(.05),
-            ),
-            BoxShadow(
-              offset: const Offset(0, 0),
-              blurRadius: 0,
-              spreadRadius: 1,
-              color: AppColors.black.withOpacity(.05),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
-                  child: LocationStatusesWidget(
-                    connectorStatuses: List.generate(
-                      location.connectorsStatus.length,
-                      (index) {
-                        final status = location.connectorsStatus[index];
-                        return ConnectorStatus.fromString(status);
-                      },
-                    ),
-                    logo: location.logo,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Padding(
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            offset: const Offset(0, 4),
+            blurRadius: 6,
+            spreadRadius: 0,
+            color: AppColors.black.withOpacity(.05),
+          ),
+          BoxShadow(
+            offset: const Offset(0, 1),
+            blurRadius: 0,
+            spreadRadius: 1,
+            color: AppColors.black.withOpacity(.05),
+          ),
+          BoxShadow(
+            offset: const Offset(0, 0),
+            blurRadius: 0,
+            spreadRadius: 1,
+            color: AppColors.black.withOpacity(.05),
+          ),
+        ],
+      ),
+
+      child: WCustomTappableButton(
+        onTap: onTap,
+        rippleColor: context.theme.splashColor,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, hasSavedIcon ? 0 : 16, hasSavedIcon ? 0 : 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
                     padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
-                    child: HighlightedText(
-                      allText: "${location.locationName} ${location.vendor.name}",
-                      highlightedText: highlightedTitle,
-                      textAlign: TextAlign.left,
-                      maxLines: 2,
+                    child: LocationStatusesWidget(
+                      connectorStatuses: List.generate(
+                        location.connectorsStatus.length,
+                        (index) {
+                          final status = location.connectorsStatus[index];
+                          return ConnectorStatus.fromString(status);
+                        },
+                      ),
+                      logo: location.logo,
                     ),
                   ),
-                ),
-                if (hasSavedIcon) ...{
-                  SavedUnSaveButton(
-                    location: location.copyWith(isFavorite: true),
-                  ),
-                },
-              ],
-            ),
-            const SizedBox(height: 12),
-            Container(
-              height: 1,
-              decoration: BoxDecoration(color: context.theme.dividerColor),
-              margin: const EdgeInsets.only(bottom: 8),
-            ),
-            Row(
-              children: [
-                if (powerTypes(context).isNotEmpty) ...{
-                  LocationCardDataRow(
-                    icon: context.themedIcons.power,
-                    value: powerTypes(context),
-                  ),
-                },
-                if (powerTypes(context).isNotEmpty && location.chargersCount > 0) ...{
-                  const LocationDataDividerCircle(),
-                },
-                if (location.chargersCount > 0) ...{
-                  LocationCardDataRow(
-                    icon: context.themedIcons.station,
-                    value:
-                        "${location.chargersCount} ${context.localize(MyFunctions.getStationDueToQuantity(location.chargersCount))}",
-                  ),
-                },
-                if ((location.chargersCount > 0 || powerTypes(context).isNotEmpty) && location.distance != -1) ...{
-                  const LocationDataDividerCircle(),
-                },
-                if (location.distance != -1) ...{
-                  LocationCardDataRow(
-                    icon: context.themedIcons.runner,
-                    // value: MyFunctions.getDistanceValue(location.distance),
-                    value: context.watch<LanguageBloc>().getHasDynamicValueText(
-                      MyFunctions.getDistanceValue(),
-                      ["${location.distance}"],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: hasSavedIcon ? 16 : 0),
+                      child: HighlightedText(
+                        allText: "${location.locationName} ${location.vendor.name}",
+                        highlightedText: highlightedTitle,
+                        textAlign: TextAlign.left,
+                        maxLines: 2,
+                      ),
                     ),
                   ),
-                }
-              ],
-            )
-          ],
+                  if (hasSavedIcon) ...{
+                    SavedUnSaveButton(
+                      location: location.copyWith(isFavorite: true),
+                    ),
+                  },
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                height: 1,
+                decoration: BoxDecoration(color: context.theme.dividerColor),
+                margin: const EdgeInsets.only(bottom: 8),
+              ),
+              Row(
+                children: [
+                  if (powerTypes(context).isNotEmpty) ...{
+                    LocationCardDataRow(
+                      icon: context.themedIcons.power,
+                      value: powerTypes(context),
+                    ),
+                  },
+                  if (powerTypes(context).isNotEmpty && location.chargersCount > 0) ...{
+                    const LocationDataDividerCircle(),
+                  },
+                  if (location.chargersCount > 0) ...{
+                    LocationCardDataRow(
+                      icon: context.themedIcons.station,
+                      value:
+                          "${location.chargersCount} ${context.localize(MyFunctions.getStationDueToQuantity(location.chargersCount))}",
+                    ),
+                  },
+                  if ((location.chargersCount > 0 || powerTypes(context).isNotEmpty) && location.distance != -1) ...{
+                    const LocationDataDividerCircle(),
+                  },
+                  if (location.distance != -1) ...{
+                    LocationCardDataRow(
+                      icon: context.themedIcons.runner,
+                      // value: MyFunctions.getDistanceValue(location.distance),
+                      value: context.watch<LanguageBloc>().getHasDynamicValueText(
+                        MyFunctions.getDistanceValue(),
+                        ["${location.distance}"],
+                      ),
+                    ),
+                  }
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );

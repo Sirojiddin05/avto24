@@ -60,129 +60,131 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    return WCustomTappableButton(
-      onTap: widget.onTap,
-      rippleColor: context.theme.splashColor,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(16, widget.hasSavedIcon ? 0 : 16, widget.hasSavedIcon ? 0 : 16, 8),
-        decoration: BoxDecoration(
-          color: context.colorScheme.primaryContainer,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: [
-            BoxShadow(
-              offset: const Offset(0, 4),
-              blurRadius: 6,
-              spreadRadius: 0,
-              color: AppColors.black.withOpacity(.05),
-            ),
-            BoxShadow(
-              offset: const Offset(0, 1),
-              blurRadius: 0,
-              spreadRadius: 1,
-              color: AppColors.black.withOpacity(.05),
-            ),
-            BoxShadow(
-              offset: const Offset(0, 0),
-              blurRadius: 0,
-              spreadRadius: 1,
-              color: AppColors.black.withOpacity(.05),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 44,
-                  width: 44,
-                  margin: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
-                  alignment: Alignment.center,
-                  decoration: ShapeDecoration(
-                    color: getColor(),
-                    shape: const OvalBorder(
-                      side: BorderSide(
-                        color: AppColors.white, // AppColors.jungleMist
-                        width: 4,
-                        strokeAlign: BorderSide.strokeAlignInside,
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colorScheme.primaryContainer,
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            offset: const Offset(0, 4),
+            blurRadius: 6,
+            spreadRadius: 0,
+            color: AppColors.black.withOpacity(.05),
+          ),
+          BoxShadow(
+            offset: const Offset(0, 1),
+            blurRadius: 0,
+            spreadRadius: 1,
+            color: AppColors.black.withOpacity(.05),
+          ),
+          BoxShadow(
+            offset: const Offset(0, 0),
+            blurRadius: 0,
+            spreadRadius: 1,
+            color: AppColors.black.withOpacity(.05),
+          ),
+        ],
+      ),
+      child: WCustomTappableButton(
+        onTap: widget.onTap,
+        rippleColor: context.theme.splashColor,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(16, widget.hasSavedIcon ? 0 : 16, widget.hasSavedIcon ? 0 : 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 44,
+                    width: 44,
+                    margin: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
+                    alignment: Alignment.center,
+                    decoration: ShapeDecoration(
+                      color: getColor(),
+                      shape: const OvalBorder(
+                        side: BorderSide(
+                          color: AppColors.white, // AppColors.jungleMist
+                          width: 4,
+                          strokeAlign: BorderSide.strokeAlignInside,
+                        ),
+                      ),
+                    ),
+                    child: SvgPicture.asset(
+                      getIcon(),
+                      // height: 24,
+                      // width: 24,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          HighlightedText(
+                            allText: "${widget.location.name} ${widget.location.legalName}",
+                            highlightedText: widget.highlightedTitle,
+                            textAlign: TextAlign.left,
+                            maxLines: 2,
+                          ),
+                          const SizedBox(height: 6),
+                          LocationStatusBadge(isOpen: widget.location.isOpenNow),
+                        ],
                       ),
                     ),
                   ),
-                  child: SvgPicture.asset(
-                    getIcon(),
-                    // height: 24,
-                    // width: 24,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.only(top: widget.hasSavedIcon ? 16 : 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        HighlightedText(
-                          allText: "${widget.location.name} ${widget.location.legalName}",
-                          highlightedText: widget.highlightedTitle,
-                          textAlign: TextAlign.left,
-                          maxLines: 2,
-                        ),
-                        const SizedBox(height: 6),
-                        LocationStatusBadge(isOpen: widget.location.isOpenNow),
-                      ],
+                  if (widget.hasSavedIcon) ...{
+                    SavedUnSaveButton(
+                      location: widget.location.copyWith(isFavorite: true),
                     ),
-                  ),
-                ),
-                if (widget.hasSavedIcon) ...{
-                  SavedUnSaveButton(
-                    location: widget.location.copyWith(isFavorite: true),
-                  ),
-                },
-              ],
-            ),
-            const SizedBox(height: 12),
-            Container(
-              height: 1,
-              decoration: BoxDecoration(color: context.theme.dividerColor),
-              margin: const EdgeInsets.only(bottom: 8),
-            ),
-            Row(
-              children: [
-                if (fuelTypes.isNotEmpty) ...{
-                  LocationCardDataRow(
-                    icon: AppIcons.fuelPump,
-                    value: fuelTypes,
-                  ),
-                },
-                if (fuelTypes.isNotEmpty && widget.location.spotsCount > 0) ...{
-                  const LocationDataDividerCircle(),
-                },
-                if (widget.location.spotsCount > 0) ...{
-                  LocationCardDataRow(
-                    icon: AppIcons.fuelStation,
-                    value:
-                        "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount))}",
-                  ),
-                },
-                if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{
-                  const LocationDataDividerCircle(),
-                },
-                if (widget.location.distance != -1) ...{
-                  LocationCardDataRow(
-                    icon: context.themedIcons.runner,
-                    // value: MyFunctions.getDistanceValue(widget.location.distance),
-                    value: context.watch<LanguageBloc>().getHasDynamicValueText(
-                      MyFunctions.getDistanceValue(),
-                      ["${widget.location.distance}"],
+                  },
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                height: 1,
+                decoration: BoxDecoration(color: context.theme.dividerColor),
+                margin: const EdgeInsets.only(bottom: 8),
+              ),
+              Row(
+                children: [
+                  if (fuelTypes.isNotEmpty) ...{
+                    LocationCardDataRow(
+                      icon: AppIcons.fuelPump,
+                      value: fuelTypes,
                     ),
-                  ),
-                }
-              ],
-            )
-          ],
+                  },
+                  if (fuelTypes.isNotEmpty && widget.location.spotsCount > 0) ...{
+                    const LocationDataDividerCircle(),
+                  },
+                  if (widget.location.spotsCount > 0) ...{
+                    LocationCardDataRow(
+                      icon: AppIcons.fuelStation,
+                      value:
+                          "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount))}",
+                    ),
+                  },
+                  if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{
+                    const LocationDataDividerCircle(),
+                  },
+                  if (widget.location.distance != -1) ...{
+                    LocationCardDataRow(
+                      icon: context.themedIcons.runner,
+                      // value: MyFunctions.getDistanceValue(widget.location.distance),
+                      value: context.watch<LanguageBloc>().getHasDynamicValueText(
+                        MyFunctions.getDistanceValue(),
+                        ["${widget.location.distance}"],
+                      ),
+                    ),
+                  }
+                ],
+              )
+            ],
+          ),
         ),
       ),
     );

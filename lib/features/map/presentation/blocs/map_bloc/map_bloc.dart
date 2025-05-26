@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
@@ -35,8 +36,10 @@ import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
+import 'package:flutter_svg/svg.dart' as svg;
 
 part 'map_event.dart';
+
 part 'map_state.dart';
 
 class MapBloc extends Bloc<MapEvent, MapState> {
@@ -54,14 +57,14 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     this.getChargeLocations,
     this.getFuelLocations,
     this.getFuelLocationsFromLocal,
-  ) : super(MapState(
-          selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
-          selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
-          selectedConnectorTypes:
-              StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-          selectedPowerTypes:
-              StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
-        )) {
+  ) : super(
+          MapState(
+            selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
+            selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
+            selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+          ),
+        ) {
     on<InitializeMapControllerEvent>(_initializeController);
     on<ZoomInEvent>(_zoomIn, transformer: droppable());
     on<ZoomOutEvent>(_zoomOut, transformer: droppable());
@@ -150,8 +153,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates, String layerId) async {
-    final res = await mapController.queryRenderedFeatures(
-        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
@@ -515,39 +517,57 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     }
   }
 
+  bool chargerPinBuiltOnce = false;
+
   Future<(String key, Uint8List appearence)> _getChargerAppearance(ChargeLocationEntity location) async {
     final chargerPinKey = MyFunctions.getChargerPinKey(location);
     final savedAppearance = await pinImagesDbHelper.getPinImageByKey(chargerPinKey);
     if (savedAppearance != null) {
       return (chargerPinKey, base64Decode(savedAppearance['location_appearance']));
     }
-    final newAppearance = await MyFunctions.createImageFromWidget(
-      ChargeLocationPinWidget(
-        statuses: List<ConnectorStatus>.generate(
-          location.connectorsStatus.length,
-          (index) => ConnectorStatus.fromString(
-            location.connectorsStatus[index],
-          ),
+    final pinWidget = ChargeLocationPinWidget(
+      statuses: List<ConnectorStatus>.generate(
+        location.connectorsStatus.length,
+        (index) => ConnectorStatus.fromString(
+          location.connectorsStatus[index],
         ),
       ),
     );
+    if (!chargerPinBuiltOnce) {
+      chargerPinBuiltOnce = true;
+      final a = await MyFunctions.createImageFromWidget(pinWidget);
+    }
+    final newAppearance = await MyFunctions.createImageFromWidget(pinWidget);
     await pinImagesDbHelper.addPinImage(chargerPinKey, base64Encode(newAppearance!));
     return (chargerPinKey, newAppearance);
   }
 
-  Future<(String key, Uint8List appearance)> _getFuelAppearance(
-      List<Map<String, FuelEntity>> fuels, bool isOpen) async {
+  bool petrolPinBuiltOnce = false;
+  bool gasPinBuiltOnce = false;
+  bool dieselPinBuiltOnce = false;
+
+  Future<(String key, Uint8List appearance)> _getFuelAppearance(List<Map<String, FuelEntity>> fuels, bool isOpen) async {
     final fuelPinKey = MyFunctions.getFuelPinKey(fuels, isOpen);
     final savedAppearance = await pinImagesDbHelper.getPinImageByKey(fuelPinKey);
     if (savedAppearance != null) {
       return (fuelPinKey, base64Decode(savedAppearance['location_appearance']));
     }
-    final newAppearance = await MyFunctions.createImageFromWidget(
-      FuelLocationCollectionPin(
-        isOpen: isOpen,
-        fuelList: fuels,
-      ),
+    final pinWidget = FuelLocationCollectionPin(
+      isOpen: isOpen,
+      fuelList: fuels,
     );
+    final fuelType = fuels.first.keys.first;
+    if (fuelType == 'petrol' && !petrolPinBuiltOnce) {
+      petrolPinBuiltOnce = true;
+      final a = await MyFunctions.createImageFromWidget(pinWidget);
+    } else if ((fuelType == 'propane' || fuelType == 'methane') && !gasPinBuiltOnce) {
+      gasPinBuiltOnce = true;
+      final a = await MyFunctions.createImageFromWidget(pinWidget);
+    } else if (fuelType == 'diesel' && !dieselPinBuiltOnce) {
+      dieselPinBuiltOnce = true;
+      final a = await MyFunctions.createImageFromWidget(pinWidget);
+    }
+    final newAppearance = await MyFunctions.createImageFromWidget(pinWidget);
     await pinImagesDbHelper.addPinImage(fuelPinKey, base64Encode(newAppearance!));
     return (fuelPinKey, newAppearance);
   }
