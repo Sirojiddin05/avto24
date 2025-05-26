@@ -19,45 +19,48 @@ class EnterAmountOfFuelView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
       builder: (context, state) {
-        return SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Text(
-                          state.column.name,
-                          style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
-                        ),
-                        Text(
-                          state.columnType.fuel.name,
-                          style: context.textTheme.headlineLarge?.copyWith(fontSize: 24),
-                        ),
-                        const SizedBox(height: 16),
-                        AmountIndicator(),
-                        const SizedBox(height: 32),
-                        Padding(
-                          padding: EdgeInsets.only(bottom: context.viewInsets.bottom + 24),
-                          child: AmountFields(),
-                        ),
-                      ],
-                    ),
+        return Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        state.column.name,
+                        style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
+                      ),
+                      Text(
+                        state.columnType.fuel.name,
+                        style: context.textTheme.headlineLarge?.copyWith(fontSize: 24),
+                      ),
+                      const SizedBox(height: 16),
+                      AmountIndicator(),
+                      const SizedBox(height: 32),
+                      Padding(
+                        padding: EdgeInsets.only(bottom: context.viewInsets.bottom + 24),
+                        child: AmountFields(),
+                      ),
+                    ],
                   ),
                 ),
               ),
-              WButton(
-                isDisabled: state.litre <= 0,
-                isLoading: state.getTransactionIdStatus.isInProgress,
-                onTap: onNext,
-                text: context.localize(NavigatorLocaleKeys.next),
-                margin: EdgeInsets.fromLTRB(16, 0, 16, 12 + context.viewInsets.bottom),
+            ),
+            WButton(
+              isDisabled: state.litre <= 0,
+              isLoading: state.getTransactionIdStatus.isInProgress,
+              onTap: onNext,
+              text: context.localize(NavigatorLocaleKeys.next),
+              margin: EdgeInsets.fromLTRB(
+                16,
+                0,
+                16,
+                4 + context.viewInsets.bottom + context.padding.bottom,
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

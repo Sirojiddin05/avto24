@@ -27,6 +27,8 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
     bloc = context.read<FuelPaymentBloc>();
   }
 
+  final stepStops = [.26, .7, .88];
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -109,7 +111,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
             alignment: Alignment.centerLeft,
             child: AnimatedContainer(
               duration: Duration(milliseconds: 135),
-              width: context.sizeOf.width * [.26, .7, .88][step],
+              width: context.sizeOf.width * stepStops[step],
               color: AppColors.dodgerBlue,
             ),
           ),
