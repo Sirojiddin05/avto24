@@ -30,7 +30,7 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
   }
 
   Future<void> _onChangeCurrentFuelTypeEvent(ChangeCurrentFuelTypeEvent event, Emitter<FuelPaymentState> emit) async {
-    emit(state.copyWith(currentFuelType: event.id));
+    emit(state.copyWith(currentFuelType: event.id, selectedColumn: event.row));
   }
 
   Future<void> _onChangeLitreEvent(ChangeLitreEvent event, Emitter<FuelPaymentState> emit) async {
