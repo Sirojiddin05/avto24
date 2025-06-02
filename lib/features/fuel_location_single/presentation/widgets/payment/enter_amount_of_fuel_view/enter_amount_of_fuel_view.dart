@@ -23,7 +23,7 @@ class EnterAmountOfFuelView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
-                  buildWhen: (o, n) => o.selectedColumn != n.selectedColumn,
+                  buildWhen: (o, n) => o.selectedColumnIndex != n.selectedColumnIndex,
                   builder: (context, state) {
                     return Text(
                       state.column(true).name,
@@ -52,7 +52,7 @@ class EnterAmountOfFuelView extends StatelessWidget {
           ),
         ),
         BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
-          buildWhen: (o, n){
+          buildWhen: (o, n) {
             final isLitreChanged = o.litre != n.litre;
             final isStatusChanged = o.getTransactionIdStatus != n.getTransactionIdStatus;
             return isLitreChanged || isStatusChanged;

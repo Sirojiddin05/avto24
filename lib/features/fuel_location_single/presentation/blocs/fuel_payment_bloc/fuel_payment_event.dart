@@ -22,10 +22,10 @@ class ChangeCurrentColumnEvent extends FuelPaymentEvent {
 }
 
 class ChangeCurrentFuelTypeEvent extends FuelPaymentEvent {
-  final int id;
+  final int type;
   final int row;
 
-  ChangeCurrentFuelTypeEvent(this.id, this.row);
+  ChangeCurrentFuelTypeEvent(this.type, this.row);
 }
 
 class ChangeLitreEvent extends FuelPaymentEvent {

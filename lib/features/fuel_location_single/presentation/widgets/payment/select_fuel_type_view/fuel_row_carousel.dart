@@ -25,7 +25,8 @@ class FuelRowCarousel extends StatelessWidget {
                       carouselController: carouselController,
                       options: CarouselOptions(
                         onPageChanged: (index, reason) {
-                          if (reason == CarouselPageChangedReason.controller || reason == CarouselPageChangedReason.manual) {
+                          if (reason == CarouselPageChangedReason.controller ||
+                              reason == CarouselPageChangedReason.manual) {
                             context.read<FuelPaymentBloc>().add(ChangeCurrentColumnEvent(index));
                           }
                         },
@@ -35,19 +36,20 @@ class FuelRowCarousel extends StatelessWidget {
                         enlargeStrategy: CenterPageEnlargeStrategy.scale,
                         enlargeCenterPage: true,
                         enlargeFactor: .3,
-                        initialPage: columns.indexWhere((e) => e.id == state.currentColumnIndex),
+                        initialPage: state.currentColumnIndex,
                       ),
                       items: List.generate(
                         columns.length,
                         (index) => FuelRowContainer(
                           key: ValueKey(columns[index].id),
+                          index: index,
                           entity: columns[index],
                         ),
                       ),
                     )
                   : FractionallySizedBox(
                       widthFactor: .8,
-                      child: FuelRowContainer(entity: columns.first),
+                      child: FuelRowContainer(entity: columns.first, index: 0),
                     ),
             ),
             if (columns.length > 1)
@@ -61,7 +63,9 @@ class FuelRowCarousel extends StatelessWidget {
                     height: 12,
                     decoration: ShapeDecoration(
                       shape: OvalBorder(),
-                      color: columns[index].id == state.currentColumnIndex ? AppColors.cyprus : AppColors.cyprus.withValues(alpha: .12),
+                      color: index == state.currentColumnIndex
+                          ? AppColors.cyprus
+                          : AppColors.cyprus.withValues(alpha: .12),
                     ),
                   ),
                 ),

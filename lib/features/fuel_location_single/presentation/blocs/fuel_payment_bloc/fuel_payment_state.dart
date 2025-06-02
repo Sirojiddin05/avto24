@@ -6,7 +6,7 @@ class FuelPaymentState extends Equatable {
   final String getTransactionIdErrorMessage;
   final List<StationColumnEntity> stationColumns;
   final int currentColumnIndex;
-  final int selectedColumn;
+  final int selectedColumnIndex;
   final int currentFuelType;
   final num litre;
   final FormzSubmissionStatus getTransactionIdStatus;
@@ -14,8 +14,8 @@ class FuelPaymentState extends Equatable {
   final int stationId;
 
   StationColumnEntity column([bool isSelected = false]) =>
-      stationColumns.firstWhere((e) => e.id == (isSelected ? selectedColumn : currentColumnIndex));
-  StationColumnFuelEntity get columnType => column(true).fuels.firstWhere((e) => e.id == currentFuelType);
+      stationColumns[isSelected ? selectedColumnIndex : currentColumnIndex];
+  StationColumnFuelEntity get columnType => column(true).fuels[currentFuelType];
   List<StationColumnEntity> get columns => (stationColumns.where((e) => e.fuels.isNotEmpty)).toList();
 
   const FuelPaymentState({
@@ -26,7 +26,7 @@ class FuelPaymentState extends Equatable {
     this.transactionId = '',
     this.stationColumns = const [],
     this.currentColumnIndex = -1,
-    this.selectedColumn = -1,
+    this.selectedColumnIndex = -1,
     this.currentFuelType = -1,
     this.litre = 20,
     this.stationId = -1,
@@ -39,8 +39,8 @@ class FuelPaymentState extends Equatable {
     FormzSubmissionStatus? getTransactionIdStatus,
     String? transactionId,
     List<StationColumnEntity>? stationColumns,
-    int? currentColumn,
-    int? selectedColumn,
+    int? currentColumnIndex,
+    int? selectedColumnIndex,
     int? currentFuelType,
     num? litre,
     int? stationId,
@@ -52,8 +52,8 @@ class FuelPaymentState extends Equatable {
         getTransactionIdStatus: getTransactionIdStatus ?? this.getTransactionIdStatus,
         transactionId: transactionId ?? this.transactionId,
         stationColumns: stationColumns ?? this.stationColumns,
-        currentColumnIndex: currentColumn ?? this.currentColumnIndex,
-        selectedColumn: selectedColumn ?? this.selectedColumn,
+        currentColumnIndex: currentColumnIndex ?? this.currentColumnIndex,
+        selectedColumnIndex: selectedColumnIndex ?? this.selectedColumnIndex,
         currentFuelType: currentFuelType ?? this.currentFuelType,
         litre: litre ?? this.litre,
         stationId: stationId ?? this.stationId,
@@ -65,7 +65,7 @@ class FuelPaymentState extends Equatable {
         getStationColumnsErrorMessage,
         stationColumns,
         currentColumnIndex,
-        selectedColumn,
+        selectedColumnIndex,
         currentFuelType,
         litre,
         getStationColumnsStatus,

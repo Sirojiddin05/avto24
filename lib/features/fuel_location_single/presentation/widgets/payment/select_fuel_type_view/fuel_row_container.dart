@@ -2,13 +2,13 @@ import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_entity.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/station_column_fuel_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/select_fuel_type_view/fuel_type_radio_container.dart';
 import 'package:flutter/material.dart';
 
 class FuelRowContainer extends StatelessWidget {
+  final int index;
   final StationColumnEntity entity;
-  const FuelRowContainer({super.key, required this.entity});
+  const FuelRowContainer({super.key, required this.entity, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +67,7 @@ class FuelRowContainer extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         for (int i = 0; i < entity.fuels.length; i++) ...{
-                          FuelTypeRadioContainer(columnId: entity.id, entity: entity.fuels[i]),
+                          FuelTypeRadioContainer(index: i, columnIndex: index, entity: entity.fuels[i]),
                         },
                       ],
                     ),

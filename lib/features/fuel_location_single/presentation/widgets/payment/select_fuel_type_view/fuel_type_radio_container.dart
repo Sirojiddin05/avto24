@@ -12,9 +12,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypeRadioContainer extends StatelessWidget {
-  final int columnId;
+  final int columnIndex;
+  final int index;
   final StationColumnFuelEntity entity;
-  const FuelTypeRadioContainer({super.key, required this.entity, required this.columnId});
+  const FuelTypeRadioContainer({super.key, required this.entity, required this.columnIndex, required this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: WCustomTappableButton(
         onTap: () {
-          context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id, columnId));
+          context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(index, columnIndex));
         },
         rippleColor: AppColors.cyprus.withAlpha(20),
         borderRadius: BorderRadius.circular(12),
@@ -82,12 +83,16 @@ class FuelTypeRadioContainer extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              WRadio(
-                onChanged: (value) {
-                  context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(entity.id, columnId));
+              BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+                builder: (context, state) {
+                  return WRadio(
+                    onChanged: (value) {
+                      context.read<FuelPaymentBloc>().add(ChangeCurrentFuelTypeEvent(index, columnIndex));
+                    },
+                    value: true,
+                    groupValue: columnIndex == state.selectedColumnIndex && index == state.currentFuelType,
+                  );
                 },
-                value: true,
-                groupValue: entity.id == context.watch<FuelPaymentBloc>().state.currentFuelType,
               ),
             ],
           ),

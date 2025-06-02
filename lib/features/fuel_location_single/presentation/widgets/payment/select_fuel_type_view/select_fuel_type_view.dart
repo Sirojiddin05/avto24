@@ -74,7 +74,9 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                           width: 20,
                           height: 20,
                           colorFilter: ColorFilter.mode(
-                            state.currentColumnIndex == -1 || state.currentFuelType == -1 ? AppColors.geyser : AppColors.white,
+                            state.currentColumnIndex == -1 || state.currentFuelType == -1
+                                ? AppColors.geyser
+                                : AppColors.white,
                             BlendMode.srcIn,
                           ),
                         )),
