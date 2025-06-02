@@ -6,14 +6,16 @@ class FuelPaymentState extends Equatable {
   final String getTransactionIdErrorMessage;
   final List<StationColumnEntity> stationColumns;
   final int currentColumn;
+  final int selectedColumn;
   final int currentFuelType;
   final num litre;
   final FormzSubmissionStatus getTransactionIdStatus;
   final String transactionId;
   final int stationId;
 
-  StationColumnEntity get column => stationColumns.firstWhere((e) => e.id == currentColumn);
-  StationColumnFuelEntity get columnType => column.fuels.firstWhere((e) => e.id == currentFuelType);
+  StationColumnEntity column([bool isSelected = false]) =>
+      stationColumns.firstWhere((e) => e.id == (isSelected ? selectedColumn : currentColumn));
+  StationColumnFuelEntity get columnType => column(true).fuels.firstWhere((e) => e.id == currentFuelType);
   List<StationColumnEntity> get columns => (stationColumns.where((e) => e.fuels.isNotEmpty)).toList();
 
   const FuelPaymentState({
@@ -24,6 +26,7 @@ class FuelPaymentState extends Equatable {
     this.transactionId = '',
     this.stationColumns = const [],
     this.currentColumn = -1,
+    this.selectedColumn = -1,
     this.currentFuelType = -1,
     this.litre = 20,
     this.stationId = -1,
@@ -37,6 +40,7 @@ class FuelPaymentState extends Equatable {
     String? transactionId,
     List<StationColumnEntity>? stationColumns,
     int? currentColumn,
+    int? selectedColumn,
     int? currentFuelType,
     num? litre,
     int? stationId,
@@ -49,6 +53,7 @@ class FuelPaymentState extends Equatable {
         transactionId: transactionId ?? this.transactionId,
         stationColumns: stationColumns ?? this.stationColumns,
         currentColumn: currentColumn ?? this.currentColumn,
+        selectedColumn: selectedColumn ?? this.selectedColumn,
         currentFuelType: currentFuelType ?? this.currentFuelType,
         litre: litre ?? this.litre,
         stationId: stationId ?? this.stationId,
@@ -60,6 +65,7 @@ class FuelPaymentState extends Equatable {
         getStationColumnsErrorMessage,
         stationColumns,
         currentColumn,
+        selectedColumn,
         currentFuelType,
         litre,
         getStationColumnsStatus,
