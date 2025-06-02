@@ -12,81 +12,82 @@ import 'package:flutter_svg/svg.dart';
 
 class FuelStationRowFooter extends StatelessWidget {
   final void Function({int? index, bool? next}) onChanged;
+
   const FuelStationRowFooter({super.key, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
-      builder: (context, state) {
-        return Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              LocationSingleActionsWrapper(
-                onTap: () {
-                  onChanged(next: false);
-                },
-                child: SvgPicture.asset(
-                  AppIcons.chevronLeftBlack,
-                  color: context.themedColors.cyprusToWhite,
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: LocationSingleActionsWrapper(
-                    onTap: () async {
-                      showModalBottomSheet(
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (ctx) {
-                          return MultiBlocProvider(
-                            providers: [
-                              BlocProvider.value(value: context.read<FuelPaymentBloc>()),
-                              BlocProvider.value(value: context.read<LanguageBloc>()),
-                            ],
-                            child: SelectFuelRowsSheet(onChanged: onChanged),
-                          );
-                        },
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Row(
+        children: [
+          LocationSingleActionsWrapper(
+            onTap: () {
+              onChanged(next: false);
+            },
+            child: SvgPicture.asset(
+              AppIcons.chevronLeftBlack,
+              color: context.themedColors.cyprusToWhite,
+            ),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: LocationSingleActionsWrapper(
+                onTap: () async {
+                  showModalBottomSheet(
+                    context: context,
+                    backgroundColor: Colors.transparent,
+                    builder: (ctx) {
+                      return MultiBlocProvider(
+                        providers: [
+                          BlocProvider.value(value: context.read<FuelPaymentBloc>()),
+                          BlocProvider.value(value: context.read<LanguageBloc>()),
+                        ],
+                        child: SelectFuelRowsSheet(onChanged: onChanged),
                       );
                     },
-                    child: Row(
-                      children: [
-                        SvgPicture.asset(AppIcons.stationWhite, color: AppColors.limeGreen),
-                        const SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
+                  );
+                },
+                child: Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.stationWhite, color: AppColors.limeGreen),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+                        builder: (context, state) {
+                          return Text(
                             state.column().name,
                             style: context.textTheme.headlineLarge,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        SvgPicture.asset(
-                          AppIcons.list,
-                          color: context.themedColors.cyprusToWhite,
-                        ),
-                      ],
+                          );
+                        },
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    SvgPicture.asset(
+                      AppIcons.list,
+                      color: context.themedColors.cyprusToWhite,
+                    ),
+                  ],
                 ),
               ),
-              LocationSingleActionsWrapper(
-                onTap: () {
-                  onChanged(next: true);
-                },
-                child: SvgPicture.asset(
-                  AppIcons.chevronRightGrey,
-                  height: 24,
-                  width: 24,
-                  color: context.themedColors.cyprusToWhite,
-                ),
-              ),
-            ],
+            ),
           ),
-        );
-      },
+          LocationSingleActionsWrapper(
+            onTap: () {
+              onChanged(next: true);
+            },
+            child: SvgPicture.asset(
+              AppIcons.chevronRightGrey,
+              height: 24,
+              width: 24,
+              color: context.themedColors.cyprusToWhite,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

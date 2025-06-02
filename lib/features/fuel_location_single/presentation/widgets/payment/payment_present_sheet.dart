@@ -16,14 +16,15 @@ class PaymentPresentSheet extends StatefulWidget {
 }
 
 class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
-  late FuelPaymentBloc bloc;
+  late final FuelPaymentBloc bloc;
   late final PageController pageController;
-  int step = 0;
+  late final ValueNotifier<int> step;
 
   @override
   void initState() {
     super.initState();
     pageController = PageController();
+    step = ValueNotifier<int>(0);
     bloc = context.read<FuelPaymentBloc>();
   }
 
@@ -31,53 +32,63 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
-        if (step == 0) {
-          // Navigator.pop(context);
-          return true;
-        }
-        setState(() => step -= 1);
-        pageController.animateToPage(step, duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
-        return false;
-      },
-      child: Column(
-        children: [
-          ColoredBox(
-            color: AppColors.white,
-            child: Row(
+    return PaymentStepControllerProvider(
+      controller: pageController,
+      child: WillPopScope(
+        onWillPop: () async {
+          if (step.value == 0) {
+            return true;
+          }
+          pageController.animateToPage(
+            step.value - 1,
+            duration: Duration(milliseconds: 100),
+            curve: Curves.easeInToLinear,
+          );
+          return false;
+        },
+        child: Column(
+          children: [
+            Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                AnimatedSize(
-                  duration: Duration(milliseconds: 100),
-                  child: step == 0
-                      ? SizedBox(height: 24, width: 16)
-                      : GestureDetector(
-                          onTap: () {
-                            setState(() => step -= 1);
-                            pageController.animateToPage(step,
-                                duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
-                          },
-                          behavior: HitTestBehavior.opaque,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
-                            child: SvgPicture.asset(
-                              AppIcons.chevronLeftBlack,
-                              colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
-                              height: 24,
-                              width: 24,
-                            ),
-                          ),
-                        ),
+                ValueListenableBuilder(
+                  valueListenable: step,
+                  builder: (context, step, child) {
+                    return AnimatedSize(
+                      duration: Duration(milliseconds: 100),
+                      child: step == 0 ? SizedBox(height: 24, width: 16) : child ?? const SizedBox.shrink(),
+                    );
+                  },
+                  child: GestureDetector(
+                    onTap: () {
+                      pageController.animateToPage(
+                        step.value - 1,
+                        duration: Duration(milliseconds: 100),
+                        curve: Curves.easeInToLinear,
+                      );
+                    },
+                    behavior: HitTestBehavior.opaque,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
+                      child: SvgPicture.asset(
+                        AppIcons.chevronLeftBlack,
+                        colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
+                        height: 24,
+                        width: 24,
+                      ),
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 4),
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
-                      if (step != 0) {
-                        setState(() => step -= 1);
-                        pageController.animateToPage(step,
-                            duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
+                      if (step.value != 0) {
+                        pageController.animateToPage(
+                          step.value - 1,
+                          duration: Duration(milliseconds: 100),
+                          curve: Curves.easeInToLinear,
+                        );
                       }
                     },
                     behavior: HitTestBehavior.opaque,
@@ -103,38 +114,55 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                 ),
               ],
             ),
-          ),
-          Container(
-            height: 4,
-            width: double.infinity,
-            color: AppColors.solitude1,
-            alignment: Alignment.centerLeft,
-            child: AnimatedContainer(
-              duration: Duration(milliseconds: 135),
-              width: context.sizeOf.width * stepStops[step],
-              color: AppColors.dodgerBlue,
+            ValueListenableBuilder(
+              valueListenable: step,
+              builder: (context,step,child) {
+                return Container(
+                  height: 4,
+                  width: double.infinity,
+                  color: AppColors.solitude1,
+                  alignment: Alignment.centerLeft,
+                  child: AnimatedContainer(
+                    duration: Duration(milliseconds: 135),
+                    width: context.sizeOf.width * stepStops[step],
+                    color: AppColors.dodgerBlue,
+                  ),
+                );
+              }
             ),
-          ),
-          Expanded(
-            child: PageView(
-              controller: pageController,
-              physics: NeverScrollableScrollPhysics(),
-              children: [
-                SelectFuelTypeView(onNext: () {
-                  setState(() => step = 1);
-                  pageController.animateToPage(step,
-                      duration: Duration(milliseconds: 100), curve: Curves.easeInToLinear);
-                }),
-                EnterAmountOfFuelView(onNext: () {
-                  context.read<FuelPaymentBloc>().add(GetTransactionIdEvent(onSuccess: (result) {
-                    if (result) Navigator.pop(context);
-                  }));
-                }),
-              ],
+            Expanded(
+              child: PageView(
+                controller: pageController,
+                physics: NeverScrollableScrollPhysics(),
+                onPageChanged: (index) => step.value = index,
+                children: [
+                  const SelectFuelTypeView(),
+                  const EnterAmountOfFuelView(),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+class PaymentStepControllerProvider extends InheritedWidget {
+  final PageController controller;
+
+  const PaymentStepControllerProvider({
+    super.key,
+    required super.child,
+    required this.controller,
+  });
+
+  static PaymentStepControllerProvider of(BuildContext context) {
+    final result = context.dependOnInheritedWidgetOfExactType<PaymentStepControllerProvider>();
+    assert(result != null, 'No PaymentStepControllerProvider found in context');
+    return result!;
+  }
+
+  @override
+  bool updateShouldNotify(PaymentStepControllerProvider oldWidget) => false;
 }

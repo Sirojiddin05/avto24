@@ -16,87 +16,26 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FuelReviewScreen extends StatefulWidget {
-  final Function(ScrollController, ScrollController) scrollControllerChanged;
-  final ScrollController scrollController;
-  final FuelLocationSingleEntity fuelDetail;
-
-  const FuelReviewScreen({
-    super.key,
-    required this.scrollControllerChanged,
-    required this.scrollController,
-    required this.fuelDetail,
-  });
+  const FuelReviewScreen({super.key});
 
   @override
   State<FuelReviewScreen> createState() => _FuelReviewScreenState();
 }
 
 class _FuelReviewScreenState extends State<FuelReviewScreen> {
-  late final ScrollController _scrollController;
   late ReviewBloc _reviewBloc;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController()
-      ..addListener(() {
-        if (mounted) {
-          widget.scrollControllerChanged(_scrollController, widget.scrollController);
-        }
-      });
     _reviewBloc = context.read<ReviewBloc>();
   }
 
   @override
   void dispose() {
-    _scrollController.dispose();
     _reviewBloc.close();
     super.dispose();
   }
-
-  /// --- Methods ---
-
-  void getReviewList() => _reviewBloc.add(GetReviewListEvent(companyId: widget.fuelDetail.sharhId));
-
-  /// --- Widgets ---
-  Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
-      key: ValueKey(reviewEntity.id),
-      review: reviewEntity,
-      whenEdited: (updated) {
-        _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
-      });
-
-  // Widget reviewList(ReviewState state) => ReviewPaginator(
-  //       scrollController: _scrollController,
-  //       fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
-  //       itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
-  //       hasMoreToFetch: state.reviewsFetchMore,
-  //       length: state.reviewsList.length,
-  //       fetchMoreListStatus: state.reviewFetchMoreListStatus,
-  //     );
-
-  Widget paginatedReviewList(ReviewState state) => SliverPaginator(
-        // scrollController: _scrollController,
-        itemCount: state.reviewsList.length,
-        paginatorStatus: state.reviewListStatus,
-        // fetchMoreListStatus: state.reviewFetchMoreListStatus,
-        padding: const EdgeInsets.all(16),
-        loadingWidget: const ActivityIndicator(),
-        hasMoreToFetch: state.reviewsFetchMore,
-        itemBuilder: (_, i) {
-          return ReviewCard(
-            review: state.reviewsList[i],
-            margin: const EdgeInsets.symmetric(horizontal: 16).copyWith(
-                top: i == 0 ? 16 : null, bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
-            whenEdited: (updated) {
-              _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
-            },
-          );
-        },
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
-        fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
-        errorWidget: const Center(child: Icon(Icons.error)),
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -125,4 +64,25 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
       },
     );
   }
+
+  Widget paginatedReviewList(ReviewState state) => SliverPaginator(
+        itemCount: state.reviewsList.length,
+        paginatorStatus: state.reviewListStatus,
+        padding: const EdgeInsets.all(16),
+        loadingWidget: const ActivityIndicator(),
+        hasMoreToFetch: state.reviewsFetchMore,
+        itemBuilder: (_, i) {
+          return ReviewCard(
+            review: state.reviewsList[i],
+            margin: const EdgeInsets.symmetric(horizontal: 16)
+                .copyWith(top: i == 0 ? 16 : null, bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
+            whenEdited: (updated) {
+              _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
+            },
+          );
+        },
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
+        errorWidget: const Center(child: Icon(Icons.error)),
+      );
 }

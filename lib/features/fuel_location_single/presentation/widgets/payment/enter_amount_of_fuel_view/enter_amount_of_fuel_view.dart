@@ -10,54 +10,73 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class EnterAmountOfFuelView extends StatelessWidget {
-  final VoidCallback onNext;
-
-  const EnterAmountOfFuelView({super.key, required this.onNext});
+  const EnterAmountOfFuelView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
-      builder: (context, state) {
-        return Scaffold(
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    state.column(true).name,
-                    style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
-                  ),
-                  Text(
-                    state.columnType.fuel.name,
-                    style: context.textTheme.headlineLarge?.copyWith(fontSize: 24),
-                  ),
-                  const SizedBox(height: 16),
-                  AmountIndicator(),
-                  const SizedBox(height: 32),
-                  Padding(
-                    padding: EdgeInsets.only(bottom: context.viewInsets.bottom + 24),
-                    child: AmountFields(),
-                  ),
-                ],
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+                  buildWhen: (o, n) => o.selectedColumn != n.selectedColumn,
+                  builder: (context, state) {
+                    return Text(
+                      state.column(true).name,
+                      style: context.textTheme.headlineSmall?.copyWith(color: AppColors.raven),
+                    );
+                  },
+                ),
+                BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+                  buildWhen: (o, n) => o.columnType != n.columnType,
+                  builder: (context, state) {
+                    return Text(
+                      state.columnType.fuel.name,
+                      style: context.textTheme.headlineLarge?.copyWith(fontSize: 24),
+                    );
+                  },
+                ),
+                const SizedBox(height: 16),
+                AmountIndicator(),
+                const SizedBox(height: 32),
+                Padding(
+                  padding: EdgeInsets.only(bottom: context.viewInsets.bottom + 24),
+                  child: AmountFields(),
+                ),
+              ],
+            ),
+          ),
+        ),
+        BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
+          buildWhen: (o, n){
+            final isLitreChanged = o.litre != n.litre;
+            final isStatusChanged = o.getTransactionIdStatus != n.getTransactionIdStatus;
+            return isLitreChanged || isStatusChanged;
+          },
+          builder: (context, state) {
+            return WButton(
+              isDisabled: state.litre <= 0,
+              isLoading: state.getTransactionIdStatus.isInProgress,
+              onTap: () {
+                context.read<FuelPaymentBloc>().add(GetTransactionIdEvent(onSuccess: (result) {
+                  if (result) Navigator.pop(context);
+                }));
+              },
+              text: context.localize(NavigatorLocaleKeys.next),
+              margin: EdgeInsets.fromLTRB(
+                16,
+                0,
+                16,
+                4 + context.viewInsets.bottom + context.padding.bottom,
               ),
-            ),
-          ),
-          bottomNavigationBar: WButton(
-            isDisabled: state.litre <= 0,
-            isLoading: state.getTransactionIdStatus.isInProgress,
-            onTap: onNext,
-            text: context.localize(NavigatorLocaleKeys.next),
-            margin: EdgeInsets.fromLTRB(
-              16,
-              0,
-              16,
-              4 + MediaQuery.viewInsetsOf(context).bottom + context.padding.bottom,
-            ),
-          ),
-        );
-      },
+            );
+          },
+        )
+      ],
     );
   }
 }

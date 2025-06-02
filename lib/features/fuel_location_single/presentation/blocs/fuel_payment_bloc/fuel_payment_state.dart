@@ -5,7 +5,7 @@ class FuelPaymentState extends Equatable {
   final String getStationColumnsErrorMessage;
   final String getTransactionIdErrorMessage;
   final List<StationColumnEntity> stationColumns;
-  final int currentColumn;
+  final int currentColumnIndex;
   final int selectedColumn;
   final int currentFuelType;
   final num litre;
@@ -14,7 +14,7 @@ class FuelPaymentState extends Equatable {
   final int stationId;
 
   StationColumnEntity column([bool isSelected = false]) =>
-      stationColumns.firstWhere((e) => e.id == (isSelected ? selectedColumn : currentColumn));
+      stationColumns.firstWhere((e) => e.id == (isSelected ? selectedColumn : currentColumnIndex));
   StationColumnFuelEntity get columnType => column(true).fuels.firstWhere((e) => e.id == currentFuelType);
   List<StationColumnEntity> get columns => (stationColumns.where((e) => e.fuels.isNotEmpty)).toList();
 
@@ -25,7 +25,7 @@ class FuelPaymentState extends Equatable {
     this.getTransactionIdStatus = FormzSubmissionStatus.initial,
     this.transactionId = '',
     this.stationColumns = const [],
-    this.currentColumn = -1,
+    this.currentColumnIndex = -1,
     this.selectedColumn = -1,
     this.currentFuelType = -1,
     this.litre = 20,
@@ -52,7 +52,7 @@ class FuelPaymentState extends Equatable {
         getTransactionIdStatus: getTransactionIdStatus ?? this.getTransactionIdStatus,
         transactionId: transactionId ?? this.transactionId,
         stationColumns: stationColumns ?? this.stationColumns,
-        currentColumn: currentColumn ?? this.currentColumn,
+        currentColumnIndex: currentColumn ?? this.currentColumnIndex,
         selectedColumn: selectedColumn ?? this.selectedColumn,
         currentFuelType: currentFuelType ?? this.currentFuelType,
         litre: litre ?? this.litre,
@@ -64,7 +64,7 @@ class FuelPaymentState extends Equatable {
         getTransactionIdErrorMessage,
         getStationColumnsErrorMessage,
         stationColumns,
-        currentColumn,
+        currentColumnIndex,
         selectedColumn,
         currentFuelType,
         litre,

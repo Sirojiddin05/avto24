@@ -25,9 +25,8 @@ class FuelRowCarousel extends StatelessWidget {
                       carouselController: carouselController,
                       options: CarouselOptions(
                         onPageChanged: (index, reason) {
-                          if (reason == CarouselPageChangedReason.controller ||
-                              reason == CarouselPageChangedReason.manual) {
-                            context.read<FuelPaymentBloc>().add(ChangeCurrentColumnEvent(state.columns[index].id));
+                          if (reason == CarouselPageChangedReason.controller || reason == CarouselPageChangedReason.manual) {
+                            context.read<FuelPaymentBloc>().add(ChangeCurrentColumnEvent(index));
                           }
                         },
                         enableInfiniteScroll: true,
@@ -36,9 +35,15 @@ class FuelRowCarousel extends StatelessWidget {
                         enlargeStrategy: CenterPageEnlargeStrategy.scale,
                         enlargeCenterPage: true,
                         enlargeFactor: .3,
-                        initialPage: columns.indexWhere((e) => e.id == state.currentColumn),
+                        initialPage: columns.indexWhere((e) => e.id == state.currentColumnIndex),
                       ),
-                      items: List.generate(columns.length, (index) => FuelRowContainer(entity: columns[index])),
+                      items: List.generate(
+                        columns.length,
+                        (index) => FuelRowContainer(
+                          key: ValueKey(columns[index].id),
+                          entity: columns[index],
+                        ),
+                      ),
                     )
                   : FractionallySizedBox(
                       widthFactor: .8,
@@ -56,9 +61,7 @@ class FuelRowCarousel extends StatelessWidget {
                     height: 12,
                     decoration: ShapeDecoration(
                       shape: OvalBorder(),
-                      color: columns[index].id == state.currentColumn
-                          ? AppColors.cyprus
-                          : AppColors.cyprus.withValues(alpha: .12),
+                      color: columns[index].id == state.currentColumnIndex ? AppColors.cyprus : AppColors.cyprus.withValues(alpha: .12),
                     ),
                   ),
                 ),

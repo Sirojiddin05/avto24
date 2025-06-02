@@ -23,7 +23,6 @@ import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class FuelTypesCard extends StatelessWidget {
   final FuelLocationSingleEntity fuelDetail;
-  final FuelBloc fuelBloc;
   final List<ChangedFuelDataEntity> changedFuels;
   final bool isAllowedToVote;
   final int stationId;
@@ -31,7 +30,6 @@ class FuelTypesCard extends StatelessWidget {
   const FuelTypesCard({
     super.key,
     required this.fuelDetail,
-    required this.fuelBloc,
     required this.changedFuels,
     required this.stationId,
     required this.isAllowedToVote,
@@ -76,7 +74,7 @@ class FuelTypesCard extends StatelessWidget {
                           data: context.theme,
                           child: SendFuelPriceBottomSheet(
                             fuelDetail: fuelDetail,
-                            fuelBloc: fuelBloc,
+                            fuelBloc: context.read<FuelBloc>(),
                             changedFuels: changedFuels,
                             stationId: stationId,
                           ),

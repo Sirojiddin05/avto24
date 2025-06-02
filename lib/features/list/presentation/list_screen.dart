@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,11 +57,7 @@ class _ListScreenState extends State<ListScreen> {
               final isStatusesChanged = o.statuses != n.statuses;
               final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
               final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-              return isConnectorTypesChanged ||
-                  isPowerTypesChanged ||
-                  isStatusesChanged ||
-                  isPetrolTypesChanged ||
-                  isOtherFuelTypesChanged;
+              return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
             },
             listener: (ctx, state) {
               locationsBloc.add(
@@ -88,7 +85,9 @@ class _ListScreenState extends State<ListScreen> {
             preferredSize: Size(double.infinity, 84),
             child: SearchFilterList(),
           ),
-          body: LocationsList(),
+          body: Shimmer(
+            child: LocationsList(),
+          ),
         ),
       ),
     );

@@ -48,10 +48,8 @@ class _AmountFieldsState extends State<AmountFields> {
         );
 
         final litreText = _litreAmountController.text;
-        print("litreValue before: $litreText");
 
         final litreValue = MyFunctions.formatDecimal(state.litre);
-        print("litreValue after: $litreValue");
 
         final litreLengthDiff = (litreValue.length - litreText.length).abs();
         final litreKeepCursor = litreLengthDiff <= 1;

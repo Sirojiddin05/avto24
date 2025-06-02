@@ -10,19 +10,17 @@ class ChargeLocationCardsLoader extends StatelessWidget {
     return SingleChildScrollView(
       physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.all(16.0),
-      child: Shimmer(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: List.generate(10, (index) {
-            return const Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ChargeLocationCardLoader(),
-                SizedBox(height: 16),
-              ],
-            );
-          }),
-        ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(10, (index) {
+          return const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ChargeLocationCardLoader(),
+              SizedBox(height: 16),
+            ],
+          );
+        }),
       ),
     );
   }

@@ -170,7 +170,7 @@ class MyFunctions {
         // return "$minutes ${LocaleKeys.minutes_ago.tr()}";
         // "$minutes ${context.read<LocaleBloc>().state.localeEntity.minute} ${context.read<LocaleBloc>().state.localeEntity.ago}";
       } else {
-        return context.localize(NavigatorLocaleKeys.now);
+        return context.watchLocalize(NavigatorLocaleKeys.now);
         // return LocaleKeys.now.tr();
         // context.read<LocaleBloc>().state.localeEntity.now;
       }

@@ -32,7 +32,6 @@ extension BuildContextExtensions on BuildContext {
 
   String localize(String key) => watch<LanguageBloc>().state.language[key] ?? key;
 
-  String readLocalize(String key) => read<LanguageBloc>().state.language[key] ?? key;
 
   Future<void> showPopUp(
     BuildContext context,
@@ -59,5 +58,38 @@ extension BuildContextExtensions on BuildContext {
       animationDuration: const Duration(milliseconds: 400),
       reverseAnimationDuration: const Duration(milliseconds: 200),
     );
+  }
+
+  String watchLocalize(
+      String key, [
+        List<String> params = const [],
+      ]) {
+    final localized = watch<LanguageBloc>().state.language[key] ?? key.replaceAll("_", " ");
+
+    if (params.isEmpty) {
+      return localized;
+    }
+
+    String result = localized;
+    for (int i = 0; i < params.length; i++) {
+      result = result.replaceAll('{${i + 1}}', params[i]);
+    }
+    return result;
+  }
+
+  String readLocalize(
+      String key, [
+        List<String> params = const [],
+      ]) {
+    final localized = read<LanguageBloc>().state.language[key] ?? key.replaceAll("_", " ");
+    if (params.isEmpty) {
+      return localized;
+    }
+
+    String result = localized;
+    for (int i = 0; i < params.length; i++) {
+      result = result.replaceAll('{${i + 1}}', params[i]);
+    }
+    return result;
   }
 }

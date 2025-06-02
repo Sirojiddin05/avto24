@@ -133,7 +133,6 @@ class ActionSheet extends StatelessWidget {
                     } else {
                       showLoginSheet(context, onConfirm: () {
                         context.read<AuthenticationBloc>().add(CallLoginEvent());
-                        // Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
                       });
                     }
                   },

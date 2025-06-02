@@ -17,48 +17,20 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class AboutStationView extends StatefulWidget {
-  final Function(ScrollController, ScrollController) scrollControllerChanged;
-  final ScrollController? scrollController;
-  final FuelBloc fuelBloc;
-
-  const AboutStationView({
-    super.key,
-    required this.scrollControllerChanged,
-    required this.scrollController,
-    required this.fuelBloc,
-  });
+  const AboutStationView({super.key});
 
   @override
   State<AboutStationView> createState() => _AboutStationViewState();
 }
 
 class _AboutStationViewState extends State<AboutStationView> {
-  late final ScrollController _scrollController;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController = widget.scrollController ?? ScrollController();
-    // ..addListener(() {
-    //   widget.scrollControllerChanged(_scrollController, widget.scrollController);
-    // });
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<FuelBloc, FuelSingleState>(
       builder: (context, state) {
         final fuelDetail = state.fuelDetail;
-        // final vendor = location.vendor;
         final facilities = fuelDetail.facilities;
         return Column(
-          // controller: _scrollController,
           children: [
             CommunityCommitment(
               openVotes: fuelDetail.openStatusVotes,
@@ -70,7 +42,6 @@ class _AboutStationViewState extends State<AboutStationView> {
             ),
             FuelTypesCard(
               fuelDetail: fuelDetail,
-              fuelBloc: widget.fuelBloc,
               stationId: state.fuelDetail.id,
               changedFuels: state.changedFuels,
               isAllowedToVote: MyFunctions.isAllowedToVoteFunc(

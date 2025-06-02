@@ -9,16 +9,14 @@ class ReviewListShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer(
-      child: ListView.builder(
-        shrinkWrap: true,
-        itemCount: 3,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.zero,
-        itemBuilder: (context, index) {
-          return const ReviewCardShimmer();
-        },
-      ),
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: 3,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: EdgeInsets.zero,
+      itemBuilder: (context, index) {
+        return const ReviewCardShimmer();
+      },
     );
   }
 }

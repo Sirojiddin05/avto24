@@ -16,14 +16,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
 class ChargerReviewScreen extends StatefulWidget {
-  final Function(ScrollController, ScrollController) scrollControllerChanged;
-  final ScrollController scrollController;
   final ChargeLocationSingleEntity chargerDetail;
 
   const ChargerReviewScreen({
     super.key,
-    required this.scrollControllerChanged,
-    required this.scrollController,
     required this.chargerDetail,
   });
 
@@ -32,54 +28,23 @@ class ChargerReviewScreen extends StatefulWidget {
 }
 
 class _ReviewScreenState extends State<ChargerReviewScreen> {
-  late final ScrollController _scrollController;
   late ReviewBloc _reviewBloc;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController()
-      ..addListener(() {
-        if (mounted) {
-          widget.scrollControllerChanged(_scrollController, widget.scrollController);
-        }
-      });
     _reviewBloc = context.read<ReviewBloc>();
   }
 
   @override
   void dispose() {
-    _scrollController.dispose();
     _reviewBloc.close();
     super.dispose();
   }
 
-  /// --- Methods ---
-
-  void getReviewList() => _reviewBloc.add(GetReviewListEvent(companyId: widget.chargerDetail.sharhId));
-
-  /// --- Widgets ---
-  Widget reviewCard(ReviewEntity reviewEntity) => ReviewCard(
-      key: ValueKey(reviewEntity.id),
-      review: reviewEntity,
-      whenEdited: (updated) {
-        _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
-      });
-
-  // Widget reviewList(ReviewState state) => ReviewPaginator(
-  //       scrollController: _scrollController,
-  //       fetchMoreFunction: () => _reviewBloc.add(GetMoreReviewListEvent()),
-  //       itemBuilder: (context, index) => reviewCard(state.reviewsList[index]),
-  //       hasMoreToFetch: state.reviewsFetchMore,
-  //       length: state.reviewsList.length,
-  //       fetchMoreListStatus: state.reviewFetchMoreListStatus,
-  //     );
-
   Widget paginatedReviewList(ReviewState state) => SliverPaginator(
-        // scrollController: _scrollController,
         itemCount: state.reviewsList.length,
         paginatorStatus: state.reviewListStatus,
-        // fetchMoreListStatus: state.reviewFetchMoreListStatus,
         padding: const EdgeInsets.all(16),
         loadingWidget: const ActivityIndicator(),
         hasMoreToFetch: state.reviewsFetchMore,
