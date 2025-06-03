@@ -1,18 +1,15 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/tappable_area.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_touch_ripple/flutter_touch_ripple.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/search_history_bloc/search_history_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/tappable_area.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SearchHistoryWidget extends StatelessWidget {
   final Function(String value) onTap;
@@ -114,7 +111,9 @@ class SearchHistoryWidget extends StatelessWidget {
                                   color: AppColors.amaranth,
                                 ),
                                 onConfirm: () {
-                                  context.read<SearchHistoryBloc>().add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
+                                  context
+                                      .read<SearchHistoryBloc>()
+                                      .add(DeleteSingleSearchHistoryEvent(searchHistory[index].id));
                                 },
                               );
                             },

@@ -181,15 +181,14 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
                 }
               } else if (state.verifyCodeStatus.isSuccess) {
                 if (state.isNewUser) {
+                  final _page = const RegistrationPage();
                   Navigator.push(
                     context,
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => const RegistrationPage(),
-                    ),
+                    MaterialWithModalsPageRoute(builder: (ctx) => _page),
                   );
                 } else {
-                  context.read<AuthenticationBloc>().add(
-                      AuthenticationStatusChanged(authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
+                  context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
+                      authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
                   Navigator.of(context)
                     ..pop()
                     ..pop();

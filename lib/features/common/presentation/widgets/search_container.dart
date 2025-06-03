@@ -45,24 +45,20 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                 borderRadius: BorderRadius.circular(7),
                 rippleColor: context.themedColors.cyprusToWhite.withAlpha(20),
                 onTap: () {
-                  Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                          BlocProvider.value(value: context.read<SearchHistoryBloc>()),
-                          BlocProvider.value(value: context.read<LocationTappedBloc>()),
-                          BlocProvider.value(value: context.read<LanguageBloc>()),
-                        ],
-                        child: HomeTabControllerProvider(
-                          controller: HomeTabControllerProvider.of(context).controller,
-                          child: Theme(data: context.theme, child: SearchPage(isForMap: widget.isForMap)),
-                        ),
-                      ),
+                  final _page = MultiBlocProvider(
+                    providers: [
+                      BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                      BlocProvider.value(value: context.read<SearchHistoryBloc>()),
+                      BlocProvider.value(value: context.read<LocationTappedBloc>()),
+                      BlocProvider.value(value: context.read<LanguageBloc>()),
+                    ],
+                    child: HomeTabControllerProvider(
+                      controller: HomeTabControllerProvider.of(context).controller,
+                      child: Theme(data: context.theme, child: SearchPage(isForMap: widget.isForMap)),
                     ),
+                  );
+                  Navigator.of(context, rootNavigator: true).push(
+                    MaterialWithModalsPageRoute(builder: (ctx) => _page),
                   );
                 },
                 child: Padding(

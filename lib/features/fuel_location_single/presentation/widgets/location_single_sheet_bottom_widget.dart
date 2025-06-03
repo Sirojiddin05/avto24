@@ -84,7 +84,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                         logo: fuelDetail.logo,
                         fuels: List.generate(
                           fuelDetail.fuels.length,
-                              (index) {
+                          (index) {
                             return fuelDetail.fuels[index].type;
                           },
                         ),
@@ -133,7 +133,11 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         state.getStationColumnsStatus.isInProgress,
                                     onTap: () async {
                                       try {
-                                        final isUnAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isUnAuthenticated;
+                                        final isUnAuthenticated = context
+                                            .read<AuthenticationBloc>()
+                                            .state
+                                            .authenticationStatus
+                                            .isUnAuthenticated;
                                         if (isUnAuthenticated) {
                                           showLoginSheet(
                                             context,
@@ -164,23 +168,26 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           return;
                                         }
                                         if (fuelDetail.buyAvailable && state.columns.isNotEmpty) {
+                                          final _sheet = MultiBlocProvider(
+                                            providers: [
+                                              BlocProvider.value(value: context.read<LanguageBloc>()),
+                                              BlocProvider.value(value: context.read<FuelPaymentBloc>()),
+                                            ],
+                                            child: Theme(
+                                              data: context.theme,
+                                              child: PaymentPresentSheet(),
+                                            ),
+                                          );
                                           showCupertinoModalBottomSheet(
                                             context: context,
                                             backgroundColor: AppColors.solitude,
                                             closeProgressThreshold: .7,
                                             useRootNavigator: true,
-                                            builder: (ctx) => MultiBlocProvider(
-                                              providers: [
-                                                BlocProvider.value(value: context.read<LanguageBloc>()),
-                                                BlocProvider.value(value: context.read<FuelPaymentBloc>()),
-                                              ],
-                                              child: Theme(
-                                                data: context.theme,
-                                                child: PaymentPresentSheet(),
-                                              ),
-                                            ),
+                                            builder: (ctx) => _sheet,
                                           ).then((value) {
-                                            context.read<FuelPaymentBloc>().add(GetStationColumnsEvent(fuelState.fuelDetail.id));
+                                            context
+                                                .read<FuelPaymentBloc>()
+                                                .add(GetStationColumnsEvent(fuelState.fuelDetail.id));
                                           });
                                           return;
                                         }
@@ -226,8 +233,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                           value == 1
                                               ? context.localize(NavigatorLocaleKeys.leave_a_review)
                                               : context.localize(fuelDetail.buyAvailable && state.columns.isNotEmpty
-                                              ? NavigatorLocaleKeys.payment
-                                              : NavigatorLocaleKeys.route),
+                                                  ? NavigatorLocaleKeys.payment
+                                                  : NavigatorLocaleKeys.route),
                                           style: context.textTheme.bodySmall!.copyWith(color: AppColors.white),
                                         ),
                                         const Spacer(),
@@ -248,8 +255,10 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                                 ),
                                                 const SizedBox(width: 2),
                                                 Text(
-                                                  context.watchLocalize(MyFunctions.getDistanceValue(), ["${fuelDetail.distance}"]),
-                                                  style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
+                                                  context.watchLocalize(
+                                                      MyFunctions.getDistanceValue(), ["${fuelDetail.distance}"]),
+                                                  style: context.textTheme.titleMedium
+                                                      ?.copyWith(fontSize: 12, color: AppColors.white),
                                                 ),
                                               ],
                                             ),

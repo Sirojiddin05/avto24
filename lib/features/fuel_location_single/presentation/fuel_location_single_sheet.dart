@@ -37,35 +37,35 @@ import 'package:formz/formz.dart';
 
 import '../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
-Future<void> showFuelLocationSingle(BuildContext context, int id, {required String title, required String address}) async {
+Future<void> showFuelLocationSingle(BuildContext context, int id,
+    {required String title, required String address}) async {
+  final _sheet = MultiBlocProvider(
+    providers: [
+      BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+      BlocProvider.value(value: context.read<AuthenticationBloc>()),
+      BlocProvider.value(value: context.read<AboutUsBloc>()),
+      BlocProvider.value(value: context.read<LanguageBloc>()),
+      BlocProvider.value(value: context.read<FuelPaymentBloc>()),
+    ],
+    child: AssetBundleWrapper(
+      child: FuelLocationSingleSheet(
+        id: id,
+        title: title,
+        address: address,
+        // distance: location.distance,
+        // midSize: false,
+        // latitude: location.latitude,
+        // longitude: location.longitude,
+      ),
+    ),
+  );
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: Colors.transparent,
-    builder: (ctx) {
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-          BlocProvider.value(value: context.read<AuthenticationBloc>()),
-          BlocProvider.value(value: context.read<AboutUsBloc>()),
-          BlocProvider.value(value: context.read<LanguageBloc>()),
-          BlocProvider.value(value: context.read<FuelPaymentBloc>()),
-        ],
-        child: AssetBundleWrapper(
-          child: FuelLocationSingleSheet(
-            id: id,
-            title: title,
-            address: address,
-            // distance: location.distance,
-            // midSize: false,
-            // latitude: location.latitude,
-            // longitude: location.longitude,
-          ),
-        ),
-      );
-    },
+    builder: (ctx) => _sheet,
   );
 }
 
@@ -242,9 +242,7 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                   },
                 ),
               ),
-              FuelLocationSingleSheetBottomWidget(
-                tabIndex: tabIndex,
-              )
+              FuelLocationSingleSheetBottomWidget(tabIndex: tabIndex)
             ],
           ),
         ),

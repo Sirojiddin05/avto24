@@ -76,7 +76,7 @@ class _SearchPageState extends State<SearchPage> {
                           },
                         );
                       } else {
-                        if(state.getChargeLocationsStatus.isInProgress){
+                        if (state.getChargeLocationsStatus.isInProgress) {
                           return Expanded(
                             child: Center(
                               child: CircularProgressIndicator.adaptive(),

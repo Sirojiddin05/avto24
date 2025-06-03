@@ -29,7 +29,8 @@ class _TabNavigatorState extends State<TabNavigator> with AutomaticKeepAliveClie
       initialRoute: TabNavigatorRoutes.root,
       onGenerateRoute: (routeSettings) {
         final routeBuilders = _routeBuilders(context: context, routeSettings: routeSettings);
-        return MaterialWithModalsPageRoute(builder: (context) => routeBuilders[routeSettings.name]!(context));
+        final _page = routeBuilders[routeSettings.name]!(context);
+        return MaterialWithModalsPageRoute(builder: (context) => _page);
       },
     );
   }

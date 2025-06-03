@@ -23,8 +23,6 @@ import 'package:avto_24_navigator_package/features/profile/presentation/widgets/
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/my_cards_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/user_data_container.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,17 +66,18 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   icon: AppIcons.chargings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-                  onTap: () => Navigator.of(context, rootNavigator: true).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-                          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                        ],
-                        child: Theme(data: context.theme, child: const ChargingProcessesScreen()),
-                      ),
-                    ),
-                  ),
+                  onTap: () {
+                    final _page = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                        BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                      ],
+                      child: Theme(data: context.theme, child: const ChargingProcessesScreen()),
+                    );
+                    Navigator.of(context, rootNavigator: true).push(
+                      MaterialWithModalsPageRoute(builder: (ctx) => _page),
+                    );
+                  },
                 ),
                 Divider(
                   height: 1,
@@ -113,34 +112,36 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.settings),
                   icon: AppIcons.settings,
-                  onTap: () => Navigator.of(context, rootNavigator: true).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: BlocProvider.of<ProfileBloc>(context)),
-                          BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                          BlocProvider.value(value: context.read<CarOnMapBloc>()),
-                        ],
-                        child: Theme(data: context.theme, child: const SettingsPage()),
-                      ),
-                    ),
-                  ),
+                  onTap: () {
+                    final _page = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: BlocProvider.of<ProfileBloc>(context)),
+                        BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                        BlocProvider.value(value: context.read<CarOnMapBloc>()),
+                      ],
+                      child: Theme(data: context.theme, child: const SettingsPage()),
+                    );
+                    Navigator.of(context, rootNavigator: true).push(
+                      MaterialWithModalsPageRoute(builder: (ctx) => _page),
+                    );
+                  },
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.notifications),
                   icon: AppIcons.notificationsBlue,
-                  onTap: () => Navigator.of(context, rootNavigator: true).push(
-                    MaterialWithModalsPageRoute(
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<NotificationBloc>()),
-                          BlocProvider.value(value: context.read<ProfileBloc>()),
-                        ],
-                        child: Theme(data: context.theme, child: const NotificationsPage()),
-                      ),
-                    ),
-                  ),
+                  onTap: () {
+                    final _page = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: context.read<NotificationBloc>()),
+                        BlocProvider.value(value: context.read<ProfileBloc>()),
+                      ],
+                      child: Theme(data: context.theme, child: const NotificationsPage()),
+                    );
+                    Navigator.of(context, rootNavigator: true).push(
+                      MaterialWithModalsPageRoute(builder: (ctx) => _page),
+                    );
+                  },
                   actions: [
                     BlocBuilder<ProfileBloc, ProfileState>(
                       buildWhen: (o, n) => o.user.notificationCount != n.user.notificationCount,
@@ -171,22 +172,23 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.usage_instructions),
                   onTap: () {
+                    final _sheet = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: context.read<InstructionsBloc>()),
+                      ],
+                      child: BlocBuilder<InstructionsBloc, InstructionsState>(
+                        builder: (context, state) {
+                          return VersionFeaturesSheet(list: state.instructions);
+                        },
+                      ),
+                    );
                     showModalBottomSheet(
                       context: context,
                       useSafeArea: true,
                       isScrollControlled: true,
                       useRootNavigator: true,
                       backgroundColor: Colors.transparent,
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<InstructionsBloc>()),
-                        ],
-                        child: BlocBuilder<InstructionsBloc, InstructionsState>(
-                          builder: (context, state) {
-                            return VersionFeaturesSheet(list: state.instructions);
-                          },
-                        ),
-                      ),
+                      builder: (ctx) => _sheet,
                     );
                   },
                   icon: AppIcons.doc,
@@ -196,15 +198,16 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   title: context.localize(NavigatorLocaleKeys.help),
                   icon: AppIcons.help,
                   onTap: () {
+                    final _sheet = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: context.read<AboutUsBloc>()),
+                      ],
+                      child: const HelpSheet(),
+                    );
                     showModalBottomSheet(
                       context: context,
                       useRootNavigator: true,
-                      builder: (ctx) => MultiBlocProvider(
-                        providers: [
-                          BlocProvider.value(value: context.read<AboutUsBloc>()),
-                        ],
-                        child: const HelpSheet(),
-                      ),
+                      builder: (ctx) => _sheet,
                     );
                   },
                 ),
@@ -213,7 +216,8 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   title: context.localize(NavigatorLocaleKeys.about_us),
                   icon: AppIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                  borderRadius:
+                      const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
                   actions: [
                     Text(
                       MyFunctions.getCurrentVersionSync(),
@@ -224,16 +228,15 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     ),
                   ],
                   onTap: () {
+                    final _page = MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: context.read<AboutUsBloc>()),
+                        BlocProvider.value(value: context.read<LanguageBloc>())
+                      ],
+                      child: Theme(data: context.theme, child: const AboutUsPage()),
+                    );
                     Navigator.of(context, rootNavigator: true).push(
-                      MaterialWithModalsPageRoute(
-                        builder: (ctx) => MultiBlocProvider(
-                          providers: [
-                            BlocProvider.value(value: context.read<AboutUsBloc>()),
-                            BlocProvider.value(value: context.read<LanguageBloc>())
-                          ],
-                          child: Theme(data: context.theme, child: const AboutUsPage()),
-                        ),
-                      ),
+                      MaterialWithModalsPageRoute(builder: (ctx) => _page),
                     );
                   },
                 ),

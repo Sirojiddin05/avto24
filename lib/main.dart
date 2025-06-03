@@ -169,6 +169,7 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
 
   @override
   Widget build(BuildContext context) {
+    print("TTTT");
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => DeepLinkBloc()),
@@ -389,12 +390,6 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
-  void didChangeDependencies() {
-    // MyFunctions.preCacheNecessaryIcons(context);
-    super.didChangeDependencies();
-  }
-
-  @override
   Widget build(BuildContext context) {
     precacheImage(const AssetImage(AppImages.splashBackground), context);
     return MediaQuery(
@@ -418,18 +413,17 @@ class _MyAppState extends State<MyApp> {
               listener: (context, state) async {
                 await Future.delayed(const Duration(milliseconds: 300));
                 if (!state.authenticationStatus.isUnKnown) {
-                  _navigator.pushAndRemoveUntil(
-                    MaterialWithModalsPageRoute(
-                      builder: (context) => HomeNavigatorControllerProvider(
-                        navigatorState: _navigatorKey,
-                        popFunction: widget.popFunction,
-                        child: HomeScreen(
-                          popFunction: widget.popFunction,
-                          doPayment: widget.doPayment,
-                          openActionSheet: widget.openActionSheet,
-                        ),
-                      ),
+                  final _page = HomeNavigatorControllerProvider(
+                    navigatorState: _navigatorKey,
+                    popFunction: widget.popFunction,
+                    child: HomeScreen(
+                      popFunction: widget.popFunction,
+                      doPayment: widget.doPayment,
+                      openActionSheet: widget.openActionSheet,
                     ),
+                  );
+                  _navigator.pushAndRemoveUntil(
+                    MaterialWithModalsPageRoute(builder: (context) => _page),
                     (route) => false,
                   );
                 }
