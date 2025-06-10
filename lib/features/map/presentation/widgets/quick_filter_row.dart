@@ -9,6 +9,7 @@ class QuickFilterWidget extends StatelessWidget {
   final String icon;
   final VoidCallback onTap;
   final String package;
+  final ColorFilter? colorFilter;
 
   const QuickFilterWidget({
     super.key,
@@ -16,6 +17,7 @@ class QuickFilterWidget extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.package,
+    this.colorFilter,
   });
 
   @override
@@ -30,7 +32,13 @@ class QuickFilterWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
-              SvgPicture.asset(icon, package: package),
+              SvgPicture.asset(
+                icon,
+                package: package,
+                colorFilter: colorFilter,
+                height: colorFilter != null ? 18 : null,
+                width: colorFilter != null ? 18 : null,
+              ),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(

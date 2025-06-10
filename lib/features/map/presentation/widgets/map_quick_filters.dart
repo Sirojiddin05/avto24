@@ -101,7 +101,8 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                           : is24_7
                               ? context.localize(NavigatorLocaleKeys.open_24)
                               : context.localize(NavigatorLocaleKeys.open),
-                      icon: AppConstants.icons.lock,
+                      icon: AppConstants.icons.clock,
+                      colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
                       onTap: () {
                         showModalBottomSheet(
                           context: context,
