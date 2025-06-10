@@ -1,16 +1,14 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/facilities_entity.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
-import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/facilities_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class FuelFacilitiesCard extends StatelessWidget {
   final List<FacilitiesEntity> facilities;
@@ -54,7 +52,12 @@ class FuelFacilitiesCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        SvgPicture.asset(AppIcons.chevronRightGrey, width: 16, height: 16),
+                        SvgPicture.asset(
+                          AppConstants.icons.chevronRightGrey,
+                          width: 16,
+                          height: 16,
+                          package: AppConstants.packageImage,
+                        ),
                       ],
                     ),
                   ),
@@ -89,7 +92,8 @@ class FuelFacilitiesCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             SvgPicture.asset(
-                              AppIcons.plusWhite,
+                              package: AppConstants.packageImage,
+                              AppConstants.icons.plusWhite,
                               width: 16,
                               height: 16,
                             ),
@@ -123,7 +127,12 @@ class FuelFacilitiesCard extends StatelessWidget {
                           },
                           const SizedBox(width: 4),
                         } else ...{
-                          SvgPicture.asset(AppIcons.iconPlaceHolder, width: 16, height: 16),
+                          SvgPicture.asset(
+                            package: AppConstants.packageImage,
+                            AppConstants.icons.iconPlaceholder,
+                            width: 16,
+                            height: 16,
+                          ),
                         },
                         Text(
                           facilities[index].title,

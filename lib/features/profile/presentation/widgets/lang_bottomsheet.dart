@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,8 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
   void initState() {
     super.initState();
     language = LanguageEnum.values.firstWhere(
-      (element) => element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
+      (element) =>
+          element.locale.languageCode == StorageRepository.getString(StorageKeys.currentLanguage, defValue: 'uz'),
     );
     changeLanguageBloc = context.read<LanguageBloc>();
   }
@@ -99,7 +101,10 @@ class _LanguageBottomSheetState extends State<LanguageBottomSheet> {
                               },
                               value: LanguageEnum.values[index],
                               groupValue: language,
-                              icon: SvgPicture.asset(LanguageEnum.values[index].icon),
+                              icon: SvgPicture.asset(
+                                LanguageEnum.values[index].icon(),
+                                package: AppConstants.packageImage,
+                              ),
                               title: LanguageEnum.values[index].title,
                             ),
                           );

@@ -1,7 +1,6 @@
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class AnimatedLocationIcon extends StatefulWidget {
   final Color? color;
@@ -53,10 +52,18 @@ class _AnimatedLocationIconState extends State<AnimatedLocationIcon> with Ticker
       width: 24,
       child: Stack(
         children: [
-          SvgPicture.asset(AppIcons.myLocationOutlined, color: widget.color),
+          SvgPicture.asset(
+            package: AppConstants.packageImage,
+            AppConstants.icons.myLocationOutlined,
+            color: widget.color,
+          ),
           ScaleTransition(
             scale: _animation,
-            child: SvgPicture.asset(AppIcons.myLocationCenter, color: widget.color),
+            child: SvgPicture.asset(
+              package: AppConstants.packageImage,
+              AppConstants.icons.myLocationCenter,
+              color: widget.color,
+            ),
           ),
         ],
       ),

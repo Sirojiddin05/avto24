@@ -1,9 +1,8 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -14,10 +13,11 @@ import 'package:avto_24_navigator_package/features/list/domain/entities/location
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_connector_statuses_widget.dart';
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_data_divider_circle.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
 class ChargeLocationCard extends StatelessWidget {
   final LocationEntity location;
@@ -82,7 +82,6 @@ class ChargeLocationCard extends StatelessWidget {
           ),
         ],
       ),
-
       child: WCustomTappableButton(
         onTap: onTap,
         rippleColor: context.theme.splashColor,
@@ -137,6 +136,7 @@ class ChargeLocationCard extends StatelessWidget {
                 children: [
                   if (powerTypes(context).isNotEmpty) ...{
                     LocationCardDataRow(
+                      package: AppConstants.packageImage,
                       icon: context.themedIcons.power,
                       value: powerTypes(context),
                     ),
@@ -146,6 +146,7 @@ class ChargeLocationCard extends StatelessWidget {
                   },
                   if (location.chargersCount > 0) ...{
                     LocationCardDataRow(
+                      package: AppConstants.packageImage,
                       icon: context.themedIcons.station,
                       value:
                           "${location.chargersCount} ${context.localize(MyFunctions.getStationDueToQuantity(location.chargersCount))}",
@@ -156,6 +157,7 @@ class ChargeLocationCard extends StatelessWidget {
                   },
                   if (location.distance != -1) ...{
                     LocationCardDataRow(
+                      package: AppConstants.packageImage,
                       icon: context.themedIcons.runner,
                       // value: MyFunctions.getDistanceValue(location.distance),
                       value: context.watch<LanguageBloc>().getHasDynamicValueText(

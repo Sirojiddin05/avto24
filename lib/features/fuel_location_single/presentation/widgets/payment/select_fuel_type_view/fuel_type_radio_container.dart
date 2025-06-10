@@ -15,6 +15,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
   final int columnIndex;
   final int index;
   final StationColumnFuelEntity entity;
+
   const FuelTypeRadioContainer({super.key, required this.entity, required this.columnIndex, required this.index});
 
   @override
@@ -53,7 +54,10 @@ class FuelTypeRadioContainer extends StatelessWidget {
                               Text(entity.fuel.name,
                                   style: context.textTheme.headlineMedium?.copyWith(color: AppColors.tangaroa)),
                               const SizedBox(width: 4),
-                              SvgPicture.asset(isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle),
+                              SvgPicture.asset(
+                                isAvailable ? AppConstants.icons.checkCircle : AppConstants.icons.minusCircle,
+                                package: AppConstants.packageImage,
+                              ),
                             ],
                           ),
                         ),

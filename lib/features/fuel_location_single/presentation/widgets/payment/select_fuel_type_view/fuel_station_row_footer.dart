@@ -1,5 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_actions_wrapper.dart'
     show LocationSingleActionsWrapper;
@@ -26,7 +27,8 @@ class FuelStationRowFooter extends StatelessWidget {
               onChanged(next: false);
             },
             child: SvgPicture.asset(
-              AppIcons.chevronLeftBlack,
+              AppConstants.icons.chevronLeftBlack,
+              package: AppConstants.packageImage,
               color: context.themedColors.cyprusToWhite,
             ),
           ),
@@ -51,7 +53,8 @@ class FuelStationRowFooter extends StatelessWidget {
                 },
                 child: Row(
                   children: [
-                    SvgPicture.asset(AppIcons.stationWhite, color: AppColors.limeGreen),
+                    SvgPicture.asset(AppConstants.icons.stationWhite,
+                        package: AppConstants.packageImage, color: AppColors.limeGreen),
                     const SizedBox(width: 4),
                     Expanded(
                       child: BlocBuilder<FuelPaymentBloc, FuelPaymentState>(
@@ -67,7 +70,7 @@ class FuelStationRowFooter extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     SvgPicture.asset(
-                      AppIcons.list,
+                      AppConstants.icons.list,
                       color: context.themedColors.cyprusToWhite,
                     ),
                   ],
@@ -80,7 +83,7 @@ class FuelStationRowFooter extends StatelessWidget {
               onChanged(next: true);
             },
             child: SvgPicture.asset(
-              AppIcons.chevronRightGrey,
+              AppConstants.icons.chevronRightGrey,
               height: 24,
               width: 24,
               color: context.themedColors.cyprusToWhite,

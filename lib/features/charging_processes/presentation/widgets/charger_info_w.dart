@@ -1,11 +1,9 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/charging_process_card_wrapper.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ChargerInfoWidget extends StatelessWidget {
   final String address;
@@ -25,7 +23,7 @@ class ChargerInfoWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              SvgPicture.asset(AppIcons.plugCircle),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.circlePlug),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -39,7 +37,7 @@ class ChargerInfoWidget extends StatelessWidget {
           Divider(height: 17, color: context.theme.dividerColor, indent: 25),
           Row(
             children: [
-              SvgPicture.asset(AppIcons.parking),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.parking),
               const SizedBox(width: 6),
               Text(
                 '${getCost()} ${context.localize(NavigatorLocaleKeys.sum)}/${context.localize(NavigatorLocaleKeys.minute_plural_genitive)}',

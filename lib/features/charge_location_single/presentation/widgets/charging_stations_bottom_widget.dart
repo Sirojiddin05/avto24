@@ -1,15 +1,13 @@
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_actions_wrapper.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/select_station_sheet.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 
 class ChargingStationsBottomWidget extends StatelessWidget {
   const ChargingStationsBottomWidget({super.key});
@@ -32,11 +30,14 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                 LocationSingleActionsWrapper(
                   onTap: () {
                     if (state.selectedStationIndex != 0) {
-                      context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(state.selectedStationIndex - 1));
+                      context
+                          .read<ChargeLocationSingleBloc>()
+                          .add(ChangeSelectedStationIndex(state.selectedStationIndex - 1));
                     }
                   },
                   child: SvgPicture.asset(
-                    AppIcons.chevronLeftBlack,
+                    AppConstants.icons.chevronLeftBlack,
+                    package: AppConstants.packageImage,
                     color: context.themedColors.cyprusToWhite,
                   ),
                 ),
@@ -62,7 +63,10 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                     },
                     child: Row(
                       children: [
-                        SvgPicture.asset(AppIcons.stationWhite, color: AppColors.limeGreen),
+                        SvgPicture.asset(
+                            package: AppConstants.packageImage,
+                            AppConstants.icons.stationWhite,
+                            color: AppColors.limeGreen),
                         const SizedBox(width: 4),
                         Expanded(
                           child: Text(
@@ -74,7 +78,8 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         SvgPicture.asset(
-                          AppIcons.list,
+                          package: AppConstants.packageImage,
+                          AppConstants.icons.list,
                           color: context.themedColors.cyprusToWhite,
                         ),
                       ],
@@ -87,11 +92,14 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                 LocationSingleActionsWrapper(
                   onTap: () {
                     if (state.selectedStationIndex != (state.location.chargers.length - 1)) {
-                      context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndex(state.selectedStationIndex + 1));
+                      context
+                          .read<ChargeLocationSingleBloc>()
+                          .add(ChangeSelectedStationIndex(state.selectedStationIndex + 1));
                     }
                   },
                   child: SvgPicture.asset(
-                    AppIcons.chevronRightGrey,
+                    package: AppConstants.packageImage,
+                    AppConstants.icons.chevronRightGrey,
                     height: 24,
                     width: 24,
                     color: context.themedColors.cyprusToWhite,

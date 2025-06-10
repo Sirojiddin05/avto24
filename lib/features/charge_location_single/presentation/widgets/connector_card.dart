@@ -1,24 +1,24 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/domain/entities/connector_entity.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/pages/charging_process_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class ConnectorCard extends StatelessWidget {
@@ -234,13 +234,13 @@ class ConnectorCard extends StatelessWidget {
     final status = ConnectorStatus.fromString(connector.status);
     if (status.isBusy || status.isBooked) return const SizedBox.shrink();
     if (connector.status == 'Preparing' && isNearToStation) {
-      return SvgPicture.asset(AppIcons.preparingStatusIcon);
+      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.preparing);
     } else if (connector.status == 'Available' && isNearToStation) {
-      return SvgPicture.asset(AppIcons.nearStationStatusIcon);
+      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.connect);
     } else if (status.isNotWorking) {
-      return SvgPicture.asset(AppIcons.notWorkingStatusIcon);
+      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.notworkingStatus);
     } else {
-      return SvgPicture.asset(status.icon);
+      return SvgPicture.asset(status.icon());
     }
   }
 

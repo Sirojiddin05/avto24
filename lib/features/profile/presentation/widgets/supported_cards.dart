@@ -1,10 +1,8 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class SupportedCards extends StatelessWidget {
   const SupportedCards({super.key});
@@ -27,13 +25,13 @@ class SupportedCards extends StatelessWidget {
           ),
           Row(
             children: [
-              SvgPicture.asset(AppIcons.uzcard),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.uzcard),
               const SizedBox(width: 8),
-              SvgPicture.asset(AppIcons.humo),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.humo),
               const SizedBox(width: 8),
-              SvgPicture.asset(AppIcons.visa),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.visa),
               const SizedBox(width: 8),
-              SvgPicture.asset(AppIcons.masterCard),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.mastercard),
             ],
           ),
         ],

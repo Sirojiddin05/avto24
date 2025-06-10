@@ -1,4 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/search_text_field.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +11,8 @@ class SearchSliverDelegate extends SliverPersistentHeaderDelegate {
       child: Opacity(
         opacity: getOpacity(shrinkOffset),
         child: SearchField(
-          searchIcon: AppIcons.searchLong,
+          package: AppConstants.packageImage,
+          searchIcon: AppConstants.icons.searchLong,
           fillColor: context.themedColors.solitudeToSolitudeO4,
           onChanged: (v) {
             // context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));

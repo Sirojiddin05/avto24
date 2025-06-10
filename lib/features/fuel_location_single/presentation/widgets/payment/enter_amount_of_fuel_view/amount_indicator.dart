@@ -2,7 +2,6 @@ import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -161,7 +160,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
                     ),
                   ),
                   const SizedBox(width: 2),
-                  AssetBundleWrapper(child: SvgPicture.asset(AppIcons.pointer)),
+                  SvgPicture.asset(AppConstants.icons.pointer, package: AppConstants.packageImage),
                 ],
               ),
             ),

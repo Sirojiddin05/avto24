@@ -1,41 +1,21 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/domain/entities/charging_process_entity.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/pages/charging_process_sheet.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/charging_car_animation_widget.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/icon_data_row.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
-class ChargingCarDataWidget extends StatefulWidget {
+class ChargingCarDataWidget extends StatelessWidget {
   final ChargingProcessEntity process;
 
-  const ChargingCarDataWidget({
-    super.key,
-    required this.process,
-  });
-
-  @override
-  State<ChargingCarDataWidget> createState() => _ChargingCarDataWidgetState();
-}
-
-class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
-  final List<String> iconData = [
-    AppIcons.timerYellow,
-    AppIcons.batteryChargeMinimalistic,
-    AppIcons.flash,
-    AppIcons.billCheck,
-    AppIcons.parking,
-  ];
+  const ChargingCarDataWidget({super.key, required this.process});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +26,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
           useRootNavigator: true,
           builder: (ctx) {
             return ChargingProcessSheet(
-              connector: widget.process.connector,
+              connector: process.connector,
             );
           },
         );
@@ -81,7 +61,8 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(
-                          AppIcons.plugRight,
+                          AppConstants.icons.plugRight,
+                          package: AppConstants.packageImage,
                           color: getPlugIconColor(),
                           width: 16,
                           height: 16,
@@ -104,11 +85,11 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                           getSubtitleText(context),
                           style: context.textTheme.titleLarge!.copyWith(color: AppColors.taxBreak),
                         ),
-                        if (widget.process.freeParkingMinutes != -1) ...{
+                        if (process.freeParkingMinutes != -1) ...{
                           Text(
                             ' ${getTime()}',
                             style: context.textTheme.titleMedium!.copyWith(
-                              color: !widget.process.isPayedParkingStarted ? AppColors.amaranth : null,
+                              color: !process.isPayedParkingStarted ? AppColors.amaranth : null,
                             ),
                           ),
                         }
@@ -118,28 +99,33 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
                     Divider(height: 1, thickness: 1, color: context.theme.dividerColor),
                     const SizedBox(height: 8),
                     IconDataRow(
-                      icon: AppIcons.timerYellow,
-                      value: widget.process.estimatedTime,
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.timerYellow,
+                      value: process.estimatedTime,
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
-                      icon: AppIcons.batteryChargeMinimalistic,
-                      value: "${widget.process.consumedKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.batterychargeminimalistic,
+                      value: "${process.consumedKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
-                      icon: AppIcons.flash,
-                      value: "${widget.process.currentKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.flash,
+                      value: "${process.currentKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
-                      icon: AppIcons.billCheck,
-                      value: '${widget.process.money} UZS',
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.checkBill,
+                      value: '${process.money} UZS',
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
-                      icon: AppIcons.parking,
-                      value: '${widget.process.payedParkingPrice} UZS',
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.parking,
+                      value: '${process.payedParkingPrice} UZS',
                     ),
                   ],
                 ),
@@ -151,7 +137,7 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
             top: 106,
             bottom: 24,
             child: ChargingCarAnimationWidget(
-              percentage: widget.process.batteryPercent,
+              percentage: process.batteryPercent,
               carScale: 1,
               batteryScale: 1,
               fontSize: 26,
@@ -165,35 +151,35 @@ class _ChargingCarDataWidgetState extends State<ChargingCarDataWidget> {
   }
 
   Color getPlugIconColor() {
-    if (widget.process.freeParkingMinutes != -1 || widget.process.batteryPercent == -1) {
+    if (process.freeParkingMinutes != -1 || process.batteryPercent == -1) {
       return AppColors.brightSun;
     }
     return AppColors.limeGreen;
   }
 
   String getTitleText(BuildContext context) {
-    if (widget.process.freeParkingMinutes != -1 && widget.process.freeParkingMinutes != 0) {
+    if (process.freeParkingMinutes != -1 && process.freeParkingMinutes != 0) {
       return context.localize(NavigatorLocaleKeys.pause);
-    } else if (widget.process.batteryPercent == -1) {
+    } else if (process.batteryPercent == -1) {
       return context.localize(NavigatorLocaleKeys.charging_is_starting);
-    } else if (widget.process.batteryPercent == 100) {
+    } else if (process.batteryPercent == 100) {
       return context.localize(NavigatorLocaleKeys.charging_is_ended);
     }
     return context.localize(NavigatorLocaleKeys.charging);
   }
 
   String getSubtitleText(BuildContext context) {
-    if (widget.process.freeParkingMinutes != -1) {
-      return context.localize(MyFunctions.getParkingTitle(widget.process.isPayedParkingStarted));
+    if (process.freeParkingMinutes != -1) {
+      return context.localize(MyFunctions.getParkingTitle(process.isPayedParkingStarted));
     } else {
-      return widget.process.locationName;
+      return process.locationName;
     }
   }
 
   String getTime() {
-    if (widget.process.isPayedParkingStarted) {
-      return MyFunctions.getFormattedTimerTime(widget.process.payedParkingLasts);
+    if (process.isPayedParkingStarted) {
+      return MyFunctions.getFormattedTimerTime(process.payedParkingLasts);
     }
-    return MyFunctions.getFormattedTimerTime(widget.process.payedParkingWillStartAfter);
+    return MyFunctions.getFormattedTimerTime(process.payedParkingWillStartAfter);
   }
 }

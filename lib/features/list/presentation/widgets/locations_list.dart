@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
@@ -40,6 +40,7 @@ class LocationsList extends StatelessWidget {
             final isActive = state.isFilterActive;
             return AnimatedCrossFade(
               firstChild: InfoContainer(
+                package: AppConstants.packageImage,
                 infoText: context.localize(NavigatorLocaleKeys.filter_is_active),
                 color: AppColors.geyser.withOpacity(0.32),
                 iconColor: AppColors.taxBreak,
@@ -72,9 +73,10 @@ class LocationsList extends StatelessWidget {
                 if (state.locations.isEmpty) {
                   return Center(
                     child: EmptyStateWidget(
+                      package: AppConstants.packageImage,
                       title: context.localize(NavigatorLocaleKeys.there_are_not_stations),
                       subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
-                      icon: AppImages.emptyStation,
+                      icon: AppConstants.images.emptyStation,
                     ),
                   );
                 }

@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -28,18 +29,21 @@ class WImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AssetBundleWrapper(
-      child: ClipRRect(
-        borderRadius: borderRadius ?? BorderRadius.circular(0),
-        child: CachedNetworkImage(
-          imageUrl: imageUrl,
-          width: width,
-          height: height,
-          color: color,
-          fit: fit,
-          placeholder: (context, url) => placeholder ?? const ImagePreloadShimmer(),
-          errorWidget: (context, url, error) => errorWidget ?? SvgPicture.asset('assets/icons/placeholder.svg'),
-        ),
+    return ClipRRect(
+      borderRadius: borderRadius ?? BorderRadius.circular(0),
+      child: CachedNetworkImage(
+        imageUrl: imageUrl,
+        width: width,
+        height: height,
+        color: color,
+        fit: fit,
+        placeholder: (context, url) => placeholder ?? const ImagePreloadShimmer(),
+        errorWidget: (context, url, error) =>
+            errorWidget ??
+            SvgPicture.asset(
+              package: AppConstants.packageImage,
+              AppConstants.icons.placeholder,
+            ),
       ),
     );
   }

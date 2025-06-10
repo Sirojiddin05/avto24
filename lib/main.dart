@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/dark.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/light.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
@@ -337,25 +336,22 @@ class _Avto24NavigatorState extends State<Avto24Navigator> {
           ),
         ),
       ],
-      child: DefaultAssetBundle(
-        bundle: Avto24NavigatorAssetBundle(),
-        child: WillPopScope(
-          onWillPop: () async {
-            widget.popFunction();
-            return true;
-          },
-          child: EasyLocalization(
-            path: 'assets/translations',
-            assetLoader: const CodegenLoader(),
-            supportedLocales: _supportedLocales,
-            fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
-            startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
-            saveLocale: true,
-            child: MyApp(
-              popFunction: widget.popFunction,
-              doPayment: widget.doPayment,
-              openActionSheet: widget.openActionSheet,
-            ),
+      child: WillPopScope(
+        onWillPop: () async {
+          widget.popFunction();
+          return true;
+        },
+        child: EasyLocalization(
+          path: 'assets/translations',
+          assetLoader: const CodegenLoader(),
+          supportedLocales: _supportedLocales,
+          fallbackLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
+          startLocale: _supportedLocales.contains(widget.locale) ? widget.locale : _supportedLocales.first,
+          saveLocale: true,
+          child: MyApp(
+            popFunction: widget.popFunction,
+            doPayment: widget.doPayment,
+            openActionSheet: widget.openActionSheet,
           ),
         ),
       ),
@@ -391,7 +387,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    precacheImage(const AssetImage(AppImages.splashBackground), context);
+    precacheImage(AssetImage(AppConstants.images.splashBackground, package: AppConstants.packageImage), context);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
       child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(

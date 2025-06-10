@@ -1,14 +1,12 @@
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class IntegratedCard extends StatelessWidget {
   const IntegratedCard({super.key});
@@ -20,7 +18,7 @@ class IntegratedCard extends StatelessWidget {
       margin: const EdgeInsets.all(16).copyWith(bottom: 0),
       child: Row(
         children: [
-          SvgPicture.asset(AppImages.iWattSymbol),
+          SvgPicture.asset(AppConstants.icons.iWattSymbol, package: AppConstants.packageImage),
           const SizedBox(width: 13),
           Expanded(
             child: Column(

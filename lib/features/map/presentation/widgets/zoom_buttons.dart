@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/blocs/map_bloc/map_bloc.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/map_action_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class MapZoomButtons extends StatelessWidget {
   const MapZoomButtons({super.key});
@@ -26,7 +26,8 @@ class MapZoomButtons extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(5),
                 child: SvgPicture.asset(
-                  AppIcons.plus,
+                  AppConstants.icons.plus,
+                  package: AppConstants.packageImage,
                   width: 24,
                   height: 24,
                   color: context.themedColors.cyprusToBlueBayoux,
@@ -51,7 +52,8 @@ class MapZoomButtons extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(5),
                 child: SvgPicture.asset(
-                  AppIcons.minus,
+                  AppConstants.icons.minus,
+                  package: AppConstants.packageImage,
                   width: 24,
                   height: 24,
                   color: context.themedColors.cyprusToBlueBayoux,

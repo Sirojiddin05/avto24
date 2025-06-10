@@ -1,7 +1,6 @@
 import 'dart:io';
 
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
@@ -67,7 +66,8 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                 WScaleAnimation(
                   onTap: () => Navigator.pop(context),
                   child: SvgPicture.asset(
-                    AppIcons.clearRounded,
+                    package: AppConstants.packageImage,
+                    AppConstants.icons.clearRounded,
                     height: 28,
                     width: 28,
                   ),
@@ -93,7 +93,7 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                     ),
                     if (distance.isNotEmpty && distance != '-1.0') ...{
                       const SizedBox(width: 16),
-                      SvgPicture.asset(AppIcons.runner),
+                      SvgPicture.asset(AppConstants.icons.runner, package: AppConstants.packageImage),
                       const SizedBox(width: 4),
                       Text(
                         "$distance ${context.localize(
@@ -138,7 +138,8 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                         errorWidget: Padding(
                           padding: const EdgeInsets.all(16),
                           child: SvgPicture.asset(
-                            AppIcons.logoPlaceholder,
+                            package: AppConstants.packageImage,
+                            AppConstants.icons.logoPlaceholder,
                             color: AppColors.limeGreen,
                           ),
                         ),
@@ -150,9 +151,11 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                           Text(vendorName, style: context.textTheme.displayMedium),
                           if (organizationName.isNotEmpty) ...{
                             const SizedBox(height: 2),
-                            Text(organizationName, style: context.textTheme.labelMedium?.copyWith(color: AppColors.blueBayoux)),
+                            Text(organizationName,
+                                style: context.textTheme.labelMedium?.copyWith(color: AppColors.blueBayoux)),
                           },
-                          if ((Platform.isAndroid && playMarketUrl.isNotEmpty) || (Platform.isIOS && appStoreUrl.isNotEmpty)) ...{
+                          if ((Platform.isAndroid && playMarketUrl.isNotEmpty) ||
+                              (Platform.isIOS && appStoreUrl.isNotEmpty)) ...{
                             const SizedBox(height: 20),
                             WButton(
                               onTap: () {

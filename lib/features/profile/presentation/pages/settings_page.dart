@@ -1,5 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
@@ -8,15 +7,12 @@ import 'package:avto_24_navigator_package/features/authorization/presentation/bl
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/car_on_map_bloc/car_on_map_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/app_bar_wrapper.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_cupertino_switch.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/action_row_button.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_on_map_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,286 +55,290 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
 
   @override
   Widget build(BuildContext context) {
-    return AssetBundleWrapper(
-      child: AnnotatedRegion(
-        value: SystemUiOverlayStyle.dark.copyWith(
-          systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        systemNavigationBarColor: context.theme.scaffoldBackgroundColor,
+      ),
+      child: Scaffold(
+        appBar: AppBarWrapper(
+          title: context.localize(NavigatorLocaleKeys.settings),
+          hasBackButton: true,
         ),
-        child: Scaffold(
-          appBar: AppBarWrapper(
-            title: context.localize(NavigatorLocaleKeys.settings),
-            hasBackButton: true,
-          ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                WhiteWrapperContainer(
-                  child: Column(
-                    children: [
-                      // IconTextButton(
-                      //   title: LocaleKeys.interface_language.tr(),
-                      //   icon: AppIcons.language,
-                      //   rippleColor: context.theme.splashColor,
-                      //   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
-                      //   borderRadius:
-                      //       const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
-                      //   actions: [
-                      //     Row(
-                      //       children: [
-                      //         SvgPicture.asset(
-                      //           LanguageEnum.values
-                      //               .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
-                      //               .icon,
-                      //           width: 16,
-                      //           height: 16,
-                      //         ),
-                      //         const SizedBox(width: 6),
-                      //         Text(
-                      //           LanguageEnum.values
-                      //               .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
-                      //               .title,
-                      //           style: context.theme.textTheme.titleMedium
-                      //               ?.copyWith(color: AppColors.taxBreak, fontSize: 12),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ],
-                      //   onTap: () async {
-                      //     await showModalBottomSheet(
-                      //       context: context,
-                      //       isScrollControlled: true,
-                      //       backgroundColor: Colors.transparent,
-                      //       builder: (ctx) {
-                      //         return BlocProvider.value(
-                      //           value: context.read<ProfileBloc>(),
-                      //           child: const LanguageBottomSheet(),
-                      //         );
-                      //       },
-                      //     );
-                      //   },
-                      // ),
-                      // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                      // IconTextButton(
-                      //   title: LocaleKeys.currency.tr(),
-                      //   icon: AppIcons.currency,
-                      //   rippleColor: context.theme.splashColor,
-                      //   actions: [
-                      //     Text(
-                      //       "UZS",
-                      //       style: context.theme.textTheme.titleMedium?.copyWith(
-                      //         color: AppColors.taxBreak,
-                      //         fontSize: 12,
-                      //       ),
-                      //     ),
-                      //   ],
-                      //   onTap: () async {
-                      //     await showModalBottomSheet(
-                      //       context: context,
-                      //       isScrollControlled: true,
-                      //       backgroundColor: Colors.transparent,
-                      //       builder: (ctx) {
-                      //         return BlocProvider.value(
-                      //           value: context.read<ProfileBloc>(),
-                      //           child: const CurrencyBottomSheet(),
-                      //         );
-                      //       },
-                      //     ).then((val) {
-                      //       if (val) {
-                      //         setState(() {});
-                      //       }
-                      //     });
-                      //   },
-                      // ),
-                      // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                      // IconTextButton(
-                      //   title: LocaleKeys.map_style.tr(),
-                      //   icon: AppIcons.mapStyle,
-                      //   rippleColor: context.theme.splashColor,
-                      //   actions: [
-                      //     BlocBuilder<MapStyleBloc, MapStyleState>(
-                      //       builder: (context, state) {
-                      //         return Text(
-                      //           state.mapStyle.name.tr(),
-                      //           style: context.theme.textTheme.titleMedium?.copyWith(
-                      //             color: AppColors.taxBreak,
-                      //             fontSize: 12,
-                      //           ),
-                      //         );
-                      //       },
-                      //     ),
-                      //   ],
-                      //   onTap: () async {
-                      //     await showModalBottomSheet(
-                      //       context: context,
-                      //       isScrollControlled: true,
-                      //       backgroundColor: Colors.transparent,
-                      //       builder: (ctx) {
-                      //         return const MapStylesBottomSheet();
-                      //       },
-                      //     );
-                      //   },
-                      // ),
-                      // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                      //TODO next version
-                      // IconTextButton(
-                      //   title: LocaleKeys.unit.tr(),
-                      //   icon: AppIcons.unit,
-                      //   rippleColor: context.theme.splashColor,
-                      //   actions: [
-                      //     Text(
-                      //       LocaleKeys.meter.tr(),
-                      //       style: context.theme.textTheme.titleMedium?.copyWith(
-                      //         color: AppColors.taxBreak,
-                      //         fontSize: 12,
-                      //       ),
-                      //     ),
-                      //   ],
-                      //   onTap: () {},
-                      // ),
-                      // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                      BlocBuilder<AuthenticationBloc, AuthenticationState>(
-                        builder: (ctx, state) {
-                          final isAuthenticated = state.authenticationStatus.isAuthenticated;
-                          return Column(
-                            children: [
-                              IconTextButton(
-                                title: context.localize(NavigatorLocaleKeys.car_on_map),
-                                icon: AppIcons.carOnMap,
-                                rippleColor: context.theme.splashColor,
-                                padding: !isAuthenticated
-                                    ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
-                                    : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                                borderRadius: !isAuthenticated
-                                    ? const BorderRadius.all(Radius.circular(12))
-                                    : const BorderRadius.vertical(top: Radius.circular(12)),
-                                actions: [
-                                  BlocBuilder<CarOnMapBloc, CarOnMapState>(
-                                    buildWhen: (o, n) => o.carOnMap != n.carOnMap,
-                                    builder: (context, state) {
-                                      return Text(
-                                        state.carOnMap.title.tr(),
-                                        style: context.theme.textTheme.titleMedium?.copyWith(
-                                          color: AppColors.taxBreak,
-                                          fontSize: 12,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
-                                onTap: () {
-                                  showCarOnMapSheet(context);
-                                },
-                              ),
-                              // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                              // IconTextButton(
-                              //   title: LocaleKeys.login_with_qr.tr(),
-                              //   icon: AppIcons.qrCode,
-                              //   rippleColor: context.theme.splashColor,
-                              //   padding: !isAuthenticated
-                              //       ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
-                              //       : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-                              //   borderRadius: !isAuthenticated
-                              //       ? const BorderRadius.only(
-                              //           bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
-                              //       : BorderRadius.zero,
-                              //   onTap: () {
-                              //     showCarOnMapSheet(context);
-                              //   },
-                              // ),
-                              if (isAuthenticated) ...{
-                                Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
-                                BlocConsumer<ProfileBloc, ProfileState>(
-                                  listenWhen: (o, n) {
-                                    final notificationsChanged = o.user.isNotificationEnabled != n.user.isNotificationEnabled;
-                                    final updateStatusChanged = o.updateProfileStatus != n.updateProfileStatus;
-                                    return notificationsChanged && updateStatusChanged;
-                                  },
-                                  listener: (context, state) {
-                                    if (state.updateProfileStatus.isFailure) {
-                                      context.showPopUp(
-                                        context,
-                                        PopUpStatus.failure,
-                                        message: state.updateErrorMessage,
-                                      );
-                                    }
-                                  },
-                                  buildWhen: (o, n) {
-                                    return o.user.isNotificationEnabled != n.user.isNotificationEnabled;
-                                  },
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              WhiteWrapperContainer(
+                child: Column(
+                  children: [
+                    // IconTextButton(
+                    //   title: LocaleKeys.interface_language.tr(),
+                    //   icon: AppIcons.language,
+                    //   rippleColor: context.theme.splashColor,
+                    //   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+                    //   borderRadius:
+                    //       const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                    //   actions: [
+                    //     Row(
+                    //       children: [
+                    //         SvgPicture.asset(
+                    //           LanguageEnum.values
+                    //               .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
+                    //               .icon,
+                    //           width: 16,
+                    //           height: 16,
+                    //         ),
+                    //         const SizedBox(width: 6),
+                    //         Text(
+                    //           LanguageEnum.values
+                    //               .firstWhere((element) => element.locale.languageCode == context.locale.languageCode)
+                    //               .title,
+                    //           style: context.theme.textTheme.titleMedium
+                    //               ?.copyWith(color: AppColors.taxBreak, fontSize: 12),
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ],
+                    //   onTap: () async {
+                    //     await showModalBottomSheet(
+                    //       context: context,
+                    //       isScrollControlled: true,
+                    //       backgroundColor: Colors.transparent,
+                    //       builder: (ctx) {
+                    //         return BlocProvider.value(
+                    //           value: context.read<ProfileBloc>(),
+                    //           child: const LanguageBottomSheet(),
+                    //         );
+                    //       },
+                    //     );
+                    //   },
+                    // ),
+                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    // IconTextButton(
+                    //   title: LocaleKeys.currency.tr(),
+                    //   icon: AppIcons.currency,
+                    //   rippleColor: context.theme.splashColor,
+                    //   actions: [
+                    //     Text(
+                    //       "UZS",
+                    //       style: context.theme.textTheme.titleMedium?.copyWith(
+                    //         color: AppColors.taxBreak,
+                    //         fontSize: 12,
+                    //       ),
+                    //     ),
+                    //   ],
+                    //   onTap: () async {
+                    //     await showModalBottomSheet(
+                    //       context: context,
+                    //       isScrollControlled: true,
+                    //       backgroundColor: Colors.transparent,
+                    //       builder: (ctx) {
+                    //         return BlocProvider.value(
+                    //           value: context.read<ProfileBloc>(),
+                    //           child: const CurrencyBottomSheet(),
+                    //         );
+                    //       },
+                    //     ).then((val) {
+                    //       if (val) {
+                    //         setState(() {});
+                    //       }
+                    //     });
+                    //   },
+                    // ),
+                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    // IconTextButton(
+                    //   title: LocaleKeys.map_style.tr(),
+                    //   icon: AppIcons.mapStyle,
+                    //   rippleColor: context.theme.splashColor,
+                    //   actions: [
+                    //     BlocBuilder<MapStyleBloc, MapStyleState>(
+                    //       builder: (context, state) {
+                    //         return Text(
+                    //           state.mapStyle.name.tr(),
+                    //           style: context.theme.textTheme.titleMedium?.copyWith(
+                    //             color: AppColors.taxBreak,
+                    //             fontSize: 12,
+                    //           ),
+                    //         );
+                    //       },
+                    //     ),
+                    //   ],
+                    //   onTap: () async {
+                    //     await showModalBottomSheet(
+                    //       context: context,
+                    //       isScrollControlled: true,
+                    //       backgroundColor: Colors.transparent,
+                    //       builder: (ctx) {
+                    //         return const MapStylesBottomSheet();
+                    //       },
+                    //     );
+                    //   },
+                    // ),
+                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    //TODO next version
+                    // IconTextButton(
+                    //   title: LocaleKeys.unit.tr(),
+                    //   icon: AppIcons.unit,
+                    //   rippleColor: context.theme.splashColor,
+                    //   actions: [
+                    //     Text(
+                    //       LocaleKeys.meter.tr(),
+                    //       style: context.theme.textTheme.titleMedium?.copyWith(
+                    //         color: AppColors.taxBreak,
+                    //         fontSize: 12,
+                    //       ),
+                    //     ),
+                    //   ],
+                    //   onTap: () {},
+                    // ),
+                    // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                    BlocBuilder<AuthenticationBloc, AuthenticationState>(
+                      builder: (ctx, state) {
+                        final isAuthenticated = state.authenticationStatus.isAuthenticated;
+                        return Column(
+                          children: [
+                            IconTextButton(
+                              title: context.localize(NavigatorLocaleKeys.car_on_map),
+                              icon: AppConstants.icons.carOnMap,
+                              package: AppConstants.packageImage,
+                              rippleColor: context.theme.splashColor,
+                              padding: !isAuthenticated
+                                  ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
+                                  : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                              borderRadius: !isAuthenticated
+                                  ? const BorderRadius.all(Radius.circular(12))
+                                  : const BorderRadius.vertical(top: Radius.circular(12)),
+                              actions: [
+                                BlocBuilder<CarOnMapBloc, CarOnMapState>(
+                                  buildWhen: (o, n) => o.carOnMap != n.carOnMap,
                                   builder: (context, state) {
-                                    final areNotificationsOn = state.user.isNotificationEnabled;
-                                    return IconTextButton(
-                                      title: context.localize(NavigatorLocaleKeys.notifications),
-                                      icon: AppIcons.notificationsGrey,
-                                      rippleColor: context.theme.splashColor,
-                                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
-                                      borderRadius: const BorderRadius.only(
-                                          bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
-                                      actions: [
-                                        WCupertinoSwitch(
-                                          isSwitched: isNotificationEnabled,
-                                          onChange: (v) async {
-                                            areAppSettingsOpened = await openAppSettings();
-                                          },
-                                        ),
-                                      ],
-                                      onTap: () async {
-                                        areAppSettingsOpened = await openAppSettings();
-                                      },
+                                    return Text(
+                                      state.carOnMap.title,
+                                      style: context.theme.textTheme.titleMedium?.copyWith(
+                                        color: AppColors.taxBreak,
+                                        fontSize: 12,
+                                      ),
                                     );
                                   },
                                 ),
-                              }
-                            ],
-                          );
-                        },
-                      )
-                    ],
-                  ),
-                ),
-                // const ThemeSwitcherWidget(),
-              ],
-            ),
-          ),
-          bottomNavigationBar: BlocBuilder<AuthenticationBloc, AuthenticationState>(
-            builder: (ctx, state) {
-              if (state.authenticationStatus.isAuthenticated) {
-                return WButton(
-                  onTap: () {
-                    showCustomAdaptiveDialog(
-                      context,
-                      title: context.readLocalize(NavigatorLocaleKeys.log_out_from_account),
-                      description: context.readLocalize(NavigatorLocaleKeys.are_you_sure_you_want_to_log_out),
-                      confirmText: context.readLocalize(NavigatorLocaleKeys.log_out),
-                      confirmStyle: context.textTheme.titleLarge?.copyWith(color: AppColors.redOrange, fontSize: 17),
-                      onConfirm: () {
-                        context.read<AuthenticationBloc>().add(
-                              AuthenticationStatusChanged(
-                                authenticationStatus: AuthenticationStatus.unauthenticated,
+                              ],
+                              onTap: () {
+                                showCarOnMapSheet(context);
+                              },
+                            ),
+                            // Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                            // IconTextButton(
+                            //   title: LocaleKeys.login_with_qr.tr(),
+                            //   icon: AppIcons.qrCode,
+                            //   rippleColor: context.theme.splashColor,
+                            //   padding: !isAuthenticated
+                            //       ? const EdgeInsets.fromLTRB(12, 8, 12, 12)
+                            //       : const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                            //   borderRadius: !isAuthenticated
+                            //       ? const BorderRadius.only(
+                            //           bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12))
+                            //       : BorderRadius.zero,
+                            //   onTap: () {
+                            //     showCarOnMapSheet(context);
+                            //   },
+                            // ),
+                            if (isAuthenticated) ...{
+                              Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
+                              BlocConsumer<ProfileBloc, ProfileState>(
+                                listenWhen: (o, n) {
+                                  final notificationsChanged =
+                                      o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                  final updateStatusChanged = o.updateProfileStatus != n.updateProfileStatus;
+                                  return notificationsChanged && updateStatusChanged;
+                                },
+                                listener: (context, state) {
+                                  if (state.updateProfileStatus.isFailure) {
+                                    context.showPopUp(
+                                      context,
+                                      PopUpStatus.failure,
+                                      message: state.updateErrorMessage,
+                                    );
+                                  }
+                                },
+                                buildWhen: (o, n) {
+                                  return o.user.isNotificationEnabled != n.user.isNotificationEnabled;
+                                },
+                                builder: (context, state) {
+                                  // final areNotificationsOn = state.user.isNotificationEnabled;
+                                  return IconTextButton(
+                                    package: AppConstants.packageImage,
+                                    title: context.localize(NavigatorLocaleKeys.notifications),
+                                    icon: AppConstants.icons.notificationsGrey,
+                                    rippleColor: context.theme.splashColor,
+                                    padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
+                                    borderRadius: const BorderRadius.only(
+                                        bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),
+                                    actions: [
+                                      WCupertinoSwitch(
+                                        isSwitched: isNotificationEnabled,
+                                        onChange: (v) async {
+                                          areAppSettingsOpened = await openAppSettings();
+                                        },
+                                      ),
+                                    ],
+                                    onTap: () async {
+                                      areAppSettingsOpened = await openAppSettings();
+                                    },
+                                  );
+                                },
                               ),
-                            );
+                            }
+                          ],
+                        );
                       },
-                    );
-                  },
-                  margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 16),
-                  color: AppColors.amaranth,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        context.localize(NavigatorLocaleKeys.log_out),
-                        style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
-                      ),
-                      const SizedBox(width: 4),
-                      SvgPicture.asset(AppIcons.logOutIcon)
-                    ],
-                  ),
-                );
-              }
-              return const SizedBox.shrink();
-            },
+                    )
+                  ],
+                ),
+              ),
+              // const ThemeSwitcherWidget(),
+            ],
           ),
+        ),
+        bottomNavigationBar: BlocBuilder<AuthenticationBloc, AuthenticationState>(
+          builder: (ctx, state) {
+            if (state.authenticationStatus.isAuthenticated) {
+              return WButton(
+                onTap: () {
+                  showCustomAdaptiveDialog(
+                    context,
+                    title: context.readLocalize(NavigatorLocaleKeys.log_out_from_account),
+                    description: context.readLocalize(NavigatorLocaleKeys.are_you_sure_you_want_to_log_out),
+                    confirmText: context.readLocalize(NavigatorLocaleKeys.log_out),
+                    confirmStyle: context.textTheme.titleLarge?.copyWith(color: AppColors.redOrange, fontSize: 17),
+                    onConfirm: () {
+                      context.read<AuthenticationBloc>().add(
+                            AuthenticationStatusChanged(
+                              authenticationStatus: AuthenticationStatus.unauthenticated,
+                            ),
+                          );
+                    },
+                  );
+                },
+                margin: EdgeInsets.fromLTRB(16, 16, 16, context.padding.bottom + 16),
+                color: AppColors.amaranth,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      context.localize(NavigatorLocaleKeys.log_out),
+                      style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
+                    ),
+                    const SizedBox(width: 4),
+                    SvgPicture.asset(
+                      AppConstants.icons.logOutIcon,
+                      package: AppConstants.packageImage,
+                    )
+                  ],
+                ),
+              );
+            }
+            return const SizedBox.shrink();
+          },
         ),
       ),
     );

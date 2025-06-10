@@ -8,6 +8,7 @@ class SocialAuthWidget extends StatelessWidget {
   final VoidCallback onTap;
   final SocialAuthType socialAuthType;
   final bool isLoading;
+
   const SocialAuthWidget({super.key, required this.socialAuthType, required this.onTap, required this.isLoading});
 
   @override
@@ -27,7 +28,7 @@ class SocialAuthWidget extends StatelessWidget {
           ),
           child: isLoading
               ? CupertinoActivityIndicator(color: socialAuthType.color)
-              : SvgPicture.asset(socialAuthType.icon, height: 24, width: 24),
+              : SvgPicture.asset(socialAuthType.icon(), height: 24, width: 24),
         ),
       ),
     );

@@ -1,19 +1,13 @@
 import 'dart:math';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/my_functions.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class BalanceInfoItem extends StatelessWidget {
   final String balance;
@@ -59,7 +53,8 @@ class BalanceInfoItem extends StatelessWidget {
                     left: 0,
                     right: 0,
                     child: SvgPicture.asset(
-                      AppIcons.balancePattern,
+                      AppConstants.icons.balancePattern,
+                      package: AppConstants.packageImage,
                       fit: BoxFit.cover,
                       color: AppColors.white.withOpacity(0.07),
                     ),
@@ -72,7 +67,8 @@ class BalanceInfoItem extends StatelessWidget {
                       children: [
                         Text(
                           context.localize(NavigatorLocaleKeys.balance),
-                          style: context.textTheme.labelMedium?.copyWith(color: AppColors.white.withOpacity(0.8), fontSize: 13),
+                          style: context.textTheme.labelMedium
+                              ?.copyWith(color: AppColors.white.withOpacity(0.8), fontSize: 13),
                         ),
                         const SizedBox(height: 2),
                         Text(
@@ -90,7 +86,8 @@ class BalanceInfoItem extends StatelessWidget {
                     child: Transform.rotate(
                       angle: -pi / 10,
                       child: Image.asset(
-                        AppImages.balanceWallet,
+                        AppConstants.images.balanceWallet,
+                        package: AppConstants.packageImage,
                         fit: BoxFit.fitWidth,
                         height: 110,
                         width: 110,

@@ -1,17 +1,13 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/pay_with_card_sheet.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class TopUpBalanceMessage extends StatelessWidget {
   const TopUpBalanceMessage({super.key});
@@ -26,11 +22,12 @@ class TopUpBalanceMessage extends StatelessWidget {
       },
       builder: (context, message) {
         return AnimatedScaleSizeWidget(
+          package: AppConstants.packageImage,
           buttonText: context.localize(NavigatorLocaleKeys.pay),
           onButtonTap: () {
             showPayWithCardSheet(context);
           },
-          iconPath: AppImages.balanceMessage,
+          iconPath: AppConstants.images.balanceMessage,
           body: RichText(
             text: TextSpan(
               text: context.localize(NavigatorLocaleKeys.you_owe),

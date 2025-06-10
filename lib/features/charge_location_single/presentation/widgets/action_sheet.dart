@@ -1,6 +1,5 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -68,7 +67,10 @@ class ActionSheet extends StatelessWidget {
                   color: AppColors.sun.withOpacity(0.18),
                   rippleColor: AppColors.sun.withAlpha(30),
                   padding: const EdgeInsets.all(7),
-                  child: SvgPicture.asset(AppIcons.shareBig),
+                  child: SvgPicture.asset(
+                    AppConstants.icons.shareIcon,
+                    package: AppConstants.packageImage,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -102,7 +104,10 @@ class ActionSheet extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SvgPicture.asset(AppIcons.route),
+                        SvgPicture.asset(
+                          AppConstants.icons.route,
+                          package: AppConstants.packageImage,
+                        ),
                         const SizedBox(width: 12),
                         Text(
                           context.localize(NavigatorLocaleKeys.route),
@@ -139,7 +144,7 @@ class ActionSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(7),
                   rippleColor: AppColors.amaranth.withAlpha(30),
                   color: AppColors.amaranth.withOpacity(0.18),
-                  child: SvgPicture.asset(AppIcons.compliance),
+                  child: SvgPicture.asset(AppConstants.icons.compliance, package: AppConstants.packageImage),
                 ),
                 const SizedBox(width: 16),
               ],

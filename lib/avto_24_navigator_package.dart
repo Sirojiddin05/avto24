@@ -2,8 +2,6 @@ library avto_24_navigator_package;
 
 export 'package:avto_24_navigator_package/core/config/app_colors.dart';
 export 'package:avto_24_navigator_package/core/config/app_constants.dart';
-export 'package:avto_24_navigator_package/core/config/app_icons.dart';
-export 'package:avto_24_navigator_package/core/config/app_images.dart';
 export 'package:avto_24_navigator_package/core/config/app_theme/dark.dart';
 export 'package:avto_24_navigator_package/core/config/app_theme/light.dart';
 export 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_colors.dart';

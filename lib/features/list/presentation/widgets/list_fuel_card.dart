@@ -1,10 +1,8 @@
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -15,6 +13,10 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/w
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_card_data_row.dart';
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/location_data_divider_circle.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelLocationCard extends StatefulWidget {
   final LocationEntity location;
@@ -114,6 +116,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                     ),
                     child: SvgPicture.asset(
                       getIcon(),
+                      package: AppConstants.packageImage,
                       // height: 24,
                       // width: 24,
                     ),
@@ -154,7 +157,8 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                 children: [
                   if (fuelTypes.isNotEmpty) ...{
                     LocationCardDataRow(
-                      icon: AppIcons.fuelPump,
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.fuelPump,
                       value: fuelTypes,
                     ),
                   },
@@ -163,9 +167,11 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   },
                   if (widget.location.spotsCount > 0) ...{
                     LocationCardDataRow(
-                      icon: AppIcons.fuelStation,
+                      package: AppConstants.packageImage,
+                      icon: AppConstants.icons.fuelStation,
                       value:
-                          "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget.location.spotsCount))}",
+                      "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget
+                          .location.spotsCount))}",
                     ),
                   },
                   if ((widget.location.spotsCount > 0 || fuelTypes.isNotEmpty) && widget.location.distance != -1) ...{
@@ -173,6 +179,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   },
                   if (widget.location.distance != -1) ...{
                     LocationCardDataRow(
+                      package: AppConstants.packageImage,
                       icon: context.themedIcons.runner,
                       // value: MyFunctions.getDistanceValue(widget.location.distance),
                       value: context.watch<LanguageBloc>().getHasDynamicValueText(
@@ -203,19 +210,19 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
 
   String getIcon() {
     if (widget.location.fuels.isEmpty) {
-      return AppIcons.petrolLocation;
+      return AppConstants.icons.locationPetrol;
     }
     final first = widget.location.fuels.first;
     if (first.contains('PETROL')) {
-      return AppIcons.petrolLocation;
+      return AppConstants.icons.locationPetrol;
     }
     if (first.contains('METHANE') || first.contains('PROPANE')) {
-      return AppIcons.gasLocation;
+      return AppConstants.icons.locationGas;
     }
     if (first.contains('DIESEL')) {
-      return AppIcons.dieselLocation;
+      return AppConstants.icons.locationDiesel;
     }
-    return AppIcons.petrolLocation;
+    return AppConstants.icons.locationPetrol;
   }
 
   Color getColor() {

@@ -11,6 +11,7 @@ class ChargingInfoCard extends StatelessWidget {
   final Color? iconColor;
   final Color? backgroundColor;
   final TextStyle? valueTextStyle;
+  final String package;
 
   const ChargingInfoCard({
     super.key,
@@ -20,6 +21,7 @@ class ChargingInfoCard extends StatelessWidget {
     this.iconColor,
     this.backgroundColor,
     this.valueTextStyle,
+    required this.package,
   });
 
   @override
@@ -37,7 +39,7 @@ class ChargingInfoCard extends StatelessWidget {
           const SizedBox(height: 3),
           Row(
             children: [
-              SvgPicture.asset(icon, color: iconColor, width: 16, height: 16),
+              SvgPicture.asset(icon, package: package, color: iconColor, width: 16, height: 16),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(

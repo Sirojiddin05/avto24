@@ -7,16 +7,18 @@ class IconDataRow extends StatelessWidget {
     super.key,
     required this.icon,
     required this.value,
+    required this.package,
   });
 
   final String icon;
   final String value;
+  final String package;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SvgPicture.asset(icon, width: 16, height: 16),
+        SvgPicture.asset(icon, package: package, width: 16, height: 16),
         const SizedBox(width: 4),
         Expanded(
           child: Text(

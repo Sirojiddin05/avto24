@@ -1,9 +1,5 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/working_mode_enum.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/facilities_bloc/facilities_bloc.dart';
@@ -14,7 +10,10 @@ import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/quick_filter_row.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/working_mode_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class MapQuickFilters extends StatefulWidget {
   final AnimationController headerSizeController;
@@ -52,17 +51,12 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
             children: [
               Expanded(
                 child: QuickFilterWidget(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.fuel),
-                  icon: AppIcons.fuel,
+                  icon: AppConstants.icons.fuel,
                   onTap: () {
-                    final petrol = context
-                        .read<MapBloc>()
-                        .state
-                        .selectedPetrolTypes;
-                    final otherFuelTypes = context
-                        .read<MapBloc>()
-                        .state
-                        .selectedOtherFuelTypes;
+                    final petrol = context.read<MapBloc>().state.selectedPetrolTypes;
+                    final otherFuelTypes = context.read<MapBloc>().state.selectedOtherFuelTypes;
                     showModalBottomSheet(
                       context: context,
                       isScrollControlled: true,
@@ -76,11 +70,11 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                             selectedOtherFuelTypes: otherFuelTypes,
                             onFuelTypesChanged: (List<String> selectedPetrol, List<String> selectedOtherFuelTypes) {
                               context.read<FilterBloc>().add(
-                                SetFuelTypesEvent(
-                                  petrolTypes: selectedPetrol,
-                                  otherFuelTypes: selectedOtherFuelTypes,
-                                ),
-                              );
+                                    SetFuelTypesEvent(
+                                      petrolTypes: selectedPetrol,
+                                      otherFuelTypes: selectedOtherFuelTypes,
+                                    ),
+                                  );
                             },
                           ),
                         );
@@ -101,12 +95,13 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                     final is24_7 = selectedWorkingModes.contains(WorkingModeEnum.open_24_7.key);
                     final isOpen = selectedWorkingModes.contains(WorkingModeEnum.open.key);
                     return QuickFilterWidget(
+                      package: AppConstants.packageImage,
                       title: isAll || selectedWorkingModes.isEmpty
                           ? context.localize(NavigatorLocaleKeys.all)
                           : is24_7
-                          ? context.localize(NavigatorLocaleKeys.open_24)
-                          : context.localize(NavigatorLocaleKeys.open),
-                      icon: AppIcons.clock,
+                              ? context.localize(NavigatorLocaleKeys.open_24)
+                              : context.localize(NavigatorLocaleKeys.open),
+                      icon: AppConstants.icons.lock,
                       onTap: () {
                         showModalBottomSheet(
                           context: context,
@@ -120,10 +115,10 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                                 selectedWorkingModes: selectedWorkingModes,
                                 onWorkingModeChanged: (List<String> modes) {
                                   context.read<MapBloc>().add(
-                                    LocationsFilteredByWorkingModes(
-                                      workingModes: modes,
-                                    ),
-                                  );
+                                        LocationsFilteredByWorkingModes(
+                                          workingModes: modes,
+                                        ),
+                                      );
                                 },
                               ),
                             );
@@ -151,13 +146,11 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                     builder: (context, state) {
                       final areFacilitiesActive = state.selectedFacilities.isNotEmpty;
                       return QuickFilterWidget(
+                        package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.facilities),
-                        icon: areFacilitiesActive ? AppIcons.wcActive : AppIcons.wc,
+                        icon: areFacilitiesActive ? AppConstants.icons.wcActive : AppConstants.icons.wc,
                         onTap: () {
-                          final selectedFacilities = context
-                              .read<MapBloc>()
-                              .state
-                              .selectedFacilities;
+                          final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
                           showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,

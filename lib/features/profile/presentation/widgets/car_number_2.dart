@@ -1,11 +1,14 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class CarNumber2 extends StatelessWidget {
   const CarNumber2({super.key, required this.number});
+
   final String number;
 
   @override
@@ -64,9 +67,9 @@ class CarNumber2 extends StatelessWidget {
           Column(
             children: [
               const SizedBox(height: 1),
-              SvgPicture.asset(AppIcons.numberUzb),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.numberUzb),
               const SizedBox(height: 1),
-              SvgPicture.asset(AppIcons.uz),
+              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.uz),
             ],
           ),
           const SizedBox(width: 4),

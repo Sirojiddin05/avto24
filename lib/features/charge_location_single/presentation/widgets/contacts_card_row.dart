@@ -9,6 +9,7 @@ class ContactsCardRow extends StatefulWidget {
   final String value;
   final String hint;
   final VoidCallback onTap;
+  final String package;
 
   const ContactsCardRow({
     super.key,
@@ -16,6 +17,7 @@ class ContactsCardRow extends StatefulWidget {
     required this.value,
     required this.hint,
     required this.onTap,
+    required this.package,
   });
 
   @override
@@ -37,11 +39,10 @@ class _ContactsCardRowState extends State<ContactsCardRow> {
             padding: const EdgeInsets.all(6),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8), color: context.themedColors.solitudeToAliceBlueO4),
-            child: AssetBundleWrapper(
-              child: SvgPicture.asset(
-                widget.icon,
-                color: context.themedColors.blueBayouxToWhite,
-              ),
+            child: SvgPicture.asset(
+              widget.icon,
+              package: widget.package,
+              color: context.themedColors.blueBayouxToWhite,
             ),
           ),
           const SizedBox(width: 12),

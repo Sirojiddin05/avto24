@@ -1,5 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class CheapestBadge extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SvgPicture.asset(AppIcons.cheapest, width: 12, height: 12),
+          SvgPicture.asset(AppConstants.icons.cheapest, package: AppConstants.packageImage, width: 12, height: 12),
           const SizedBox(width: 2),
           Text(
             context.localize(NavigatorLocaleKeys.cheapest),

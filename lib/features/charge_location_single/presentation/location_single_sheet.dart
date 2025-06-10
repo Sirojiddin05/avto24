@@ -1,19 +1,7 @@
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:carousel_slider/carousel_controller.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/data/repository_imlp/charge_location_single_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/domain/usecases/get_charge_location_single_usecase.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
@@ -32,15 +20,26 @@ import 'package:avto_24_navigator_package/features/charge_location_single/presen
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_loader_view.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/min_balance_card.dart';
+import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/data/repositories_impl/socket_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/common/domain/usecases/connector_status_stream_usecase.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/is_my_company_component.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/last_activity_station_widget.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_keyboard_dismisser.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:carousel_slider/carousel_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 Future<void> showChargeLocationSingle(
@@ -165,11 +164,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
               children: [
                 BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
                   builder: (context, state) {
-                    return AssetBundleWrapper(
-                      child: BackgroundImage(
-                        headerOpacity: headerOpacity,
-                        logo: state.location.vendor.logo,
-                      ),
+                    return BackgroundImage(
+                      headerOpacity: headerOpacity,
+                      logo: state.location.vendor.logo,
                     );
                   },
                 ),
@@ -217,7 +214,9 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           widget.id != -1 &&
                                           !isOpened) {
                                         isOpened = true;
-                                        context.read<ChargeLocationSingleBloc>().add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
+                                        context
+                                            .read<ChargeLocationSingleBloc>()
+                                            .add(ChangeSelectedStationIndexByConnectorId(widget.connectorId));
                                       }
                                       if (state.getSingleStatus.isSuccess && state.location.sharhId.isNotEmpty) {
                                         reviewBloc.add(GetReviewListEvent(companyId: state.location.sharhId));
@@ -243,7 +242,8 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                           ),
                                           SliverPersistentHeader(
                                             delegate: LocationSingleHeaderAddress(
-                                                locationAddress: widget.address.isEmpty ? location.address : widget.address,
+                                                locationAddress:
+                                                    widget.address.isEmpty ? location.address : widget.address,
                                                 distance: location.distance == -1
                                                     ? ''
                                                     : context.read<LanguageBloc>().getHasDynamicValueText(
@@ -296,10 +296,15 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                                 return MultiBlocProvider(
                                                                   providers: [
                                                                     BlocProvider.value(value: chargeLocationSingleBloc),
-                                                                    BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                                                    BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-                                                                    BlocProvider.value(value: context.read<LanguageBloc>()),
-                                                                    BlocProvider.value(value: context.read<ChargeLocationSingleBloc>()),
+                                                                    BlocProvider.value(
+                                                                        value: context.read<AuthenticationBloc>()),
+                                                                    BlocProvider.value(
+                                                                        value: context.read<ChargingProcessBloc>()),
+                                                                    BlocProvider.value(
+                                                                        value: context.read<LanguageBloc>()),
+                                                                    BlocProvider.value(
+                                                                        value:
+                                                                            context.read<ChargeLocationSingleBloc>()),
                                                                   ],
                                                                   child: StationSingleSheet(
                                                                     carouselController: carouselController,
@@ -321,8 +326,10 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                                 builder: (ctx) {
                                                                   return MultiBlocProvider(
                                                                     providers: [
-                                                                      BlocProvider.value(value: chargeLocationSingleBloc),
-                                                                      BlocProvider.value(value: context.read<LanguageBloc>()),
+                                                                      BlocProvider.value(
+                                                                          value: chargeLocationSingleBloc),
+                                                                      BlocProvider.value(
+                                                                          value: context.read<LanguageBloc>()),
                                                                     ],
                                                                     child: FacilitiesSheet(),
                                                                   );
@@ -357,7 +364,8 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                           IsMyCompanyComponent(
                                                             margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
                                                             companyId: location.sharhId,
-                                                            isMyCompany: ValueNotifier(StorageRepository.getBool(location.sharhId)),
+                                                            isMyCompany: ValueNotifier(
+                                                                StorageRepository.getBool(location.sharhId)),
                                                           ),
                                                         },
                                                         SizedBox(height: context.padding.bottom + 56),

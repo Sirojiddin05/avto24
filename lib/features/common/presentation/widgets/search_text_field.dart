@@ -1,4 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/clear_field_button.dart';
@@ -17,6 +18,7 @@ class SearchField extends StatefulWidget {
   final double height;
   final double? width;
   final String searchIcon;
+  final String package;
   final Color? fillColor;
 
   const SearchField({
@@ -29,7 +31,8 @@ class SearchField extends StatefulWidget {
     this.focus = false,
     this.height = 40,
     this.width,
-    this.searchIcon = AppIcons.chevronLeftGrey,
+    this.searchIcon = '',
+    this.package = '',
     this.fillColor,
   });
 
@@ -82,7 +85,10 @@ class _SearchFieldState extends State<SearchField> {
         },
         child: Padding(
           padding: const EdgeInsets.all(8),
-          child: SvgPicture.asset(widget.searchIcon),
+          child: SvgPicture.asset(
+            widget.searchIcon.isEmpty ? AppConstants.icons.chevronLeft : widget.searchIcon,
+            package: widget.package.isEmpty ? AppConstants.packageImage : widget.package,
+          ),
         ),
       ),
       hintText: context.localize(NavigatorLocaleKeys.input_for_search),

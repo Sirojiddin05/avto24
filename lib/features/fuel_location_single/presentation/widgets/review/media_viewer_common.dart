@@ -1,9 +1,11 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/enums/media_types_enum.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/media_entity%20copy.dart';
@@ -150,34 +152,46 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
               height: MediaQuery.of(context).size.height * .7,
             ),
             WScaleAnimation(
-                onTap: () {
-                  // Navigator.pushNamed(
-                  //   context,
-                  //   Routes.mediaPlayer,
-                  //   arguments: {
-                  //     'url': localMedia.mediaUrl,
-                  //   },
-                  // );
-                },
-                child: SvgPicture.asset(AppIcons.play, height: 36))
+              onTap: () {
+                // Navigator.pushNamed(
+                //   context,
+                //   Routes.mediaPlayer,
+                //   arguments: {
+                //     'url': localMedia.mediaUrl,
+                //   },
+                // );
+              },
+              child: SvgPicture.asset(
+                package: AppConstants.packageImage,
+                AppConstants.icons.play,
+                height: 36,
+              ),
+            )
           ]));
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: WAppBar(
-            backgroundColor: AppColors.black,
-            boxShadow: const [],
-            hasBackButton: false,
-            topMargin: 16,
-            extraActions: [
-              WScaleAnimation(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Padding(
-                      padding: const EdgeInsets.only(right: 16), child: SvgPicture.asset(AppIcons.closeMediaReview)))
-            ]),
+          backgroundColor: AppColors.black,
+          boxShadow: const [],
+          hasBackButton: false,
+          topMargin: 16,
+          extraActions: [
+            WScaleAnimation(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: SvgPicture.asset(
+                  package: AppConstants.packageImage,
+                  AppConstants.icons.closeMediaReview,
+                ),
+              ),
+            ),
+          ],
+        ),
         backgroundColor: AppColors.black,
         extendBodyBehindAppBar: true,
         resizeToAvoidBottomInset: true,

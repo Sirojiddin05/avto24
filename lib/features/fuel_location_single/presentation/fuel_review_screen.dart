@@ -1,19 +1,16 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sliver_paginator.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_card.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review_list_shimmer.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class FuelReviewScreen extends StatefulWidget {
   const FuelReviewScreen({super.key});
@@ -50,7 +47,8 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
                 height: context.sizeOf.height * .6,
                 child: Center(
                   child: EmptyStateWidget(
-                    icon: AppImages.reviewEmpty,
+                    package: AppConstants.packageImage,
+                    icon: AppConstants.images.reviewEmpty,
                     title: context.localize(NavigatorLocaleKeys.there_is_no_comments),
                     subtitle: context.localize(NavigatorLocaleKeys.there_is_no_comments_for_this_place),
                   ),
@@ -74,8 +72,9 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
         itemBuilder: (_, i) {
           return ReviewCard(
             review: state.reviewsList[i],
-            margin: const EdgeInsets.symmetric(horizontal: 16)
-                .copyWith(top: i == 0 ? 16 : null, bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
+            margin: const EdgeInsets.symmetric(horizontal: 16).copyWith(
+                top: i == 0 ? 16 : null,
+                bottom: i == (state.reviewsList.length - 1) ? context.padding.bottom + 50 + 12 : null),
             whenEdited: (updated) {
               _reviewBloc.add(UpdateReviewLocallyEvent(updatedReview: updated));
             },

@@ -1,7 +1,9 @@
 import 'dart:io' show Platform;
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -101,7 +103,8 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: SvgPicture.asset(
-                        onFlash ? AppIcons.flashLightOf : AppIcons.flashLightOn,
+                        onFlash ? AppConstants.icons.flashLightOf : AppConstants.icons.flashLightOn,
+                        package: AppConstants.packageImage,
                         width: 40,
                         height: 40,
                       ),
@@ -121,7 +124,8 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
                         ),
                         clipBehavior: Clip.hardEdge,
                         child: SvgPicture.asset(
-                          AppIcons.qrScreenXMark,
+                          AppConstants.icons.qrScreenXmark,
+                          package: AppConstants.packageImage,
                           height: 32,
                           width: 32,
                         ),

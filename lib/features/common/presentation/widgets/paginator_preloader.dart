@@ -1,9 +1,9 @@
 import 'dart:math';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class PaginatorPreloader extends StatefulWidget {
   const PaginatorPreloader({super.key});
@@ -14,6 +14,7 @@ class PaginatorPreloader extends StatefulWidget {
 
 class _PaginatorPreloaderState extends State<PaginatorPreloader> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
+
   @override
   void initState() {
     super.initState();
@@ -34,7 +35,8 @@ class _PaginatorPreloaderState extends State<PaginatorPreloader> with SingleTick
             );
           },
           child: SvgPicture.asset(
-            AppIcons.loader,
+            AppConstants.icons.loader,
+            package: AppConstants.packageImage,
             colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
           ),
         ),

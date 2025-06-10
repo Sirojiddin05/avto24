@@ -1,15 +1,12 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
 import 'package:avto_24_navigator_package/core/util/enums/other_fuel_types.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/fuels_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypeItem extends StatelessWidget {
   final FuelsEntity fuelsEntity;
@@ -24,7 +21,7 @@ class FuelTypeItem extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(0, 8, 16, 8),
       child: Row(
         children: [
-          SvgPicture.asset(fuelIcon(fuelsEntity.type, isAvailable)),
+          SvgPicture.asset(fuelIcon(fuelsEntity.type, isAvailable), package: AppConstants.packageImage),
           const SizedBox(width: 8),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +38,10 @@ class FuelTypeItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  SvgPicture.asset(isAvailable ? AppIcons.checkCircle : AppIcons.minusCircle),
+                  SvgPicture.asset(
+                    isAvailable ? AppConstants.icons.checkCircle : AppConstants.icons.minusCircle,
+                    package: AppConstants.packageImage,
+                  ),
                 ],
               ),
               const SizedBox(height: 2),
@@ -55,7 +55,10 @@ class FuelTypeItem extends StatelessWidget {
                   child: cheapestOne && isAvailable
                       ? Row(
                           children: [
-                            SvgPicture.asset(AppIcons.flash2),
+                            SvgPicture.asset(
+                              AppConstants.icons.flash2,
+                              package: AppConstants.packageImage,
+                            ),
                             const SizedBox(width: 2),
                             Text(
                               context.localize(NavigatorLocaleKeys.the_cheapest),
@@ -76,7 +79,8 @@ class FuelTypeItem extends StatelessWidget {
           const Spacer(),
           Container(
             padding: const EdgeInsets.only(right: 16),
-            foregroundDecoration: BoxDecoration(color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8)),
+            foregroundDecoration:
+                BoxDecoration(color: isAvailable ? AppColors.transparent : AppColors.white.withOpacity(.8)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [

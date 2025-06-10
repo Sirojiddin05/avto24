@@ -1,11 +1,12 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class PhoneRepresenter extends StatelessWidget {
   final String phone;
   final bool hasEdit;
+
   const PhoneRepresenter({
     super.key,
     required this.phone,
@@ -29,7 +30,7 @@ class PhoneRepresenter extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           if (hasEdit) ...{
-            SvgPicture.asset(AppIcons.pencil),
+            SvgPicture.asset(AppConstants.icons.pencil, package: AppConstants.packageImage),
           },
         ],
       ),

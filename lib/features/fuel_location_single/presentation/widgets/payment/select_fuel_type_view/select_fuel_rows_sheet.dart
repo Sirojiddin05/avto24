@@ -10,6 +10,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class SelectFuelRowsSheet extends StatelessWidget {
   final Function({int? index, bool? next}) onChanged;
+
   const SelectFuelRowsSheet({super.key, required this.onChanged});
 
   @override
@@ -41,7 +42,11 @@ class SelectFuelRowsSheet extends StatelessWidget {
                     onTap: () => Navigator.pop(context),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                      child: SvgPicture.asset(AppIcons.close, color: AppColors.blueBayoux),
+                      child: SvgPicture.asset(
+                        AppConstants.icons.close,
+                        package: AppConstants.packageImage,
+                        color: AppColors.blueBayoux,
+                      ),
                     ),
                   ),
                 ),

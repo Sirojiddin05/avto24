@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/location__loading_icon.dart';
@@ -26,7 +26,11 @@ class LocateMeButton extends StatelessWidget {
             duration: AppConstants.animationDuration,
             child: isLoading
                 ? AnimatedLocationIcon(color: context.themedColors.cyprusToBlueBayoux)
-                : SvgPicture.asset(AppIcons.myLocation, color: context.themedColors.cyprusToBlueBayoux),
+                : SvgPicture.asset(
+                    AppConstants.icons.myLocation,
+                    package: AppConstants.packageImage,
+                    color: context.themedColors.cyprusToBlueBayoux,
+                  ),
           ),
         ),
       ),

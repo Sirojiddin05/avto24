@@ -1,10 +1,11 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class SheetCloseButton extends StatelessWidget {
   final VoidCallback onTap;
   final EdgeInsets? padding;
+
   const SheetCloseButton({super.key, required this.onTap, this.padding});
 
   @override
@@ -14,7 +15,10 @@ class SheetCloseButton extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: SvgPicture.asset(AppIcons.closeBoldGrey),
+        child: SvgPicture.asset(
+          AppConstants.icons.closeBoldGrey,
+          package: AppConstants.packageImage,
+        ),
       ),
     );
   }

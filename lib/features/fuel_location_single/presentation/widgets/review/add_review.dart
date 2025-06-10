@@ -1,20 +1,8 @@
 import 'dart:io';
 
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
@@ -37,7 +25,14 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/shake.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/sure_leave_dialog.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/w_appbar.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:image_picker/image_picker.dart';
 
 class AddReviewToCompanyProductPage extends StatefulWidget {
@@ -66,7 +61,8 @@ class AddReviewToCompanyProductPage extends StatefulWidget {
   State<AddReviewToCompanyProductPage> createState() => _AddReviewToCompanyProductPageState();
 }
 
-class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProductPage> with SingleTickerProviderStateMixin {
+class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProductPage>
+    with SingleTickerProviderStateMixin {
   final TextEditingController controller = TextEditingController();
   bool isAnonymous = false;
   bool hasError = false;
@@ -151,26 +147,36 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
             body: Container(
               margin: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                  color: AppColors.white, borderRadius: BorderRadius.circular(16), boxShadow: AppColors.componentShadow),
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  boxShadow: AppColors.componentShadow),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   TextButton(
-                      onPressed: () {
-                        reviewBloc.add(GetMedia(
-                            mediaSource: ImageSource.camera,
-                            videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert)));
-                        Navigator.of(_).pop();
-                      },
-                      child: Row(children: [
-                        SvgPicture.asset(AppIcons.camera, width: 24, height: 24),
+                    onPressed: () {
+                      reviewBloc.add(GetMedia(
+                          mediaSource: ImageSource.camera,
+                          videoExceedAlert: context.localize(NavigatorLocaleKeys.video_exceed_alert)));
+                      Navigator.of(_).pop();
+                    },
+                    child: Row(
+                      children: [
+                        SvgPicture.asset(
+                          AppConstants.icons.camera,
+                          package: AppConstants.packageImage,
+                          width: 24,
+                          height: 24,
+                        ),
                         const SizedBox(width: 12),
                         Text(
                           context.localize(NavigatorLocaleKeys.open_camera),
                           style: Theme.of(context).textTheme.titleSmall!.copyWith(fontSize: 15),
                         )
-                      ])),
+                      ],
+                    ),
+                  ),
                   const ProfileItemsDivider(indent: 50, height: 10),
                   TextButton(
                     onPressed: () {
@@ -181,7 +187,12 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                     },
                     child: Row(
                       children: [
-                        SvgPicture.asset(AppIcons.gallery, width: 24, height: 24),
+                        SvgPicture.asset(
+                          AppConstants.icons.gallery,
+                          package: AppConstants.packageImage,
+                          width: 24,
+                          height: 24,
+                        ),
                         const SizedBox(width: 12),
                         Text(
                           context.localize(NavigatorLocaleKeys.gallery),
@@ -248,417 +259,432 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
 
   @override
   Widget build(BuildContext context) {
-    return AssetBundleWrapper(
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: reviewBloc),
-        ],
-        child: BlocBuilder<ReviewBloc, ReviewState>(
-          builder: (_, state) {
-            return WKeyboardDismisser(
-              child: Stack(
-                children: [
-                  Scaffold(
-                    appBar: WAppBar(
-                      boxShadow: const [],
-                      hasUnderline: true,
-                      title: context.localize(NavigatorLocaleKeys.leave_a_review),
-                      titleStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0,
-                            fontFamily: 'Roboto',
-                          ),
-                      hasBackButton: false,
-                      childWithButton: WScaleAnimation(
-                        onTap: () {
-                          if (controller.text.isNotEmpty || state.mediaEntities.isNotEmpty) {
-                            showCupertinoDialog(
-                              context: context,
-                              builder: (c) {
-                                return BlocProvider.value(
-                                  value: context.read<LanguageBloc>(),
-                                  child: SureLeaveDialog(
-                                    onTapYes: () {
-                                      Navigator.pop(c);
-                                      Navigator.pop(context, 'cancel');
-                                    },
-                                  ),
-                                );
-                              },
-                            );
-                          } else {
-                            Navigator.pop(context, 'cancel');
-                          }
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                          child: Text(
-                            context.localize(NavigatorLocaleKeys.cancel),
-                            style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                                color: AppColors.dodgerBlue1, fontSize: 14, fontWeight: FontWeight.w500, fontFamily: 'Roboto'),
-                          ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: reviewBloc),
+      ],
+      child: BlocBuilder<ReviewBloc, ReviewState>(
+        builder: (_, state) {
+          return WKeyboardDismisser(
+            child: Stack(
+              children: [
+                Scaffold(
+                  appBar: WAppBar(
+                    boxShadow: const [],
+                    hasUnderline: true,
+                    title: context.localize(NavigatorLocaleKeys.leave_a_review),
+                    titleStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0,
+                          fontFamily: 'Roboto',
+                        ),
+                    hasBackButton: false,
+                    childWithButton: WScaleAnimation(
+                      onTap: () {
+                        if (controller.text.isNotEmpty || state.mediaEntities.isNotEmpty) {
+                          showCupertinoDialog(
+                            context: context,
+                            builder: (c) {
+                              return BlocProvider.value(
+                                value: context.read<LanguageBloc>(),
+                                child: SureLeaveDialog(
+                                  onTapYes: () {
+                                    Navigator.pop(c);
+                                    Navigator.pop(context, 'cancel');
+                                  },
+                                ),
+                              );
+                            },
+                          );
+                        } else {
+                          Navigator.pop(context, 'cancel');
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        child: Text(
+                          context.localize(NavigatorLocaleKeys.cancel),
+                          style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                              color: AppColors.dodgerBlue1,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              fontFamily: 'Roboto'),
                         ),
                       ),
-                      extraActions: [
-                        WScaleAnimation(
-                          onTap: () => context.openStaticPage(
-                            title: NavigatorLocaleKeys.leave_a_review,
-                            // widget.localeBloc.state.localeEntity.leaveReview,
-                            page: StaticPagesEnum.sharhEvaluateRules,
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                            child: SvgPicture.asset(
-                              AppIcons.infoCircle,
-                              height: 20,
-                              fit: BoxFit.scaleDown,
-                            ),
-                          ),
-                        )
-                      ],
                     ),
-                    body: Column(
-                      children: [
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () {
-                              if (!focusNode.hasFocus) {
-                                focusNode.requestFocus();
-                              }
-                            },
-                            child: SingleChildScrollView(
-                              child: Padding(
-                                padding: const EdgeInsets.all(0),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.all(16),
-                                      child: Row(
-                                        children: [
-                                          Container(
-                                            height: 40,
-                                            width: 40,
-                                            decoration: BoxDecoration(
-                                              borderRadius: BorderRadius.circular(4),
-                                              border: Border.all(width: 1, color: AppColors.white.withOpacity(.3)),
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(4),
-                                              child: CachedNetworkImage(
-                                                imageUrl: widget.companyDetail.logo,
-                                                fit: BoxFit.cover,
-                                                errorWidget: (context, url, error) {
-                                                  return Image.asset(AppImages.defCompLogo);
-                                                },
-                                              ),
-                                            ),
+                    extraActions: [
+                      WScaleAnimation(
+                        onTap: () => context.openStaticPage(
+                          title: NavigatorLocaleKeys.leave_a_review,
+                          // widget.localeBloc.state.localeEntity.leaveReview,
+                          page: StaticPagesEnum.sharhEvaluateRules,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          child: SvgPicture.asset(
+                            AppConstants.icons.infoCircle,
+                            package: AppConstants.packageImage,
+                            height: 20,
+                            fit: BoxFit.scaleDown,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                  body: Column(
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            if (!focusNode.hasFocus) {
+                              focusNode.requestFocus();
+                            }
+                          },
+                          child: SingleChildScrollView(
+                            child: Padding(
+                              padding: const EdgeInsets.all(0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          height: 40,
+                                          width: 40,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(4),
+                                            border: Border.all(width: 1, color: AppColors.white.withOpacity(.3)),
                                           ),
-                                          const SizedBox(width: 12),
-                                          Expanded(
-                                            child: Column(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                // if (!widget.isCompany)
-                                                //   Text(
-                                                //     widget.product.name,
-                                                //     style: Theme.of(context)
-                                                //         .textTheme
-                                                //         .labelLarge!
-                                                //         .copyWith(
-                                                //           fontWeight:
-                                                //               FontWeight
-                                                //                   .w600,
-                                                //           letterSpacing: 0,
-                                                //         ),
-                                                //     maxLines: 1,
-                                                //     overflow: TextOverflow
-                                                //         .ellipsis,
-                                                //   ),
-                                                if (widget.isCompany)
-                                                  Row(
-                                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                                    children: [
-                                                      Flexible(
-                                                        child: Text(
-                                                          widget.companyDetail.name,
-                                                          maxLines: 1,
-                                                          overflow: TextOverflow.ellipsis,
-                                                          style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                                                              fontSize: 16,
-                                                              fontWeight: FontWeight.w600,
-                                                              letterSpacing: 0,
-                                                              fontFamily: 'Roboto'),
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 4),
-                                                      if (widget.isVerified!)
-                                                        MyFunctions.getProTickIcon(
-                                                          widget.type ?? -1,
-                                                        ),
-                                                      const SizedBox(width: 16),
-                                                    ],
-                                                  ),
-                                              ],
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(4),
+                                            child: CachedNetworkImage(
+                                              imageUrl: widget.companyDetail.logo,
+                                              fit: BoxFit.cover,
+                                              errorWidget: (context, url, error) {
+                                                return Image.asset(
+                                                  AppConstants.images.defAvatarCommeta,
+                                                  package: AppConstants.packageImage,
+                                                );
+                                              },
                                             ),
                                           ),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Padding(
-                                      padding: EdgeInsets.only(left: 16),
-                                      child: CustomShakeWidget(
-                                        key: shakeStateRating,
-                                        duration: const Duration(milliseconds: 300),
-                                        shakeCount: 2,
-                                        shakeOffset: 5,
-                                        child: CustomStarRating(
-                                          normalStar: SvgPicture.asset(AppIcons.empty),
-                                          selectedStar: ValueListenableBuilder<int>(
-                                            valueListenable: ratingChanger,
-                                            builder: (BuildContext context, int value, Widget? child) {
-                                              return SvgPicture.asset(value.fullRating());
-                                            },
-                                          ),
-                                          starsChanged: (realStars, selectedStars) {
-                                            ratingChanger.value = realStars.floor();
-                                          },
-                                          step: 1,
-                                          defaultStars: ratingChanger.value.toDouble(),
-                                          starMargin: 4,
                                         ),
-                                      ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              // if (!widget.isCompany)
+                                              //   Text(
+                                              //     widget.product.name,
+                                              //     style: Theme.of(context)
+                                              //         .textTheme
+                                              //         .labelLarge!
+                                              //         .copyWith(
+                                              //           fontWeight:
+                                              //               FontWeight
+                                              //                   .w600,
+                                              //           letterSpacing: 0,
+                                              //         ),
+                                              //     maxLines: 1,
+                                              //     overflow: TextOverflow
+                                              //         .ellipsis,
+                                              //   ),
+                                              if (widget.isCompany)
+                                                Row(
+                                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                                  children: [
+                                                    Flexible(
+                                                      child: Text(
+                                                        widget.companyDetail.name,
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow.ellipsis,
+                                                        style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                            fontSize: 16,
+                                                            fontWeight: FontWeight.w600,
+                                                            letterSpacing: 0,
+                                                            fontFamily: 'Roboto'),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 4),
+                                                    if (widget.isVerified!)
+                                                      MyFunctions.getProTickIcon(
+                                                        widget.type ?? -1,
+                                                      ),
+                                                    const SizedBox(width: 16),
+                                                  ],
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    const SizedBox(height: 12),
-                                    CustomShakeWidget(
-                                      key: shakeStateComment,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Padding(
+                                    padding: EdgeInsets.only(left: 16),
+                                    child: CustomShakeWidget(
+                                      key: shakeStateRating,
                                       duration: const Duration(milliseconds: 300),
                                       shakeCount: 2,
                                       shakeOffset: 5,
-                                      child: CustomTextField(
-                                        textCapitalization: TextCapitalization.sentences,
-                                        autoFocus: true,
-                                        controller: controller,
-                                        focusNode: focusNode,
-                                        hasError: hasError,
-                                        style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                                            fontFamily: "Roboto",
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w400,
-                                            color: hasError ? Colors.red : null),
-                                        cursorColor: AppColors.dodgerBlue1,
-                                        inputDecoration: const InputDecoration(
-                                            enabledBorder: InputBorder.none,
-                                            focusedBorder: InputBorder.none,
-                                            border: InputBorder.none),
-                                        onChanged: (v) {
-                                          hasError = false;
-                                          setState(() {});
+                                      child: CustomStarRating(
+                                        normalStar: SvgPicture.asset(
+                                          AppConstants.icons.empty,
+                                          package: AppConstants.packageImage,
+                                        ),
+                                        selectedStar: ValueListenableBuilder<int>(
+                                          valueListenable: ratingChanger,
+                                          builder: (BuildContext context, int value, Widget? child) {
+                                            return SvgPicture.asset(
+                                              value.fullRating(),
+                                              package: AppConstants.packageImage,
+                                            );
+                                          },
+                                        ),
+                                        starsChanged: (realStars, selectedStars) {
+                                          ratingChanger.value = realStars.floor();
                                         },
+                                        step: 1,
+                                        defaultStars: ratingChanger.value.toDouble(),
+                                        starMargin: 4,
                                       ),
-                                    )
-                                  ],
-                                ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  CustomShakeWidget(
+                                    key: shakeStateComment,
+                                    duration: const Duration(milliseconds: 300),
+                                    shakeCount: 2,
+                                    shakeOffset: 5,
+                                    child: CustomTextField(
+                                      textCapitalization: TextCapitalization.sentences,
+                                      autoFocus: true,
+                                      controller: controller,
+                                      focusNode: focusNode,
+                                      hasError: hasError,
+                                      style: Theme.of(context).textTheme.bodyLarge!.copyWith(
+                                          fontFamily: "Roboto",
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w400,
+                                          color: hasError ? Colors.red : null),
+                                      cursorColor: AppColors.dodgerBlue1,
+                                      inputDecoration: const InputDecoration(
+                                          enabledBorder: InputBorder.none,
+                                          focusedBorder: InputBorder.none,
+                                          border: InputBorder.none),
+                                      onChanged: (v) {
+                                        hasError = false;
+                                        setState(() {});
+                                      },
+                                    ),
+                                  )
+                                ],
                               ),
                             ),
                           ),
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              height: state.mediaEntities.isNotEmpty ? 104 : 0,
-                              child: SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
-                                child: Row(
-                                  children: [
-                                    ...List.generate(
-                                        state.mediaEntities.length,
-                                        (index) =>
-                                            MediaItem(item: state.mediaEntities[index], index: index, reviewBloc: reviewBloc)),
-                                    const SizedBox(width: 20),
-                                    getMediaStatusLoader(state.getMediaState.isInProgress)
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Container(
-                              margin: EdgeInsets.only(bottom: context.padding.bottom),
-                              height: 48,
-                              decoration: const BoxDecoration(
-                                color: AppColors.scaffoldBackground,
-                                border: Border(
-                                  top: BorderSide(width: 1, color: AppColors.disableButton),
-                                ),
-                              ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: state.mediaEntities.isNotEmpty ? 104 : 0,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(horizontal: 10),
                               child: Row(
                                 children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                        color: AppColors.dodgerBlue1.withOpacity(.1),
-                                        borderRadius: const BorderRadius.horizontal(right: Radius.elliptical(10, 30))),
-                                    child: WScaleAnimation(
-                                      onTap: () => onTapImageIcon(state),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                                        child: SvgPicture.asset(AppIcons.addMedia),
+                                  ...List.generate(
+                                      state.mediaEntities.length,
+                                      (index) => MediaItem(
+                                          item: state.mediaEntities[index], index: index, reviewBloc: reviewBloc)),
+                                  const SizedBox(width: 20),
+                                  getMediaStatusLoader(state.getMediaState.isInProgress)
+                                ],
+                              ),
+                            ),
+                          ),
+                          Container(
+                            margin: EdgeInsets.only(bottom: context.padding.bottom),
+                            height: 48,
+                            decoration: const BoxDecoration(
+                              color: AppColors.scaffoldBackground,
+                              border: Border(
+                                top: BorderSide(width: 1, color: AppColors.disableButton),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                      color: AppColors.dodgerBlue1.withOpacity(.1),
+                                      borderRadius: const BorderRadius.horizontal(right: Radius.elliptical(10, 30))),
+                                  child: WScaleAnimation(
+                                    onTap: () => onTapImageIcon(state),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                      child: SvgPicture.asset(
+                                        AppConstants.icons.media,
+                                        package: AppConstants.packageImage,
                                       ),
                                     ),
                                   ),
-                                  const SizedBox(width: 15),
-                                  AnonymCheckbox(
-                                    isChecked: isAnonymous,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        isAnonymous = value;
-                                      });
-                                    },
-                                    label: context.localize(NavigatorLocaleKeys.anonymously),
-                                    // context.watch<LocaleBloc>().state.localeEntity.anonym
-                                  ),
-                                  const Spacer(),
-                                  progress,
-                                  if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress) const SizedBox(width: 22),
-                                  state.addNewReviewStatus == FormzSubmissionStatus.inProgress
-                                      ? const Padding(
-                                          padding: EdgeInsets.only(right: 42),
-                                          child: CupertinoActivityIndicator(
-                                            color: AppColors.dodgerBlue1,
-                                            radius: 10,
-                                          ),
-                                        )
-                                      : WScaleAnimation(
-                                          onTap: () {
+                                ),
+                                const SizedBox(width: 15),
+                                AnonymCheckbox(
+                                  isChecked: isAnonymous,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      isAnonymous = value;
+                                    });
+                                  },
+                                  label: context.localize(NavigatorLocaleKeys.anonymously),
+                                  // context.watch<LocaleBloc>().state.localeEntity.anonym
+                                ),
+                                const Spacer(),
+                                progress,
+                                if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress)
+                                  const SizedBox(width: 22),
+                                state.addNewReviewStatus == FormzSubmissionStatus.inProgress
+                                    ? const Padding(
+                                        padding: EdgeInsets.only(right: 42),
+                                        child: CupertinoActivityIndicator(
+                                          color: AppColors.dodgerBlue1,
+                                          radius: 10,
+                                        ),
+                                      )
+                                    : WScaleAnimation(
+                                        onTap: () {
+                                          if (controller.text.length < 85
+                                              // widget.companyDetail
+                                              //     .allowedReviewCharacter
+                                              ) {
+                                            HapticFeedback.heavyImpact();
+                                            shakeStateComment.currentState!.shake();
                                             if (controller.text.length < 85
                                                 // widget.companyDetail
                                                 //     .allowedReviewCharacter
                                                 ) {
-                                              HapticFeedback.heavyImpact();
-                                              shakeStateComment.currentState!.shake();
-                                              if (controller.text.length < 85
-                                                  // widget.companyDetail
-                                                  //     .allowedReviewCharacter
-                                                  ) {
-                                                hasError = true;
-                                                setState(() {});
-                                              }
-                                              context.showPopUp(
-                                                context, PopUpStatus.failure,
-                                                message: context.readLocalize(NavigatorLocaleKeys.allowed_character),
-                                                // message: context.read<LanguageBloc>().state.language[NavigatorLocaleKeys.allowed_character] ??
-                                                //     NavigatorLocaleKeys.allowed_character,
-                                              );
-                                              FocusScope.of(context).requestFocus();
-                                            } else if (ratingChanger.value == 0) {
-                                              HapticFeedback.heavyImpact();
-                                              shakeStateRating.currentState!.shake();
-                                              context.showPopUp(context, PopUpStatus.failure,
-                                                  message: context.readLocalize(NavigatorLocaleKeys.rate_mandatory)
-                                                  // widget.localeBloc.state.rateMandatory
-                                                  );
-                                            } else {
-                                              String originalText = controller.text;
-                                              String modifiedText = originalText.replaceAll(RegExp('\\s+'), ' ');
-                                              reviewBloc.add(AddNewReviewEvent(
-                                                id:
-                                                    // widget.isCompany
-                                                    //     ?
-                                                    widget.companyDetail.sharhId,
-                                                // widget.companyDetail.id
-                                                // : widget.product.id,
-                                                comment: modifiedText,
-                                                rating: ratingChanger.value,
-                                                isCompany: widget.isCompany,
-                                                isProduct: !widget.isCompany,
-                                                mediaList: state.mediaEntities,
-                                                reviewCompany: ReviewCompanyEntity(
-                                                  id: widget.companyDetail.sharhId,
-
-                                                  // widget.companyDetail.id,
-                                                  name: widget.companyDetail.name,
-                                                  // slug: "besh-qozon",
-                                                  // widget.companyDetail.slug,
-                                                  // brandLogo: widget
-                                                  //     .companyDetail.logo
-                                                ),
-
-                                                onSuccess: (ReviewEntity newReview, int userReviewCount) {
-                                                  widget.whenAdded(newReview);
-
-                                                  context.showPopUp(context, PopUpStatus.success,
-                                                      message:
-                                                          context.readLocalize(NavigatorLocaleKeys.review_successully_uploaded)
-                                                      // widget.localeBloc.state.localeEntity.reviewSuccessfullyUploaded
-                                                      );
-                                                  Future.delayed(const Duration(milliseconds: 600), () {
-                                                    Navigator.pop(context);
-                                                  });
-                                                },
-                                                onError: (errorKey) {
-                                                  context.showPopUp(
-                                                    context,
-                                                    PopUpStatus.failure,
-                                                    message: context.readLocalize(errorKey),
-                                                  );
-                                                },
-                                                onMediaUploadError: (String errorKey) {
-                                                  context.showPopUp(context, PopUpStatus.failure,
-                                                      message: ""
-                                                          // widget.localeBloc
-                                                          //             .state.localeJson[
-                                                          //         errorKey]
-                                                          ??
-                                                          errorKey);
-                                                },
-                                                isAnonymous: isAnonymous,
-                                                // user: ReviewUserEntity(id: ""),
-                                              ));
+                                              hasError = true;
+                                              setState(() {});
                                             }
-                                          },
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                                            child: Text(
-                                              context.localize(NavigatorLocaleKeys.save),
-                                              // widget.localeBloc.state.localeEntity.save,
-                                              style: Theme.of(context).textTheme.titleMedium!.copyWith(
-                                                    fontWeight: FontWeight.w600,
-                                                    fontSize: 16,
-                                                    letterSpacing: 0,
-                                                    color: AppColors.dodgerBlue1,
-                                                    fontFamily: 'Roboto',
-                                                  ),
-                                            ),
+                                            context.showPopUp(
+                                              context, PopUpStatus.failure,
+                                              message: context.readLocalize(NavigatorLocaleKeys.allowed_character),
+                                              // message: context.read<LanguageBloc>().state.language[NavigatorLocaleKeys.allowed_character] ??
+                                              //     NavigatorLocaleKeys.allowed_character,
+                                            );
+                                            FocusScope.of(context).requestFocus();
+                                          } else if (ratingChanger.value == 0) {
+                                            HapticFeedback.heavyImpact();
+                                            shakeStateRating.currentState!.shake();
+                                            context.showPopUp(context, PopUpStatus.failure,
+                                                message: context.readLocalize(NavigatorLocaleKeys.rate_mandatory)
+                                                // widget.localeBloc.state.rateMandatory
+                                                );
+                                          } else {
+                                            String originalText = controller.text;
+                                            String modifiedText = originalText.replaceAll(RegExp('\\s+'), ' ');
+                                            reviewBloc.add(AddNewReviewEvent(
+                                              id:
+                                                  // widget.isCompany
+                                                  //     ?
+                                                  widget.companyDetail.sharhId,
+                                              // widget.companyDetail.id
+                                              // : widget.product.id,
+                                              comment: modifiedText,
+                                              rating: ratingChanger.value,
+                                              isCompany: widget.isCompany,
+                                              isProduct: !widget.isCompany,
+                                              mediaList: state.mediaEntities,
+                                              reviewCompany: ReviewCompanyEntity(
+                                                id: widget.companyDetail.sharhId,
+
+                                                // widget.companyDetail.id,
+                                                name: widget.companyDetail.name,
+                                                // slug: "besh-qozon",
+                                                // widget.companyDetail.slug,
+                                                // brandLogo: widget
+                                                //     .companyDetail.logo
+                                              ),
+
+                                              onSuccess: (ReviewEntity newReview, int userReviewCount) {
+                                                widget.whenAdded(newReview);
+
+                                                context.showPopUp(context, PopUpStatus.success,
+                                                    message: context
+                                                        .readLocalize(NavigatorLocaleKeys.review_successully_uploaded)
+                                                    // widget.localeBloc.state.localeEntity.reviewSuccessfullyUploaded
+                                                    );
+                                                Future.delayed(const Duration(milliseconds: 600), () {
+                                                  Navigator.pop(context);
+                                                });
+                                              },
+                                              onError: (errorKey) {
+                                                context.showPopUp(
+                                                  context,
+                                                  PopUpStatus.failure,
+                                                  message: context.readLocalize(errorKey),
+                                                );
+                                              },
+                                              onMediaUploadError: (String errorKey) {
+                                                context.showPopUp(context, PopUpStatus.failure,
+                                                    message: ""
+                                                        // widget.localeBloc
+                                                        //             .state.localeJson[
+                                                        //         errorKey]
+                                                        ??
+                                                        errorKey);
+                                              },
+                                              isAnonymous: isAnonymous,
+                                              // user: ReviewUserEntity(id: ""),
+                                            ));
+                                          }
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                                          child: Text(
+                                            context.localize(NavigatorLocaleKeys.save),
+                                            // widget.localeBloc.state.localeEntity.save,
+                                            style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 16,
+                                                  letterSpacing: 0,
+                                                  color: AppColors.dodgerBlue1,
+                                                  fontFamily: 'Roboto',
+                                                ),
                                           ),
-                                        )
-                                ],
-                              ),
+                                        ),
+                                      )
+                              ],
                             ),
-                          ],
-                        )
-                      ],
-                    ),
-                  ),
-                  if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress)
-                    Positioned.fill(
-                      child: Container(
-                        color: Colors.black.withOpacity(0.3),
-                        child: const Center(
-                          child: CupertinoActivityIndicator(
-                            color: AppColors.dodgerBlue1,
-                            radius: 10,
                           ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+                if (state.addNewReviewStatus == FormzSubmissionStatus.inProgress)
+                  Positioned.fill(
+                    child: Container(
+                      color: Colors.black.withOpacity(0.3),
+                      child: const Center(
+                        child: CupertinoActivityIndicator(
+                          color: AppColors.dodgerBlue1,
+                          radius: 10,
                         ),
                       ),
                     ),
-                ],
-              ),
-            );
-          },
-        ),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

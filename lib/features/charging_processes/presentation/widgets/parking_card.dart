@@ -1,14 +1,12 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/my_functions.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ParkingCard extends StatefulWidget {
   final bool isPayedPeriodStarted;
@@ -46,7 +44,7 @@ class _ParkingCardState extends State<ParkingCard> {
         children: [
           Row(
             children: [
-              SvgPicture.asset(AppIcons.parking),
+              SvgPicture.asset(AppConstants.icons.parking, package: AppConstants.packageImage),
               const SizedBox(width: 4),
               Text(
                 getTitleText(),

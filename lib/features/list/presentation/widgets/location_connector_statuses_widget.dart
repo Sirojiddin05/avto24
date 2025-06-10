@@ -1,15 +1,15 @@
 import 'dart:math';
 
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class LocationStatusesWidget extends StatelessWidget {
   final List<ConnectorStatus> connectorStatuses;
   final String logo;
+
   const LocationStatusesWidget({super.key, required this.connectorStatuses, required this.logo});
 
   @override
@@ -43,7 +43,10 @@ class LocationStatusesWidget extends StatelessWidget {
               color: AppColors.deepSkyBlue,
             ),
             alignment: Alignment.center,
-            child: AssetBundleWrapper(child: SvgPicture.asset(AppIcons.union)),
+            child: SvgPicture.asset(
+              AppConstants.icons.union,
+              package: AppConstants.packageImage,
+            ),
           ),
         ),
       ),
@@ -53,6 +56,7 @@ class LocationStatusesWidget extends StatelessWidget {
 
 class _StatusIconPainter extends CustomPainter {
   final List<ConnectorStatus> statuses;
+
   _StatusIconPainter({required this.statuses});
 
   @override

@@ -1,14 +1,13 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_check_box.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:vibration/vibration.dart';
 
 class WCheckBoxTile extends StatelessWidget {
@@ -65,17 +64,20 @@ class WCheckBoxTile extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(8),
                         child: SvgPicture.asset(
-                          AppIcons.logoPlaceholder,
+                          package: AppConstants.packageImage,
+                          AppConstants.icons.logoPlaceholder,
                           color: AppColors.zircon,
                         ),
                       ),
                     )),
               ),
-            } else ...{
-              SvgPicture.asset(
-                AppIcons.selectAll,
-              )
-            },
+            } else
+              ...{
+                SvgPicture.asset(
+                  package: AppConstants.packageImage,
+                  AppConstants.icons.selectAll,
+                )
+              },
             const SizedBox(width: 12),
             Text(
               title,

@@ -1,11 +1,5 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:highlight_text/highlight_text.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -17,7 +11,10 @@ import 'package:avto_24_navigator_package/features/authorization/presentation/wi
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/pin_code_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
+import 'package:highlight_text/highlight_text.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class TelegramUserVerificationPage extends StatefulWidget {
@@ -43,7 +40,8 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
   @override
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
-      icon: AppIcons.signIn,
+      package: AppConstants.packageImage,
+      icon: AppConstants.icons.signIn,
       title: context.localize(NavigatorLocaleKeys.verification_code),
       subtitleWidget: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 16, 0),

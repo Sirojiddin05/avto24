@@ -1,7 +1,6 @@
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/payment/payment_present_sheet.dart';
@@ -68,9 +67,8 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                       children: [
                         Text(context.localize(NavigatorLocaleKeys.next)),
                         const SizedBox(width: 4),
-                        AssetBundleWrapper(
-                            child: SvgPicture.asset(
-                          AppIcons.arrowRight,
+                        SvgPicture.asset(
+                          AppConstants.icons.arrowRight,
                           width: 20,
                           height: 20,
                           colorFilter: ColorFilter.mode(
@@ -79,7 +77,7 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                                 : AppColors.white,
                             BlendMode.srcIn,
                           ),
-                        )),
+                        )
                       ],
                     ),
                   );

@@ -2,16 +2,8 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
-import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/config/map_sources.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/db_helpers/pin_images_db_helper.dart';
 import 'package:avto_24_navigator_package/core/util/enums/car_on_map.dart';
@@ -34,9 +26,14 @@ import 'package:avto_24_navigator_package/features/map/domain/usecases/get_map_l
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/charge_location_pin_widget.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/fuel_location_collection_pin.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_on_map_sheet.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:rxdart/rxdart.dart';
-import 'package:flutter_svg/svg.dart' as svg;
 
 part 'map_event.dart';
 
@@ -61,8 +58,10 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           MapState(
             selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
             selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
-            selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-            selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            selectedConnectorTypes:
+                StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            selectedPowerTypes:
+                StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
           ),
         ) {
     on<InitializeMapControllerEvent>(_initializeController);
@@ -153,7 +152,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates, String layerId) async {
-    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    final res = await mapController.queryRenderedFeatures(
+        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
@@ -222,7 +222,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       mapController.removeLayer('user-location-layer'),
       mapController.removeSource('user-location'),
     ]);
-    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
+    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap();
     final image = await rootBundle.load("packages/${AppConstants.packageName}/$imagePath");
     final uInt = image.buffer.asUint8List();
     await mapController.addImage('user-location', uInt);
@@ -546,7 +546,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   bool gasPinBuiltOnce = false;
   bool dieselPinBuiltOnce = false;
 
-  Future<(String key, Uint8List appearance)> _getFuelAppearance(List<Map<String, FuelEntity>> fuels, bool isOpen) async {
+  Future<(String key, Uint8List appearance)> _getFuelAppearance(
+      List<Map<String, FuelEntity>> fuels, bool isOpen) async {
     final fuelPinKey = MyFunctions.getFuelPinKey(fuels, isOpen);
     final savedAppearance = await pinImagesDbHelper.getPinImageByKey(fuelPinKey);
     if (savedAppearance != null) {

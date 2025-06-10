@@ -1,8 +1,9 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/facility_title_widget.dart';
 
@@ -34,7 +35,7 @@ class FacilityCardWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    SvgPicture.asset(AppIcons.tick),
+                    SvgPicture.asset(AppConstants.icons.tick, package: AppConstants.packageImage),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(

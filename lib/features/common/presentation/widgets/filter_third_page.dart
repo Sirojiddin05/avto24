@@ -1,7 +1,9 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/enums/gasoline_types_enum.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_switch_tile.dart';
@@ -31,8 +33,18 @@ class FilterThirdPage extends StatelessWidget {
                 hasDivider: PetrolTypes.values.length - 1 != index,
                 icon: AnimatedCrossFade(
                   crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
-                  firstChild: SvgPicture.asset(AppIcons.selectedGasoline, width: 40, height: 40),
-                  secondChild: SvgPicture.asset(AppIcons.unSelectedGasoline, width: 40, height: 40),
+                  firstChild: SvgPicture.asset(
+                    package: AppConstants.packageImage,
+                    AppConstants.icons.selectedGasoline,
+                    width: 40,
+                    height: 40,
+                  ),
+                  secondChild: SvgPicture.asset(
+                    package: AppConstants.packageImage,
+                    AppConstants.icons.unselectedGasoline,
+                    width: 40,
+                    height: 40,
+                  ),
                   duration: const Duration(milliseconds: 300),
                 ),
                 onSwitch: (val) {

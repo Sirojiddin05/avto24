@@ -1,4 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -24,7 +25,8 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
   Widget build(BuildContext context) {
     return OptionContainer(
       title: '${context.localize(NavigatorLocaleKeys.birth_date)} *',
-      icon: AppIcons.calendar,
+      icon: AppConstants.icons.calendar,
+      package: AppConstants.packageImage,
       content: Builder(
         builder: (ctx) {
           if (selectedDateTime != null) {

@@ -1,6 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_radio.dart';
@@ -46,7 +47,8 @@ class CreditCardItem extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(width: 1, color: context.theme.dividerColor),
                   ),
-                  child: Image.asset(AppImages.humo, height: 28, width: 28),
+                  child:
+                      Image.asset(AppConstants.images.humo, package: AppConstants.packageImage, height: 28, width: 28),
                 ),
                 const SizedBox(width: 8),
                 Column(

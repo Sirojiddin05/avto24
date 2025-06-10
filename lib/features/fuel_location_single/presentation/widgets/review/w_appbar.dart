@@ -1,7 +1,8 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 
 class WAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -135,8 +136,13 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         mainAxisAlignment: MainAxisAlignment.center,
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-                                          SvgPicture.asset(backButtonIcon ?? AppIcons.arrowBack,
-                                              height: 24, fit: BoxFit.scaleDown, color: backIconColor ?? Colors.black),
+                                          SvgPicture.asset(
+                                            backButtonIcon ?? AppConstants.icons.arrowLeft,
+                                            package: AppConstants.packageImage,
+                                            height: 24,
+                                            fit: BoxFit.scaleDown,
+                                            color: backIconColor ?? Colors.black,
+                                          ),
                                           Text(backText ?? "",
                                               style: Theme.of(context)
                                                   .textTheme

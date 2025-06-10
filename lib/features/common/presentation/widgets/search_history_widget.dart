@@ -1,5 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -80,9 +82,12 @@ class SearchHistoryWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           const SizedBox(width: 16),
-                          SvgPicture.asset(searchHistory[index].stationType == 'FUEL'
-                              ? AppIcons.fuelHistoryIcon
-                              : AppIcons.chargerHistoryIcon),
+                          SvgPicture.asset(
+                            searchHistory[index].stationType == 'FUEL'
+                                ? AppConstants.icons.searchHistory
+                                : AppConstants.icons.historyIcon,
+                            package: AppConstants.packageImage,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -121,7 +126,8 @@ class SearchHistoryWidget extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: SvgPicture.asset(
-                                AppIcons.closeBoldGrey,
+                                AppConstants.icons.closeBoldGrey,
+                                package: AppConstants.packageImage,
                               ),
                             ),
                           )

@@ -1,5 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -16,8 +15,6 @@ import 'package:avto_24_navigator_package/features/profile/presentation/widgets/
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/help_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/login_to_system_container.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -45,7 +42,8 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
               children: [
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.settings),
-                  icon: AppIcons.settings,
+                  icon: AppConstants.icons.settings,
+                  package: AppConstants.packageImage,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   onTap: () => Navigator.of(context, rootNavigator: true).push(
@@ -66,6 +64,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.usage_instructions),
                   onTap: () {
                     showModalBottomSheet(
@@ -87,12 +86,13 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       ),
                     );
                   },
-                  icon: AppIcons.doc,
+                  icon: AppConstants.icons.docBlue,
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.help),
-                  icon: AppIcons.help,
+                  icon: AppConstants.icons.help,
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
@@ -109,8 +109,9 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.about_us),
-                  icon: AppIcons.aboutUs,
+                  icon: AppConstants.icons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(12),

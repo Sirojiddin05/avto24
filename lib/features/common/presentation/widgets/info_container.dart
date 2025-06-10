@@ -1,8 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class InfoContainer extends StatelessWidget {
   final String? title;
@@ -15,6 +14,8 @@ class InfoContainer extends StatelessWidget {
   final EdgeInsets? margin;
   final Widget? suffix;
   final EdgeInsets? padding;
+  final String package;
+
   const InfoContainer(
       {super.key,
       required this.infoText,
@@ -25,8 +26,9 @@ class InfoContainer extends StatelessWidget {
       this.iconColor,
       this.infoTextStyle,
       this.titleTextStyle,
-      this.icon = AppIcons.info,
-      this.padding});
+      this.icon = '',
+      this.padding,
+      required this.package});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,11 @@ class InfoContainer extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SvgPicture.asset(icon, color: iconColor),
+          SvgPicture.asset(
+            package: package.isEmpty ? AppConstants.packageImage : package,
+            icon.isEmpty ? AppConstants.icons.info : icon,
+            color: iconColor,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

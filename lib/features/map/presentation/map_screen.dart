@@ -73,7 +73,11 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
                     final isStatusesChanged = o.statuses != n.statuses;
                     final isPetrolTypesChanged = o.petrolTypes != n.petrolTypes;
                     final isOtherFuelTypesChanged = o.otherFuelTypes != n.otherFuelTypes;
-                    return isConnectorTypesChanged || isPowerTypesChanged || isStatusesChanged || isPetrolTypesChanged || isOtherFuelTypesChanged;
+                    return isConnectorTypesChanged ||
+                        isPowerTypesChanged ||
+                        isStatusesChanged ||
+                        isPetrolTypesChanged ||
+                        isOtherFuelTypesChanged;
                   },
                   listener: (ctx, state) {
                     mapBloc.add(

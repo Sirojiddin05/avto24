@@ -1,13 +1,9 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
-import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/charging_info_card.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
 
 class GridInfoCardsWidget extends StatelessWidget {
   final String currentPower;
@@ -33,10 +29,11 @@ class GridInfoCardsWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: ChargingInfoCard(
+                  package: AppConstants.packageImage,
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: context.localize(NavigatorLocaleKeys.power),
                   value: currentPower,
-                  icon: AppIcons.flash,
+                  icon: AppConstants.icons.flash,
                   iconColor: context.theme.primaryColor,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),
@@ -44,10 +41,11 @@ class GridInfoCardsWidget extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: ChargingInfoCard(
+                  package: AppConstants.packageImage,
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: context.localize(NavigatorLocaleKeys.time_left),
                   value: timeLeft,
-                  icon: AppIcons.timerYellow,
+                  icon: AppConstants.icons.timerYellow,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),
               ),
@@ -58,20 +56,22 @@ class GridInfoCardsWidget extends StatelessWidget {
             children: [
               Expanded(
                 child: ChargingInfoCard(
+                  package: AppConstants.packageImage,
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: context.localize(NavigatorLocaleKeys.charged),
                   value: charged,
-                  icon: AppIcons.batteryChargeMinimalistic,
+                  icon: AppConstants.icons.batterychargeminimalistic,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: ChargingInfoCard(
+                  package: AppConstants.packageImage,
                   backgroundColor: context.themedColors.solitudeToSolitudeO4,
                   label: context.localize(NavigatorLocaleKeys.payed),
                   value: '$paid UZS',
-                  icon: AppIcons.billCheck,
+                  icon: AppConstants.icons.checkBill,
                   valueTextStyle: context.textTheme.headlineMedium,
                 ),
               ),

@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_close_button.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/add_car_bloc/add_car_bloc.dart';
@@ -75,13 +75,12 @@ class _AddCarSheetHeaderState extends State<AddCarSheetHeader> with TickerProvid
                           child: Padding(
                             padding: const EdgeInsets.fromLTRB(16, 16, 4, 16),
                             child: SvgPicture.asset(
-                              AppIcons.chevronLeftBlack,
+                              package: AppConstants.packageImage,
+                              AppConstants.icons.chevronLeftBlack,
                             ),
                           ),
                         )
-                      : const SizedBox(
-                          width: 16,
-                        ),
+                      : const SizedBox(width: 16),
                 ),
                 GestureDetector(
                   onTap: () {

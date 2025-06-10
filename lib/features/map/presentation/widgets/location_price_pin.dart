@@ -1,15 +1,15 @@
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class LocationPricePin extends StatelessWidget {
   final String price;
   final bool isOpen;
   final bool isDiscount;
   final bool isCheapest;
+
   const LocationPricePin({
     super.key,
     required this.price,
@@ -31,34 +31,34 @@ class LocationPricePin extends StatelessWidget {
               color: isOpen ? AppColors.cyprus : AppColors.jungleMist,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: AssetBundleWrapper(
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (isOpen) ...{
-                    if (isDiscount) ...[
-                      const SizedBox(width: 2),
-                      SvgPicture.asset(
-                        AppIcons.discount,
-                      ),
-                      const SizedBox(width: 2),
-                    ] else if (isCheapest) ...{
-                      const SizedBox(width: 4),
-                      SvgPicture.asset(
-                        AppIcons.cheapest,
-                      )
-                    } else ...{
-                      const SizedBox(width: 6),
-                    },
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (isOpen) ...{
+                  if (isDiscount) ...[
+                    const SizedBox(width: 2),
+                    SvgPicture.asset(
+                      AppConstants.icons.discount,
+                      package: AppConstants.packageImage,
+                    ),
+                    const SizedBox(width: 2),
+                  ] else if (isCheapest) ...{
+                    const SizedBox(width: 4),
+                    SvgPicture.asset(
+                      AppConstants.icons.cheapest,
+                      package: AppConstants.packageImage,
+                    )
                   } else ...{
                     const SizedBox(width: 6),
                   },
-                  Text(
-                    price,
-                    style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
-                  ),
-                ],
-              ),
+                } else ...{
+                  const SizedBox(width: 6),
+                },
+                Text(
+                  price,
+                  style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
+                ),
+              ],
             ),
           ),
           Positioned(
@@ -67,11 +67,10 @@ class LocationPricePin extends StatelessWidget {
             right: 0,
             child: Align(
               alignment: Alignment.center,
-              child: AssetBundleWrapper(
-                child: SvgPicture.asset(
-                  AppIcons.locationPinBottom,
-                  color: isOpen ? null : AppColors.jungleMist,
-                ),
+              child: SvgPicture.asset(
+                AppConstants.icons.locationPin,
+                package: AppConstants.packageImage,
+                color: isOpen ? null : AppColors.jungleMist,
               ),
             ),
           ),

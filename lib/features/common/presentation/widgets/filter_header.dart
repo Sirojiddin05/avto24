@@ -1,14 +1,11 @@
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/filter_bloc/filter_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/filter_clear_button.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -99,7 +96,10 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                                 behavior: HitTestBehavior.opaque,
                                 child: Padding(
                                   padding: const EdgeInsets.fromLTRB(16, 12, 8, 18),
-                                  child: AssetBundleWrapper(child: SvgPicture.asset(AppIcons.backButton)),
+                                  child: SvgPicture.asset(
+                                    AppConstants.icons.backButton,
+                                    package: AppConstants.packageImage,
+                                  ),
                                 ),
                               ),
                       );
@@ -116,7 +116,10 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                       behavior: HitTestBehavior.opaque,
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                        child: AssetBundleWrapper(child: SvgPicture.asset(AppIcons.closeBoldGrey)),
+                        child: SvgPicture.asset(
+                          AppConstants.icons.closeBoldGrey,
+                          package: AppConstants.packageImage,
+                        ),
                       ),
                     ),
                   )

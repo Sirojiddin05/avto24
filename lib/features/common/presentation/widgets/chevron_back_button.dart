@@ -1,6 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class ChevronBackButton extends StatelessWidget {
@@ -17,7 +18,8 @@ class ChevronBackButton extends StatelessWidget {
       child: Padding(
         padding: padding ?? const EdgeInsets.all(16),
         child: SvgPicture.asset(
-          AppIcons.chevronLeftBlack,
+          package: AppConstants.packageImage,
+          AppConstants.icons.chevronLeftBlack,
           color: context.themedColors.cyprusToTaxBreak,
         ),
       ),

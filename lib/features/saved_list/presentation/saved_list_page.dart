@@ -1,19 +1,13 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_tapped_bloc/location_tapped_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/get_charge_locations_usecase.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
@@ -23,8 +17,12 @@ import 'package:avto_24_navigator_package/features/list/presentation/widgets/cha
 import 'package:avto_24_navigator_package/features/list/presentation/widgets/list_fuel_card.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/widgets/home_tab_controller_provider.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:vibration/vibration.dart';
 
 class SavedListScreen extends StatefulWidget {
@@ -58,7 +56,8 @@ class _SavedListScreenState extends State<SavedListScreen> {
           body: Padding(
             padding: EdgeInsets.only(top: context.padding.top),
             child: BlocBuilder<LocationsBloc, LocationsState>(
-              buildWhen: (o, n) => o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
+              buildWhen: (o, n) =>
+                  o.getChargeLocationsStatus != n.getChargeLocationsStatus || o.locations != n.locations,
               builder: (context, state) {
                 if (state.getChargeLocationsStatus.isInProgress) {
                   return const ChargeLocationCardsLoader();
@@ -80,9 +79,10 @@ class _SavedListScreenState extends State<SavedListScreen> {
                           height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
                           child: Center(
                             child: EmptyStateWidget(
+                              package: AppConstants.packageImage,
                               title: context.localize(NavigatorLocaleKeys.there_are_no_saved_stations),
                               subtitle: context.localize(NavigatorLocaleKeys.you_have_not_save_stations_yet),
-                              icon: AppImages.emptyStation,
+                              icon: AppConstants.images.emptyStation,
                             ),
                           ),
                         ),

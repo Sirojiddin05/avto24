@@ -1,11 +1,10 @@
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+import 'package:avto_24_navigator_package/core/config/app_constants.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/theme_mode_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/theme_mode_extension.dart';
 
 class ThemeModeContainer extends StatelessWidget {
   const ThemeModeContainer({
@@ -85,7 +84,12 @@ class ThemeModeContainer extends StatelessWidget {
                             transitionBuilder: (child, anim) {
                               return ScaleTransition(scale: anim, child: child);
                             },
-                            child: value == groupValue ? SvgPicture.asset(AppIcons.roundedCheck) : const SizedBox(),
+                            child: value == groupValue
+                                ? SvgPicture.asset(
+                                    AppConstants.icons.roundedCheck,
+                                    package: AppConstants.packageImage,
+                                  )
+                                : const SizedBox(),
                           ),
                         ),
                       ),

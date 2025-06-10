@@ -71,7 +71,8 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
                       child: SvgPicture.asset(
-                        AppIcons.chevronLeftBlack,
+                        AppConstants.icons.chevronLeftBlack,
+                        package: AppConstants.packageImage,
                         colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
                         height: 24,
                         width: 24,
@@ -105,7 +106,8 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: SvgPicture.asset(
-                      AppIcons.close,
+                      AppConstants.icons.close,
+                      package: AppConstants.packageImage,
                       colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
                       height: 24,
                       width: 24,
@@ -115,20 +117,20 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
               ],
             ),
             ValueListenableBuilder(
-              valueListenable: step,
-              builder: (context,step,child) {
-                return Container(
-                  height: 4,
-                  width: double.infinity,
-                  color: AppColors.solitude1,
-                  alignment: Alignment.centerLeft,
-                  child: AnimatedContainer(
-                    duration: Duration(milliseconds: 135),
-                    width: context.sizeOf.width * stepStops[step],
-                    color: AppColors.dodgerBlue,
-                  ),
-                );
-              }
+                valueListenable: step,
+                builder: (context, step, child) {
+                  return Container(
+                    height: 4,
+                    width: double.infinity,
+                    color: AppColors.solitude1,
+                    alignment: Alignment.centerLeft,
+                    child: AnimatedContainer(
+                      duration: Duration(milliseconds: 135),
+                      width: context.sizeOf.width * stepStops[step],
+                      color: AppColors.dodgerBlue,
+                    ),
+                  );
+                }
             ),
             Expanded(
               child: PageView(

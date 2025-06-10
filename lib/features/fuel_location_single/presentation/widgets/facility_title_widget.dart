@@ -1,6 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 
 class FuelFacilityTitleWidget extends StatelessWidget {
@@ -18,7 +19,7 @@ class FuelFacilityTitleWidget extends StatelessWidget {
           SvgPicture.network(icon, width: 16, height: 16),
           const SizedBox(width: 4),
         } else ...{
-          SvgPicture.asset(AppIcons.iconPlaceHolder, width: 16, height: 16),
+          SvgPicture.asset(AppConstants.icons.iconPlaceholder, width: 16, height: 16),
         },
         const SizedBox(width: 8),
         Text(

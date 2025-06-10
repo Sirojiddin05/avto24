@@ -1,12 +1,5 @@
 import 'dart:ui';
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
@@ -14,6 +7,11 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/w
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/profile_bloc/profile_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/edit_profile.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/user_image_placeholder.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class UserDataContainer extends StatelessWidget {
@@ -138,7 +136,8 @@ class UserDataContainer extends StatelessWidget {
                   ),
                 ),
                 SvgPicture.asset(
-                  AppIcons.chevronRightGrey,
+                  package: AppConstants.packageImage,
+                  AppConstants.icons.chevronRightGrey,
                 )
               ],
             );

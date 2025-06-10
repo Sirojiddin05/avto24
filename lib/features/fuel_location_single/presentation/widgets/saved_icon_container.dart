@@ -1,16 +1,14 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:vibration/vibration.dart';
 
 class FuelSavedUnSaveButton extends StatefulWidget {
@@ -26,6 +24,7 @@ class FuelSavedUnSaveButton extends StatefulWidget {
 
 class _FuelSavedUnSaveButtonState extends State<FuelSavedUnSaveButton> {
   bool isSaved = false;
+
   @override
   void initState() {
     isSaved = widget.fuelDetail.isFavorite;
@@ -60,7 +59,8 @@ class _FuelSavedUnSaveButtonState extends State<FuelSavedUnSaveButton> {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: SvgPicture.asset(
-          isSaved ? AppIcons.saved : AppIcons.unSaved,
+          package: AppConstants.packageImage,
+          isSaved ? AppConstants.icons.saved : AppConstants.icons.unSaved,
           height: widget.size,
           width: widget.size,
         ),

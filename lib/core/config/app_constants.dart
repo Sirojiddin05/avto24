@@ -1,6 +1,6 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/features/navigation/domain/entity/nav_bar.dart';
 import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:package_assets/assets_app.dart';
 
 import 'locale_keys.dart';
 
@@ -17,24 +17,30 @@ class AppConstants {
   static const Duration animationDuration = Duration(milliseconds: 150);
   static const reviewShaking = 'reviewShaking';
   static const packageName = 'avto_24_navigator_package';
+  static const packageImage = 'package_assets';
+  static final icons = PackageIcons();
+  static final images = PackageImages();
   static final List<NavBar> navBarSections = [
-    const NavBar(
+    NavBar(
+      package: AppConstants.packageImage,
       title: NavigatorLocaleKeys.map,
       id: 0,
-      selectedIcon: AppIcons.selectedLightning,
-      unSelectedIcon: AppIcons.lightning,
+      selectedIcon: icons.selectedLightning,
+      unSelectedIcon: icons.lightning,
     ),
-    const NavBar(
+    NavBar(
+      package: AppConstants.packageImage,
       title: NavigatorLocaleKeys.nearest,
       id: 1,
-      selectedIcon: AppIcons.selectedNearest,
-      unSelectedIcon: AppIcons.nearest,
+      selectedIcon: icons.selectedNearest,
+      unSelectedIcon: icons.nearest,
     ),
-    const NavBar(
+    NavBar(
+      package: AppConstants.packageImage,
       title: NavigatorLocaleKeys.saved,
       id: 2,
-      selectedIcon: AppIcons.selectedBatteryBack,
-      unSelectedIcon: AppIcons.batteryBackground,
+      selectedIcon: icons.selectedBatteryBack,
+      unSelectedIcon: icons.batteryBack,
     ),
     // const NavBar(
     //   title: LocaleKeys.profile,

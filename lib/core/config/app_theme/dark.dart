@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_icons.dart';
 
@@ -126,13 +124,13 @@ abstract class DarkTheme {
             ghostToblackPearl: AppColors.blackPearl,
           ),
           ThemedIcons(
-            splashLogo: AppIcons.splashLogoDark,
-            power: AppIcons.powerDark,
-            runner: AppIcons.runnerDark,
-            station: AppIcons.stationDark,
-            qrScan: AppIcons.qrScanDark,
-            plugAlt: AppIcons.plugAltDark,
-            uicLogo: AppImages.uicLogoDark,
+            splashLogo: AppConstants.images.splashLogoDark,
+            power: AppConstants.icons.powerDark,
+            runner: AppConstants.icons.runnerDark,
+            station: AppConstants.icons.stationDark,
+            qrScan: AppConstants.icons.qrScanDark,
+            plugAlt: AppConstants.icons.plugAltDark,
+            uicLogo: AppConstants.images.uicLogoDark,
           ),
         },
       );

@@ -1,13 +1,6 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/charging_process_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -25,7 +18,11 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/a
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/common_loader_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/info_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 
 class SingleProcess extends StatefulWidget {
   final ConnectorEntity connector;
@@ -133,7 +130,8 @@ class _SingleProcessState extends State<SingleProcess> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       SvgPicture.asset(
-                                        AppIcons.plugRight,
+                                        package: AppConstants.packageImage,
+                                        AppConstants.icons.plugRight,
                                         width: 16,
                                         height: 16,
                                         color: process.batteryPercent == -1 ? AppColors.brightSun : AppColors.limeGreen,
@@ -183,7 +181,8 @@ class _SingleProcessState extends State<SingleProcess> {
                               showCustomAdaptiveDialog(
                                 context,
                                 title: context.readLocalize(NavigatorLocaleKeys.stop_charging),
-                                description: context.readLocalize(NavigatorLocaleKeys.with_this_action_you_stop_charging),
+                                description:
+                                    context.readLocalize(NavigatorLocaleKeys.with_this_action_you_stop_charging),
                                 confirmText: context.readLocalize(NavigatorLocaleKeys.finish),
                                 onConfirm: () {
                                   context
@@ -199,7 +198,7 @@ class _SingleProcessState extends State<SingleProcess> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(AppIcons.stopCharging),
+                                SvgPicture.asset(AppConstants.icons.stop, package: AppConstants.packageImage),
                                 const SizedBox(width: 6),
                                 Text(
                                   context.localize(NavigatorLocaleKeys.stop_charging),
@@ -212,6 +211,7 @@ class _SingleProcessState extends State<SingleProcess> {
                             ),
                           ),
                           secondChild: InfoContainer(
+                            package: AppConstants.packageImage,
                             infoText: context.localize(NavigatorLocaleKeys.parking_is_over_disconnect_connector),
                             color: AppColors.brightSun3.withOpacity(0.16),
                             iconColor: AppColors.brightSun3,

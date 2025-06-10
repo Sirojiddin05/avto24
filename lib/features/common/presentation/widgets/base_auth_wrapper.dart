@@ -17,6 +17,7 @@ class BaseAuthWrapper extends StatelessWidget {
   final String title;
   final String icon;
   final bool hasBackButton;
+  final String package;
 
   const BaseAuthWrapper({
     required this.icon,
@@ -27,6 +28,7 @@ class BaseAuthWrapper extends StatelessWidget {
     this.subtitleWidget,
     this.hasBackButton = true,
     super.key,
+    required this.package,
   });
 
   @override
@@ -37,9 +39,9 @@ class BaseAuthWrapper extends StatelessWidget {
           value: themeState.appTheme.isDark
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark.copyWith(
-                  statusBarColor: Colors.transparent,
-                  systemNavigationBarColor: context.colorScheme.background,
-                ),
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: context.colorScheme.background,
+          ),
           child: WKeyboardDismisser(
             child: Scaffold(
               backgroundColor: context.colorScheme.background,
@@ -52,9 +54,10 @@ class BaseAuthWrapper extends StatelessWidget {
                       alignment: Alignment.centerLeft,
                       child: ChevronBackButton(),
                     )
-                  } else ...{
-                    const SizedBox(height: 60)
-                  },
+                  } else
+                    ...{
+                      const SizedBox(height: 60)
+                    },
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
@@ -80,7 +83,7 @@ class BaseAuthWrapper extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            child: SvgPicture.asset(icon),
+                            child: SvgPicture.asset(icon, package: package),
                           ),
                           AuthPageTitle(title: title),
                           if (subtitleWidget != null) ...{

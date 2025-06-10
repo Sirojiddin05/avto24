@@ -1,13 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
@@ -19,8 +12,12 @@ import 'package:avto_24_navigator_package/features/profile/presentation/blocs/ca
 import 'package:avto_24_navigator_package/features/profile/presentation/pages/add_car_present_sheet.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_item.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_single_sheet.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class MyCarsPage extends StatefulWidget {
@@ -96,9 +93,11 @@ class _MyCarsPageState extends State<MyCarsPage> {
                 } else {
                   return Center(
                     child: EmptyStateWidget(
-                      icon: AppImages.carsEmpty,
-                      title:context.localize(NavigatorLocaleKeys.you_have_no_cars_yet),
-                      subtitle:context.localize(NavigatorLocaleKeys.you_have_not_added_any_cars_yet),// LocaleKeys.you_have_not_added_any_cars_yet.tr(),
+                      icon: AppConstants.images.carsEmpty,
+                      package: AppConstants.packageImage,
+                      title: context.localize(NavigatorLocaleKeys.you_have_no_cars_yet),
+                      subtitle: context.localize(NavigatorLocaleKeys
+                          .you_have_not_added_any_cars_yet), // LocaleKeys.you_have_not_added_any_cars_yet.tr(),
                     ),
                   );
                 }
@@ -127,7 +126,10 @@ class _MyCarsPageState extends State<MyCarsPage> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(AppIcons.circlePlus),
+                SvgPicture.asset(
+                  AppConstants.icons.circlePlus,
+                  package: AppConstants.packageImage,
+                ),
                 const SizedBox(width: 4),
                 Text(
                   context.localize(NavigatorLocaleKeys.add_car),

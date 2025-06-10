@@ -1,12 +1,12 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/app_colors.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class LastActivityStation extends StatelessWidget {
   final String lastOpenAt;
@@ -45,7 +45,8 @@ class LastActivityStation extends StatelessWidget {
                   child: SvgPicture.asset(
                     width: 24,
                     height: 24,
-                    AppIcons.clock,
+                    AppConstants.icons.clock,
+                    package: AppConstants.packageImage,
                     color: AppColors.raven,
                   ),
                 ),
@@ -115,7 +116,8 @@ class _InfoCard extends StatelessWidget {
             child: SvgPicture.asset(
               width: 24,
               height: 24,
-              AppIcons.info,
+              AppConstants.icons.info,
+              package: AppConstants.packageImage,
               colorFilter: ColorFilter.mode(color!, BlendMode.srcIn),
             ),
           ),

@@ -1,9 +1,9 @@
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class LocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
   final String locationName;
@@ -29,13 +29,12 @@ class LocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
           const SizedBox(width: 12),
           WScaleAnimation(
             onTap: () => Navigator.pop(context),
-            child: AssetBundleWrapper(
-              child: SvgPicture.asset(
-                AppIcons.clearRounded,
-                height: 28,
-                width: 28,
-                // color: AppColors.dodgerBlue,
-              ),
+            child: SvgPicture.asset(
+              AppConstants.icons.clearRounded,
+              package: AppConstants.packageImage,
+              height: 28,
+              width: 28,
+              // color: AppColors.dodgerBlue,
             ),
           ),
         ],

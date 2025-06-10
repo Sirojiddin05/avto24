@@ -6,11 +6,9 @@ import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/available_maps_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/no_auth_sheet.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/saved_icon_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_bloc/fuel_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/fuel_payment_bloc/fuel_payment_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/action_sheet.dart';
@@ -224,7 +222,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         const Spacer(),
                                         if (value == 1) ...{
                                           SvgPicture.asset(
-                                            AppIcons.star,
+                                            package: AppConstants.packageImage,
+                                            AppConstants.icons.star,
                                             colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                                           ),
                                           const SizedBox(width: 6),
@@ -248,7 +247,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             child: Row(
                                               children: [
                                                 SvgPicture.asset(
-                                                  AppIcons.runner,
+                                                  package: AppConstants.packageImage,
+                                                  AppConstants.icons.runner,
                                                   width: 16,
                                                   height: 16,
                                                   colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
@@ -317,7 +317,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
                         child: SvgPicture.asset(
-                          AppIcons.dotsHorizontal,
+                          package: AppConstants.packageImage,
+                          AppConstants.icons.dotsHorizontal,
                         ),
                       ),
                     ),

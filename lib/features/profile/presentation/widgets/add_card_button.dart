@@ -1,13 +1,12 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:dotted_border/dotted_border.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class AddCardButton extends StatelessWidget {
   final VoidCallback onTap;
@@ -35,7 +34,8 @@ class AddCardButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(AppIcons.plus, color: context.theme.primaryColor),
+              SvgPicture.asset(AppConstants.icons.plus,
+                  package: AppConstants.packageImage, color: context.theme.primaryColor),
               const SizedBox(width: 4),
               Text(context.localize(NavigatorLocaleKeys.add_card))
             ],

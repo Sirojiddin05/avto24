@@ -1,8 +1,8 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/static_pages_enum.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/static_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,7 +32,8 @@ extension StringToDouble on String {
     ];
     final monthName = russianMonthNames[dateTime.month - 1];
     final formattedDateTime = outputFormat.format(dateTime);
-    final russianFormattedDateTime = formattedDateTime.replaceAll(outputFormat.dateSymbols.MONTHS[dateTime.month - 1], monthName);
+    final russianFormattedDateTime =
+        formattedDateTime.replaceAll(outputFormat.dateSymbols.MONTHS[dateTime.month - 1], monthName);
 
     return russianFormattedDateTime;
   }
@@ -42,19 +43,19 @@ extension Rating on num {
   String fullRating() {
     switch (toDouble()) {
       case >= 5:
-        return AppIcons.fiveFull;
+        return AppConstants.icons.fiveFull;
       case > 4:
-        return AppIcons.fiveFull;
+        return AppConstants.icons.fiveFull;
       case > 3:
-        return AppIcons.fourFull;
+        return AppConstants.icons.fourFull;
       case > 2:
-        return AppIcons.threeFull;
+        return AppConstants.icons.threeFull;
       case > 1:
-        return AppIcons.twoFull;
+        return AppConstants.icons.twoFull;
       case > 0:
-        return AppIcons.oneFull;
+        return AppConstants.icons.oneFull;
       default:
-        return AppIcons.empty;
+        return AppConstants.icons.empty;
     }
   }
 }

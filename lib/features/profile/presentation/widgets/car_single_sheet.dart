@@ -1,11 +1,7 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -18,7 +14,10 @@ import 'package:avto_24_navigator_package/features/profile/domain/entities/car_e
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/cars_bloc/cars_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/car_number_switcher.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/connector_name_widget.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 
 class CarSingleSheet extends StatefulWidget {
   final int carId;
@@ -59,7 +58,10 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SvgPicture.asset(AppIcons.carBigBlue),
+              SvgPicture.asset(
+                AppConstants.icons.carBigBlue,
+                package: AppConstants.packageImage,
+              ),
               const Spacer(),
               Padding(
                 padding: const EdgeInsets.only(right: 16),

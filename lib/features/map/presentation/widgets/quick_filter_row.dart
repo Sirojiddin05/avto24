@@ -8,7 +8,15 @@ class QuickFilterWidget extends StatelessWidget {
   final String title;
   final String icon;
   final VoidCallback onTap;
-  const QuickFilterWidget({super.key, required this.title, required this.icon, required this.onTap});
+  final String package;
+
+  const QuickFilterWidget({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.onTap,
+    required this.package,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +30,7 @@ class QuickFilterWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
-              SvgPicture.asset(icon),
+              SvgPicture.asset(icon, package: package),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(

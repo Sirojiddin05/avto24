@@ -1,9 +1,5 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/authentication_status.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -15,8 +11,10 @@ import 'package:avto_24_navigator_package/features/authorization/presentation/bl
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/base_auth_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -51,10 +49,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
       child: PopScope(
         canPop: false,
         child: BaseAuthWrapper(
+          package: AppConstants.packageImage,
           hasBackButton: false,
-          icon: AppIcons.signIn,
-          // title: NavigatorLocaleKeys.registration.tr(),
-          // subtitle: LocaleKeys.input_necessary_fields.tr(),
+          icon: AppConstants.icons.signIn,
           title: context.localize(NavigatorLocaleKeys.registration),
           subtitle: context.localize(NavigatorLocaleKeys.input_necessary_fields),
           bodyWidgets: [
@@ -99,7 +96,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                   context.read<AuthenticationBloc>().add(AuthenticationStatusChanged(
                       authenticationStatus: AuthenticationStatus.authenticated, isRebuild: false));
                   Navigator.of(context)
-                    ..pop()..pop()..pop();
+                    ..pop()
+                    ..pop()
+                    ..pop();
                 }
                 if (state.registerStatus.isFailure) {
                   context.showPopUp(

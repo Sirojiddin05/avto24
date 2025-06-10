@@ -1,6 +1,7 @@
 import 'dart:math';
 
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -53,7 +54,8 @@ class _AnimatedLoaderIndicatorState extends State<AnimatedLoaderIndicator> with 
           );
         },
         child: SvgPicture.asset(
-          AppIcons.loaderIndicator,
+          package: AppConstants.packageImage,
+          AppConstants.icons.loaderIndicator,
           color: Colors.white,
         ),
       ),

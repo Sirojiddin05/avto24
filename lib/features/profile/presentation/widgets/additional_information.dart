@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -66,10 +67,12 @@ class _AdditionalInformationState extends State<AdditionalInformation> {
           ),
           const Spacer(),
           InfoContainer(
+            package: AppConstants.packageImage,
             title: context.localize(NavigatorLocaleKeys.helpful_information),
             iconColor: AppColors.dodgerBlue,
             color: AppColors.dodgerBlue.withOpacity(0.1),
-            infoText: context.localize(NavigatorLocaleKeys.if_you_enter_your_car_number_you_will_have_additional_conveniences),
+            infoText: context.localize(
+                NavigatorLocaleKeys.if_you_enter_your_car_number_you_will_have_additional_conveniences),
             infoTextStyle: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus),
             margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
           ),

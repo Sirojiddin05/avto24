@@ -1,10 +1,5 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
@@ -16,7 +11,8 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_header.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_media.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/review/review_share_and_like.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ReviewCard extends StatefulWidget {
   final ReviewEntity review;
@@ -63,8 +59,14 @@ class _ReviewCardState extends State<ReviewCard> {
             justShow: true,
             starsChanged: (r, c) => {},
             defaultStars: widget.review.rating,
-            normalStar: SvgPicture.asset(AppIcons.empty),
-            selectedStar: SvgPicture.asset(widget.review.rating.fullRating()),
+            normalStar: SvgPicture.asset(
+              AppConstants.icons.empty,
+              package: AppConstants.packageImage,
+            ),
+            selectedStar: SvgPicture.asset(
+              widget.review.rating.fullRating(),
+              package: AppConstants.packageImage,
+            ),
           ),
           const SizedBox(width: 4),
           Text(MyFunctions.getDate(context, date: widget.review.createdAt),
@@ -84,88 +86,94 @@ class _ReviewCardState extends State<ReviewCard> {
       : Divider(color: AppColors.lavender);
 
   @override
-  Widget build(BuildContext context) => widget.isShowCardNotification || widget.review.status == 0 || widget.review.status == 1
-      ? Container(
-          margin: widget.margin,
-          decoration: BoxDecoration(
-            // status: 0-in moderation, 1-approve, 2-rejected by company
-            color: AppColors.white,
-            boxShadow: widget.isShowCardNotification ? AppColors.notificationSingleReviewShadow : AppColors.componentShadow,
-            borderRadius: BorderRadius.circular(16),
-            border: widget.isShowCardNotification ? Border.all(color: AppColors.selectedTabBadge, width: 1) : null,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Display the review header with navigation options.
-              ReviewHeader(
-                  review: widget.review,
-                  canNavigateToUserPage: widget.canNavigateToUserPage,
-                  isFromCompany: widget.isFromCompany,
-                  whenEdited: widget.whenEdited,
-                  hideAdditionalActions: widget.hideAdditionalActions),
-              Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    repliedProduct,
+  Widget build(BuildContext context) =>
+      widget.isShowCardNotification || widget.review.status == 0 || widget.review.status == 1
+          ? Container(
+              margin: widget.margin,
+              decoration: BoxDecoration(
+                // status: 0-in moderation, 1-approve, 2-rejected by company
+                color: AppColors.white,
+                boxShadow: widget.isShowCardNotification
+                    ? AppColors.notificationSingleReviewShadow
+                    : AppColors.componentShadow,
+                borderRadius: BorderRadius.circular(16),
+                border: widget.isShowCardNotification ? Border.all(color: AppColors.selectedTabBadge, width: 1) : null,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Display the review header with navigation options.
+                  ReviewHeader(
+                      review: widget.review,
+                      canNavigateToUserPage: widget.canNavigateToUserPage,
+                      isFromCompany: widget.isFromCompany,
+                      whenEdited: widget.whenEdited,
+                      hideAdditionalActions: widget.hideAdditionalActions),
+                  Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        repliedProduct,
 
-                    reviewRatingAndText,
-                    if (widget.review.answers != null && widget.review.answers!.isNotEmpty)
-                      // Display the company reply if available.
-                      CompanyReply(
-                        companyId: widget.review.company.id,
-                        replyId: widget.review.answers!.id,
-                        logo: widget.review.company.brandLogo.original,
-                        title: widget.review.company.name,
-                        text: widget.review.answers!.comment,
-                        type: widget.review.company.type,
-                        isPrivate: widget.review.company.isPrivate,
-                        verified: widget.review.company.verified,
-                      ),
-                    const SizedBox(height: 8),
-                    // Display the review media (images and videos).
-                    ReviewMedia(review: widget.review)
-                  ])),
+                        reviewRatingAndText,
+                        if (widget.review.answers != null && widget.review.answers!.isNotEmpty)
+                          // Display the company reply if available.
+                          CompanyReply(
+                            companyId: widget.review.company.id,
+                            replyId: widget.review.answers!.id,
+                            logo: widget.review.company.brandLogo.original,
+                            title: widget.review.company.name,
+                            text: widget.review.answers!.comment,
+                            type: widget.review.company.type,
+                            isPrivate: widget.review.company.isPrivate,
+                            verified: widget.review.company.verified,
+                          ),
+                        const SizedBox(height: 8),
+                        // Display the review media (images and videos).
+                        ReviewMedia(review: widget.review)
+                      ])),
 
-              Divider(color: AppColors.lavender, height: 1),
-              // Display the share and like buttons.
-              // status: 0-in moderation, 1-approve, 2-rejected by company
-              // if (isMine)
-              if (widget.review.status == 0)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12.0, left: 12, top: 12),
-                  child: Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.moderation,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(AppIcons.clock),
-                            const SizedBox(width: 4),
-                            Text(
-                              // context.watch<LocaleBloc>().state.localeEntity.pending
-                              context.localize(NavigatorLocaleKeys.pending),
-                              style: context.textTheme.titleMedium!.copyWith(
-                                color: AppColors.white,
-                                fontSize: 13,
-                                fontWeight: FontWeight.w400,
-                              ),
+                  Divider(color: AppColors.lavender, height: 1),
+                  // Display the share and like buttons.
+                  // status: 0-in moderation, 1-approve, 2-rejected by company
+                  // if (isMine)
+                  if (widget.review.status == 0)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12.0, left: 12, top: 12),
+                      child: Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: AppColors.moderation,
+                              borderRadius: BorderRadius.circular(6),
                             ),
-                          ],
-                        ),
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(
+                                  AppConstants.icons.clock,
+                                  package: AppConstants.packageImage,
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  // context.watch<LocaleBloc>().state.localeEntity.pending
+                                  context.localize(NavigatorLocaleKeys.pending),
+                                  style: context.textTheme.titleMedium!.copyWith(
+                                    color: AppColors.white,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Expanded(child: SizedBox()),
+                        ],
                       ),
-                      const Expanded(child: SizedBox()),
-                    ],
-                  ),
-                )
-              else if (widget.review.status == 1)
-                ReviewShareAndLike(context: context, review: widget.review)
-            ],
-          ),
-        )
-      : const SizedBox();
+                    )
+                  else if (widget.review.status == 1)
+                    ReviewShareAndLike(context: context, review: widget.review)
+                ],
+              ),
+            )
+          : const SizedBox();
 }

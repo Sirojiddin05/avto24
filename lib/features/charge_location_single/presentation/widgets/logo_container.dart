@@ -1,7 +1,8 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
 
 class LogoContainer extends StatelessWidget {
@@ -33,7 +34,7 @@ class LogoContainer extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         errorWidget: Padding(
           padding: const EdgeInsets.all(16),
-          child: SvgPicture.asset(logoPlaceHolder),
+          child: SvgPicture.asset(logoPlaceHolder, package: AppConstants.packageImage),
         ),
       ),
     );
@@ -41,8 +42,8 @@ class LogoContainer extends StatelessWidget {
 
   String get logoPlaceHolder {
     if (isCharger) {
-      return AppIcons.logoPlaceholder;
+      return AppConstants.icons.logoPlaceholder;
     }
-    return AppIcons.iconPlaceHolder;
+    return AppConstants.icons.iconPlaceholder;
   }
 }

@@ -63,9 +63,10 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
               children: [
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.charge),
-                  icon: AppIcons.chargings,
+                  icon: AppConstants.icons.chargings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                  package: AppConstants.packageImage,
                   onTap: () {
                     final _page = MultiBlocProvider(
                       providers: [
@@ -86,8 +87,9 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.add_station),
-                  icon: AppIcons.addStation,
+                  icon: AppConstants.icons.addStation,
                   onTap: () {
                     launchUrlString(
                       context.read<AboutUsBloc>().state.help.helpAddStationTelegramLink,
@@ -102,16 +104,18 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                   indent: 48,
                 ),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.my_cards),
-                  icon: AppIcons.cardBlue,
+                  icon: AppConstants.icons.cardsBlue,
                   onTap: () {
                     showMyCardsSheet(context);
                   },
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
+                  package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.settings),
-                  icon: AppIcons.settings,
+                  icon: AppConstants.icons.settings,
                   onTap: () {
                     final _page = MultiBlocProvider(
                       providers: [
@@ -129,7 +133,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.notifications),
-                  icon: AppIcons.notificationsBlue,
+                  icon: AppConstants.icons.notificationBlue,
                   onTap: () {
                     final _page = MultiBlocProvider(
                       providers: [
@@ -191,12 +195,14 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                       builder: (ctx) => _sheet,
                     );
                   },
-                  icon: AppIcons.doc,
+                  package: AppConstants.packageImage,
+                  icon: AppConstants.icons.docBlue,
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.help),
-                  icon: AppIcons.help,
+                  icon: AppConstants.icons.help,
+                  package: AppConstants.packageImage,
                   onTap: () {
                     final _sheet = MultiBlocProvider(
                       providers: [
@@ -214,7 +220,8 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.about_us),
-                  icon: AppIcons.aboutUs,
+                  icon: AppConstants.icons.aboutUs,
+                  package: AppConstants.packageImage,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius:
                       const BorderRadius.only(bottomLeft: Radius.circular(12), bottomRight: Radius.circular(12)),

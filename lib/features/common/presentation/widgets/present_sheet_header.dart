@@ -1,6 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class PresentSheetHeader extends StatelessWidget {
   final String title;
@@ -9,6 +9,7 @@ class PresentSheetHeader extends StatelessWidget {
   final VoidCallback? onCloseTap;
   final bool hasCloseIcon;
   final bool isTitleCentered;
+
   const PresentSheetHeader(
       {super.key,
       required this.title,
@@ -36,7 +37,7 @@ class PresentSheetHeader extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Padding(
                   padding: paddingOfCloseIcon ?? const EdgeInsets.all(16),
-                  child: SvgPicture.asset(AppIcons.closeBoldGrey),
+                  child: SvgPicture.asset(AppConstants.icons.closeBoldGrey, package: AppConstants.packageImage),
                 ),
               ),
             ),

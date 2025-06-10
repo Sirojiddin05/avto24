@@ -1,5 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -65,7 +64,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                   padding: const EdgeInsets.all(6),
                   child: Row(
                     children: [
-                      SvgPicture.asset(AppIcons.avo24Small),
+                      SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.avto24),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -74,7 +73,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SvgPicture.asset(AppIcons.search),
+                      SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.search),
                     ],
                   ),
                 ),

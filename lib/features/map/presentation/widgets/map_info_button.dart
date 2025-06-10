@@ -1,4 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/about_station_bottomsheet.dart';
@@ -36,7 +37,8 @@ class MapInfoButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: SvgPicture.asset(
-            AppIcons.info,
+            AppConstants.icons.info,
+            package: AppConstants.packageImage,
             color: context.themedColors.cyprusToBlueBayoux,
           ),
         ),

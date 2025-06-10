@@ -1,6 +1,6 @@
 // import 'package:flutter/material.dart';
 // import 'package:flutter_svg/flutter_svg.dart';
-// import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+//
 // import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 // import 'package:avto_24_navigator_package/features/profile/presentation/widgets/radio_item.dart';
 //

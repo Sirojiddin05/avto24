@@ -1,13 +1,12 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/domain/entities/id_name_entity.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FacilitiesCard extends StatelessWidget {
   final List<IdNameEntity> facilities;
@@ -51,7 +50,7 @@ class FacilitiesCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        SvgPicture.asset(AppIcons.chevronRightGrey, width: 16, height: 16),
+                        SvgPicture.asset(AppConstants.icons.chevronRightGrey, width: 16, height: 16),
                       ],
                     ),
                   ),
@@ -70,7 +69,7 @@ class FacilitiesCard extends StatelessWidget {
               runAlignment: WrapAlignment.start,
               children: List.generate(
                 facilities.length > 8 ? 9 : facilities.length,
-                (index) {
+                    (index) {
                   if (facilities.length > 8 && index == 8) {
                     return WCustomTappableButton(
                       onTap: onAll,
@@ -85,7 +84,8 @@ class FacilitiesCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SvgPicture.asset(AppIcons.plusWhite, width: 16, height: 16),
+                            SvgPicture.asset(AppConstants.icons.plusWhite,
+                                package: AppConstants.packageImage, width: 16, height: 16),
                             const SizedBox(width: 4),
                             Text(
                               "${context.localize(NavigatorLocaleKeys.yet)} ${facilities.length - 8}",
@@ -113,9 +113,15 @@ class FacilitiesCard extends StatelessWidget {
                             facilities[index].icon.contains("svg")) ...{
                           SvgPicture.network(facilities[index].icon, width: 16, height: 16),
                           const SizedBox(width: 4),
-                        } else ...{
-                          SvgPicture.asset(AppIcons.iconPlaceHolder, width: 16, height: 16),
-                        },
+                        } else
+                          ...{
+                            SvgPicture.asset(
+                              AppConstants.icons.iconPlaceholder,
+                              package: AppConstants.packageImage,
+                              width: 16,
+                              height: 16,
+                            ),
+                          },
                         Text(
                           facilities[index].name,
                           style: context.textTheme.titleSmall!.copyWith(

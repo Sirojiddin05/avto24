@@ -1,5 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
@@ -41,7 +42,12 @@ class NoInternetBottomSheet extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 const SizedBox(height: 28),
-                Image.asset(AppImages.noInternet, width: 163, height: 163),
+                Image.asset(
+                  AppConstants.images.noInternet,
+                  package: AppConstants.packageImage,
+                  width: 163,
+                  height: 163,
+                ),
                 const SizedBox(height: 25),
                 Text(
                   context.localize(NavigatorLocaleKeys.no_connection),

@@ -1,5 +1,8 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
@@ -99,7 +102,11 @@ class FuelActionSheet extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(6),
                                   color: AppColors.dodgerBlue,
                                 ),
-                                child: SvgPicture.asset(AppIcons.route, width: 20, height: 20),
+                                child: SvgPicture.asset(
+                                    package: AppConstants.packageImage,
+                                    AppConstants.icons.route,
+                                    width: 20,
+                                    height: 20),
                               ),
                               const SizedBox(width: 8),
                               Text(
@@ -129,7 +136,8 @@ class FuelActionSheet extends StatelessWidget {
                                   color: AppColors.brightSun2,
                                 ),
                                 child: SvgPicture.asset(
-                                  AppIcons.shareBig,
+                                  package: AppConstants.packageImage,
+                                  AppConstants.icons.shareIcon,
                                   width: 20,
                                   height: 20,
                                   colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
@@ -181,7 +189,8 @@ class FuelActionSheet extends StatelessWidget {
                                   color: AppColors.amaranth,
                                 ),
                                 child: SvgPicture.asset(
-                                  AppIcons.compliance,
+                                  package: AppConstants.packageImage,
+                                  AppConstants.icons.compliance,
                                   width: 20,
                                   height: 20,
                                   colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),

@@ -1,10 +1,11 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/enums/media_types_enum.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/blocs/review_bloc/review_bloc.dart';
@@ -56,7 +57,8 @@ class _MediaViewerState extends State<MediaViewer> {
                 child: Padding(
                   padding: const EdgeInsets.only(right: 16),
                   child: SvgPicture.asset(
-                    AppIcons.closeMediaReview,
+                    AppConstants.icons.closeMediaReview,
+                    package: AppConstants.packageImage,
                   ),
                 ),
               ),
@@ -128,7 +130,8 @@ class _MediaViewerState extends State<MediaViewer> {
                                       // );
                                     },
                                     child: SvgPicture.asset(
-                                      AppIcons.play,
+                                      AppConstants.icons.play,
+                                      package: AppConstants.packageImage,
                                       height: 36,
                                     ),
                                   ),

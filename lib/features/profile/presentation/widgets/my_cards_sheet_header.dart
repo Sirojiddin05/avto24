@@ -1,13 +1,12 @@
-import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class MyCardsSheetHeader extends StatelessWidget {
   final bool hasCards;
@@ -39,7 +38,10 @@ class MyCardsSheetHeader extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      SvgPicture.asset(AppIcons.edit),
+                      SvgPicture.asset(
+                        AppConstants.icons.edit,
+                        package: AppConstants.packageImage,
+                      ),
                       const SizedBox(width: 4),
                       Text(
                         context.localize(NavigatorLocaleKeys.edit),

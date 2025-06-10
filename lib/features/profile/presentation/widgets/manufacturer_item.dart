@@ -1,16 +1,18 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 
 class ManufacturerItem extends StatelessWidget {
   final VoidCallback onTap;
   final String icon;
+  final String package;
   final String title;
-  const ManufacturerItem({super.key, required this.onTap, required this.icon, required this.title});
+
+  const ManufacturerItem(
+      {super.key, required this.onTap, required this.icon, required this.title, required this.package});
 
   @override
   Widget build(BuildContext context) {
@@ -35,9 +37,12 @@ class ManufacturerItem extends StatelessWidget {
                 builder: (context) {
                   if (!(icon.contains('https://'))) {
                     if (icon.isEmpty) {
-                      return SvgPicture.asset(AppIcons.smallCarPlaceHolder);
+                      return SvgPicture.asset(
+                        AppConstants.icons.smallCarPlaceholder,
+                        package: package,
+                      );
                     }
-                    return SvgPicture.asset(icon);
+                    return SvgPicture.asset(icon, package: package);
                   }
                   return SvgPicture.network(icon);
                 },
@@ -50,7 +55,10 @@ class ManufacturerItem extends StatelessWidget {
                 style: context.theme.textTheme.bodyMedium,
               ),
             ),
-            SvgPicture.asset(AppIcons.chevronRightGrey)
+            SvgPicture.asset(
+              AppConstants.icons.chevronRightGrey,
+              package: AppConstants.packageImage,
+            )
           ],
         ),
       ),

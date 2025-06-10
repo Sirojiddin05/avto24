@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class AnonymCheckbox extends StatelessWidget {
   final bool isChecked;
@@ -12,6 +11,7 @@ class AnonymCheckbox extends StatelessWidget {
   final String? label;
   final bool isExpanded;
   final TextStyle? style;
+
   const AnonymCheckbox(
       {required this.isChecked,
       this.size = 20,
@@ -57,7 +57,12 @@ class AnonymCheckbox extends StatelessWidget {
                   width: 1.6,
                 ),
               ),
-              child: isChecked ? SvgPicture.asset(AppIcons.activeCheckBox) : const SizedBox(),
+              child: isChecked
+                  ? SvgPicture.asset(
+                      AppConstants.icons.checkboxActive,
+                      package: AppConstants.packageImage,
+                    )
+                  : const SizedBox(),
             ),
             const SizedBox(width: 6),
             label != null ? text(context) : const SizedBox.shrink()

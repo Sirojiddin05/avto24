@@ -1,4 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/enums/instructions_type.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/about_us_bloc/about_us_bloc.dart';
@@ -7,8 +7,6 @@ import 'package:avto_24_navigator_package/features/common/presentation/blocs/fac
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/internet_bloc/internet_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/location_statuses_bloc/location_statuses_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/power_types_bloc/power_types_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/navigation/presentation/blocs/instructions_bloc/instructions_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -48,10 +46,9 @@ class SplashScreen extends StatelessWidget {
             ),
             child: Scaffold(
               body: Center(
-                child: AssetBundleWrapper(
-                  child: SvgPicture.asset(
-                    AppIcons.splashLogo,
-                  ),
+                child: SvgPicture.asset(
+                  AppConstants.icons.splashLogo,
+                  package: AppConstants.packageImage,
                 ),
               ),
             ),

@@ -128,9 +128,9 @@ class _FilterSheetState extends State<FilterSheet> with TickerProviderStateMixin
                       BlocBuilder<FilterBloc, FilterState>(
                         builder: (ctx, state) {
                           if (state.secondPageType == 0) {
-                            return AssetBundleWrapper(child: FilterSecondPage(controller: secondPageController));
+                            return FilterSecondPage(controller: secondPageController);
                           }
-                          return AssetBundleWrapper(child: FilterThirdPage(controller: thirdPageController));
+                          return FilterThirdPage(controller: thirdPageController);
                         },
                       ),
                     ],

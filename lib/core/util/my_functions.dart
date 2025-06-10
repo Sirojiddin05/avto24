@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
@@ -108,11 +110,21 @@ class MyFunctions {
 
   static SvgPicture getProTickIcon(int type) {
     if (type == 5) {
-      return SvgPicture.asset(AppIcons.proTickGrey, width: 20, height: 20);
+      return SvgPicture.asset(
+        package: AppConstants.packageImage,
+        AppConstants.icons.proTickGrey,
+        width: 20,
+        height: 20,
+      );
     } else if (type == 1 || type == 4) {
-      return SvgPicture.asset(AppIcons.proTickYellow, width: 20, height: 20);
+      return SvgPicture.asset(
+        package: AppConstants.packageImage,
+        AppConstants.icons.proTickYellow,
+        width: 20,
+        height: 20,
+      );
     } else {
-      return SvgPicture.asset(AppIcons.proTick, width: 20, height: 20);
+      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.proTick, width: 20, height: 20);
     }
   }
 
@@ -127,36 +139,26 @@ class MyFunctions {
             NavigatorLocaleKeys.year_ago,
             ["${(days / 365).truncate()}"],
           );
-          // return "${(days / 365).truncate()} ${LocaleKeys.year_ago.tr()}";
-          // "${(days / 365).truncate()} ${context.read<LocaleBloc>().state.localeEntity.year} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days > 30) {
           return context.watch<LanguageBloc>().getHasDynamicValueText(
             NavigatorLocaleKeys.month_ago,
             ["${(days / 365).truncate()}"],
           );
-          // return "${(days / 30).truncate()} ${LocaleKeys.month_ago.tr()}";
-          // "${(days / 30).truncate()} ${context.read<LocaleBloc>().state.localeEntity.month} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days != 0) {
           return context.watch<LanguageBloc>().getHasDynamicValueText(
             NavigatorLocaleKeys.day_ago,
             ["$days"],
           );
-          // return "$days ${LocaleKeys.day_ago.tr()}";
-          // "$days ${context.read<LocaleBloc>().state.localeEntity.day} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (hours != 0) {
           return context.watch<LanguageBloc>().getHasDynamicValueText(
             NavigatorLocaleKeys.hours_ago,
             ["$hours"],
           );
-          // return "$hours ${LocaleKeys.hours_ago.tr()}";
-          // "$hours ${context.read<LocaleBloc>().state.localeEntity.hour} ${context.read<LocaleBloc>().state.localeEntity.ago}";
         } else if (days < 1) {
           return context.watch<LanguageBloc>().getHasDynamicValueText(
             NavigatorLocaleKeys.today,
             [(date.substring(11, 16))],
           );
-          // return "${LocaleKeys.today.tr()} ${date.substring(11, 16)}";
-          // "${context.read<LocaleBloc>().state.localeEntity.today} ${date.substring(11, 16)}";
         }
       } else {
         String formattedDate = intl.DateFormat('dd.MM.yyyy').format(DateTime.parse(date));
@@ -167,12 +169,8 @@ class MyFunctions {
           NavigatorLocaleKeys.minutes_ago,
           ["$minutes"],
         );
-        // return "$minutes ${LocaleKeys.minutes_ago.tr()}";
-        // "$minutes ${context.read<LocaleBloc>().state.localeEntity.minute} ${context.read<LocaleBloc>().state.localeEntity.ago}";
       } else {
         return context.watchLocalize(NavigatorLocaleKeys.now);
-        // return LocaleKeys.now.tr();
-        // context.read<LocaleBloc>().state.localeEntity.now;
       }
     } else {
       return "";
@@ -423,7 +421,8 @@ class MyFunctions {
   }
 
   static String formatDecimal(num value) {
-    final String number = NumberFormat.decimalPatternDigits(decimalDigits: 2,locale: 'en_US').format(value).replaceAll(",", " ");
+    final String number =
+        NumberFormat.decimalPatternDigits(decimalDigits: 2, locale: 'en_US').format(value).replaceAll(",", " ");
     final parts = number.split('.');
     return parts.last == '00'
         ? parts.first
@@ -431,7 +430,6 @@ class MyFunctions {
             ? "${parts.first}.${parts.last.replaceAll("0", "")}"
             : number;
   }
-
 
   static String formatNumber(String number) {
     final rNumber = number.replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '').split('').reversed.join();
@@ -577,7 +575,6 @@ class MyFunctions {
     return currentVersion;
   }
 
-
   static String getCurrentVersionSync() {
     final version = StorageRepository.getString(StorageKeys.currentAppVersion);
     return 'V $version';
@@ -623,18 +620,18 @@ class MyFunctions {
   }
 
   static Future<Uint8List?> createImageFromWidget(
-      Widget widget, {
-        Size? logicalSize,
-        Size? imageSize,
-      }) async {
+    Widget widget, {
+    Size? logicalSize,
+    Size? imageSize,
+  }) async {
     final repaintBoundary = RenderRepaintBoundary();
 
     logicalSize ??= ui.window.physicalSize / ui.window.devicePixelRatio;
     imageSize ??= ui.window.physicalSize;
 
     assert(
-    logicalSize.aspectRatio == imageSize.aspectRatio,
-    'logicalSize and imageSize must have the same aspect ratio',
+      logicalSize.aspectRatio == imageSize.aspectRatio,
+      'logicalSize and imageSize must have the same aspect ratio',
     );
 
     final renderView = RenderView(
@@ -750,28 +747,28 @@ class MyFunctions {
     }
   }
 
-  // // return AppIcons.petrolLocation;
-  // //     }
-  // //     if (fuelType == 'methane') {
-  // //       return AppIcons.gasLocation;
-  // //     }
-  // //     if (fuelType == 'propane') {
-  // //       return AppIcons.gasLocation;
-  // //     }
-  // //     if (fuelType == 'diesel') {
-  // //       return AppIcons.dieselLocation;
+// // return AppIcons.petrolLocation;
+// //     }
+// //     if (fuelType == 'methane') {
+// //       return AppIcons.gasLocation;
+// //     }
+// //     if (fuelType == 'propane') {
+// //       return AppIcons.gasLocation;
+// //     }
+// //     if (fuelType == 'diesel') {
+// //       return AppIcons.dieselLocation;
 
-  static preCacheNecessaryIcons(BuildContext context) async {
-    List<String> icons = [
-      AppIcons.dieselLocation,
-      AppIcons.petrolLocation,
-      AppIcons.dieselLocation,
-      AppIcons.union,
-      AppIcons.twoUnions,
-    ];
-    for (final icon in icons) {
-      final loader = SvgAssetLoader(icon);
-      await svg.cache.putIfAbsent(loader.cacheKey(context), () => loader.loadBytes(context));
-    }
-  }
+// static preCacheNecessaryIcons(BuildContext context) async {
+//   List<String> icons = [
+//     AppIcons.dieselLocation,
+//     AppIcons.petrolLocation,
+//     AppIcons.dieselLocation,
+//     AppIcons.union,
+//     AppIcons.twoUnions,
+//   ];
+//   for (final icon in icons) {
+//     final loader = SvgAssetLoader(icon);
+//     await svg.cache.putIfAbsent(loader.cacheKey(context), () => loader.loadBytes(context));
+//   }
+// }
 }

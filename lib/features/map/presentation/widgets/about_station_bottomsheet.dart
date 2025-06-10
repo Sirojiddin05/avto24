@@ -1,7 +1,7 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_wrapper.dart';
 import 'package:avto_24_navigator_package/features/map/domain/entities/station_category_entity.dart';
@@ -24,171 +24,171 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
     List<StationCategoryEntity> stationTypes = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_gasoline),
-        icon: AppIcons.stationGasoline,
+        icon: AppConstants.icons.stationGasoline,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_metan),
-        icon: AppIcons.stationMetan,
+        icon: AppConstants.icons.stationMetan,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_propan),
-        icon: AppIcons.stationPropan,
+        icon: AppConstants.icons.stationPropan,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_electric),
-        icon: AppIcons.stationElectric,
+        icon: AppConstants.icons.stationElectric,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_fast_electric),
-        icon: AppIcons.stationFastElectric,
+        icon: AppConstants.icons.stationFastElectric,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_diesel),
-        icon: AppIcons.stationDiesel,
+        icon: AppConstants.icons.stationDiesel,
       ),
     ];
     List<StationCategoryEntity> stationStatuses = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_cheapest),
-        icon: AppIcons.stationCheapest,
+        icon: AppConstants.icons.stationCheapest,
       ),
       StationCategoryEntity(
-        icon: AppIcons.stationHasDiscount,
+        icon: AppConstants.icons.stationHasDiscount,
         name: context.localize(NavigatorLocaleKeys.station_has_discount),
       ),
       StationCategoryEntity(
-        icon: AppIcons.stationSimple,
+        icon: AppConstants.icons.stationSimple,
         name: context.localize(NavigatorLocaleKeys.station_simple),
       ),
       StationCategoryEntity(
-        icon: AppIcons.stationNotWorking,
+        icon: AppConstants.icons.stationNotWorking,
         name: context.localize(NavigatorLocaleKeys.station_not_working),
       ),
     ];
-    return AssetBundleWrapper(
-      child: AnnotatedRegion(
-        value: SystemUiOverlayStyle.light.copyWith(
-          systemNavigationBarColor: context.themedColors.whiteToCyprus,
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle.light.copyWith(
+        systemNavigationBarColor: context.themedColors.whiteToCyprus,
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(
+          top: MediaQueryData.fromView(View.of(context)).padding.top,
         ),
-        child: Padding(
-          padding: EdgeInsets.only(
-            top: MediaQueryData.fromView(View.of(context)).padding.top,
-          ),
-          child: SheetWrapper(
-            color: context.colorScheme.surface,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SheetHeaderWidget(
-                  title: context.localize(NavigatorLocaleKeys.information_about_characters),
-                ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Text(
-                            context.localize(NavigatorLocaleKeys.station),
-                            style: context.textTheme.bodyMedium!.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+        child: SheetWrapper(
+          color: context.colorScheme.surface,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SheetHeaderWidget(
+                title: context.localize(NavigatorLocaleKeys.information_about_characters),
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          context.localize(NavigatorLocaleKeys.station),
+                          style: context.textTheme.bodyMedium!.copyWith(
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Divider(
-                          color: context.theme.dividerColor,
-                          height: 0,
-                          indent: 16,
-                          thickness: 1,
-                        ),
-                        ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: stationTypes.length,
-                          itemBuilder: (context, index) {
-                            final stationType = stationTypes[index];
-                            return ListTile(
-                              leading: Container(
+                      ),
+                      Divider(
+                        color: context.theme.dividerColor,
+                        height: 0,
+                        indent: 16,
+                        thickness: 1,
+                      ),
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: stationTypes.length,
+                        itemBuilder: (context, index) {
+                          final stationType = stationTypes[index];
+                          return ListTile(
+                            leading: Container(
+                              width: 50,
+                              height: 50,
+                              padding: const EdgeInsets.all(4),
+                              child: SvgPicture.asset(
+                                package: AppConstants.packageImage,
+                                stationType.icon,
                                 width: 50,
                                 height: 50,
-                                padding: const EdgeInsets.all(4),
-                                child: SvgPicture.asset(
-                                  stationType.icon,
-                                  width: 50,
-                                  height: 50,
-                                ),
                               ),
-                              title: Text(
-                                stationType.name,
-                                style: context.textTheme.bodyMedium,
-                              ),
-                            );
-                          },
-                          separatorBuilder: (context, index) {
-                            return Divider(
-                              color: context.theme.dividerColor,
-                              height: 0,
-                              indent: 78,
-                              thickness: 1,
-                            );
-                          },
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Text(
-                            context.localize(NavigatorLocaleKeys.stations_statuses),
-                            style: context.textTheme.bodyMedium!.copyWith(
-                              fontWeight: FontWeight.w600,
                             ),
+                            title: Text(
+                              stationType.name,
+                              style: context.textTheme.bodyMedium,
+                            ),
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          return Divider(
+                            color: context.theme.dividerColor,
+                            height: 0,
+                            indent: 78,
+                            thickness: 1,
+                          );
+                        },
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(
+                          context.localize(NavigatorLocaleKeys.stations_statuses),
+                          style: context.textTheme.bodyMedium!.copyWith(
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                        Divider(
-                          color: context.theme.dividerColor,
-                          height: 0,
-                          indent: 16,
-                          thickness: 1,
-                        ),
-                        ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: stationStatuses.length,
-                          itemBuilder: (context, index) {
-                            final stationStatus = stationStatuses[index];
-                            return ListTile(
-                              leading: Container(
+                      ),
+                      Divider(
+                        color: context.theme.dividerColor,
+                        height: 0,
+                        indent: 16,
+                        thickness: 1,
+                      ),
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: stationStatuses.length,
+                        itemBuilder: (context, index) {
+                          final stationStatus = stationStatuses[index];
+                          return ListTile(
+                            leading: Container(
+                              width: 50,
+                              height: 50,
+                              padding: const EdgeInsets.all(4),
+                              child: SvgPicture.asset(
+                                stationStatus.icon,
+                                package: AppConstants.packageImage,
                                 width: 50,
                                 height: 50,
-                                padding: const EdgeInsets.all(4),
-                                child: SvgPicture.asset(
-                                  stationStatus.icon,
-                                  width: 50,
-                                  height: 50,
-                                ),
                               ),
-                              title: Text(
-                                stationStatus.name,
-                                style: context.textTheme.bodyMedium,
-                              ),
-                            );
-                          },
-                          separatorBuilder: (context, index) {
-                            return Divider(
-                              color: context.theme.dividerColor,
-                              height: 0,
-                              indent: 78,
-                              thickness: 1,
-                            );
-                          },
-                        ),
-                        SizedBox(height: context.padding.bottom + 16)
-                      ],
-                    ),
+                            ),
+                            title: Text(
+                              stationStatus.name,
+                              style: context.textTheme.bodyMedium,
+                            ),
+                          );
+                        },
+                        separatorBuilder: (context, index) {
+                          return Divider(
+                            color: context.theme.dividerColor,
+                            height: 0,
+                            indent: 78,
+                            thickness: 1,
+                          );
+                        },
+                      ),
+                      SizedBox(height: context.padding.bottom + 16)
+                    ],
                   ),
-                )
-              ],
-            ),
+                ),
+              )
+            ],
           ),
         ),
       ),

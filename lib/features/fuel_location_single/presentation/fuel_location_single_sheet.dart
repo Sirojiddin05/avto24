@@ -47,16 +47,14 @@ Future<void> showFuelLocationSingle(BuildContext context, int id,
       BlocProvider.value(value: context.read<LanguageBloc>()),
       BlocProvider.value(value: context.read<FuelPaymentBloc>()),
     ],
-    child: AssetBundleWrapper(
-      child: FuelLocationSingleSheet(
-        id: id,
-        title: title,
-        address: address,
-        // distance: location.distance,
-        // midSize: false,
-        // latitude: location.latitude,
-        // longitude: location.longitude,
-      ),
+    child: FuelLocationSingleSheet(
+      id: id,
+      title: title,
+      address: address,
+      // distance: location.distance,
+      // midSize: false,
+      // latitude: location.latitude,
+      // longitude: location.longitude,
     ),
   );
   await showModalBottomSheet(

@@ -1,21 +1,13 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
-import 'package:avto_24_navigator_package/core/config/storage_keys.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:avto_24_navigator_package/core/util/extensions/dio_exeption_type_extension.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_image.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/review_entity.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:share_plus/share_plus.dart';
 
 class ReviewHeader extends StatefulWidget {
@@ -45,8 +37,16 @@ class _ReviewHeaderState extends State<ReviewHeader> {
 
   /// --- Widgets ---
   Widget get reviewMoreButton => Padding(
-      padding: EdgeInsets.only(right: 12, top: 12),
-      child: GestureDetector(onTap: onShare, child: SvgPicture.asset(AppIcons.shareReview, height: 24)));
+        padding: EdgeInsets.only(right: 12, top: 12),
+        child: GestureDetector(
+          onTap: onShare,
+          child: SvgPicture.asset(
+            AppConstants.icons.share,
+            package: AppConstants.packageImage,
+            height: 24,
+          ),
+        ),
+      );
 
   @override
   Widget build(BuildContext c) {
@@ -80,18 +80,30 @@ class _ReviewHeaderState extends State<ReviewHeader> {
           },
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
-            child: Image.asset(AppImages.anonymousUser, width: 40, height: 40),
+            child: Image.asset(
+              AppConstants.images.anonymUser,
+              width: 40,
+              height: 40,
+              package: AppConstants.packageImage,
+            ),
           ),
         ),
       } else ...{
         Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
-            child: WImage(
-                width: 40,
-                height: 40,
-                borderRadius: BorderRadius.circular(20),
-                imageUrl: widget.review.user.avatar.s100x100,
-                errorWidget: Image.asset(AppImages.userNoPhoto, width: 40, height: 40)))
+          padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
+          child: WImage(
+            width: 40,
+            height: 40,
+            borderRadius: BorderRadius.circular(20),
+            imageUrl: widget.review.user.avatar.s100x100,
+            errorWidget: Image.asset(
+              AppConstants.images.user,
+              package: AppConstants.packageImage,
+              width: 40,
+              height: 40,
+            ),
+          ),
+        )
       },
       Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -154,7 +166,10 @@ class _ReviewHeaderState extends State<ReviewHeader> {
               Text(
                 reviewTo,
                 style: context.textTheme.labelMedium!.copyWith(
-                    color: AppColors.shuttleGrey, fontWeight: FontWeight.w500, letterSpacing: 0.5, fontFamily: 'Roboto'),
+                    color: AppColors.shuttleGrey,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 0.5,
+                    fontFamily: 'Roboto'),
               ),
               Flexible(
                 child: Text(

@@ -12,10 +12,13 @@ class OptionContainer extends StatelessWidget {
   final VoidCallback onTap;
   final TextStyle? titleStyle;
   final BoxDecoration? boxDecoration;
+  final String package;
+
   const OptionContainer({
     super.key,
     required this.content,
     this.icon = '',
+    this.package = '',
     this.titleStyle,
     this.boxDecoration,
     required this.onTap,
@@ -54,7 +57,7 @@ class OptionContainer extends StatelessWidget {
               children: [
                 Expanded(child: content),
                 if (icon.isNotEmpty) ...{
-                  SvgPicture.asset(icon),
+                  SvgPicture.asset(icon, package: package.isEmpty ? null : package),
                 }
               ],
             ),

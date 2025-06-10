@@ -1,22 +1,18 @@
 import 'dart:ui';
-
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
-
-import '../../config/locale_keys.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 
 enum ConnectorStatus {
-  free(NavigatorLocaleKeys.free, AppColors.deepSkyBlue, AppIcons.freeStatusIcon),
-  busy(NavigatorLocaleKeys.busy, AppColors.jungleMist, ''),
-  booked(NavigatorLocaleKeys.busy, AppColors.jungleMist, ''),
-  notWorking(NavigatorLocaleKeys.does_not_work, AppColors.amaranth, AppIcons.notWorkingStatusIcon);
+  free(title: NavigatorLocaleKeys.free, color: AppColors.deepSkyBlue, icon: _free),
+  busy(title: NavigatorLocaleKeys.busy, color: AppColors.jungleMist, icon: _busy),
+  booked(title: NavigatorLocaleKeys.busy, color: AppColors.jungleMist, icon: _booked),
+  notWorking(title: NavigatorLocaleKeys.does_not_work, color: AppColors.amaranth, icon: _notWorking);
 
   final String title;
   final Color color;
-  final String icon;
+  final String Function() icon;
 
-  const ConnectorStatus(this.title, this.color, this.icon);
+  const ConnectorStatus({required this.title, required this.color, required this.icon});
 
   bool get isFree => this == ConnectorStatus.free;
 
@@ -25,6 +21,14 @@ enum ConnectorStatus {
   bool get isBooked => this == ConnectorStatus.booked;
 
   bool get isNotWorking => this == ConnectorStatus.notWorking;
+
+  static String _free() => AppConstants.icons.freeStatus;
+
+  static String _busy() => '';
+
+  static String _booked() => '';
+
+  static String _notWorking() => AppConstants.icons.freeStatus;
 
   static ConnectorStatus fromString(String status) {
     switch (status) {

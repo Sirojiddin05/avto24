@@ -1,13 +1,15 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class PhoneNumberContainer extends StatelessWidget {
   final String phoneNumber;
+
   const PhoneNumberContainer({super.key, required this.phoneNumber});
 
   @override
@@ -43,7 +45,7 @@ class PhoneNumberContainer extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(6),
                 margin: const EdgeInsets.only(right: 12),
-                child: SvgPicture.asset(AppIcons.phone),
+                child: SvgPicture.asset(AppConstants.icons.phone, package: AppConstants.packageImage),
               ),
               Expanded(
                 child: Text(

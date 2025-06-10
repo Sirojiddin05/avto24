@@ -37,6 +37,7 @@ class HomeScreen extends StatefulWidget {
   final VoidCallback popFunction;
   final VoidCallback openActionSheet;
   final Future<bool> Function(String paymentId) doPayment;
+
   const HomeScreen({super.key, required this.popFunction, required this.doPayment, required this.openActionSheet});
 
   @override
@@ -283,7 +284,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                           padding: EdgeInsets.fromLTRB(16, 8 + context.padding.top, 16, 12),
                           child: Row(
                             children: [
-                              SvgPicture.asset(AppIcons.appIcon, height: 28, width: 28),
+                              SvgPicture.asset(AppConstants.icons.appIcon,
+                                  package: AppConstants.packageImage, height: 28, width: 28),
                               const SizedBox(width: 8),
                               Text("Yoqilg‘i xaritasi", style: context.textTheme.displayLarge),
                               const Spacer(),
@@ -303,7 +305,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                       rippleColor: AppColors.blueBayoux.withAlpha(50),
                                       child: Padding(
                                         padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-                                        child: SvgPicture.asset(AppIcons.dotsHorizontal),
+                                        child: SvgPicture.asset(
+                                          AppConstants.icons.dotsHorizontal,
+                                          package: AppConstants.packageImage,
+                                        ),
                                       ),
                                     ),
                                     Container(
@@ -318,7 +323,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                       rippleColor: AppColors.blueBayoux.withAlpha(50),
                                       child: Padding(
                                         padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
-                                        child: SvgPicture.asset(AppIcons.closeBoldGrey),
+                                        child: SvgPicture.asset(
+                                          AppConstants.icons.closeBoldGrey,
+                                          package: AppConstants.packageImage,
+                                        ),
                                       ),
                                     ),
                                   ],

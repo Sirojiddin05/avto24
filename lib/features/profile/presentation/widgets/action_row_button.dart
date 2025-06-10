@@ -13,6 +13,7 @@ class IconTextButton extends StatelessWidget {
   final Color? rippleColor;
   final bool includeTopDivider;
   final bool includeBottomDivider;
+  final String package;
 
   const IconTextButton({
     required this.title,
@@ -25,6 +26,7 @@ class IconTextButton extends StatelessWidget {
     this.rippleColor,
     this.includeTopDivider = false,
     this.includeBottomDivider = false,
+    this.package = '',
   });
 
   @override
@@ -37,7 +39,7 @@ class IconTextButton extends StatelessWidget {
         padding: padding,
         child: Row(
           children: [
-            SvgPicture.asset(icon, height: 24, width: 24),
+            SvgPicture.asset(icon, package: package.isEmpty ? null : package, height: 24, width: 24),
             const SizedBox(width: 12),
             Expanded(
               child: Text(title, style: context.textTheme.titleLarge?.copyWith(fontSize: 15)),

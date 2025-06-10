@@ -1,10 +1,11 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/get_photo_bottom_sheet.dart';
 
@@ -47,7 +48,10 @@ class EditProfilePhotoWidget extends StatelessWidget {
                           return Container(
                             alignment: Alignment.center,
                             color: context.theme.dividerColor,
-                            child: SvgPicture.asset(AppIcons.camera),
+                            child: SvgPicture.asset(
+                              AppConstants.icons.camera,
+                              package: AppConstants.packageImage,
+                            ),
                           );
                         },
                       )
@@ -60,7 +64,10 @@ class EditProfilePhotoWidget extends StatelessWidget {
                   right: 24,
                   top: 24,
                   bottom: 24,
-                  child: SvgPicture.asset(AppIcons.penSquare),
+                  child: SvgPicture.asset(
+                    AppConstants.icons.penSquare,
+                    package: AppConstants.packageImage,
+                  ),
                 ),
             ],
           ),

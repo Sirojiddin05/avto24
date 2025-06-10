@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/my_functions.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/resend_otp_code.dart';
@@ -111,7 +111,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                               child: child,
                             );
                           },
-                          child: SvgPicture.asset(AppIcons.refresh),
+                          child: SvgPicture.asset(AppConstants.icons.refresh, package: AppConstants.packageImage),
                         ),
                       ],
                     ),

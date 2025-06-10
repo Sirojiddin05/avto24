@@ -1,13 +1,8 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/widgets/images_asset_bundle_wrapper.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/data/repositories_impl/transaction_history_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/domain/usecases/get_single_transaction_usecase.dart';
@@ -19,8 +14,11 @@ import 'package:avto_24_navigator_package/features/charging_processes/presentati
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/paginator.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:vibration/vibration.dart';
 
@@ -50,9 +48,10 @@ class TransactionHistoryList extends StatelessWidget {
                   height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
                   child: Center(
                     child: EmptyStateWidget(
+                      package: AppConstants.packageImage,
                       title: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
                       subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
-                      icon: AppImages.emptyTransaction,
+                      icon: AppConstants.images.emptyTransaction,
                     ),
                   ),
                 ),
@@ -106,25 +105,24 @@ class TransactionHistoryList extends StatelessWidget {
                                 ),
                               )..add(GetSingleTransactionEvent(transaction.id))),
                             ],
-                            child: AssetBundleWrapper(
-                              child: ChargingPaymentCheck(
-                                body: BlocBuilder<TransactionHistoryBloc, TransactionHistoryState>(
-                                  builder: (context, state) {
-                                    if (state.getSingleTransactionHistoryStatus.isInProgress) {
-                                      return const Center(child: CircularProgressIndicator.adaptive());
-                                    }
-                                    if (state.getSingleTransactionHistoryStatus.isSuccess) {
-                                      return SingleChildScrollView(
-                                        padding: const EdgeInsets.all(16),
-                                        child: ChequeWidget(cheque: state.singleTransactionHistory),
-                                      );
-                                    }
-                                    if (state.getSingleTransactionHistoryStatus.isFailure) {
-                                      return Center(child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)));
-                                    }
-                                    return const SizedBox.shrink();
-                                  },
-                                ),
+                            child: ChargingPaymentCheck(
+                              body: BlocBuilder<TransactionHistoryBloc, TransactionHistoryState>(
+                                builder: (context, state) {
+                                  if (state.getSingleTransactionHistoryStatus.isInProgress) {
+                                    return const Center(child: CircularProgressIndicator.adaptive());
+                                  }
+                                  if (state.getSingleTransactionHistoryStatus.isSuccess) {
+                                    return SingleChildScrollView(
+                                      padding: const EdgeInsets.all(16),
+                                      child: ChequeWidget(cheque: state.singleTransactionHistory),
+                                    );
+                                  }
+                                  if (state.getSingleTransactionHistoryStatus.isFailure) {
+                                    return Center(
+                                        child: Text(context.localize(NavigatorLocaleKeys.failure_in_loading)));
+                                  }
+                                  return const SizedBox.shrink();
+                                },
                               ),
                             ),
                           ),

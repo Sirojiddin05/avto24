@@ -5,7 +5,7 @@ import 'package:avto_24_navigator_package/features/common/presentation/widgets/i
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/util/enums/connector_status.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/location_price_pin.dart';
 
@@ -39,6 +39,7 @@ class _ChargeLocationPinWidgetState extends State<ChargeLocationPinWidget> {
     SvgPicture.string(getIcon());
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return ColorFiltered(
@@ -120,8 +121,8 @@ class _ChargeLocationPinWidgetState extends State<ChargeLocationPinWidget> {
     ];
   }
 
-  String getIcon(){
-    if(widget.isFastCharger){
+  String getIcon() {
+    if (widget.isFastCharger) {
       return '''<svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M8 10.9994H14.5273L11.6176 20.4878L19.6667 9.9763H13.1394L16.0491 0.487793L8 10.9994Z" fill="white"/>
 <path d="M0 13.9994H6.52731L3.61759 23.4878L11.6667 12.9763H5.13936L8.0491 3.48779L0 13.9994Z" fill="white"/>
@@ -136,6 +137,7 @@ class _ChargeLocationPinWidgetState extends State<ChargeLocationPinWidget> {
 class _StatusIconPainter extends CustomPainter {
   final List<ConnectorStatus> statuses;
   final bool isOpen;
+
   _StatusIconPainter({required this.statuses, required this.isOpen});
 
   @override

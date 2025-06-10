@@ -1,22 +1,21 @@
 import 'dart:io';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/authorization/presentation/blocs/authentication_bloc/authentication_bloc.dart';
-import 'package:avto_24_navigator_package/features/authorization/presentation/pages/sign_in.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/save_unsave_bloc/save_un_save_bloc.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/adaptive_dialog.dart';
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/list/domain/entities/location_entity.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unave_location_usecase.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:formz/formz.dart';
 import 'package:vibration/vibration.dart';
 
 class SavedUnSaveButton extends StatelessWidget {
@@ -68,7 +67,8 @@ class SavedUnSaveButton extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: SvgPicture.asset(
-                state.location.isFavorite ? AppIcons.saved : AppIcons.unSaved,
+                state.location.isFavorite ? AppConstants.icons.saved : AppConstants.icons.unSaved,
+                package: AppConstants.packageImage,
                 height: size,
                 width: size,
               ),

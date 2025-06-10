@@ -1,7 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 
 class UserImagePlaceholder extends StatelessWidget {
   const UserImagePlaceholder({super.key});
@@ -15,7 +15,8 @@ class UserImagePlaceholder extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: SvgPicture.asset(
-        AppIcons.userImagePlaceholder,
+        package: AppConstants.packageImage,
+        AppConstants.icons.userImagePlaceholder,
       ),
     );
   }

@@ -1,10 +1,7 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
@@ -16,7 +13,9 @@ import 'package:avto_24_navigator_package/features/profile/presentation/blocs/ma
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/models_bloc/models_bloc.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/custom_model_item_mark.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/widgets/manufacturer_item.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 
 class EditManufacturersList extends StatefulWidget {
   const EditManufacturersList({super.key});
@@ -50,9 +49,10 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                     child: Align(
                       alignment: Alignment.center,
                       child: EmptyStateWidget(
+                        package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.nothing_found),
                         subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
-                        icon: AppImages.searchEmpty,
+                        icon: AppConstants.images.searchEmpty,
                       ),
                     ),
                   );
@@ -96,12 +96,13 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                             );
                           }
                           return ManufacturerItem(
+                            package: manufacturer.id == 0 ? AppConstants.packageImage : '',
                             onTap: () {
                               context.read<ModelsBloc>().add(SetManufacturerId(manufacturer.id));
                               context.read<EditCarBloc>().add(EditSetTemporaryManufacturer(manufacturer.id));
                             },
                             title: manufacturer.name,
-                            icon: manufacturer.id == 0 ? AppIcons.questionMark : manufacturer.icon,
+                            icon: manufacturer.id == 0 ? AppConstants.icons.question : manufacturer.icon,
                           );
                         },
                         itemCount: state.manufacturers.length,
@@ -111,7 +112,9 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                         },
                         hasMoreToFetch: state.fetchMore,
                         errorWidget: const SizedBox.shrink(),
-                        padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
+                        padding: EdgeInsets.only(bottom: MediaQuery
+                            .paddingOf(context)
+                            .bottom + 16),
                       );
                     },
                   ),

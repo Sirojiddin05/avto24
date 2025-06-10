@@ -47,6 +47,7 @@ class NavBarItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 errorWidget: SvgPicture.asset(
                   currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
+                  package: navBar.package.isEmpty? null: navBar.package,
                   height: 24,
                   width: 24,
                 ),
@@ -55,6 +56,7 @@ class NavBarItem extends StatelessWidget {
           else
             SvgPicture.asset(
               currentIndex == navBar.id ? navBar.selectedIcon : navBar.unSelectedIcon,
+              package: navBar.package.isEmpty? null: navBar.package,
               height: 24,
               width: 24,
             ),

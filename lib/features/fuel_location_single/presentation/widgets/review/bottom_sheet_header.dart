@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/activity_indicator.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class BottomSheetHeader extends StatelessWidget {
   final String title;
@@ -30,11 +28,19 @@ class BottomSheetHeader extends StatelessWidget {
   Widget closeIcon(BuildContext context) => Row(
         children: [
           WScaleAnimation(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              child: Padding(
-                  padding: const EdgeInsets.all(16), child: SvgPicture.asset(AppIcons.close, height: 20, width: 20))),
+            onTap: () {
+              Navigator.pop(context);
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: SvgPicture.asset(
+                AppConstants.icons.close,
+                package: AppConstants.packageImage,
+                height: 20,
+                width: 20,
+              ),
+            ),
+          ),
         ],
       );
 
@@ -49,7 +55,8 @@ class BottomSheetHeader extends StatelessWidget {
                 Navigator.pop(context);
               },
           child: SvgPicture.asset(
-            AppIcons.arrowLeft,
+            AppConstants.icons.arrowLeft,
+            package: AppConstants.packageImage,
             width: 24,
             height: 24,
             color: AppColors.tangaroa,

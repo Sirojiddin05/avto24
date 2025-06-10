@@ -1,13 +1,10 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:avto_24_navigator_package/features/map/presentation/widgets/animated_size_scale_map_widget.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ParkingMessageContainer extends StatelessWidget {
   const ParkingMessageContainer({super.key});
@@ -19,9 +16,10 @@ class ParkingMessageContainer extends StatelessWidget {
         final processes = state.processes;
         final processInParking = processes.where((element) => element.status == 'PARKING').toList();
         return AnimatedScaleSizeWidget(
+          package: AppConstants.packageImage,
           buttonText: context.localize(NavigatorLocaleKeys.more_details),
           onButtonTap: () {},
-          iconPath: AppImages.parkingInProgress,
+          iconPath: AppConstants.images.parkingInProgress,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

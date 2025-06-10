@@ -38,7 +38,7 @@ class QrButton extends StatelessWidget {
           ),
           child: AnimatedSwitcher(
             duration: AppConstants.animationDuration,
-            child: SvgPicture.asset(context.themedIcons.qrScan),
+            child: SvgPicture.asset(context.themedIcons.qrScan, package: AppConstants.packageImage),
           ),
         ),
       ),

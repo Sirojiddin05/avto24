@@ -1,15 +1,11 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
-import 'package:easy_localization/easy_localization.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/theme_mode_container.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
-import 'package:avto_24_navigator_package/features/common/presentation/blocs/theme_switcher_bloc/theme_switcher_bloc.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/widgets/theme_mode_container.dart';
-import 'package:avto_24_navigator_package/features/profile/presentation/widgets/white_wrapper_container.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
 
 class ThemeSwitcherWidget extends StatefulWidget {
   const ThemeSwitcherWidget({super.key});
@@ -30,9 +26,9 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
     NavigatorLocaleKeys.system,
   ];
   final List<String> themeImages = [
-    AppImages.lightTheme,
-    AppImages.darkTheme,
-    AppImages.systemTheme,
+    AppConstants.images.lightTheme,
+    AppConstants.images.darkTheme,
+    AppConstants.images.systemTheme,
   ];
 
   @override
@@ -44,7 +40,10 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
         children: [
           Row(
             children: [
-              SvgPicture.asset(AppIcons.themeMode),
+              SvgPicture.asset(
+                AppConstants.icons.themeMode,
+                package: AppConstants.packageImage,
+              ),
               const SizedBox(width: 8),
               Text(
                 context.localize(NavigatorLocaleKeys.app_mode),

@@ -1,5 +1,6 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/core/util/url_launch.dart';
@@ -25,7 +26,7 @@ class BusinessBottomSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 32),
-              SvgPicture.asset(AppIcons.manage),
+              SvgPicture.asset(AppConstants.icons.manage, package: AppConstants.packageImage),
               const SizedBox(height: 42),
               Text(
                 context.localize(NavigatorLocaleKeys.should_open_on_browser),

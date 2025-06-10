@@ -1,16 +1,15 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
 import 'package:avto_24_navigator_package/core/util/enums/pop_up_status.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/widgets/location_single_card_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/blocs/send_contact_detail_bloc/send_contact_detail_bloc.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/domain/entities/map_station_detail_entity.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/contacts_card_row.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FuelContactsCard extends StatefulWidget {
@@ -35,8 +34,8 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
   }
 
   void sendContact(String type) {
-    sendContactDetailBloc
-        .add(SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
+    sendContactDetailBloc.add(
+        SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
   }
 
   @override
@@ -54,8 +53,9 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.phone.isNotEmpty) ...{
               const SizedBox(height: 8),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
-                icon: AppIcons.phoneFill,
+                icon: AppConstants.icons.phoneFill,
                 value: widget.fuelDetail.phone,
                 hint: context.localize(NavigatorLocaleKeys.show_phone_number),
                 onTap: () {
@@ -72,9 +72,10 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.website.isNotEmpty) ...{
               const SizedBox(height: 16),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppIcons.globe,
+                icon: AppConstants.icons.globe,
                 value: widget.fuelDetail.website,
                 hint: context.localize(NavigatorLocaleKeys.show_web_address),
                 onTap: () async {
@@ -92,9 +93,10 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.email.isNotEmpty) ...{
               const SizedBox(height: 16),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppIcons.sms,
+                icon: AppConstants.icons.sms,
                 value: widget.fuelDetail.email,
                 hint: context.localize(NavigatorLocaleKeys.show_email),
                 onTap: () {
@@ -110,9 +112,10 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.telegram.isNotEmpty) ...{
               const SizedBox(height: 16),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppIcons.telegramIcon,
+                icon: AppConstants.icons.telegramIcon,
                 value: "Telegram",
                 hint: 'Telegram havolasini ochish',
                 onTap: () {
@@ -128,9 +131,10 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.instagram.isNotEmpty) ...{
               const SizedBox(height: 16),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppIcons.instagramIcon,
+                icon: AppConstants.icons.instagramIcon,
                 value: "Instgram",
                 hint: 'Instagram havolasini ochish',
                 isColor: true,
@@ -147,9 +151,10 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
             if (widget.fuelDetail.youtube.isNotEmpty) ...{
               const SizedBox(height: 16),
               FuelContactsCardRow(
+                package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppIcons.youtubeIcon,
+                icon: AppConstants.icons.youtubeIcon,
                 value: "Youtube",
                 hint: 'Youtube havolasini ochish',
                 onTap: () {

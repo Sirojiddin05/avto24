@@ -1,19 +1,17 @@
 import 'dart:io';
 
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:formz/formz.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/bloc/charging_process_bloc/charging_process_bloc.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/charging_car_data_component.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/single_process.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/error_state_text.dart';
-import 'package:avto_24_navigator_package/generated/locale_keys.g.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:formz/formz.dart';
 import 'package:vibration/vibration.dart';
 
 class ChargingProcessList extends StatelessWidget {
@@ -45,11 +43,19 @@ class ChargingProcessList extends StatelessWidget {
                   height: context.sizeOf.height - kToolbarHeight - context.padding.bottom,
                   child: Center(
                     child: EmptyStateWidget(
+                      package: AppConstants.packageImage,
                       // icon: AppImages.carIwatt,
                       title: context.localize(NavigatorLocaleKeys.no_charging_cars),
                       subtitle: context.localize(NavigatorLocaleKeys.connect_to_charging_station),
-                      titleTextStyle: Theme.of(context).textTheme.displayLarge,
-                      subtitleTextStyle: Theme.of(context).textTheme.titleSmall?.copyWith(fontSize: 12),
+                      titleTextStyle: Theme
+                          .of(context)
+                          .textTheme
+                          .displayLarge,
+                      subtitleTextStyle: Theme
+                          .of(context)
+                          .textTheme
+                          .titleSmall
+                          ?.copyWith(fontSize: 12),
                     ),
                   ),
                 ),

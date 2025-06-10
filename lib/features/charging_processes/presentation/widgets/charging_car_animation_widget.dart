@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:highlight_text/highlight_text.dart';
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/battery_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
+import 'package:flutter/material.dart';
+import 'package:highlight_text/highlight_text.dart';
 
 class ChargingCarAnimationWidget extends StatelessWidget {
   final double carScale;
@@ -13,6 +12,7 @@ class ChargingCarAnimationWidget extends StatelessWidget {
   final int fontSize;
   final FontWeight percentageFontWeight;
   final FontWeight percentageSignFontWeight;
+
   const ChargingCarAnimationWidget({
     super.key,
     required this.percentage,
@@ -33,7 +33,7 @@ class ChargingCarAnimationWidget extends StatelessWidget {
           children: [
             Center(
               child: Shimmer(
-                child: Image.asset(AppImages.transparentCar),
+                child: Image.asset(AppConstants.images.transparentCar, package: AppConstants.packageImage),
               ),
             ),
             Positioned(

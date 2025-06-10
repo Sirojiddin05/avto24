@@ -1,5 +1,4 @@
-import 'package:avto_24_navigator_package/core/config/app_colors.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/charge_location_single/presentation/blocs/charge_location_single_bloc/charge_location_single_bloc.dart';
@@ -51,7 +50,11 @@ class _SelectStationSheetState extends State<SelectStationSheet> {
                     onTap: () => Navigator.pop(context),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                      child: SvgPicture.asset(AppIcons.close, color: AppColors.blueBayoux),
+                      child: SvgPicture.asset(
+                        AppConstants.icons.close,
+                        package: AppConstants.packageImage,
+                        color: AppColors.blueBayoux,
+                      ),
                     ),
                   ),
                 ),

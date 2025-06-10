@@ -1,5 +1,5 @@
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
-import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
+
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/empty_state_widget.dart';
@@ -39,7 +39,8 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
             child: BlocProvider.value(
               value: context.read<LanguageBloc>(),
               child: SearchField(
-                searchIcon: AppIcons.searchLong,
+                searchIcon: AppConstants.icons.searchLong,
+                package: AppConstants.packageImage,
                 onChanged: (v) {
                   context.read<ManufacturersBloc>().add(SearchManufacturers(v));
                 },
@@ -64,9 +65,10 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
                     child: Align(
                       alignment: Alignment.center,
                       child: EmptyStateWidget(
+                        package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.nothing_found),
                         subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
-                        icon: AppImages.searchEmpty,
+                        icon: AppConstants.images.searchEmpty,
                       ),
                     ),
                   );
@@ -90,12 +92,13 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
                     itemBuilder: (context, index) {
                       final manufacturer = state.manufacturers[index];
                       return ManufacturerItem(
+                        package: manufacturer.id == 0 ? AppConstants.packageImage : '',
                         onTap: () {
                           context.read<ModelsBloc>().add(SetManufacturerId(manufacturer.id));
                           context.read<AddCarBloc>().add(SetManufacturer(manufacturer));
                         },
                         title: manufacturer.name,
-                        icon: manufacturer.id == 0 ? AppIcons.questionMark : manufacturer.icon,
+                        icon: manufacturer.id == 0 ? AppConstants.icons.question : manufacturer.icon,
                       );
                     },
                     itemCount: state.manufacturers.length,

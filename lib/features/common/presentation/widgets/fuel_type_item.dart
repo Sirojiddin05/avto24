@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:avto_24_navigator_package/core/config/app_icons.dart';
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_custom_tappable_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class FuelTypeItem extends StatelessWidget {
   final VoidCallback onTap;
@@ -10,6 +10,8 @@ class FuelTypeItem extends StatelessWidget {
   final String title;
   final Color rippleBaseColor;
   final Widget? badge;
+  final String package;
+
   const FuelTypeItem({
     super.key,
     required this.onTap,
@@ -17,6 +19,7 @@ class FuelTypeItem extends StatelessWidget {
     required this.title,
     required this.rippleBaseColor,
     this.badge,
+    required this.package,
   });
 
   @override
@@ -29,7 +32,7 @@ class FuelTypeItem extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(
           children: [
-            SvgPicture.asset(icon),
+            SvgPicture.asset(icon, package: package),
             const SizedBox(width: 16),
             Expanded(
               child: Text(
@@ -43,7 +46,10 @@ class FuelTypeItem extends StatelessWidget {
               badge!,
               const SizedBox(width: 4),
             },
-            SvgPicture.asset(AppIcons.chevronRightGrey)
+            SvgPicture.asset(
+              AppConstants.icons.chevronRightGrey,
+              package: AppConstants.packageImage,
+            )
           ],
         ),
       ),

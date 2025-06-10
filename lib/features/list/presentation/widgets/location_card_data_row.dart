@@ -6,10 +6,13 @@ import 'package:avto_24_navigator_package/core/util/extensions/build_context_ext
 class LocationCardDataRow extends StatelessWidget {
   final String icon;
   final String value;
+  final String package;
+
   const LocationCardDataRow({
     super.key,
     required this.icon,
     required this.value,
+    required this.package,
   });
 
   @override
@@ -20,6 +23,7 @@ class LocationCardDataRow extends StatelessWidget {
         children: [
           SvgPicture.asset(
             icon,
+            package: package,
             width: 20,
             height: 20,
             colorFilter: const ColorFilter.mode(AppColors.jungleMist, BlendMode.srcIn),
