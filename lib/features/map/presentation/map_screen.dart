@@ -198,6 +198,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver, Tick
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    mapController.dispose();
+    headerSizeController.dispose();
     super.dispose();
   }
 }
