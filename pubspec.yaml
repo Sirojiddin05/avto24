@@ -25,7 +25,7 @@ dependencies:
   flutter_touch_ripple: ^2.2.32
   json_annotation: ^4.9.0
   rxdart: ^0.28.0
-  geolocator: ^13.0.2
+  geolocator: ^14.0.0
   lottie: ^3.1.2
   bloc_concurrency: ^0.2.5
 #  connectivity_plus: ^6.1.1
