@@ -199,7 +199,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                           children: [
                             IconTextButton(
                               title: context.localize(NavigatorLocaleKeys.car_on_map),
-                              icon: AppConstants.icons.carOnMap,
+                              icon: PackageIcons.carOnMap,
                               package: AppConstants.packageImage,
                               rippleColor: context.theme.splashColor,
                               padding: !isAuthenticated
@@ -268,7 +268,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                                   return IconTextButton(
                                     package: AppConstants.packageImage,
                                     title: context.localize(NavigatorLocaleKeys.notifications),
-                                    icon: AppConstants.icons.notificationsGrey,
+                                    icon: PackageIcons.notificationsGrey,
                                     rippleColor: context.theme.splashColor,
                                     padding: const EdgeInsets.fromLTRB(12, 8, 12, 14),
                                     borderRadius: const BorderRadius.only(
@@ -330,7 +330,7 @@ class _SettingsPageState extends State<SettingsPage> with WidgetsBindingObserver
                     ),
                     const SizedBox(width: 4),
                     SvgPicture.asset(
-                      AppConstants.icons.logOutIcon,
+                      PackageIcons.logOutIcon,
                       package: AppConstants.packageImage,
                     )
                   ],

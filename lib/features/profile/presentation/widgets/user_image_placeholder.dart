@@ -16,7 +16,7 @@ class UserImagePlaceholder extends StatelessWidget {
       ),
       child: SvgPicture.asset(
         package: AppConstants.packageImage,
-        AppConstants.icons.userImagePlaceholder,
+        PackageIcons.userImagePlaceholder,
       ),
     );
   }

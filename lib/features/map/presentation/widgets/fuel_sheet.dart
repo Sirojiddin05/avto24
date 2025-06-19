@@ -94,7 +94,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                 child: Padding(
                                   padding: const EdgeInsets.fromLTRB(16, 8, 0, 16),
                                   child: SvgPicture.asset(
-                                    AppConstants.icons.backButton,
+                                    PackageIcons.backButton,
                                     package: AppConstants.packageImage,
                                     width: 24,
                                     height: 24,
@@ -137,7 +137,7 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                 // context.read<FilterBloc>().add(const SetSecondPageType(page: 1));
                               },
                               package: AppConstants.packageImage,
-                              icon: AppConstants.icons.selectedGasoline,
+                              icon: PackageIcons.selectedGasoline,
                               title: context.localize(NavigatorLocaleKeys.gasoline),
                               rippleBaseColor: AppColors.dodgerBlue,
                               badge: Builder(builder: (context) {
@@ -216,12 +216,12 @@ class _FuelTypesSheetState extends State<FuelTypesSheet> {
                                   crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                                   firstChild: SvgPicture.asset(
                                       package: AppConstants.packageImage,
-                                      AppConstants.icons.selectedGasoline,
+                                      PackageIcons.selectedGasoline,
                                       width: 40,
                                       height: 40),
                                   secondChild: SvgPicture.asset(
                                       package: AppConstants.packageImage,
-                                      AppConstants.icons.unselectedGasoline,
+                                      PackageIcons.unselectedGasoline,
                                       width: 40,
                                       height: 40),
                                   duration: const Duration(milliseconds: 300),

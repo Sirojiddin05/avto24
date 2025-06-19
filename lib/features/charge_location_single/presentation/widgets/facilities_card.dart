@@ -50,7 +50,7 @@ class FacilitiesCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        SvgPicture.asset(AppConstants.icons.chevronRightGrey, width: 16, height: 16),
+                        SvgPicture.asset(PackageIcons.chevronRightGrey, width: 16, height: 16),
                       ],
                     ),
                   ),
@@ -84,7 +84,7 @@ class FacilitiesCard extends StatelessWidget {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SvgPicture.asset(AppConstants.icons.plusWhite,
+                            SvgPicture.asset(PackageIcons.plusWhite,
                                 package: AppConstants.packageImage, width: 16, height: 16),
                             const SizedBox(width: 4),
                             Text(
@@ -116,7 +116,7 @@ class FacilitiesCard extends StatelessWidget {
                         } else
                           ...{
                             SvgPicture.asset(
-                              AppConstants.icons.iconPlaceholder,
+                              PackageIcons.iconPlaceholder,
                               package: AppConstants.packageImage,
                               width: 16,
                               height: 16,

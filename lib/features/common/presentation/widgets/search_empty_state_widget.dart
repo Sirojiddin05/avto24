@@ -24,7 +24,7 @@ class _SearchEmptyStateWidgetState extends State<SearchEmptyStateWidget> {
         const Spacer(),
         EmptyStateWidget(
           package: AppConstants.packageImage,
-          icon: AppConstants.images.searchEmpty,
+          icon: PackageImages.searchEmpty,
           title: context.localize(NavigatorLocaleKeys.nothing_found),
           subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
         ),

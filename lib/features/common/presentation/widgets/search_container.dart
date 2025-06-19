@@ -64,7 +64,10 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                   padding: const EdgeInsets.all(6),
                   child: Row(
                     children: [
-                      SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.avto24),
+                      SvgPicture.asset(
+                        package: AppConstants.packageImage,
+                        PackageIcons.avto24,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -73,7 +76,7 @@ class _SearchFilterContainerState extends State<SearchFilterContainer> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.search),
+                      SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.search),
                     ],
                   ),
                 ),

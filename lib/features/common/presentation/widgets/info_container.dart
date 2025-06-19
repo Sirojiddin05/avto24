@@ -43,7 +43,7 @@ class InfoContainer extends StatelessWidget {
         children: [
           SvgPicture.asset(
             package: package.isEmpty ? AppConstants.packageImage : package,
-            icon.isEmpty ? AppConstants.icons.info : icon,
+            icon.isEmpty ? PackageIcons.info : icon,
             color: iconColor,
           ),
           const SizedBox(width: 10),

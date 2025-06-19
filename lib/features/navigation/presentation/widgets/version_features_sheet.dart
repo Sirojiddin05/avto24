@@ -139,7 +139,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                                   const SizedBox(width: 4),
                                   SvgPicture.asset(
                                     package: AppConstants.packageImage,
-                                    AppConstants.icons.chevronDown,
+                                    PackageIcons.chevronDown,
                                     colorFilter: const ColorFilter.mode(AppColors.cyprus, BlendMode.srcIn),
                                     height: 20,
                                     width: 20,
@@ -188,7 +188,7 @@ class _VersionFeaturesSheetState extends State<VersionFeaturesSheet> with Single
                   borderRadius: BorderRadius.circular(50),
                 ),
                 child: SvgPicture.asset(
-                  AppConstants.icons.close,
+                  PackageIcons.close,
                   package: AppConstants.packageImage,
                 ),
               ),

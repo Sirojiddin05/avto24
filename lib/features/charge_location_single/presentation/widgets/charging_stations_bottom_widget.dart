@@ -36,7 +36,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                     }
                   },
                   child: SvgPicture.asset(
-                    AppConstants.icons.chevronLeftBlack,
+                    PackageIcons.chevronLeftBlack,
                     package: AppConstants.packageImage,
                     color: context.themedColors.cyprusToWhite,
                   ),
@@ -65,7 +65,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                       children: [
                         SvgPicture.asset(
                             package: AppConstants.packageImage,
-                            AppConstants.icons.stationWhite,
+                            PackageIcons.stationWhite,
                             color: AppColors.limeGreen),
                         const SizedBox(width: 4),
                         Expanded(
@@ -79,7 +79,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                         const SizedBox(width: 8),
                         SvgPicture.asset(
                           package: AppConstants.packageImage,
-                          AppConstants.icons.list,
+                          PackageIcons.list,
                           color: context.themedColors.cyprusToWhite,
                         ),
                       ],
@@ -99,7 +99,7 @@ class ChargingStationsBottomWidget extends StatelessWidget {
                   },
                   child: SvgPicture.asset(
                     package: AppConstants.packageImage,
-                    AppConstants.icons.chevronRightGrey,
+                    PackageIcons.chevronRightGrey,
                     height: 24,
                     width: 24,
                     color: context.themedColors.cyprusToWhite,

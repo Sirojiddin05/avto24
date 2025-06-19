@@ -35,7 +35,7 @@ class FacilityCardWidget extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    SvgPicture.asset(AppConstants.icons.tick, package: AppConstants.packageImage),
+                    SvgPicture.asset(PackageIcons.tick, package: AppConstants.packageImage),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(

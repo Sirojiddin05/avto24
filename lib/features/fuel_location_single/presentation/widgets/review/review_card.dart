@@ -60,7 +60,7 @@ class _ReviewCardState extends State<ReviewCard> {
             starsChanged: (r, c) => {},
             defaultStars: widget.review.rating,
             normalStar: SvgPicture.asset(
-              AppConstants.icons.empty,
+              PackageIcons.empty,
               package: AppConstants.packageImage,
             ),
             selectedStar: SvgPicture.asset(
@@ -150,7 +150,7 @@ class _ReviewCardState extends State<ReviewCard> {
                             child: Row(
                               children: [
                                 SvgPicture.asset(
-                                  AppConstants.icons.clock,
+                                  PackageIcons.clock,
                                   package: AppConstants.packageImage,
                                 ),
                                 const SizedBox(width: 4),

@@ -31,11 +31,11 @@ class AddCardBottomSheet extends StatefulWidget {
 
 class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
   final List<Widget> cardIcons = [
-    SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.cardNumber, key: const ValueKey<int>(0)),
-    SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.uzcard, key: const ValueKey<int>(1)),
-    SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.humo, key: const ValueKey<int>(2)),
-    SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.visa, key: const ValueKey<int>(3)),
-    SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.mastercard, key: const ValueKey<int>(4)),
+    SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.cardNumber, key: const ValueKey<int>(0)),
+    SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.uzcard, key: const ValueKey<int>(1)),
+    SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.humo, key: const ValueKey<int>(2)),
+    SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.visa, key: const ValueKey<int>(3)),
+    SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.mastercard, key: const ValueKey<int>(4)),
   ];
   late TextEditingController expireDateController;
   late TextEditingController cardCVVController;
@@ -259,7 +259,7 @@ class _AddCardBottomSheetState extends State<AddCardBottomSheet> {
                         launchUrlString("https://paylov.uz/", mode: LaunchMode.externalApplication);
                       },
                       child: SvgPicture.asset(
-                        AppConstants.icons.paylovIcon,
+                        PackageIcons.paylovIcon,
                         package: AppConstants.packageImage,
                       ),
                     ),

@@ -80,13 +80,13 @@ class _ListScreenState extends State<ListScreen> {
             listener: (ctx, state) => locationsBloc.add(const GetLocationsEvent()),
           ),
         ],
-        child: const Scaffold(
-          appBar: PreferredSize(
-            preferredSize: Size(double.infinity, 84),
-            child: SearchFilterList(),
-          ),
-          body: Shimmer(
-            child: LocationsList(),
+        child: Shimmer(
+          child: const Scaffold(
+            appBar: PreferredSize(
+              preferredSize: Size(double.infinity, 84),
+              child: SearchFilterList(),
+            ),
+            body: LocationsList(),
           ),
         ),
       ),

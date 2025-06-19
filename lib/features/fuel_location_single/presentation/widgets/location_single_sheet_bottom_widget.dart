@@ -223,7 +223,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         if (value == 1) ...{
                                           SvgPicture.asset(
                                             package: AppConstants.packageImage,
-                                            AppConstants.icons.star,
+                                            PackageIcons.star,
                                             colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                                           ),
                                           const SizedBox(width: 6),
@@ -248,7 +248,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                               children: [
                                                 SvgPicture.asset(
                                                   package: AppConstants.packageImage,
-                                                  AppConstants.icons.runner,
+                                                  PackageIcons.runner,
                                                   width: 16,
                                                   height: 16,
                                                   colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
@@ -318,7 +318,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                         padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),
                         child: SvgPicture.asset(
                           package: AppConstants.packageImage,
-                          AppConstants.icons.dotsHorizontal,
+                          PackageIcons.dotsHorizontal,
                         ),
                       ),
                     ),

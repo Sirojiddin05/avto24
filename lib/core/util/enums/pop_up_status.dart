@@ -11,9 +11,9 @@ enum PopUpStatus {
   final String Function() icon;
   final Color color;
 
-  static String _failure() => AppConstants.icons.popFailure;
+  static String _failure() => PackageIcons.popFailure;
 
-  static String _success() => AppConstants.icons.popSuccess;
+  static String _success() => PackageIcons.popSuccess;
 
   bool get isFailure => this == PopUpStatus.failure;
 

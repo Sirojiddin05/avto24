@@ -47,7 +47,7 @@ class AboutUsPage extends StatelessWidget {
                     Hero(
                       tag: 'mainLogo',
                       child: SvgPicture.asset(
-                        AppConstants.icons.splashLogo,
+                        PackageIcons.splashLogo,
                         width: context.sizeOf.width * .5,
                         package: AppConstants.packageImage,
                       ),
@@ -101,7 +101,7 @@ class AboutUsPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             SvgPicture.asset(
-                              AppConstants.icons.star,
+                              PackageIcons.star,
                               package: AppConstants.packageImage,
                             ),
                             const SizedBox(width: 8),

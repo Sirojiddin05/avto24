@@ -6,6 +6,7 @@ import 'package:avto_24_navigator_package/features/charging_processes/presentati
 import 'package:avto_24_navigator_package/features/charging_processes/presentation/widgets/chargings_list.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/app_bar_wrapper.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/chevron_back_button.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/shimmer_loader.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -32,29 +33,31 @@ class _ChargingProcessesScreenState extends State<ChargingProcessesScreen> with 
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: transactionsBloc,
-      child: Scaffold(
-        appBar: AppBarWrapper(
-          hasBackButton: true,
-          child: Row(
-            children: [
-              const ChevronBackButton(),
-              Expanded(
-                child: ChargersTab(
-                  tabController: tabController,
+    return Shimmer(
+      child: BlocProvider.value(
+        value: transactionsBloc,
+        child: Scaffold(
+          appBar: AppBarWrapper(
+            hasBackButton: true,
+            child: Row(
+              children: [
+                const ChevronBackButton(),
+                Expanded(
+                  child: ChargersTab(
+                    tabController: tabController,
+                  ),
                 ),
-              ),
+              ],
+            ),
+          ),
+          body: TabBarView(
+            controller: tabController,
+            physics: const BouncingScrollPhysics(),
+            children: const [
+              ChargingProcessList(),
+              TransactionHistoryList(),
             ],
           ),
-        ),
-        body: TabBarView(
-          controller: tabController,
-          physics: const BouncingScrollPhysics(),
-          children: const [
-            ChargingProcessList(),
-            TransactionHistoryList(),
-          ],
         ),
       ),
     );

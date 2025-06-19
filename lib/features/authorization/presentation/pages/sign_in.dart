@@ -83,7 +83,7 @@ class _SignInPageState extends State<SignInPage> {
       ],
       child: BaseAuthWrapper(
         package: AppConstants.packageImage,
-        icon: AppConstants.icons.signIn,
+        icon: PackageIcons.signIn,
         title: context.localize(NavigatorLocaleKeys.authorization),
         subtitle: context.localize(NavigatorLocaleKeys.you_need_input_phone_number_for_login),
         bodyWidgets: [

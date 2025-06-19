@@ -35,7 +35,7 @@ class _PaginatorPreloaderState extends State<PaginatorPreloader> with SingleTick
             );
           },
           child: SvgPicture.asset(
-            AppConstants.icons.loader,
+            PackageIcons.loader,
             package: AppConstants.packageImage,
             colorFilter: const ColorFilter.mode(AppColors.grey, BlendMode.srcIn),
           ),

@@ -59,7 +59,7 @@ class _CarSingleSheetState extends State<CarSingleSheet> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SvgPicture.asset(
-                AppConstants.icons.carBigBlue,
+                PackageIcons.carBigBlue,
                 package: AppConstants.packageImage,
               ),
               const Spacer(),

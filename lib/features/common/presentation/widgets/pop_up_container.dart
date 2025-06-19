@@ -49,7 +49,7 @@ class PopUpContainer extends StatelessWidget {
             onTap: onCancel,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 16, 16, 16),
-              child: SvgPicture.asset(AppConstants.icons.close, package: AppConstants.packageImage),
+              child: SvgPicture.asset(PackageIcons.close, package: AppConstants.packageImage),
             ),
           ),
         ],
@@ -60,11 +60,11 @@ class PopUpContainer extends StatelessWidget {
   String statusIcon(PopUpStatus status) {
     switch (status) {
       case PopUpStatus.success:
-        return AppConstants.icons.popSuccess;
+        return PackageIcons.popSuccess;
       case PopUpStatus.warning:
-        return AppConstants.icons.popFailure;
+        return PackageIcons.popFailure;
       case PopUpStatus.failure:
-        return AppConstants.icons.popFailure;
+        return PackageIcons.popFailure;
     }
   }
 

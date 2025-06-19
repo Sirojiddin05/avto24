@@ -59,7 +59,7 @@ class HelpSheet extends StatelessWidget {
                         IconTextButton(
                           package: AppConstants.packageImage,
                           title: state.help.helpPhoneNumber,
-                          icon: AppConstants.icons.phoneBlue,
+                          icon: PackageIcons.phoneBlue,
                           padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
                           onTap: () {
@@ -70,7 +70,7 @@ class HelpSheet extends StatelessWidget {
                         IconTextButton(
                           package: AppConstants.packageImage,
                           title: state.help.helpEmail,
-                          icon: AppConstants.icons.mailBlue,
+                          icon: PackageIcons.mailBlue,
                           padding: const EdgeInsets.all(12),
                           onTap: () {
                             launchUrlString(
@@ -83,7 +83,7 @@ class HelpSheet extends StatelessWidget {
                         IconTextButton(
                             package: AppConstants.packageImage,
                             title: state.help.helpTelegramLink,
-                            icon: AppConstants.icons.telegram,
+                            icon: PackageIcons.telegram,
                             borderRadius: const BorderRadius.vertical(bottom: Radius.circular(12)),
                             padding: const EdgeInsets.all(12),
                             onTap: () {

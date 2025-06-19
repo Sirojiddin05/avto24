@@ -19,7 +19,7 @@ class ChevronBackButton extends StatelessWidget {
         padding: padding ?? const EdgeInsets.all(16),
         child: SvgPicture.asset(
           package: AppConstants.packageImage,
-          AppConstants.icons.chevronLeftBlack,
+          PackageIcons.chevronLeftBlack,
           color: context.themedColors.cyprusToTaxBreak,
         ),
       ),

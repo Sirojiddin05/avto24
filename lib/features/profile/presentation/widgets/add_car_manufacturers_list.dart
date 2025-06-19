@@ -39,7 +39,7 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
             child: BlocProvider.value(
               value: context.read<LanguageBloc>(),
               child: SearchField(
-                searchIcon: AppConstants.icons.searchLong,
+                searchIcon: PackageIcons.searchLong,
                 package: AppConstants.packageImage,
                 onChanged: (v) {
                   context.read<ManufacturersBloc>().add(SearchManufacturers(v));
@@ -68,7 +68,7 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
                         package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.nothing_found),
                         subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
-                        icon: AppConstants.images.searchEmpty,
+                        icon: PackageImages.searchEmpty,
                       ),
                     ),
                   );
@@ -98,7 +98,7 @@ class _AddCarManufacturersListState extends State<AddCarManufacturersList> with 
                           context.read<AddCarBloc>().add(SetManufacturer(manufacturer));
                         },
                         title: manufacturer.name,
-                        icon: manufacturer.id == 0 ? AppConstants.icons.question : manufacturer.icon,
+                        icon: manufacturer.id == 0 ? PackageIcons.question : manufacturer.icon,
                       );
                     },
                     itemCount: state.manufacturers.length,

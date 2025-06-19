@@ -107,7 +107,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
               const SizedBox(width: 4),
               if (widget.fuelDetail.reviewCount != 0) ...[
                 SvgPicture.asset(
-                  AppConstants.icons.reviewStar,
+                  PackageIcons.reviewStar,
                   package: AppConstants.packageImage,
                 ),
                 const SizedBox(width: 4),

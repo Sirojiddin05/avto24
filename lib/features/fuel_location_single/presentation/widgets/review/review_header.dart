@@ -41,7 +41,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
         child: GestureDetector(
           onTap: onShare,
           child: SvgPicture.asset(
-            AppConstants.icons.share,
+            PackageIcons.share,
             package: AppConstants.packageImage,
             height: 24,
           ),
@@ -81,7 +81,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 8, 0),
             child: Image.asset(
-              AppConstants.images.anonymUser,
+              PackageImages.anonymUser,
               width: 40,
               height: 40,
               package: AppConstants.packageImage,
@@ -97,7 +97,7 @@ class _ReviewHeaderState extends State<ReviewHeader> {
             borderRadius: BorderRadius.circular(20),
             imageUrl: widget.review.user.avatar.s100x100,
             errorWidget: Image.asset(
-              AppConstants.images.user,
+              PackageImages.user,
               package: AppConstants.packageImage,
               width: 40,
               height: 40,

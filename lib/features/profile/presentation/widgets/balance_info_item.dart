@@ -53,7 +53,7 @@ class BalanceInfoItem extends StatelessWidget {
                     left: 0,
                     right: 0,
                     child: SvgPicture.asset(
-                      AppConstants.icons.balancePattern,
+                      PackageIcons.balancePattern,
                       package: AppConstants.packageImage,
                       fit: BoxFit.cover,
                       color: AppColors.white.withOpacity(0.07),
@@ -86,7 +86,7 @@ class BalanceInfoItem extends StatelessWidget {
                     child: Transform.rotate(
                       angle: -pi / 10,
                       child: Image.asset(
-                        AppConstants.images.balanceWallet,
+                        PackageImages.balanceWallet,
                         package: AppConstants.packageImage,
                         fit: BoxFit.fitWidth,
                         height: 110,

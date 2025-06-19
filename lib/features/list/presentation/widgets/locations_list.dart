@@ -76,7 +76,7 @@ class LocationsList extends StatelessWidget {
                       package: AppConstants.packageImage,
                       title: context.localize(NavigatorLocaleKeys.there_are_not_stations),
                       subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
-                      icon: AppConstants.images.emptyStation,
+                      icon: PackageImages.emptyStation,
                     ),
                   );
                 }

@@ -35,7 +35,7 @@ class FuelFacilityCardWidget extends StatelessWidget {
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         SvgPicture.asset(
-                          AppConstants.icons.tick,
+                          PackageIcons.tick,
                           package: AppConstants.packageImage,
                         ),
                         const SizedBox(width: 4),

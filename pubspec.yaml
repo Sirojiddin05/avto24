@@ -75,9 +75,7 @@ dependencies:
   number_text_input_formatter: ^1.0.0+8
   flutter_svg: ^2.0.7
   package_assets:
-    git:
-      url: https://github.com/Zafarbek708k/package_assets
-      ref: main
+    path: ../avto-assets
 
 
 dev_dependencies:
@@ -96,7 +94,6 @@ flutter:
   assets:
     - assets/
     - assets/cluster/
-    - assets/icons/
     - assets/lotties/
     - assets/images/
     - assets/fonts/

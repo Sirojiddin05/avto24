@@ -12,7 +12,7 @@ class SearchSliverDelegate extends SliverPersistentHeaderDelegate {
         opacity: getOpacity(shrinkOffset),
         child: SearchField(
           package: AppConstants.packageImage,
-          searchIcon: AppConstants.icons.searchLong,
+          searchIcon: PackageIcons.searchLong,
           fillColor: context.themedColors.solitudeToSolitudeO4,
           onChanged: (v) {
             // context.read<VendorsBloc>().add(SearchVendorsEvent(searchPattern: v));

@@ -216,7 +216,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               WidgetSpan(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.arrowDown),
+                  child: SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.arrowDown),
                 ),
               ),
             ],
@@ -239,7 +239,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                 WidgetSpan(
                     child: Padding(
                   padding: const EdgeInsets.only(bottom: 4),
-                  child: SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.arrowDown),
+                  child: SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.arrowDown),
                 )),
               ]),
         );
@@ -284,7 +284,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
                   style: context.textTheme.labelLarge!.copyWith(
                       fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.dodgerBlue1, fontFamily: 'Roboto'),
                 ),
-                WidgetSpan(child: SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.arrowDown)),
+                WidgetSpan(child: SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.arrowDown)),
               ]),
         );
       } else if (workDays.isNotEmpty) {
@@ -308,7 +308,7 @@ class FuelLocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               WidgetSpan(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 4.0),
-                  child: SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.arrowDown),
+                  child: SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.arrowDown),
                 ),
               ),
             ],

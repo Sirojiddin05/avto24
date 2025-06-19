@@ -16,7 +16,7 @@ class SheetCloseButton extends StatelessWidget {
       child: Padding(
         padding: padding ?? const EdgeInsets.fromLTRB(16, 8, 16, 16),
         child: SvgPicture.asset(
-          AppConstants.icons.closeBoldGrey,
+          PackageIcons.closeBoldGrey,
           package: AppConstants.packageImage,
         ),
       ),

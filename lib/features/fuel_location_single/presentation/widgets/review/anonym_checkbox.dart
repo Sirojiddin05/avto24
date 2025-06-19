@@ -59,7 +59,7 @@ class AnonymCheckbox extends StatelessWidget {
               ),
               child: isChecked
                   ? SvgPicture.asset(
-                      AppConstants.icons.checkboxActive,
+                      PackageIcons.checkboxActive,
                       package: AppConstants.packageImage,
                     )
                   : const SizedBox(),

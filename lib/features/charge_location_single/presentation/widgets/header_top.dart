@@ -30,7 +30,7 @@ class LocationSingleHeaderTop extends SliverPersistentHeaderDelegate {
           WScaleAnimation(
             onTap: () => Navigator.pop(context),
             child: SvgPicture.asset(
-              AppConstants.icons.clearRounded,
+              PackageIcons.clearRounded,
               package: AppConstants.packageImage,
               height: 28,
               width: 28,

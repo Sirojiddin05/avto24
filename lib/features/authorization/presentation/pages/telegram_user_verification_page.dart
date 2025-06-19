@@ -41,7 +41,7 @@ class _TelegramUserVerificationPageState extends State<TelegramUserVerificationP
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
       package: AppConstants.packageImage,
-      icon: AppConstants.icons.signIn,
+      icon: PackageIcons.signIn,
       title: context.localize(NavigatorLocaleKeys.verification_code),
       subtitleWidget: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 16, 0),

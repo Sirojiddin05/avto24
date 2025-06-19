@@ -12,17 +12,17 @@ enum WorkingModeEnum {
   final String Function() selectedIcon;
   final String Function() unSelectedIcon;
 
-  static String _allSelect() => AppConstants.icons.clockAll;
+  static String _allSelect() => PackageIcons.clockAll;
 
-  static String _allUnSelect() => AppConstants.icons.clockAllUnselect;
+  static String _allUnSelect() => PackageIcons.clockAllUnselect;
 
-  static String _openSelect() => AppConstants.icons.open;
+  static String _openSelect() => PackageIcons.open;
 
-  static String _openUnSelect() => AppConstants.icons.openUnselected;
+  static String _openUnSelect() => PackageIcons.openUnselected;
 
-  static String _openFullSelect() => AppConstants.icons.fullTime;
+  static String _openFullSelect() => PackageIcons.fullTime;
 
-  static String _openFullUnSelect() => AppConstants.icons.fullTimeUnselected;
+  static String _openFullUnSelect() => PackageIcons.fullTimeUnselected;
 
   const WorkingModeEnum(this.key, this.title, this.selectedIcon, this.unSelectedIcon);
 }

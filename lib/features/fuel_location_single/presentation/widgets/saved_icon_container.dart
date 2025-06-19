@@ -60,7 +60,7 @@ class _FuelSavedUnSaveButtonState extends State<FuelSavedUnSaveButton> {
         padding: const EdgeInsets.all(16),
         child: SvgPicture.asset(
           package: AppConstants.packageImage,
-          isSaved ? AppConstants.icons.saved : AppConstants.icons.unSaved,
+          isSaved ? PackageIcons.saved : PackageIcons.unSaved,
           height: widget.size,
           width: widget.size,
         ),

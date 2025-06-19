@@ -26,7 +26,7 @@ class BusinessBottomSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 32),
-              SvgPicture.asset(AppConstants.icons.manage, package: AppConstants.packageImage),
+              SvgPicture.asset(PackageIcons.manage, package: AppConstants.packageImage),
               const SizedBox(height: 42),
               Text(
                 context.localize(NavigatorLocaleKeys.should_open_on_browser),

@@ -71,7 +71,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
                       child: SvgPicture.asset(
-                        AppConstants.icons.chevronLeftBlack,
+                        PackageIcons.chevronLeftBlack,
                         package: AppConstants.packageImage,
                         colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
                         height: 24,
@@ -106,7 +106,7 @@ class _PaymentPresentSheetState extends State<PaymentPresentSheet> {
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: SvgPicture.asset(
-                      AppConstants.icons.close,
+                      PackageIcons.close,
                       package: AppConstants.packageImage,
                       colorFilter: ColorFilter.mode(AppColors.raven, BlendMode.srcIn),
                       height: 24,

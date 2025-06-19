@@ -44,7 +44,7 @@ class LocationStatusesWidget extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: SvgPicture.asset(
-              AppConstants.icons.union,
+              PackageIcons.union,
               package: AppConstants.packageImage,
             ),
           ),

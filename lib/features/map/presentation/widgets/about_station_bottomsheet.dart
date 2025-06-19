@@ -24,44 +24,44 @@ class _AboutStationBottomSheetState extends State<AboutStationBottomSheet> {
     List<StationCategoryEntity> stationTypes = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_gasoline),
-        icon: AppConstants.icons.stationGasoline,
+        icon: PackageIcons.stationGasoline,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_metan),
-        icon: AppConstants.icons.stationMetan,
+        icon: PackageIcons.stationMetan,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_propan),
-        icon: AppConstants.icons.stationPropan,
+        icon: PackageIcons.stationPropan,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_electric),
-        icon: AppConstants.icons.stationElectric,
+        icon: PackageIcons.stationElectric,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_fast_electric),
-        icon: AppConstants.icons.stationFastElectric,
+        icon: PackageIcons.stationFastElectric,
       ),
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_diesel),
-        icon: AppConstants.icons.stationDiesel,
+        icon: PackageIcons.stationDiesel,
       ),
     ];
     List<StationCategoryEntity> stationStatuses = [
       StationCategoryEntity(
         name: context.localize(NavigatorLocaleKeys.station_cheapest),
-        icon: AppConstants.icons.stationCheapest,
+        icon: PackageIcons.stationCheapest,
       ),
       StationCategoryEntity(
-        icon: AppConstants.icons.stationHasDiscount,
+        icon: PackageIcons.stationHasDiscount,
         name: context.localize(NavigatorLocaleKeys.station_has_discount),
       ),
       StationCategoryEntity(
-        icon: AppConstants.icons.stationSimple,
+        icon: PackageIcons.stationSimple,
         name: context.localize(NavigatorLocaleKeys.station_simple),
       ),
       StationCategoryEntity(
-        icon: AppConstants.icons.stationNotWorking,
+        icon: PackageIcons.stationNotWorking,
         name: context.localize(NavigatorLocaleKeys.station_not_working),
       ),
     ];

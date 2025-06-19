@@ -159,35 +159,35 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
           listener: (context, state) {
             carouselController.animateToPage(state.selectedStationIndex);
           },
-          child: WKeyboardDismisser(
-            child: Stack(
-              children: [
-                BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                  builder: (context, state) {
-                    return BackgroundImage(
-                      headerOpacity: headerOpacity,
-                      logo: state.location.vendor.logo,
-                    );
-                  },
-                ),
-                ValueListenableBuilder(
-                  valueListenable: headerOpacity,
-                  builder: (context, value, child) {
-                    return Positioned.fill(
-                      child: (value != 1)
-                          ? GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: const ColoredBox(color: Colors.transparent),
-                            )
-                          : const SizedBox(),
-                    );
-                  },
-                ),
-                Positioned.fill(
-                  top: MediaQueryData.fromView(View.of(context)).padding.top,
-                  child: Shimmer(
+          child: Shimmer(
+            child: WKeyboardDismisser(
+              child: Stack(
+                children: [
+                  BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
+                    builder: (context, state) {
+                      return BackgroundImage(
+                        headerOpacity: headerOpacity,
+                        logo: state.location.vendor.logo,
+                      );
+                    },
+                  ),
+                  ValueListenableBuilder(
+                    valueListenable: headerOpacity,
+                    builder: (context, value, child) {
+                      return Positioned.fill(
+                        child: (value != 1)
+                            ? GestureDetector(
+                                onTap: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const ColoredBox(color: Colors.transparent),
+                              )
+                            : const SizedBox(),
+                      );
+                    },
+                  ),
+                  Positioned.fill(
+                    top: MediaQueryData.fromView(View.of(context)).padding.top,
                     child: DraggableScrollableSheet(
                       snap: true,
                       snapSizes: const [.7, .83, 1],
@@ -393,38 +393,38 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                       },
                     ),
                   ),
-                ),
-                BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                  builder: (ctx, state) {
-                    return BlocProvider.value(
-                      value: context.read<LanguageBloc>(),
-                      child: LocationSingleSheetBottomWidget(
-                        onChargeTap: () {
-                          showMaterialModalBottomSheet(
-                            context: context,
-                            isDismissible: true,
-                            enableDrag: true,
-                            backgroundColor: Colors.transparent,
-                            builder: (ctx) {
-                              return MultiBlocProvider(
-                                providers: [
-                                  BlocProvider<ChargeLocationSingleBloc>.value(value: chargeLocationSingleBloc),
-                                  BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                  BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-                                  BlocProvider.value(value: context.read<LanguageBloc>()),
-                                ],
-                                child: StationSingleSheet(
-                                  carouselController: carouselController,
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ],
+                  BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
+                    builder: (ctx, state) {
+                      return BlocProvider.value(
+                        value: context.read<LanguageBloc>(),
+                        child: LocationSingleSheetBottomWidget(
+                          onChargeTap: () {
+                            showMaterialModalBottomSheet(
+                              context: context,
+                              isDismissible: true,
+                              enableDrag: true,
+                              backgroundColor: Colors.transparent,
+                              builder: (ctx) {
+                                return MultiBlocProvider(
+                                  providers: [
+                                    BlocProvider<ChargeLocationSingleBloc>.value(value: chargeLocationSingleBloc),
+                                    BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                    BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                                    BlocProvider.value(value: context.read<LanguageBloc>()),
+                                  ],
+                                  child: StationSingleSheet(
+                                    carouselController: carouselController,
+                                  ),
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),

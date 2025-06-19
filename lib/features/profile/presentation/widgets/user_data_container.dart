@@ -137,7 +137,7 @@ class UserDataContainer extends StatelessWidget {
                 ),
                 SvgPicture.asset(
                   package: AppConstants.packageImage,
-                  AppConstants.icons.chevronRightGrey,
+                  PackageIcons.chevronRightGrey,
                 )
               ],
             );

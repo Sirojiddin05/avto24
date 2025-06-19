@@ -23,7 +23,7 @@ class ChargerInfoWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.circlePlug),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.circlePlug),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -37,7 +37,7 @@ class ChargerInfoWidget extends StatelessWidget {
           Divider(height: 17, color: context.theme.dividerColor, indent: 25),
           Row(
             children: [
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.parking),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.parking),
               const SizedBox(width: 6),
               Text(
                 '${getCost()} ${context.localize(NavigatorLocaleKeys.sum)}/${context.localize(NavigatorLocaleKeys.minute_plural_genitive)}',

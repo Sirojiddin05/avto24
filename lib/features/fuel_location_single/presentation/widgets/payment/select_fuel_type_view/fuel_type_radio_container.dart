@@ -55,7 +55,7 @@ class FuelTypeRadioContainer extends StatelessWidget {
                                   style: context.textTheme.headlineMedium?.copyWith(color: AppColors.tangaroa)),
                               const SizedBox(width: 4),
                               SvgPicture.asset(
-                                isAvailable ? AppConstants.icons.checkCircle : AppConstants.icons.minusCircle,
+                                isAvailable ? PackageIcons.checkCircle : PackageIcons.minusCircle,
                                 package: AppConstants.packageImage,
                               ),
                             ],

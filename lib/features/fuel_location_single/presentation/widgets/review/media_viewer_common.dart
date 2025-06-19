@@ -163,7 +163,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
               },
               child: SvgPicture.asset(
                 package: AppConstants.packageImage,
-                AppConstants.icons.play,
+                PackageIcons.play,
                 height: 36,
               ),
             )
@@ -186,7 +186,7 @@ class _MediaViewerCommonState extends State<MediaViewerCommon> {
                 padding: const EdgeInsets.only(right: 16),
                 child: SvgPicture.asset(
                   package: AppConstants.packageImage,
-                  AppConstants.icons.closeMediaReview,
+                  PackageIcons.closeMediaReview,
                 ),
               ),
             ),

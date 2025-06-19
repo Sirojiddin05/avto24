@@ -76,7 +76,7 @@ class _AddCarSheetHeaderState extends State<AddCarSheetHeader> with TickerProvid
                             padding: const EdgeInsets.fromLTRB(16, 16, 4, 16),
                             child: SvgPicture.asset(
                               package: AppConstants.packageImage,
-                              AppConstants.icons.chevronLeftBlack,
+                              PackageIcons.chevronLeftBlack,
                             ),
                           ),
                         )

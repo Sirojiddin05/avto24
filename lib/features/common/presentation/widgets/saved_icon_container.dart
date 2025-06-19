@@ -67,7 +67,7 @@ class SavedUnSaveButton extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: SvgPicture.asset(
-                state.location.isFavorite ? AppConstants.icons.saved : AppConstants.icons.unSaved,
+                state.location.isFavorite ? PackageIcons.saved : PackageIcons.unSaved,
                 package: AppConstants.packageImage,
                 height: size,
                 width: size,

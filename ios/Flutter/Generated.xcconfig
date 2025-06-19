@@ -1,6 +1,6 @@
 // This is a generated file; do not edit or check into version control.
-FLUTTER_ROOT=/Users/macbook/development/flutter
-FLUTTER_APPLICATION_PATH=/Users/macbook/Projects/avto-24
+FLUTTER_ROOT=/Users/sirojiddinasatullayev/development/flutter
+FLUTTER_APPLICATION_PATH=/Users/sirojiddinasatullayev/StudioProjects/navigator
 COCOAPODS_PARALLEL_CODE_SIGN=true
 FLUTTER_TARGET=lib/main.dart
 FLUTTER_BUILD_DIR=build

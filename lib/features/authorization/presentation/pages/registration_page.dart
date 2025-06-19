@@ -51,7 +51,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
         child: BaseAuthWrapper(
           package: AppConstants.packageImage,
           hasBackButton: false,
-          icon: AppConstants.icons.signIn,
+          icon: PackageIcons.signIn,
           title: context.localize(NavigatorLocaleKeys.registration),
           subtitle: context.localize(NavigatorLocaleKeys.input_necessary_fields),
           bodyWidgets: [

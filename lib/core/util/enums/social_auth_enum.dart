@@ -11,9 +11,9 @@ enum SocialAuthType {
   final String title;
   final Color color;
 
-  static String _telegram() => AppConstants.icons.telegram;
+  static String _telegram() => PackageIcons.telegram;
 
-  static String _commeta() => AppConstants.icons.commetaId;
+  static String _commeta() => PackageIcons.commetaId;
 
   const SocialAuthType(this.icon, this.title, this.color);
 }

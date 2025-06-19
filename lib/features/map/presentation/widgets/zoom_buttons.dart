@@ -26,7 +26,7 @@ class MapZoomButtons extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(5),
                 child: SvgPicture.asset(
-                  AppConstants.icons.plus,
+                  PackageIcons.plus,
                   package: AppConstants.packageImage,
                   width: 24,
                   height: 24,
@@ -52,7 +52,7 @@ class MapZoomButtons extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(5),
                 child: SvgPicture.asset(
-                  AppConstants.icons.minus,
+                  PackageIcons.minus,
                   package: AppConstants.packageImage,
                   width: 24,
                   height: 24,

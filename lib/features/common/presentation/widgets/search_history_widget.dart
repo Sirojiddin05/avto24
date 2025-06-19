@@ -84,8 +84,8 @@ class SearchHistoryWidget extends StatelessWidget {
                           const SizedBox(width: 16),
                           SvgPicture.asset(
                             searchHistory[index].stationType == 'FUEL'
-                                ? AppConstants.icons.searchHistory
-                                : AppConstants.icons.historyIcon,
+                                ? PackageIcons.searchHistory
+                                : PackageIcons.historyIcon,
                             package: AppConstants.packageImage,
                           ),
                           const SizedBox(width: 8),
@@ -126,7 +126,7 @@ class SearchHistoryWidget extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: SvgPicture.asset(
-                                AppConstants.icons.closeBoldGrey,
+                                PackageIcons.closeBoldGrey,
                                 package: AppConstants.packageImage,
                               ),
                             ),

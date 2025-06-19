@@ -164,7 +164,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                     child: Row(
                       children: [
                         SvgPicture.asset(
-                          AppConstants.icons.camera,
+                          PackageIcons.camera,
                           package: AppConstants.packageImage,
                           width: 24,
                           height: 24,
@@ -188,7 +188,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                     child: Row(
                       children: [
                         SvgPicture.asset(
-                          AppConstants.icons.gallery,
+                          PackageIcons.gallery,
                           package: AppConstants.packageImage,
                           width: 24,
                           height: 24,
@@ -323,7 +323,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                           child: SvgPicture.asset(
-                            AppConstants.icons.infoCircle,
+                            PackageIcons.infoCircle,
                             package: AppConstants.packageImage,
                             height: 20,
                             fit: BoxFit.scaleDown,
@@ -365,7 +365,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                               fit: BoxFit.cover,
                                               errorWidget: (context, url, error) {
                                                 return Image.asset(
-                                                  AppConstants.images.defAvatarCommeta,
+                                                  PackageImages.defAvatarCommeta,
                                                   package: AppConstants.packageImage,
                                                 );
                                               },
@@ -433,7 +433,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                       shakeOffset: 5,
                                       child: CustomStarRating(
                                         normalStar: SvgPicture.asset(
-                                          AppConstants.icons.empty,
+                                          PackageIcons.empty,
                                           package: AppConstants.packageImage,
                                         ),
                                         selectedStar: ValueListenableBuilder<int>(
@@ -529,7 +529,7 @@ class _AddReviewToCompanyProductPageState extends State<AddReviewToCompanyProduc
                                     child: Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                                       child: SvgPicture.asset(
-                                        AppConstants.icons.media,
+                                        PackageIcons.media,
                                         package: AppConstants.packageImage,
                                       ),
                                     ),

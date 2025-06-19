@@ -21,7 +21,7 @@ class CheapestBadge extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SvgPicture.asset(AppConstants.icons.cheapest, package: AppConstants.packageImage, width: 12, height: 12),
+          SvgPicture.asset(PackageIcons.cheapest, package: AppConstants.packageImage, width: 12, height: 12),
           const SizedBox(width: 2),
           Text(
             context.localize(NavigatorLocaleKeys.cheapest),

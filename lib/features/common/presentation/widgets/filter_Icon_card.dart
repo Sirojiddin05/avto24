@@ -32,13 +32,13 @@ class FilterIconCard extends StatelessWidget {
               if (isActive) ...{
                 SvgPicture.asset(
                   package: AppConstants.packageImage,
-                  AppConstants.icons.filterSelected,
+                  PackageIcons.filterSelected,
                   color: AppColors.white,
                 )
               } else ...{
                 SvgPicture.asset(
                   package: AppConstants.packageImage,
-                  AppConstants.icons.filter,
+                  PackageIcons.filter,
                 )
               },
               const SizedBox(width: 4),

@@ -25,7 +25,7 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
   Widget build(BuildContext context) {
     return OptionContainer(
       title: '${context.localize(NavigatorLocaleKeys.birth_date)} *',
-      icon: AppConstants.icons.calendar,
+      icon: PackageIcons.calendar,
       package: AppConstants.packageImage,
       content: Builder(
         builder: (ctx) {

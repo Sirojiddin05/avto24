@@ -43,7 +43,7 @@ class NoInternetBottomSheet extends StatelessWidget {
               children: [
                 const SizedBox(height: 28),
                 Image.asset(
-                  AppConstants.images.noInternet,
+                  PackageImages.noInternet,
                   package: AppConstants.packageImage,
                   width: 163,
                   height: 163,

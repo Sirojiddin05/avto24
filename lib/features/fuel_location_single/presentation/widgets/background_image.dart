@@ -77,7 +77,7 @@ class _FuelBackgroundImageState extends State<FuelBackgroundImage> {
                           end: Alignment.bottomCenter,
                         )),
                         child: SvgPicture.asset(
-                          AppConstants.icons.emptyAvtoIcon,
+                          PackageIcons.emptyAvtoIcon,
                           package: AppConstants.packageImage,
                           height: 80,
                           width: 80,

@@ -39,7 +39,7 @@ class MyCardsSheetHeader extends StatelessWidget {
                   child: Row(
                     children: [
                       SvgPicture.asset(
-                        AppConstants.icons.edit,
+                        PackageIcons.edit,
                         package: AppConstants.packageImage,
                       ),
                       const SizedBox(width: 4),

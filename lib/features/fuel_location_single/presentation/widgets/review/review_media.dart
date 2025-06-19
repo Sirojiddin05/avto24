@@ -45,7 +45,7 @@ class _ReviewMediaState extends State<ReviewMedia> {
         Container(color: AppColors.tangaroa.withOpacity(.2)),
         Center(
             child: SvgPicture.asset(
-          AppConstants.icons.play,
+          PackageIcons.play,
           package: AppConstants.packageImage,
         ))
       ]);

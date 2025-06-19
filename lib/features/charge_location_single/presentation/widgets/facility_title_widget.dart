@@ -23,7 +23,7 @@ class FacilityTitleWidget extends StatelessWidget {
           const SizedBox(width: 4),
         } else ...{
           SvgPicture.asset(
-            AppConstants.icons.iconPlaceholder,
+            PackageIcons.iconPlaceholder,
             package: AppConstants.packageImage,
             width: 16,
             height: 16,

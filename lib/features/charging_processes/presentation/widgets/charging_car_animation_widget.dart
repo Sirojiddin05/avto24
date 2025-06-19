@@ -32,9 +32,7 @@ class ChargingCarAnimationWidget extends StatelessWidget {
         child: Stack(
           children: [
             Center(
-              child: Shimmer(
-                child: Image.asset(AppConstants.images.transparentCar, package: AppConstants.packageImage),
-              ),
+              child: Image.asset(PackageImages.transparentCar, package: AppConstants.packageImage),
             ),
             Positioned(
               top: 0,

@@ -45,25 +45,25 @@ enum OtherFuelTypes {
   final Color selectedColor;
   final String key;
 
-  static String _methaneSelect() => AppConstants.icons.selectedMetan;
+  static String _methaneSelect() => PackageIcons.selectedMetan;
 
-  static String _methaneUnSelect() => AppConstants.icons.unselectedMetan;
+  static String _methaneUnSelect() => PackageIcons.unselectedMetan;
 
-  static String _propaneUnSelect() => AppConstants.icons.unselectedMetan;
+  static String _propaneUnSelect() => PackageIcons.unselectedMetan;
 
-  static String _propaneSelect() => AppConstants.icons.selectedPropan;
+  static String _propaneSelect() => PackageIcons.selectedPropan;
 
-  static String _dieselSelect() => AppConstants.icons.selectedDiesel;
+  static String _dieselSelect() => PackageIcons.selectedDiesel;
 
-  static String _dieselUnSelect() => AppConstants.icons.unselectedDiesel;
+  static String _dieselUnSelect() => PackageIcons.unselectedDiesel;
 
-  static String _dieselUnSelectWinter() => AppConstants.icons.unselectedDiesel;
+  static String _dieselUnSelectWinter() => PackageIcons.unselectedDiesel;
 
-  static String _dieselSelectWinter() => AppConstants.icons.selectedDiesel;
+  static String _dieselSelectWinter() => PackageIcons.selectedDiesel;
 
-  static String _chargingSelectStations() => AppConstants.icons.selectedChargingStations;
+  static String _chargingSelectStations() => PackageIcons.selectedChargingStations;
 
-  static String _chargingUnSelectStations() => AppConstants.icons.unSelectedChargingStations;
+  static String _chargingUnSelectStations() => PackageIcons.unSelectedChargingStations;
 
   const OtherFuelTypes(
     this.title,

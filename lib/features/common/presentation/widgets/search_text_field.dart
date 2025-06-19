@@ -86,7 +86,7 @@ class _SearchFieldState extends State<SearchField> {
         child: Padding(
           padding: const EdgeInsets.all(8),
           child: SvgPicture.asset(
-            widget.searchIcon.isEmpty ? AppConstants.icons.chevronLeft : widget.searchIcon,
+            widget.searchIcon.isEmpty ? PackageIcons.chevronLeft : widget.searchIcon,
             package: widget.package.isEmpty ? AppConstants.packageImage : widget.package,
           ),
         ),

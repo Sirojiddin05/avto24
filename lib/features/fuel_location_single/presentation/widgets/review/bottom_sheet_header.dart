@@ -34,7 +34,7 @@ class BottomSheetHeader extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: SvgPicture.asset(
-                AppConstants.icons.close,
+                PackageIcons.close,
                 package: AppConstants.packageImage,
                 height: 20,
                 width: 20,
@@ -55,7 +55,7 @@ class BottomSheetHeader extends StatelessWidget {
                 Navigator.pop(context);
               },
           child: SvgPicture.asset(
-            AppConstants.icons.arrowLeft,
+            PackageIcons.arrowLeft,
             package: AppConstants.packageImage,
             width: 24,
             height: 24,

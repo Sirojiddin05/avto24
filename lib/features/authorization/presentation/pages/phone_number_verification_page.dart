@@ -61,7 +61,7 @@ class _CodeVerificationPageState extends State<CodeVerificationPage> {
   @override
   Widget build(BuildContext context) {
     return BaseAuthWrapper(
-      icon: AppConstants.icons.shieldAlt,
+      icon: PackageIcons.shieldAlt,
       package: AppConstants.packageImage,
       // title: LocaleKeys.verification_code.tr(),
       title: context.localize(NavigatorLocaleKeys.verification_code),

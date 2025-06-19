@@ -37,7 +37,7 @@ class WCheckBox extends StatelessWidget {
             child: child,
           );
         },
-        child: isChecked ? SvgPicture.asset(AppConstants.icons.check, package: AppConstants.packageImage) : null,
+        child: isChecked ? SvgPicture.asset(PackageIcons.check, package: AppConstants.packageImage) : null,
       ),
     );
   }

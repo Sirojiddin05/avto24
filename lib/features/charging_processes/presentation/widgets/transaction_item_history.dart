@@ -48,7 +48,7 @@ class TransactionHistoryItem extends StatelessWidget {
                     borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: context.theme.dividerColor),
                   ),
-                  child: SvgPicture.asset(AppConstants.icons.roundedPlug, package: AppConstants.packageImage),
+                  child: SvgPicture.asset(PackageIcons.roundedPlug, package: AppConstants.packageImage),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

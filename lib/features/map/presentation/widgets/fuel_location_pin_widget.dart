@@ -56,17 +56,6 @@ class FuelLocationPinWidget extends StatelessWidget {
               alignment: Alignment.center,
               child: SvgPicture.string(
                 getIcon(),
-                placeholderBuilder: (_) => Container(
-                  width: 10,
-                  height: 10,
-                  color: Colors.yellow,
-                ),
-                errorBuilder: (_, __, ___) => Container(
-                  width: 10,
-                  height: 10,
-                  color: Colors.red,
-                ),
-
                 // color: getIconColor(),
               ),
             ),

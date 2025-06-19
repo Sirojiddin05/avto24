@@ -38,7 +38,7 @@ class ManufacturerItem extends StatelessWidget {
                   if (!(icon.contains('https://'))) {
                     if (icon.isEmpty) {
                       return SvgPicture.asset(
-                        AppConstants.icons.smallCarPlaceholder,
+                        PackageIcons.smallCarPlaceholder,
                         package: package,
                       );
                     }
@@ -56,7 +56,7 @@ class ManufacturerItem extends StatelessWidget {
               ),
             ),
             SvgPicture.asset(
-              AppConstants.icons.chevronRightGrey,
+              PackageIcons.chevronRightGrey,
               package: AppConstants.packageImage,
             )
           ],

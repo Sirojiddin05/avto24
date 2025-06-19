@@ -41,7 +41,7 @@ class LocationSingleHeaderAddress extends SliverPersistentHeaderDelegate {
               ),
               if (distance.isNotEmpty && distance != '-1.0') ...{
                 const SizedBox(width: 16),
-                SvgPicture.asset(AppConstants.icons.runner, package: AppConstants.packageImage),
+                SvgPicture.asset(PackageIcons.runner, package: AppConstants.packageImage),
                 const SizedBox(width: 4),
                 Text(
                   distance,

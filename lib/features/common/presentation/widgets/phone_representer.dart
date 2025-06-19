@@ -30,7 +30,7 @@ class PhoneRepresenter extends StatelessWidget {
           ),
           const SizedBox(width: 4),
           if (hasEdit) ...{
-            SvgPicture.asset(AppConstants.icons.pencil, package: AppConstants.packageImage),
+            SvgPicture.asset(PackageIcons.pencil, package: AppConstants.packageImage),
           },
         ],
       ),

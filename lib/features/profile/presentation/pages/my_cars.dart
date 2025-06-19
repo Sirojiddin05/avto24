@@ -93,7 +93,7 @@ class _MyCarsPageState extends State<MyCarsPage> {
                 } else {
                   return Center(
                     child: EmptyStateWidget(
-                      icon: AppConstants.images.carsEmpty,
+                      icon: PackageImages.carsEmpty,
                       package: AppConstants.packageImage,
                       title: context.localize(NavigatorLocaleKeys.you_have_no_cars_yet),
                       subtitle: context.localize(NavigatorLocaleKeys
@@ -127,7 +127,7 @@ class _MyCarsPageState extends State<MyCarsPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  AppConstants.icons.circlePlus,
+                  PackageIcons.circlePlus,
                   package: AppConstants.packageImage,
                 ),
                 const SizedBox(width: 4),

@@ -53,7 +53,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                 child: QuickFilterWidget(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.fuel),
-                  icon: AppConstants.icons.fuel,
+                  icon: PackageIcons.fuel,
                   onTap: () {
                     final petrol = context.read<MapBloc>().state.selectedPetrolTypes;
                     final otherFuelTypes = context.read<MapBloc>().state.selectedOtherFuelTypes;
@@ -101,7 +101,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                           : is24_7
                               ? context.localize(NavigatorLocaleKeys.open_24)
                               : context.localize(NavigatorLocaleKeys.open),
-                      icon: AppConstants.icons.clock,
+                      icon: PackageIcons.clock,
                       colorFilter: ColorFilter.mode(AppColors.black, BlendMode.srcIn),
                       onTap: () {
                         showModalBottomSheet(
@@ -149,7 +149,7 @@ class _MapQuickFiltersState extends State<MapQuickFilters> {
                       return QuickFilterWidget(
                         package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.facilities),
-                        icon: areFacilitiesActive ? AppConstants.icons.wcActive : AppConstants.icons.wc,
+                        icon: areFacilitiesActive ? PackageIcons.wcActive : PackageIcons.wc,
                         onTap: () {
                           final selectedFacilities = context.read<MapBloc>().state.selectedFacilities;
                           showModalBottomSheet(

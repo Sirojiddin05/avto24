@@ -7,22 +7,20 @@ class TransactionHistoryLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer(
-      child: SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: List.generate(10, (index) {
-            return const Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TransactionHistoryCardLoader(),
-                SizedBox(height: 16),
-              ],
-            );
-          }),
-        ),
+    return SingleChildScrollView(
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(10, (index) {
+          return const Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TransactionHistoryCardLoader(),
+              SizedBox(height: 16),
+            ],
+          );
+        }),
       ),
     );
   }

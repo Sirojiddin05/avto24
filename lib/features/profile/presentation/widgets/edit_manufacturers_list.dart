@@ -52,7 +52,7 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                         package: AppConstants.packageImage,
                         title: context.localize(NavigatorLocaleKeys.nothing_found),
                         subtitle: context.localize(NavigatorLocaleKeys.nothing_found_to_your_request),
-                        icon: AppConstants.images.searchEmpty,
+                        icon: PackageImages.searchEmpty,
                       ),
                     ),
                   );
@@ -102,7 +102,7 @@ class _EditManufacturersListState extends State<EditManufacturersList> {
                               context.read<EditCarBloc>().add(EditSetTemporaryManufacturer(manufacturer.id));
                             },
                             title: manufacturer.name,
-                            icon: manufacturer.id == 0 ? AppConstants.icons.question : manufacturer.icon,
+                            icon: manufacturer.id == 0 ? PackageIcons.question : manufacturer.icon,
                           );
                         },
                         itemCount: state.manufacturers.length,

@@ -146,7 +146,7 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> with WidgetsBinding
                                       padding: const EdgeInsets.only(top: 16),
                                       child: EmptyStateWidget(
                                         package: AppConstants.packageImage,
-                                        icon: AppConstants.icons.creditCards,
+                                        icon: PackageIcons.creditCards,
                                         title: context.localize(NavigatorLocaleKeys.you_dont_have_a_card),
                                         subtitle: context.localize(NavigatorLocaleKeys.add_your_card_to_make_payment),
                                       ),

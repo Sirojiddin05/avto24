@@ -234,11 +234,11 @@ class ConnectorCard extends StatelessWidget {
     final status = ConnectorStatus.fromString(connector.status);
     if (status.isBusy || status.isBooked) return const SizedBox.shrink();
     if (connector.status == 'Preparing' && isNearToStation) {
-      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.preparing);
+      return SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.preparing);
     } else if (connector.status == 'Available' && isNearToStation) {
-      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.connect);
+      return SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.connect);
     } else if (status.isNotWorking) {
-      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.notworkingStatus);
+      return SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.notworkingStatus);
     } else {
       return SvgPicture.asset(status.icon());
     }

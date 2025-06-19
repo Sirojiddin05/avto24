@@ -22,7 +22,7 @@ class LoginToSystemContainer extends StatelessWidget {
           Row(
             children: [
               SvgPicture.asset(
-                AppConstants.icons.loginToSystem,
+                PackageIcons.loginToSystem,
                 package: AppConstants.packageImage,
               ),
               const SizedBox(width: 12),
@@ -74,7 +74,7 @@ class LoginToSystemContainer extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
                 SvgPicture.asset(
-                  AppConstants.icons.loginIcon,
+                  PackageIcons.loginIcon,
                   package: AppConstants.packageImage,
                 )
               ],

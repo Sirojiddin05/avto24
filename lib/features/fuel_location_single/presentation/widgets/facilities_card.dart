@@ -53,7 +53,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         SvgPicture.asset(
-                          AppConstants.icons.chevronRightGrey,
+                          PackageIcons.chevronRightGrey,
                           width: 16,
                           height: 16,
                           package: AppConstants.packageImage,
@@ -93,7 +93,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                           children: [
                             SvgPicture.asset(
                               package: AppConstants.packageImage,
-                              AppConstants.icons.plusWhite,
+                              PackageIcons.plusWhite,
                               width: 16,
                               height: 16,
                             ),
@@ -129,7 +129,7 @@ class FuelFacilitiesCard extends StatelessWidget {
                         } else ...{
                           SvgPicture.asset(
                             package: AppConstants.packageImage,
-                            AppConstants.icons.iconPlaceholder,
+                            PackageIcons.iconPlaceholder,
                             width: 16,
                             height: 16,
                           ),

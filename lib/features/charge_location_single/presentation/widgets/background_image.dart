@@ -39,7 +39,7 @@ class BackgroundImage extends StatelessWidget {
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           image: AssetImage(
-                            AppConstants.images.locationSingleHeaderBg,
+                            PackageImages.locationSingleHeaderBg,
                             package: AppConstants.packageImage,
                           ),
                           fit: BoxFit.cover,

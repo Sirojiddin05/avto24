@@ -28,7 +28,7 @@ class UpdateDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(AppConstants.icons.updateDialogVector, package: AppConstants.packageImage),
+              SvgPicture.asset(PackageIcons.updateDialogVector, package: AppConstants.packageImage),
               const SizedBox(height: 24),
               Text(
                 context.localize(NavigatorLocaleKeys.update_app),

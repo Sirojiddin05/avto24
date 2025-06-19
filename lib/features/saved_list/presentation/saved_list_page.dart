@@ -82,7 +82,7 @@ class _SavedListScreenState extends State<SavedListScreen> {
                               package: AppConstants.packageImage,
                               title: context.localize(NavigatorLocaleKeys.there_are_no_saved_stations),
                               subtitle: context.localize(NavigatorLocaleKeys.you_have_not_save_stations_yet),
-                              icon: AppConstants.images.emptyStation,
+                              icon: PackageImages.emptyStation,
                             ),
                           ),
                         ),

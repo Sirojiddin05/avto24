@@ -57,7 +57,7 @@ class SelectedCompaniesLogos extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(8),
                     child: SvgPicture.asset(
-                      AppConstants.icons.logoPlaceholder,
+                      PackageIcons.logoPlaceholder,
                       package: AppConstants.packageImage,
                       color: AppColors.zircon,
                     ),

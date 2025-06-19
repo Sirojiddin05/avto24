@@ -387,7 +387,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    precacheImage(AssetImage(AppConstants.images.splashBackground, package: AppConstants.packageImage), context);
+    precacheImage(AssetImage(PackageImages.splashBackground, package: AppConstants.packageImage), context);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
       child: BlocBuilder<ThemeSwitcherBloc, ThemeSwitcherState>(

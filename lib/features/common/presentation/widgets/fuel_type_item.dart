@@ -47,7 +47,7 @@ class FuelTypeItem extends StatelessWidget {
               const SizedBox(width: 4),
             },
             SvgPicture.asset(
-              AppConstants.icons.chevronRightGrey,
+              PackageIcons.chevronRightGrey,
               package: AppConstants.packageImage,
             )
           ],

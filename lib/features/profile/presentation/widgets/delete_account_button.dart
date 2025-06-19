@@ -22,7 +22,7 @@ class DeleteAccountButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SvgPicture.asset(AppConstants.icons.trash, package: AppConstants.packageImage),
+            SvgPicture.asset(PackageIcons.trash, package: AppConstants.packageImage),
             const SizedBox(width: 4),
             Text(
               context.localize(NavigatorLocaleKeys.delete_account),

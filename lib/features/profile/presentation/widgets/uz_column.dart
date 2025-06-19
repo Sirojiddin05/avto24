@@ -11,9 +11,9 @@ class UzColumn extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.bigFlag),
+        SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.bigFlag),
         const SizedBox(height: 4),
-        SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.bigUz, width: 12)
+        SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.bigUz, width: 12)
       ],
     );
   }

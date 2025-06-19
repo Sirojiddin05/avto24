@@ -37,7 +37,7 @@ class PresentSheetHeader extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 child: Padding(
                   padding: paddingOfCloseIcon ?? const EdgeInsets.all(16),
-                  child: SvgPicture.asset(AppConstants.icons.closeBoldGrey, package: AppConstants.packageImage),
+                  child: SvgPicture.asset(PackageIcons.closeBoldGrey, package: AppConstants.packageImage),
                 ),
               ),
             ),

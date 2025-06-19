@@ -97,7 +97,7 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                                 child: Padding(
                                   padding: const EdgeInsets.fromLTRB(16, 12, 8, 18),
                                   child: SvgPicture.asset(
-                                    AppConstants.icons.backButton,
+                                    PackageIcons.backButton,
                                     package: AppConstants.packageImage,
                                   ),
                                 ),
@@ -117,7 +117,7 @@ class _FilterHeaderState extends State<FilterHeader> with SingleTickerProviderSt
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                         child: SvgPicture.asset(
-                          AppConstants.icons.closeBoldGrey,
+                          PackageIcons.closeBoldGrey,
                           package: AppConstants.packageImage,
                         ),
                       ),

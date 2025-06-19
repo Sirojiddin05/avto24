@@ -45,7 +45,7 @@ class PhoneNumberContainer extends StatelessWidget {
                 ),
                 padding: const EdgeInsets.all(6),
                 margin: const EdgeInsets.only(right: 12),
-                child: SvgPicture.asset(AppConstants.icons.phone, package: AppConstants.packageImage),
+                child: SvgPicture.asset(PackageIcons.phone, package: AppConstants.packageImage),
               ),
               Expanded(
                 child: Text(

@@ -12,7 +12,7 @@ class StationBackgroundImage extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.only(top: 16, bottom: 20),
         child: SvgPicture.asset(
-          AppConstants.icons.stationBack,
+          PackageIcons.stationBack,
           package: AppConstants.packageImage,
           color: context.themedColors.ghostToblackPearl,
         ),

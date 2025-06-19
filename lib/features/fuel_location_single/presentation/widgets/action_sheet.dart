@@ -104,7 +104,7 @@ class FuelActionSheet extends StatelessWidget {
                                 ),
                                 child: SvgPicture.asset(
                                     package: AppConstants.packageImage,
-                                    AppConstants.icons.route,
+                                    PackageIcons.route,
                                     width: 20,
                                     height: 20),
                               ),
@@ -137,7 +137,7 @@ class FuelActionSheet extends StatelessWidget {
                                 ),
                                 child: SvgPicture.asset(
                                   package: AppConstants.packageImage,
-                                  AppConstants.icons.shareIcon,
+                                  PackageIcons.shareIcon,
                                   width: 20,
                                   height: 20,
                                   colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),
@@ -190,7 +190,7 @@ class FuelActionSheet extends StatelessWidget {
                                 ),
                                 child: SvgPicture.asset(
                                   package: AppConstants.packageImage,
-                                  AppConstants.icons.compliance,
+                                  PackageIcons.compliance,
                                   width: 20,
                                   height: 20,
                                   colorFilter: ColorFilter.mode(AppColors.white, BlendMode.srcIn),

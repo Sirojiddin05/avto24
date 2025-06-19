@@ -51,7 +51,7 @@ class TransactionHistoryList extends StatelessWidget {
                       package: AppConstants.packageImage,
                       title: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
                       subtitle: context.localize(NavigatorLocaleKeys.there_is_nothing_here_yet),
-                      icon: AppConstants.images.emptyTransaction,
+                      icon: PackageImages.emptyTransaction,
                     ),
                   ),
                 ),

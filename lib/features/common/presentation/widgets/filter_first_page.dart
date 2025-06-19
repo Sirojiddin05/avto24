@@ -45,7 +45,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             onTap: () {
               context.read<FilterBloc>().add(const SetSecondPageType(page: 0));
             },
-            icon: AppConstants.icons.electricStation,
+            icon: PackageIcons.electricStation,
             title: context.localize(NavigatorLocaleKeys.electric_stations),
             rippleBaseColor: AppColors.limeGreen1,
             badge: BlocBuilder<FilterBloc, FilterState>(
@@ -79,7 +79,7 @@ class _FilterFirstPageState extends State<FilterFirstPage> {
             onTap: () {
               context.read<FilterBloc>().add(const SetSecondPageType(page: 1));
             },
-            icon: AppConstants.icons.selectedGasoline,
+            icon: PackageIcons.selectedGasoline,
             title: context.localize(NavigatorLocaleKeys.gasoline),
             rippleBaseColor: AppColors.dodgerBlue,
             badge: BlocBuilder<FilterBloc, FilterState>(

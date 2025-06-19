@@ -39,7 +39,7 @@ class FuelTypeItem extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   SvgPicture.asset(
-                    isAvailable ? AppConstants.icons.checkCircle : AppConstants.icons.minusCircle,
+                    isAvailable ? PackageIcons.checkCircle : PackageIcons.minusCircle,
                     package: AppConstants.packageImage,
                   ),
                 ],
@@ -56,7 +56,7 @@ class FuelTypeItem extends StatelessWidget {
                       ? Row(
                           children: [
                             SvgPicture.asset(
-                              AppConstants.icons.flash2,
+                              PackageIcons.flash2,
                               package: AppConstants.packageImage,
                             ),
                             const SizedBox(width: 2),

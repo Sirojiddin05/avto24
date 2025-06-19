@@ -109,7 +109,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 child: Padding(
                   padding: const EdgeInsets.all(12),
                   child: SvgPicture.asset(
-                    AppConstants.icons.trash,
+                    PackageIcons.trash,
                     package: AppConstants.packageImage,
                   ),
                 ),
@@ -255,7 +255,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           children: [
                             Expanded(child: Text(value, style: context.textTheme.bodyMedium)),
                             SvgPicture.asset(
-                              AppConstants.icons.calendar,
+                              PackageIcons.calendar,
                               package: AppConstants.packageImage,
                             ),
                           ],

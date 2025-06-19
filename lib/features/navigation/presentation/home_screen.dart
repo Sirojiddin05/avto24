@@ -284,7 +284,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                           padding: EdgeInsets.fromLTRB(16, 8 + context.padding.top, 16, 12),
                           child: Row(
                             children: [
-                              SvgPicture.asset(AppConstants.icons.appIcon,
+                              SvgPicture.asset(PackageIcons.appIcon,
                                   package: AppConstants.packageImage, height: 28, width: 28),
                               const SizedBox(width: 8),
                               Text("Yoqilg‘i xaritasi", style: context.textTheme.displayLarge),
@@ -306,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                       child: Padding(
                                         padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
                                         child: SvgPicture.asset(
-                                          AppConstants.icons.dotsHorizontal,
+                                          PackageIcons.dotsHorizontal,
                                           package: AppConstants.packageImage,
                                         ),
                                       ),
@@ -324,7 +324,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                                       child: Padding(
                                         padding: const EdgeInsets.fromLTRB(4, 0, 4, 0),
                                         child: SvgPicture.asset(
-                                          AppConstants.icons.closeBoldGrey,
+                                          PackageIcons.closeBoldGrey,
                                           package: AppConstants.packageImage,
                                         ),
                                       ),

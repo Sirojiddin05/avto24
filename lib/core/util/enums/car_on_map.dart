@@ -80,31 +80,31 @@ enum CarOnMap {
     }
   }
 
-  static String _whiteCarImage() => AppConstants.images.whiteCar;
+  static String _whiteCarImage() => PackageImages.whiteCar;
 
-  static String _whiteCarIcon() => AppConstants.images.whiteCarNavigator;
+  static String _whiteCarIcon() => PackageImages.whiteCarNavigator;
 
-  static String _taxiImage() => AppConstants.images.taxiCar;
+  static String _taxiImage() => PackageImages.taxiCar;
 
-  static String _taxiIcon() => AppConstants.images.taxi;
+  static String _taxiIcon() => PackageImages.taxi;
 
-  static String _blackCarIcon() => AppConstants.images.blackCarNavigator;
+  static String _blackCarIcon() => PackageImages.blackCarNavigator;
 
-  static String _blackCarImage() => AppConstants.images.blackCar;
+  static String _blackCarImage() => PackageImages.blackCar;
 
-  static String _redCarImage() => AppConstants.images.redCar;
+  static String _redCarImage() => PackageImages.redCar;
 
-  static String _redCarIcon() => AppConstants.images.redCarNavigator;
+  static String _redCarIcon() => PackageImages.redCarNavigator;
 
-  static String _whiteSuvIcon() => AppConstants.images.whiteSuvNavigator;
+  static String _whiteSuvIcon() => PackageImages.whiteSuvNavigator;
 
-  static String _whiteSuvImage() => AppConstants.images.whiteSuv;
+  static String _whiteSuvImage() => PackageImages.whiteSuv;
 
-  static String _operImage() => AppConstants.images.oper;
+  static String _operImage() => PackageImages.oper;
 
-  static String _operIcon() => AppConstants.images.operNavigator;
+  static String _operIcon() => PackageImages.operNavigator;
 
-  static String _sportCarImage() => AppConstants.images.userIcon;
+  static String _sportCarImage() => PackageImages.userIcon;
 
-  static String _sportCarIcon() => AppConstants.images.sportCar;
+  static String _sportCarIcon() => PackageImages.sportCar;
 }

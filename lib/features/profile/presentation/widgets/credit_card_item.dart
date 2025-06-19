@@ -48,7 +48,7 @@ class CreditCardItem extends StatelessWidget {
                     border: Border.all(width: 1, color: context.theme.dividerColor),
                   ),
                   child:
-                      Image.asset(AppConstants.images.humo, package: AppConstants.packageImage, height: 28, width: 28),
+                      Image.asset(PackageImages.humo, package: AppConstants.packageImage, height: 28, width: 28),
                 ),
                 const SizedBox(width: 8),
                 Column(

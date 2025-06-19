@@ -86,7 +86,7 @@ class ThemeModeContainer extends StatelessWidget {
                             },
                             child: value == groupValue
                                 ? SvgPicture.asset(
-                                    AppConstants.icons.roundedCheck,
+                                    PackageIcons.roundedCheck,
                                     package: AppConstants.packageImage,
                                   )
                                 : const SizedBox(),

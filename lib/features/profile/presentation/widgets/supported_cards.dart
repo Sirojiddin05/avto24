@@ -25,13 +25,13 @@ class SupportedCards extends StatelessWidget {
           ),
           Row(
             children: [
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.uzcard),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.uzcard),
               const SizedBox(width: 8),
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.humo),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.humo),
               const SizedBox(width: 8),
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.visa),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.visa),
               const SizedBox(width: 8),
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.mastercard),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.mastercard),
             ],
           ),
         ],

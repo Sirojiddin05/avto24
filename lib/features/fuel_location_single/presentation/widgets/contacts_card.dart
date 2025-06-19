@@ -55,7 +55,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
               FuelContactsCardRow(
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
-                icon: AppConstants.icons.phoneFill,
+                icon: PackageIcons.phoneFill,
                 value: widget.fuelDetail.phone,
                 hint: context.localize(NavigatorLocaleKeys.show_phone_number),
                 onTap: () {
@@ -75,7 +75,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppConstants.icons.globe,
+                icon: PackageIcons.globe,
                 value: widget.fuelDetail.website,
                 hint: context.localize(NavigatorLocaleKeys.show_web_address),
                 onTap: () async {
@@ -96,7 +96,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppConstants.icons.sms,
+                icon: PackageIcons.sms,
                 value: widget.fuelDetail.email,
                 hint: context.localize(NavigatorLocaleKeys.show_email),
                 onTap: () {
@@ -115,7 +115,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppConstants.icons.telegramIcon,
+                icon: PackageIcons.telegramIcon,
                 value: "Telegram",
                 hint: 'Telegram havolasini ochish',
                 onTap: () {
@@ -134,7 +134,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppConstants.icons.instagramIcon,
+                icon: PackageIcons.instagramIcon,
                 value: "Instgram",
                 hint: 'Instagram havolasini ochish',
                 isColor: true,
@@ -154,7 +154,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
                 package: AppConstants.packageImage,
                 sendContactDetailBloc: sendContactDetailBloc,
                 fuelDetail: widget.fuelDetail,
-                icon: AppConstants.icons.youtubeIcon,
+                icon: PackageIcons.youtubeIcon,
                 value: "Youtube",
                 hint: 'Youtube havolasini ochish',
                 onTap: () {

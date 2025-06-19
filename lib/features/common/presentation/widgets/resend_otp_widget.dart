@@ -111,7 +111,7 @@ class _ResendOtpWidgetState extends State<ResendOtpWidget> with SingleTickerProv
                               child: child,
                             );
                           },
-                          child: SvgPicture.asset(AppConstants.icons.refresh, package: AppConstants.packageImage),
+                          child: SvgPicture.asset(PackageIcons.refresh, package: AppConstants.packageImage),
                         ),
                       ],
                     ),

@@ -42,8 +42,8 @@ class LogoContainer extends StatelessWidget {
 
   String get logoPlaceHolder {
     if (isCharger) {
-      return AppConstants.icons.logoPlaceholder;
+      return PackageIcons.logoPlaceholder;
     }
-    return AppConstants.icons.iconPlaceholder;
+    return PackageIcons.iconPlaceholder;
   }
 }

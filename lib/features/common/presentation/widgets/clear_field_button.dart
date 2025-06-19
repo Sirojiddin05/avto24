@@ -18,7 +18,7 @@ class ClearFieldButton extends StatelessWidget {
       onTap: onClear,
       child: Padding(
         padding: const EdgeInsets.all(10),
-        child: SvgPicture.asset(AppConstants.icons.clearRounded, package: AppConstants.packageImage),
+        child: SvgPicture.asset(PackageIcons.clearRounded, package: AppConstants.packageImage),
       ),
     );
   }

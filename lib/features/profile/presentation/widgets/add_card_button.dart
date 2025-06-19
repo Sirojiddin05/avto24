@@ -34,7 +34,7 @@ class AddCardButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SvgPicture.asset(AppConstants.icons.plus,
+              SvgPicture.asset(PackageIcons.plus,
                   package: AppConstants.packageImage, color: context.theme.primaryColor),
               const SizedBox(width: 4),
               Text(context.localize(NavigatorLocaleKeys.add_card))

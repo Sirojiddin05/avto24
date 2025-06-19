@@ -47,7 +47,7 @@ class SplashScreen extends StatelessWidget {
             child: Scaffold(
               body: Center(
                 child: SvgPicture.asset(
-                  AppConstants.icons.splashLogo,
+                  PackageIcons.splashLogo,
                   package: AppConstants.packageImage,
                 ),
               ),

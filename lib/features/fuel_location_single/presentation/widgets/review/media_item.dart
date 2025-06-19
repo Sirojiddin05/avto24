@@ -105,7 +105,7 @@ class _MediaItemState extends State<MediaItem> {
                     context.read<ReviewBloc>().add(RemoveMedia(widget.item));
                   },
                   child: SvgPicture.asset(
-                    AppConstants.icons.deleteMedia,
+                    PackageIcons.deleteMedia,
                     package: AppConstants.packageImage,
                   ),
                 ),
@@ -134,7 +134,7 @@ class _MediaItemState extends State<MediaItem> {
                           );
                         },
                         child: SvgPicture.asset(
-                          AppConstants.icons.play,
+                          PackageIcons.play,
                           package: AppConstants.packageImage,
                         ),
                       ),

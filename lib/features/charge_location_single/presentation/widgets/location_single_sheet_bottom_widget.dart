@@ -127,7 +127,7 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SvgPicture.asset(AppConstants.icons.stationWhite, package: AppConstants.packageImage),
+                            SvgPicture.asset(PackageIcons.stationWhite, package: AppConstants.packageImage),
                             const SizedBox(width: 6),
                             Text(
                               context.localize(NavigatorLocaleKeys.charge),
@@ -161,7 +161,7 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                         padding: const EdgeInsets.fromLTRB(12, 20, 16, 20),
                         child: SvgPicture.asset(
                           package: AppConstants.packageImage,
-                          AppConstants.icons.dotsHorizontal,
+                          PackageIcons.dotsHorizontal,
                         ),
                       ),
                     ),

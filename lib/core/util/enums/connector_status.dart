@@ -22,13 +22,13 @@ enum ConnectorStatus {
 
   bool get isNotWorking => this == ConnectorStatus.notWorking;
 
-  static String _free() => AppConstants.icons.freeStatus;
+  static String _free() => PackageIcons.freeStatus;
 
   static String _busy() => '';
 
   static String _booked() => '';
 
-  static String _notWorking() => AppConstants.icons.freeStatus;
+  static String _notWorking() => PackageIcons.freeStatus;
 
   static ConnectorStatus fromString(String status) {
     switch (status) {

@@ -42,7 +42,7 @@ class WImage extends StatelessWidget {
             errorWidget ??
             SvgPicture.asset(
               package: AppConstants.packageImage,
-              AppConstants.icons.placeholder,
+              PackageIcons.placeholder,
             ),
       ),
     );

@@ -137,7 +137,7 @@ class WAppBar extends StatelessWidget implements PreferredSizeWidget {
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           SvgPicture.asset(
-                                            backButtonIcon ?? AppConstants.icons.arrowLeft,
+                                            backButtonIcon ?? PackageIcons.arrowLeft,
                                             package: AppConstants.packageImage,
                                             height: 24,
                                             fit: BoxFit.scaleDown,

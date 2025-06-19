@@ -57,7 +57,7 @@ class _MediaViewerState extends State<MediaViewer> {
                 child: Padding(
                   padding: const EdgeInsets.only(right: 16),
                   child: SvgPicture.asset(
-                    AppConstants.icons.closeMediaReview,
+                    PackageIcons.closeMediaReview,
                     package: AppConstants.packageImage,
                   ),
                 ),
@@ -130,7 +130,7 @@ class _MediaViewerState extends State<MediaViewer> {
                                       // );
                                     },
                                     child: SvgPicture.asset(
-                                      AppConstants.icons.play,
+                                      PackageIcons.play,
                                       package: AppConstants.packageImage,
                                       height: 36,
                                     ),

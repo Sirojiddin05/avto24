@@ -68,7 +68,7 @@ class ActionSheet extends StatelessWidget {
                   rippleColor: AppColors.sun.withAlpha(30),
                   padding: const EdgeInsets.all(7),
                   child: SvgPicture.asset(
-                    AppConstants.icons.shareIcon,
+                    PackageIcons.shareIcon,
                     package: AppConstants.packageImage,
                   ),
                 ),
@@ -105,7 +105,7 @@ class ActionSheet extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         SvgPicture.asset(
-                          AppConstants.icons.route,
+                          PackageIcons.route,
                           package: AppConstants.packageImage,
                         ),
                         const SizedBox(width: 12),
@@ -144,7 +144,7 @@ class ActionSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(7),
                   rippleColor: AppColors.amaranth.withAlpha(30),
                   color: AppColors.amaranth.withOpacity(0.18),
-                  child: SvgPicture.asset(AppConstants.icons.compliance, package: AppConstants.packageImage),
+                  child: SvgPicture.asset(PackageIcons.compliance, package: AppConstants.packageImage),
                 ),
                 const SizedBox(width: 16),
               ],

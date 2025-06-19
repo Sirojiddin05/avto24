@@ -19,7 +19,7 @@ class FuelFacilityTitleWidget extends StatelessWidget {
           SvgPicture.network(icon, width: 16, height: 16),
           const SizedBox(width: 4),
         } else ...{
-          SvgPicture.asset(AppConstants.icons.iconPlaceholder, width: 16, height: 16),
+          SvgPicture.asset(PackageIcons.iconPlaceholder, width: 16, height: 16),
         },
         const SizedBox(width: 8),
         Text(

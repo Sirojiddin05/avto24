@@ -95,7 +95,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                                 Center(
                                   child: EmptyStateWidget(
                                     package: AppConstants.packageImage,
-                                    icon: AppConstants.icons.creditCards,
+                                    icon: PackageIcons.creditCards,
                                     title: context.localize(NavigatorLocaleKeys.you_dont_have_a_card),
                                     subtitle: context.localize(NavigatorLocaleKeys.add_your_card_to_make_payment),
                                   ),
@@ -122,7 +122,7 @@ class _PayWithCardSheetState extends State<PayWithCardSheet> {
                     package: AppConstants.packageImage,
                     margin: const EdgeInsets.fromLTRB(16, 6, 16, 36),
                     color: AppColors.amaranth.withOpacity(0.1),
-                    icon: AppConstants.icons.debt,
+                    icon: PackageIcons.debt,
                     title: context.localize(NavigatorLocaleKeys.you_have_debt_of_amount),
                     titleTextStyle: context.textTheme.labelMedium?.copyWith(color: AppColors.cyprus),
                     infoText: '${state.user.balance} UZS',

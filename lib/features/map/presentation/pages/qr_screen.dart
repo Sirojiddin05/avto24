@@ -103,7 +103,7 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: SvgPicture.asset(
-                        onFlash ? AppConstants.icons.flashLightOf : AppConstants.icons.flashLightOn,
+                        onFlash ? PackageIcons.flashLightOf : PackageIcons.flashLightOn,
                         package: AppConstants.packageImage,
                         width: 40,
                         height: 40,
@@ -124,7 +124,7 @@ class _ScanStationState extends State<ScanStation> with TickerProviderStateMixin
                         ),
                         clipBehavior: Clip.hardEdge,
                         child: SvgPicture.asset(
-                          AppConstants.icons.qrScreenXmark,
+                          PackageIcons.qrScreenXmark,
                           package: AppConstants.packageImage,
                           height: 32,
                           width: 32,

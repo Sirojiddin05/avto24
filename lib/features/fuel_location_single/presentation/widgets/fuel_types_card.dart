@@ -106,7 +106,7 @@ class FuelTypesCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 SvgPicture.asset(
-                  AppConstants.icons.send,
+                  PackageIcons.send,
                   package: AppConstants.packageImage,
                 ),
                 const SizedBox(width: 6),

@@ -102,7 +102,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
             mainAxisSize: MainAxisSize.min,
             children: [
               SvgPicture.asset(
-                AppConstants.icons.share,
+                PackageIcons.share,
                 package: AppConstants.packageImage,
               ),
               const SizedBox(width: 4),
@@ -119,7 +119,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           child: Row(
             children: [
               SvgPicture.asset(
-                AppConstants.icons.likedUserBlue,
+                PackageIcons.likedUserBlue,
                 package: AppConstants.packageImage,
               ),
               const SizedBox(width: 8),
@@ -134,7 +134,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
           child: Row(
             children: [
               SvgPicture.asset(
-                AppConstants.icons.likedUserGrey,
+                PackageIcons.likedUserGrey,
                 package: AppConstants.packageImage,
               ),
               const SizedBox(width: 8),
@@ -157,7 +157,7 @@ class _ReviewShareAndLikeState extends State<ReviewShareAndLike> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4, 12, 12, 12),
           child: SvgPicture.asset(
-            liked ? AppConstants.icons.likedActive : AppConstants.icons.likedInactive,
+            liked ? PackageIcons.likedActive : PackageIcons.likedInactive,
             package: AppConstants.packageImage,
           ),
         ),

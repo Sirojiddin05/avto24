@@ -54,14 +54,14 @@ class _AnimatedLocationIconState extends State<AnimatedLocationIcon> with Ticker
         children: [
           SvgPicture.asset(
             package: AppConstants.packageImage,
-            AppConstants.icons.myLocationOutlined,
+            PackageIcons.myLocationOutlined,
             color: widget.color,
           ),
           ScaleTransition(
             scale: _animation,
             child: SvgPicture.asset(
               package: AppConstants.packageImage,
-              AppConstants.icons.myLocationCenter,
+              PackageIcons.myLocationCenter,
               color: widget.color,
             ),
           ),

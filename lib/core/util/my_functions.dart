@@ -112,19 +112,19 @@ class MyFunctions {
     if (type == 5) {
       return SvgPicture.asset(
         package: AppConstants.packageImage,
-        AppConstants.icons.proTickGrey,
+        PackageIcons.proTickGrey,
         width: 20,
         height: 20,
       );
     } else if (type == 1 || type == 4) {
       return SvgPicture.asset(
         package: AppConstants.packageImage,
-        AppConstants.icons.proTickYellow,
+        PackageIcons.proTickYellow,
         width: 20,
         height: 20,
       );
     } else {
-      return SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.proTick, width: 20, height: 20);
+      return SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.proTick, width: 20, height: 20);
     }
   }
 

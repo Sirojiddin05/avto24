@@ -134,13 +134,13 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SvgPicture.asset(
-                    package: AppConstants.packageImage, AppConstants.icons.closeBoldGrey, color: Colors.white),
+                    package: AppConstants.packageImage, PackageIcons.closeBoldGrey, color: Colors.white),
                 Text(context.localize(NavigatorLocaleKeys.send_fuel_price), style: context.textTheme.displayMedium),
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
                   child: SvgPicture.asset(
                     package: AppConstants.packageImage,
-                    AppConstants.icons.closeBoldGrey,
+                    PackageIcons.closeBoldGrey,
                   ),
                 )
               ],

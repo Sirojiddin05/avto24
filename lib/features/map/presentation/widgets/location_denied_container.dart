@@ -30,7 +30,7 @@ class _LocationDeniedContainerState extends State<LocationDeniedContainer> {
           package: AppConstants.packageImage,
           buttonText: context.localize(NavigatorLocaleKeys.turn_on),
           onButtonTap: () => context.read<UserLocationBloc>().add(const RequestLocationAccess()),
-          iconPath: AppConstants.images.compass,
+          iconPath: PackageImages.compass,
           body: Text(
             context.localize(NavigatorLocaleKeys.location_access_disabled),
             style: context.textTheme.titleMedium!.copyWith(fontSize: 13),

@@ -7,13 +7,11 @@ class NotificationsLoaderView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer(
-      child: ListView(
-        physics: const NeverScrollableScrollPhysics(),
-        children: List.generate(
-          20,
-          (index) => const NotificationLoaderItem(),
-        ),
+    return ListView(
+      physics: const NeverScrollableScrollPhysics(),
+      children: List.generate(
+        20,
+        (index) => const NotificationLoaderItem(),
       ),
     );
   }

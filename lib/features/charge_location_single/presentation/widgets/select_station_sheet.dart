@@ -51,7 +51,7 @@ class _SelectStationSheetState extends State<SelectStationSheet> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       child: SvgPicture.asset(
-                        AppConstants.icons.close,
+                        PackageIcons.close,
                         package: AppConstants.packageImage,
                         color: AppColors.blueBayoux,
                       ),

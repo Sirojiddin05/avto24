@@ -27,7 +27,7 @@ class TopUpBalanceMessage extends StatelessWidget {
           onButtonTap: () {
             showPayWithCardSheet(context);
           },
-          iconPath: AppConstants.images.balanceMessage,
+          iconPath: PackageImages.balanceMessage,
           body: RichText(
             text: TextSpan(
               text: context.localize(NavigatorLocaleKeys.you_owe),

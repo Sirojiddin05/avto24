@@ -36,9 +36,9 @@ class NumberNotExistWidget extends StatelessWidget {
           Column(
             children: [
               const SizedBox(height: 1),
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.numberUzb),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.numberUzb),
               const SizedBox(height: 1),
-              SvgPicture.asset(package: AppConstants.packageImage, AppConstants.icons.uz),
+              SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.uz),
             ],
           ),
         ],

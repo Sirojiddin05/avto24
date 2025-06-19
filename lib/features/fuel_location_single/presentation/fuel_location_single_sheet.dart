@@ -120,54 +120,54 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
 
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion(
-      value: SystemUiOverlayStyle.light.copyWith(
-        systemNavigationBarColor: AppColors.solitude,
-      ),
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: fuelBloc),
-          BlocProvider.value(value: reviewBloc),
-          BlocProvider.value(value: context.read<LanguageBloc>()),
-        ],
-        child: WKeyboardDismisser(
-          child: Stack(
-            children: [
-              BlocBuilder<FuelBloc, FuelSingleState>(
-                builder: (context, state) {
-                  return FuelBackgroundImage(
-                    headerOpacity: headerOpacity,
-                    logo: state.fuelDetail.logo,
-                    fuelDetail: state.fuelDetail,
-                  );
-                },
-              ),
-              ValueListenableBuilder(
-                valueListenable: headerOpacity,
-                builder: (context, value, child) {
-                  return Positioned.fill(
-                    child: (value != 1)
-                        ? GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                            },
-                            child: const ColoredBox(color: Colors.transparent),
-                          )
-                        : const SizedBox(),
-                  );
-                },
-              ),
-              Positioned.fill(
-                top: MediaQueryData.fromView(View.of(context)).padding.top,
-                child: DraggableScrollableSheet(
-                  snap: true,
-                  snapSizes: const [.7, .83, 1],
-                  minChildSize: .68,
-                  initialChildSize: .7,
-                  controller: draggableScrollableController,
-                  builder: (context, controller) {
-                    return Shimmer(
-                      child: SizedBox(
+    return Shimmer(
+      child: AnnotatedRegion(
+        value: SystemUiOverlayStyle.light.copyWith(
+          systemNavigationBarColor: AppColors.solitude,
+        ),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider.value(value: fuelBloc),
+            BlocProvider.value(value: reviewBloc),
+            BlocProvider.value(value: context.read<LanguageBloc>()),
+          ],
+          child: WKeyboardDismisser(
+            child: Stack(
+              children: [
+                BlocBuilder<FuelBloc, FuelSingleState>(
+                  builder: (context, state) {
+                    return FuelBackgroundImage(
+                      headerOpacity: headerOpacity,
+                      logo: state.fuelDetail.logo,
+                      fuelDetail: state.fuelDetail,
+                    );
+                  },
+                ),
+                ValueListenableBuilder(
+                  valueListenable: headerOpacity,
+                  builder: (context, value, child) {
+                    return Positioned.fill(
+                      child: (value != 1)
+                          ? GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: const ColoredBox(color: Colors.transparent),
+                            )
+                          : const SizedBox(),
+                    );
+                  },
+                ),
+                Positioned.fill(
+                  top: MediaQueryData.fromView(View.of(context)).padding.top,
+                  child: DraggableScrollableSheet(
+                    snap: true,
+                    snapSizes: const [.7, .83, 1],
+                    minChildSize: .68,
+                    initialChildSize: .7,
+                    controller: draggableScrollableController,
+                    builder: (context, controller) {
+                      return SizedBox(
                         height: context.sizeOf.height,
                         child: Stack(
                           children: [
@@ -235,13 +235,13 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                             DraggableHead(dragStickTop: dragStickTop),
                           ],
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-              FuelLocationSingleSheetBottomWidget(tabIndex: tabIndex)
-            ],
+                FuelLocationSingleSheetBottomWidget(tabIndex: tabIndex)
+              ],
+            ),
           ),
         ),
       ),

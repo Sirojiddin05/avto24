@@ -3,6 +3,8 @@ import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_theme/theme_extensions/themed_icons.dart';
+import 'package:package_assets/core/config/package_icons.dart';
+import 'package:package_assets/core/config/package_images.dart';
 
 abstract class LightTheme {
   static ThemeData theme() => ThemeData(
@@ -128,13 +130,13 @@ abstract class LightTheme {
             ghostToblackPearl: AppColors.ghost,
           ),
           ThemedIcons(
-            splashLogo: AppConstants.images.splashLogo,
-            power: AppConstants.icons.power,
-            runner: AppConstants.icons.runner,
-            station: AppConstants.icons.station,
-            qrScan: AppConstants.icons.qrScan,
-            plugAlt: AppConstants.icons.plugAlt,
-            uicLogo: AppConstants.images.uicLogo,
+            splashLogo: PackageImages.splashLogo,
+            power: PackageIcons.power,
+            runner: PackageIcons.runner,
+            station: PackageIcons.station,
+            qrScan: PackageIcons.qrScan,
+            plugAlt: PackageIcons.plugAlt,
+            uicLogo: PackageImages.uicLogo,
           ),
         },
       );

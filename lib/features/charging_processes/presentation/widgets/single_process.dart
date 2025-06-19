@@ -131,7 +131,7 @@ class _SingleProcessState extends State<SingleProcess> {
                                     children: [
                                       SvgPicture.asset(
                                         package: AppConstants.packageImage,
-                                        AppConstants.icons.plugRight,
+                                        PackageIcons.plugRight,
                                         width: 16,
                                         height: 16,
                                         color: process.batteryPercent == -1 ? AppColors.brightSun : AppColors.limeGreen,
@@ -198,7 +198,7 @@ class _SingleProcessState extends State<SingleProcess> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                SvgPicture.asset(AppConstants.icons.stop, package: AppConstants.packageImage),
+                                SvgPicture.asset(PackageIcons.stop, package: AppConstants.packageImage),
                                 const SizedBox(width: 6),
                                 Text(
                                   context.localize(NavigatorLocaleKeys.stop_charging),

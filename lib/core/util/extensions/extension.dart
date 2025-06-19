@@ -43,19 +43,19 @@ extension Rating on num {
   String fullRating() {
     switch (toDouble()) {
       case >= 5:
-        return AppConstants.icons.fiveFull;
+        return PackageIcons.fiveFull;
       case > 4:
-        return AppConstants.icons.fiveFull;
+        return PackageIcons.fiveFull;
       case > 3:
-        return AppConstants.icons.fourFull;
+        return PackageIcons.fourFull;
       case > 2:
-        return AppConstants.icons.threeFull;
+        return PackageIcons.threeFull;
       case > 1:
-        return AppConstants.icons.twoFull;
+        return PackageIcons.twoFull;
       case > 0:
-        return AppConstants.icons.oneFull;
+        return PackageIcons.oneFull;
       default:
-        return AppConstants.icons.empty;
+        return PackageIcons.empty;
     }
   }
 }

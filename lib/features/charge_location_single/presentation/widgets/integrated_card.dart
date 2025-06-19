@@ -18,7 +18,7 @@ class IntegratedCard extends StatelessWidget {
       margin: const EdgeInsets.all(16).copyWith(bottom: 0),
       child: Row(
         children: [
-          SvgPicture.asset(AppConstants.icons.iWattSymbol, package: AppConstants.packageImage),
+          SvgPicture.asset(PackageIcons.iWattSymbol, package: AppConstants.packageImage),
           const SizedBox(width: 13),
           Expanded(
             child: Column(

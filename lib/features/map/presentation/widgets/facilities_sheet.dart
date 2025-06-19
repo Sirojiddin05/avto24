@@ -89,13 +89,13 @@ class _FacilitiesListSheetState extends State<FacilitiesListSheet> {
                                   errorWidget: AnimatedCrossFade(
                                     duration: AppConstants.animationDuration,
                                     firstChild: SvgPicture.asset(
-                                      AppConstants.icons.iconPlaceholder,
+                                      PackageIcons.iconPlaceholder,
                                       package: AppConstants.packageImage,
                                       color: AppColors.dodgerBlue,
                                     ),
                                     secondChild: SvgPicture.asset(
                                       package: AppConstants.packageImage,
-                                      AppConstants.icons.iconPlaceholder,
+                                      PackageIcons.iconPlaceholder,
                                     ),
                                     crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                                   ),

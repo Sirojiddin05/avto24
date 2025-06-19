@@ -17,7 +17,7 @@ class MinBalanceCard extends StatelessWidget {
       child: Row(
         children: [
           Image.asset(
-            AppConstants.images.balanceMessage,
+            PackageImages.balanceMessage,
             height: 36,
             width: 36,
             package: AppConstants.packageImage,

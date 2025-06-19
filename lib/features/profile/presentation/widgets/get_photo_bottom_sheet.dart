@@ -46,7 +46,7 @@ class _GetPhotoSheetState extends State<GetPhotoSheet> {
                       child: Column(
                         children: [
                           SvgPicture.asset(
-                            AppConstants.icons.camera,
+                            PackageIcons.camera,
                             package: AppConstants.packageImage,
                             color: context.theme.primaryColor,
                           ),
@@ -81,7 +81,7 @@ class _GetPhotoSheetState extends State<GetPhotoSheet> {
                       child: Column(
                         children: [
                           SvgPicture.asset(
-                            AppConstants.icons.imageSquare,
+                            PackageIcons.imageSquare,
                             package: AppConstants.packageImage,
                             color: context.theme.primaryColor,
                           ),

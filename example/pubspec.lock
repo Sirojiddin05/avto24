@@ -1031,11 +1031,9 @@ packages:
   package_assets:
     dependency: transitive
     description:
-      path: "."
-      ref: main
-      resolved-ref: "40552c57d538af23a4538f922c942f3079439069"
-      url: "https://github.com/Zafarbek708k/package_assets"
-    source: git
+      path: "../../avto-assets"
+      relative: true
+    source: path
     version: "1.0.0+1"
   package_info_plus:
     dependency: transitive

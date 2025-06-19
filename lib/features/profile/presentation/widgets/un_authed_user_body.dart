@@ -42,7 +42,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
               children: [
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.settings),
-                  icon: AppConstants.icons.settings,
+                  icon: PackageIcons.settings,
                   package: AppConstants.packageImage,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
@@ -86,13 +86,13 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                       ),
                     );
                   },
-                  icon: AppConstants.icons.docBlue,
+                  icon: PackageIcons.docBlue,
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.help),
-                  icon: AppConstants.icons.help,
+                  icon: PackageIcons.help,
                   onTap: () {
                     showModalBottomSheet(
                       context: context,
@@ -111,7 +111,7 @@ class _UnAuthedUserProfileBodyState extends State<UnAuthedUserProfileBody> {
                 IconTextButton(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.about_us),
-                  icon: AppConstants.icons.aboutUs,
+                  icon: PackageIcons.aboutUs,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(12),

@@ -49,7 +49,7 @@ class EditProfilePhotoWidget extends StatelessWidget {
                             alignment: Alignment.center,
                             color: context.theme.dividerColor,
                             child: SvgPicture.asset(
-                              AppConstants.icons.camera,
+                              PackageIcons.camera,
                               package: AppConstants.packageImage,
                             ),
                           );
@@ -65,7 +65,7 @@ class EditProfilePhotoWidget extends StatelessWidget {
                   top: 24,
                   bottom: 24,
                   child: SvgPicture.asset(
-                    AppConstants.icons.penSquare,
+                    PackageIcons.penSquare,
                     package: AppConstants.packageImage,
                   ),
                 ),

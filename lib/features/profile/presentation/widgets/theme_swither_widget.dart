@@ -26,9 +26,9 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
     NavigatorLocaleKeys.system,
   ];
   final List<String> themeImages = [
-    AppConstants.images.lightTheme,
-    AppConstants.images.darkTheme,
-    AppConstants.images.systemTheme,
+    PackageImages.lightTheme,
+    PackageImages.darkTheme,
+    PackageImages.systemTheme,
   ];
 
   @override
@@ -41,7 +41,7 @@ class _ThemeSwitcherWidgetState extends State<ThemeSwitcherWidget> {
           Row(
             children: [
               SvgPicture.asset(
-                AppConstants.icons.themeMode,
+                PackageIcons.themeMode,
                 package: AppConstants.packageImage,
               ),
               const SizedBox(width: 8),

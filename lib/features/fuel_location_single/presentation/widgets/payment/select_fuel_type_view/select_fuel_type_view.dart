@@ -68,7 +68,7 @@ class _SelectFuelTypeViewState extends State<SelectFuelTypeView> {
                         Text(context.localize(NavigatorLocaleKeys.next)),
                         const SizedBox(width: 4),
                         SvgPicture.asset(
-                          AppConstants.icons.arrowRight,
+                          PackageIcons.arrowRight,
                           width: 20,
                           height: 20,
                           colorFilter: ColorFilter.mode(

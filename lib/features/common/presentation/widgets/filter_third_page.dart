@@ -35,13 +35,13 @@ class FilterThirdPage extends StatelessWidget {
                   crossFadeState: isSelected ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                   firstChild: SvgPicture.asset(
                     package: AppConstants.packageImage,
-                    AppConstants.icons.selectedGasoline,
+                    PackageIcons.selectedGasoline,
                     width: 40,
                     height: 40,
                   ),
                   secondChild: SvgPicture.asset(
                     package: AppConstants.packageImage,
-                    AppConstants.icons.unselectedGasoline,
+                    PackageIcons.unselectedGasoline,
                     width: 40,
                     height: 40,
                   ),

@@ -27,7 +27,7 @@ class FuelStationRowFooter extends StatelessWidget {
               onChanged(next: false);
             },
             child: SvgPicture.asset(
-              AppConstants.icons.chevronLeftBlack,
+              PackageIcons.chevronLeftBlack,
               package: AppConstants.packageImage,
               color: context.themedColors.cyprusToWhite,
             ),
@@ -53,7 +53,7 @@ class FuelStationRowFooter extends StatelessWidget {
                 },
                 child: Row(
                   children: [
-                    SvgPicture.asset(AppConstants.icons.stationWhite,
+                    SvgPicture.asset(PackageIcons.stationWhite,
                         package: AppConstants.packageImage, color: AppColors.limeGreen),
                     const SizedBox(width: 4),
                     Expanded(
@@ -70,7 +70,7 @@ class FuelStationRowFooter extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     SvgPicture.asset(
-                      AppConstants.icons.list,
+                      PackageIcons.list,
                       color: context.themedColors.cyprusToWhite,
                     ),
                   ],
@@ -83,7 +83,7 @@ class FuelStationRowFooter extends StatelessWidget {
               onChanged(next: true);
             },
             child: SvgPicture.asset(
-              AppConstants.icons.chevronRightGrey,
+              PackageIcons.chevronRightGrey,
               height: 24,
               width: 24,
               color: context.themedColors.cyprusToWhite,

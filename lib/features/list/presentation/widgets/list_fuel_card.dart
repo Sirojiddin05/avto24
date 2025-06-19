@@ -158,7 +158,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   if (fuelTypes.isNotEmpty) ...{
                     LocationCardDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.fuelPump,
+                      icon: PackageIcons.fuelPump,
                       value: fuelTypes,
                     ),
                   },
@@ -168,7 +168,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   if (widget.location.spotsCount > 0) ...{
                     LocationCardDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.fuelStation,
+                      icon: PackageIcons.fuelStation,
                       value:
                       "${widget.location.spotsCount} ${context.localize(MyFunctions.getSpotsDueToQuantity(widget
                           .location.spotsCount))}",
@@ -210,19 +210,19 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
 
   String getIcon() {
     if (widget.location.fuels.isEmpty) {
-      return AppConstants.icons.locationPetrol;
+      return PackageIcons.locationPetrol;
     }
     final first = widget.location.fuels.first;
     if (first.contains('PETROL')) {
-      return AppConstants.icons.locationPetrol;
+      return PackageIcons.locationPetrol;
     }
     if (first.contains('METHANE') || first.contains('PROPANE')) {
-      return AppConstants.icons.locationGas;
+      return PackageIcons.locationGas;
     }
     if (first.contains('DIESEL')) {
-      return AppConstants.icons.locationDiesel;
+      return PackageIcons.locationDiesel;
     }
-    return AppConstants.icons.locationPetrol;
+    return PackageIcons.locationPetrol;
   }
 
   Color getColor() {

@@ -24,8 +24,8 @@ enum PetrolTypes {
 
   static String getIcon(bool isActive) {
     if (isActive) {
-      return AppConstants.icons.selectedGasoline;
+      return PackageIcons.selectedGasoline;
     }
-    return AppConstants.icons.unselectedGasoline;
+    return PackageIcons.unselectedGasoline;
   }
 }

@@ -61,7 +61,7 @@ class ChargingCarDataWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SvgPicture.asset(
-                          AppConstants.icons.plugRight,
+                          PackageIcons.plugRight,
                           package: AppConstants.packageImage,
                           color: getPlugIconColor(),
                           width: 16,
@@ -100,31 +100,31 @@ class ChargingCarDataWidget extends StatelessWidget {
                     const SizedBox(height: 8),
                     IconDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.timerYellow,
+                      icon: PackageIcons.timerYellow,
                       value: process.estimatedTime,
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.batterychargeminimalistic,
+                      icon: PackageIcons.batterychargeminimalistic,
                       value: "${process.consumedKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.flash,
+                      icon: PackageIcons.flash,
                       value: "${process.currentKwh} ${context.localize(NavigatorLocaleKeys.kW)}",
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.checkBill,
+                      icon: PackageIcons.checkBill,
                       value: '${process.money} UZS',
                     ),
                     const SizedBox(height: 10),
                     IconDataRow(
                       package: AppConstants.packageImage,
-                      icon: AppConstants.icons.parking,
+                      icon: PackageIcons.parking,
                       value: '${process.payedParkingPrice} UZS',
                     ),
                   ],

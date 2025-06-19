@@ -2,6 +2,7 @@ import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/asset_bundle.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/features/common/presentation/widgets/sheet_header_container.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_scale_animation.dart';
 import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
@@ -21,7 +22,7 @@ class NoAuthSheet extends StatelessWidget {
         BlocProvider.value(value: context.read<LanguageBloc>()),
       ],
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 16, 12, 10),
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
         decoration: BoxDecoration(
           color: context.theme.appBarTheme.backgroundColor,
           borderRadius: const BorderRadius.only(
@@ -35,8 +36,15 @@ class NoAuthSheet extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
+                SheetHeadContainer(
+                  color: AppColors.solitude1,
+                  margin: const EdgeInsets.only(
+                    top: 8,
+                    bottom: 44,
+                  ),
+                ),
                 Image.asset(
-                  AppConstants.images.loginVector,
+                  PackageWebp.loginVector,
                   package: AppConstants.packageImage,
                   width: context.sizeOf.width * .6,
                 ),
@@ -68,7 +76,7 @@ class NoAuthSheet extends StatelessWidget {
                         },
                         color: AppColors.solitude,
                         borderRadius: 8,
-                        margin: EdgeInsets.fromLTRB(0, 12, 5.5, context.padding.bottom + 10),
+                        margin: EdgeInsets.fromLTRB(16, 12, 5.5, context.padding.bottom + 10),
                         text: context.localize(NavigatorLocaleKeys.cancel),
                         textColor: AppColors.cyprus,
                         rippleColor: AppColors.cyprus.withAlpha(30),
@@ -82,7 +90,12 @@ class NoAuthSheet extends StatelessWidget {
                         },
                         text: context.localize(NavigatorLocaleKeys.login),
                         borderRadius: 8,
-                        margin: EdgeInsets.fromLTRB(5.5, 12, 0, context.padding.bottom + 10),
+                        margin: EdgeInsets.fromLTRB(
+                          5.5,
+                          12,
+                          16,
+                          context.padding.bottom + 10,
+                        ),
                       ),
                     ),
                   ],
@@ -94,18 +107,11 @@ class NoAuthSheet extends StatelessWidget {
               right: 0,
               child: WScaleAnimation(
                 onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: 28,
-                  height: 28,
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppColors.blueBayoux.withOpacity(.5),
-                    borderRadius: BorderRadius.circular(50),
-                  ),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
                   child: SvgPicture.asset(
-                    AppConstants.icons.close,
+                    PackageIcons.closeBoldGrey,
                     package: AppConstants.packageImage,
-                    colorFilter: const ColorFilter.mode(AppColors.white, BlendMode.srcIn),
                   ),
                 ),
               ),

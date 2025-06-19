@@ -67,7 +67,7 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                   onTap: () => Navigator.pop(context),
                   child: SvgPicture.asset(
                     package: AppConstants.packageImage,
-                    AppConstants.icons.clearRounded,
+                    PackageIcons.clearRounded,
                     height: 28,
                     width: 28,
                   ),
@@ -93,7 +93,7 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                     ),
                     if (distance.isNotEmpty && distance != '-1.0') ...{
                       const SizedBox(width: 16),
-                      SvgPicture.asset(AppConstants.icons.runner, package: AppConstants.packageImage),
+                      SvgPicture.asset(PackageIcons.runner, package: AppConstants.packageImage),
                       const SizedBox(width: 4),
                       Text(
                         "$distance ${context.localize(
@@ -139,7 +139,7 @@ class NotIntegratedBottomSheet extends StatelessWidget {
                           padding: const EdgeInsets.all(16),
                           child: SvgPicture.asset(
                             package: AppConstants.packageImage,
-                            AppConstants.icons.logoPlaceholder,
+                            PackageIcons.logoPlaceholder,
                             color: AppColors.limeGreen,
                           ),
                         ),

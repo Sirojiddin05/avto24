@@ -22,59 +22,42 @@ class LocationPricePin extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
-      child: Stack(
-        children: [
-          Container(
-            margin: const EdgeInsets.only(bottom: 4),
-            padding: const EdgeInsets.fromLTRB(0, 2, 6, 2),
-            decoration: BoxDecoration(
-              color: isOpen ? AppColors.cyprus : AppColors.jungleMist,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (isOpen) ...{
-                  if (isDiscount) ...[
-                    const SizedBox(width: 2),
-                    SvgPicture.asset(
-                      AppConstants.icons.discount,
-                      package: AppConstants.packageImage,
-                    ),
-                    const SizedBox(width: 2),
-                  ] else if (isCheapest) ...{
-                    const SizedBox(width: 4),
-                    SvgPicture.asset(
-                      AppConstants.icons.cheapest,
-                      package: AppConstants.packageImage,
-                    )
-                  } else ...{
-                    const SizedBox(width: 6),
-                  },
-                } else ...{
-                  const SizedBox(width: 6),
-                },
-                Text(
-                  price,
-                  style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 4),
+        padding: const EdgeInsets.fromLTRB(0, 2, 6, 2),
+        decoration: BoxDecoration(
+          color: isOpen ? AppColors.cyprus : AppColors.jungleMist,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (isOpen) ...{
+              if (isDiscount) ...[
+                const SizedBox(width: 2),
+                SvgPicture.asset(
+                  PackageIcons.discount,
+                  package: AppConstants.packageImage,
                 ),
-              ],
+                const SizedBox(width: 2),
+              ] else if (isCheapest) ...{
+                const SizedBox(width: 4),
+                SvgPicture.asset(
+                  PackageIcons.cheapest,
+                  package: AppConstants.packageImage,
+                )
+              } else ...{
+                const SizedBox(width: 6),
+              },
+            } else ...{
+              const SizedBox(width: 6),
+            },
+            Text(
+              price,
+              style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
             ),
-          ),
-          Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
-            child: Align(
-              alignment: Alignment.center,
-              child: SvgPicture.asset(
-                AppConstants.icons.locationPin,
-                package: AppConstants.packageImage,
-                color: isOpen ? null : AppColors.jungleMist,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

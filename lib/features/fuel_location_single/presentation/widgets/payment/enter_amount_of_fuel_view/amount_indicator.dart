@@ -160,7 +160,7 @@ class _AmountIndicatorState extends State<AmountIndicator> {
                     ),
                   ),
                   const SizedBox(width: 2),
-                  SvgPicture.asset(AppConstants.icons.pointer, package: AppConstants.packageImage),
+                  SvgPicture.asset(PackageIcons.pointer, package: AppConstants.packageImage),
                 ],
               ),
             ),

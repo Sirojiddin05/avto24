@@ -44,7 +44,7 @@ class _ParkingCardState extends State<ParkingCard> {
         children: [
           Row(
             children: [
-              SvgPicture.asset(AppConstants.icons.parking, package: AppConstants.packageImage),
+              SvgPicture.asset(PackageIcons.parking, package: AppConstants.packageImage),
               const SizedBox(width: 4),
               Text(
                 getTitleText(),

@@ -27,7 +27,7 @@ class LocateMeButton extends StatelessWidget {
             child: isLoading
                 ? AnimatedLocationIcon(color: context.themedColors.cyprusToBlueBayoux)
                 : SvgPicture.asset(
-                    AppConstants.icons.myLocation,
+                    PackageIcons.myLocation,
                     package: AppConstants.packageImage,
                     color: context.themedColors.cyprusToBlueBayoux,
                   ),

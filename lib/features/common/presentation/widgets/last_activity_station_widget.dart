@@ -45,7 +45,7 @@ class LastActivityStation extends StatelessWidget {
                   child: SvgPicture.asset(
                     width: 24,
                     height: 24,
-                    AppConstants.icons.clock,
+                    PackageIcons.clock,
                     package: AppConstants.packageImage,
                     color: AppColors.raven,
                   ),
@@ -116,7 +116,7 @@ class _InfoCard extends StatelessWidget {
             child: SvgPicture.asset(
               width: 24,
               height: 24,
-              AppConstants.icons.info,
+              PackageIcons.info,
               package: AppConstants.packageImage,
               colorFilter: ColorFilter.mode(color!, BlendMode.srcIn),
             ),

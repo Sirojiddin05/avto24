@@ -65,7 +65,7 @@ class WCheckBoxTile extends StatelessWidget {
                         padding: const EdgeInsets.all(8),
                         child: SvgPicture.asset(
                           package: AppConstants.packageImage,
-                          AppConstants.icons.logoPlaceholder,
+                          PackageIcons.logoPlaceholder,
                           color: AppColors.zircon,
                         ),
                       ),
@@ -75,7 +75,7 @@ class WCheckBoxTile extends StatelessWidget {
               ...{
                 SvgPicture.asset(
                   package: AppConstants.packageImage,
-                  AppConstants.icons.selectAll,
+                  PackageIcons.selectAll,
                 )
               },
             const SizedBox(width: 12),

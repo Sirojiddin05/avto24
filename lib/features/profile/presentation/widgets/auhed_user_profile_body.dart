@@ -63,7 +63,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
               children: [
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.charge),
-                  icon: AppConstants.icons.chargings,
+                  icon: PackageIcons.chargings,
                   padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
                   package: AppConstants.packageImage,
@@ -89,7 +89,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.add_station),
-                  icon: AppConstants.icons.addStation,
+                  icon: PackageIcons.addStation,
                   onTap: () {
                     launchUrlString(
                       context.read<AboutUsBloc>().state.help.helpAddStationTelegramLink,
@@ -106,7 +106,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.my_cards),
-                  icon: AppConstants.icons.cardsBlue,
+                  icon: PackageIcons.cardsBlue,
                   onTap: () {
                     showMyCardsSheet(context);
                   },
@@ -115,7 +115,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 IconTextButton(
                   package: AppConstants.packageImage,
                   title: context.localize(NavigatorLocaleKeys.settings),
-                  icon: AppConstants.icons.settings,
+                  icon: PackageIcons.settings,
                   onTap: () {
                     final _page = MultiBlocProvider(
                       providers: [
@@ -133,7 +133,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.notifications),
-                  icon: AppConstants.icons.notificationBlue,
+                  icon: PackageIcons.notificationBlue,
                   onTap: () {
                     final _page = MultiBlocProvider(
                       providers: [
@@ -196,12 +196,12 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                     );
                   },
                   package: AppConstants.packageImage,
-                  icon: AppConstants.icons.docBlue,
+                  icon: PackageIcons.docBlue,
                 ),
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.help),
-                  icon: AppConstants.icons.help,
+                  icon: PackageIcons.help,
                   package: AppConstants.packageImage,
                   onTap: () {
                     final _sheet = MultiBlocProvider(
@@ -220,7 +220,7 @@ class _AuthedUserProfileBodyState extends State<AuthedUserProfileBody> {
                 Divider(height: 1, thickness: 1, color: context.theme.dividerColor, indent: 48),
                 IconTextButton(
                   title: context.localize(NavigatorLocaleKeys.about_us),
-                  icon: AppConstants.icons.aboutUs,
+                  icon: PackageIcons.aboutUs,
                   package: AppConstants.packageImage,
                   padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
                   borderRadius:

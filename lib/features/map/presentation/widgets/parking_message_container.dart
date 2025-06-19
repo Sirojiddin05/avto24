@@ -19,7 +19,7 @@ class ParkingMessageContainer extends StatelessWidget {
           package: AppConstants.packageImage,
           buttonText: context.localize(NavigatorLocaleKeys.more_details),
           onButtonTap: () {},
-          iconPath: AppConstants.images.parkingInProgress,
+          iconPath: PackageImages.parkingInProgress,
           body: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

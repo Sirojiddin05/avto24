@@ -44,7 +44,7 @@ class ContactsCard extends StatelessWidget {
             const SizedBox(height: 8),
             ContactsCardRow(
               package: AppConstants.packageImage,
-              icon: AppConstants.icons.phoneFill,
+              icon: PackageIcons.phoneFill,
               value: phone,
               hint: context.localize(NavigatorLocaleKeys.show_phone_number),
               onTap: () {
@@ -59,7 +59,7 @@ class ContactsCard extends StatelessWidget {
             const SizedBox(height: 16),
             ContactsCardRow(
               package: AppConstants.packageImage,
-              icon: AppConstants.icons.globe,
+              icon: PackageIcons.globe,
               value: website,
               hint: context.localize(NavigatorLocaleKeys.show_web_address),
               onTap: () async {
@@ -76,7 +76,7 @@ class ContactsCard extends StatelessWidget {
             const SizedBox(height: 16),
             ContactsCardRow(
               package: AppConstants.packageImage,
-              icon: AppConstants.icons.sms,
+              icon: PackageIcons.sms,
               value: email,
               hint: context.localize(NavigatorLocaleKeys.show_email),
               onTap: () {

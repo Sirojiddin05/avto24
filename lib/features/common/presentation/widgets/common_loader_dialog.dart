@@ -55,7 +55,7 @@ class _AnimatedLoaderIndicatorState extends State<AnimatedLoaderIndicator> with 
         },
         child: SvgPicture.asset(
           package: AppConstants.packageImage,
-          AppConstants.icons.loaderIndicator,
+          PackageIcons.loaderIndicator,
           color: Colors.white,
         ),
       ),

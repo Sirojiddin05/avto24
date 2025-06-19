@@ -48,7 +48,7 @@ class _FuelReviewScreenState extends State<FuelReviewScreen> {
                 child: Center(
                   child: EmptyStateWidget(
                     package: AppConstants.packageImage,
-                    icon: AppConstants.images.reviewEmpty,
+                    icon: PackageImages.reviewEmpty,
                     title: context.localize(NavigatorLocaleKeys.there_is_no_comments),
                     subtitle: context.localize(NavigatorLocaleKeys.there_is_no_comments_for_this_place),
                   ),
