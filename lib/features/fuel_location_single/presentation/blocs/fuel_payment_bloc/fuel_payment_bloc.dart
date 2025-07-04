@@ -43,10 +43,11 @@ class FuelPaymentBloc extends Bloc<FuelPaymentEvent, FuelPaymentState> {
 
     final result = await getFuelStationDataUseCase.call(event.id);
     if (result.isRight) {
+      final columns = result.right.results.where((element) => element.fuels.isNotEmpty);
       emit(
         state.copyWith(
           getStationColumnsStatus: FormzSubmissionStatus.success,
-          stationColumns: result.right.results,
+          stationColumns: columns.toList(),
           stationId: event.id,
           currentColumnIndex: 0,
           currentFuelType: -1,
