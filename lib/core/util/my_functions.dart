@@ -85,11 +85,15 @@ class MyFunctions {
   }
 
   static String fuelType(String type) {
-    String fuelType = PetrolTypes.getTitleFromKey(type);
+    final fuelType = PetrolTypes.getTitleFromKey(type);
     if (fuelType.isNotEmpty) {
+      print("fuelType $fuelType");
       return fuelType;
     }
-    return OtherFuelTypes.getTitleFromKey(type).tr();
+    final otherFuelType = OtherFuelTypes.getTitleFromKey(type);
+    print("otherFuelType $otherFuelType");
+
+    return otherFuelType;
   }
 
   String fuelIcon(String type, bool isActive) {

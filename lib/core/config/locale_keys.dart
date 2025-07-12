@@ -4,6 +4,7 @@ class NavigatorLocaleKeys {
   static const String other_masculine = 'other_masculine';
   static const String other_feminine = 'other_feminine';
   static const String other_neuter = 'other_neuter';
+  static const String other_reason = 'other_reason';
   static const String charging_processes_singular = 'charging_processes_singular';
   static const String charging_processes_singular_genitive = 'charging_processes_singular_genitive';
   static const String charging_processes_plural_nominative = 'charging_processes_plural_nominative';
@@ -386,6 +387,7 @@ class NavigatorLocaleKeys {
   static const String last_name = "last_name";
   static const String middle_name = "middle_name";
   static const String about_station = "about_station";
+  static const String fuel_location_status = "fuel_location_status";
   static const String open = "open";
   static const String open_24 = "open_24";
   static const String closed = "closed";

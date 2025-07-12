@@ -50,6 +50,23 @@ Future<void> showChargeLocationSingle(
   required double latitude,
   required double longitude,
 }) async {
+  final _sheet = MultiBlocProvider(
+    providers: [
+      BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+      BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+      BlocProvider.value(value: context.read<AuthenticationBloc>()),
+      BlocProvider.value(value: context.read<AboutUsBloc>()),
+      BlocProvider.value(value: context.read<LanguageBloc>()),
+    ],
+    child: ChargeLocationSingleSheet(
+      id: id,
+      title: title,
+      address: address,
+      midSize: false,
+      latitude: latitude,
+      longitude: longitude,
+    ),
+  );
   await showModalBottomSheet(
     context: context,
     useRootNavigator: true,
@@ -57,23 +74,7 @@ Future<void> showChargeLocationSingle(
     backgroundColor: Colors.transparent,
     barrierColor: Colors.transparent,
     builder: (ctx) {
-      return MultiBlocProvider(
-        providers: [
-          BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-          BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-          BlocProvider.value(value: context.read<AuthenticationBloc>()),
-          BlocProvider.value(value: context.read<AboutUsBloc>()),
-          BlocProvider.value(value: context.read<LanguageBloc>()),
-        ],
-        child: ChargeLocationSingleSheet(
-          id: id,
-          title: title,
-          address: address,
-          midSize: false,
-          latitude: latitude,
-          longitude: longitude,
-        ),
-      );
+      return _sheet;
     },
   );
 }
@@ -411,6 +412,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                     BlocProvider.value(value: context.read<AuthenticationBloc>()),
                                     BlocProvider.value(value: context.read<ChargingProcessBloc>()),
                                     BlocProvider.value(value: context.read<LanguageBloc>()),
+                                    BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
                                   ],
                                   child: StationSingleSheet(
                                     carouselController: carouselController,

@@ -1,5 +1,6 @@
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
+import 'package:avto_24_navigator_package/core/util/text_formatters/thousands_text_editing_formatters.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/default_text_field.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/present_sheet_header.dart';
 import 'package:avto_24_navigator_package/features/common/presentation/widgets/w_button.dart';
@@ -54,14 +55,13 @@ class _ChangePriceBottomSheetState extends State<ChangePriceBottomSheet> {
           const SizedBox(height: 16),
           WButton(
             margin: const EdgeInsets.symmetric(horizontal: 16),
-            isDisabled: widget.fuelController.text == widget.initialValue,
             onTap: () {
               Navigator.pop(context);
               widget.onValueChanged(widget.fuelController.text);
             },
             text: context.localize(NavigatorLocaleKeys.save),
           ),
-          SizedBox(height: 22 + MediaQuery.of(context).viewInsets.bottom),
+          SizedBox(height: 22 + context.viewInsets.bottom),
         ],
       ),
     );

@@ -25,6 +25,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:formz/formz.dart';
 import 'package:map_launcher/map_launcher.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:share_plus/share_plus.dart';
 
 class FuelLocationSingleSheetBottomWidget extends StatefulWidget {
   final ValueNotifier<int> tabIndex;
@@ -131,11 +132,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         state.getStationColumnsStatus.isInProgress,
                                     onTap: () async {
                                       try {
-                                        final isUnAuthenticated = context
-                                            .read<AuthenticationBloc>()
-                                            .state
-                                            .authenticationStatus
-                                            .isUnAuthenticated;
+                                        final isUnAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isUnAuthenticated;
                                         if (isUnAuthenticated) {
                                           showLoginSheet(
                                             context,
@@ -183,9 +180,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                             useRootNavigator: true,
                                             builder: (ctx) => _sheet,
                                           ).then((value) {
-                                            context
-                                                .read<FuelPaymentBloc>()
-                                                .add(GetStationColumnsEvent(fuelState.fuelDetail.id));
+                                            context.read<FuelPaymentBloc>().add(GetStationColumnsEvent(fuelState.fuelDetail.id));
                                           });
                                           return;
                                         }
@@ -255,10 +250,8 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                                 ),
                                                 const SizedBox(width: 2),
                                                 Text(
-                                                  context.watchLocalize(
-                                                      MyFunctions.getDistanceValue(), ["${fuelDetail.distance}"]),
-                                                  style: context.textTheme.titleMedium
-                                                      ?.copyWith(fontSize: 12, color: AppColors.white),
+                                                  context.watchLocalize(MyFunctions.getDistanceValue(), ["${fuelDetail.distance}"]),
+                                                  style: context.textTheme.titleMedium?.copyWith(fontSize: 12, color: AppColors.white),
                                                 ),
                                               ],
                                             ),
@@ -274,45 +267,87 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                     ),
                     WScaleAnimation(
                       onTap: () async {
+                        final authState = context.read<AuthenticationBloc>().state.authenticationStatus;
                         if (fuelDetail.buyAvailable && context.read<FuelPaymentBloc>().state.columns.isNotEmpty) {
                           showModalBottomSheet(
                             context: context,
                             builder: (ctx) => BlocProvider.value(
                               value: context.read<LanguageBloc>(),
                               child: FuelActionSheet(
-                                fuelDetail: fuelState.fuelDetail,
+                                locationName: fuelDetail.name,
                               ),
                             ),
-                          );
-                        } else {
-                          if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              enableDrag: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (ctx) => BlocProvider.value(
-                                value: context.read<LanguageBloc>(),
-                                child: FuelAppealsList(
-                                  location: fuelState.fuelDetail.commonStationId,
+                          ).then((v) async {
+                            if (v is! String) return;
+                            if (v == "route") {
+                              final maps = await MapLauncher.installedMaps;
+                              final destinationLat = fuelDetail.latitude;
+                              final destinationLong = fuelDetail.longitude;
+                              showModalBottomSheet(
+                                context: context,
+                                backgroundColor: Colors.transparent,
+                                isScrollControlled: true,
+                                useRootNavigator: true,
+                                builder: (ctx) {
+                                  return AvailableMapsSheet(
+                                    availableMaps: maps,
+                                    coordinates: Coords(
+                                      double.tryParse(destinationLat) ?? 0,
+                                      double.tryParse(destinationLong) ?? 0,
+                                    ),
+                                    title: fuelDetail.name,
+                                    description: fuelDetail.address,
+                                  );
+                                },
+                              );
+                              return;
+                            }
+                            if (v == "share") {
+                              await Share.share('${fuelDetail.name} \nhttps://map.avto-24.uz/en/${fuelDetail.id}');
+                              return;
+                            }
+                            if (v == "appeal") {
+                              final authState = context.read<AuthenticationBloc>().state.authenticationStatus;
+                              if (authState.isUnAuthenticated) {
+                                showLoginSheet(context, onConfirm: () {
+                                  context.read<AuthenticationBloc>().add(CallLoginEvent());
+                                });
+                                return;
+                              }
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                enableDrag: true,
+                                backgroundColor: Colors.transparent,
+                                builder: (ctx) => BlocProvider.value(
+                                  value: context.read<LanguageBloc>(),
+                                  child: FuelAppealsList(
+                                    location: fuelDetail.commonStationId,
+                                  ),
                                 ),
-                              ),
-                            );
-                          } else {
-                            showLoginSheet(context, onConfirm: () {
-                              context.read<AuthenticationBloc>().add(CallLoginEvent());
-                              // Navigator.of(context).push(MaterialPageRoute(
-                              //   builder: (ctx) => MultiBlocProvider(
-                              //     providers: [
-                              //       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                              //       BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                              //     ],
-                              //     child: Theme(data: context.theme, child: const SignInPage()),
-                              //   ),
-                              // ));
-                            });
-                          }
+                              );
+                            }
+                          });
+                          return;
                         }
+                        if (authState.isUnAuthenticated) {
+                          showLoginSheet(context, onConfirm: () {
+                            context.read<AuthenticationBloc>().add(CallLoginEvent());
+                          });
+                          return;
+                        }
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          enableDrag: true,
+                          backgroundColor: Colors.transparent,
+                          builder: (ctx) => BlocProvider.value(
+                            value: context.read<LanguageBloc>(),
+                            child: FuelAppealsList(
+                              location: fuelState.fuelDetail.commonStationId,
+                            ),
+                          ),
+                        );
                       },
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(12, 20, 16, 18),

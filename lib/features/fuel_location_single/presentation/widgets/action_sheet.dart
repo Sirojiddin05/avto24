@@ -23,9 +23,12 @@ import 'package:map_launcher/map_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 
 class FuelActionSheet extends StatelessWidget {
-  final FuelLocationSingleEntity fuelDetail;
+  final String locationName;
 
-  const FuelActionSheet({super.key, required this.fuelDetail});
+  const FuelActionSheet({
+    super.key,
+    required this.locationName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +50,7 @@ class FuelActionSheet extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(top: 8, left: 16),
                     child: Text(
-                      fuelDetail.name,
+                      locationName,
                       style: context.textTheme.displayMedium,
                     ),
                   ),
@@ -67,28 +70,8 @@ class FuelActionSheet extends StatelessWidget {
                   child: Column(
                     children: [
                       WCustomTappableButton(
-                        onTap: () async {
-                          final maps = await MapLauncher.installedMaps;
-                          final destinationLat = fuelDetail.latitude;
-                          final destinationLong = fuelDetail.longitude;
-                          Navigator.pop(context);
-                          showModalBottomSheet(
-                            context: context,
-                            backgroundColor: Colors.transparent,
-                            isScrollControlled: true,
-                            useRootNavigator: true,
-                            builder: (ctx) {
-                              return AvailableMapsSheet(
-                                availableMaps: maps,
-                                coordinates: Coords(
-                                  double.tryParse(destinationLat) ?? 0,
-                                  double.tryParse(destinationLong) ?? 0,
-                                ),
-                                title: fuelDetail.name,
-                                description: fuelDetail.address,
-                              );
-                            },
-                          );
+                        onTap: () {
+                          Navigator.pop(context,"route");
                         },
                         borderRadius: BorderRadius.zero,
                         rippleColor: AppColors.dodgerBlue.withAlpha(50),
@@ -102,11 +85,7 @@ class FuelActionSheet extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(6),
                                   color: AppColors.dodgerBlue,
                                 ),
-                                child: SvgPicture.asset(
-                                    package: AppConstants.packageImage,
-                                    PackageIcons.route,
-                                    width: 20,
-                                    height: 20),
+                                child: SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.route, width: 20, height: 20),
                               ),
                               const SizedBox(width: 8),
                               Text(
@@ -120,8 +99,7 @@ class FuelActionSheet extends StatelessWidget {
                       Divider(indent: 48, color: AppColors.solitude1, height: 1),
                       WCustomTappableButton(
                         onTap: () async {
-                          Navigator.pop(context);
-                          await Share.share('${fuelDetail.name} \nhttps://map.avto-24.uz/en/${fuelDetail.id}');
+                          Navigator.pop(context,"share");
                         },
                         borderRadius: BorderRadius.zero,
                         rippleColor: AppColors.brightSun2.withAlpha(50),
@@ -155,26 +133,7 @@ class FuelActionSheet extends StatelessWidget {
                       Divider(indent: 48, color: AppColors.solitude1, height: 1),
                       WCustomTappableButton(
                         onTap: () {
-                          if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
-                            Navigator.pop(context);
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              enableDrag: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (ctx) => BlocProvider.value(
-                                value: context.read<LanguageBloc>(),
-                                child: FuelAppealsList(
-                                  location: fuelDetail.commonStationId,
-                                ),
-                              ),
-                            );
-                          } else {
-                            showLoginSheet(context, onConfirm: () {
-                              context.read<AuthenticationBloc>().add(CallLoginEvent());
-                              // Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
-                            });
-                          }
+                          Navigator.pop(context,"appeal");
                         },
                         borderRadius: BorderRadius.zero,
                         rippleColor: AppColors.amaranth.withAlpha(50),
@@ -210,88 +169,6 @@ class FuelActionSheet extends StatelessWidget {
                 ),
               ),
             ),
-            // Column(
-            //   children: [
-            //     const SizedBox(width: 16),
-            //     WButton(
-            //       onTap: () async {
-            //         Navigator.pop(context);
-            //         await Share.share('${fuelDetail.name} \nhttps://map.avto-24.uz/en/${fuelDetail.id}');
-            //       },
-            //       color: AppColors.sun.withOpacity(0.18),
-            //       rippleColor: AppColors.sun.withAlpha(30),
-            //       padding: const EdgeInsets.all(7),
-            //       child: SvgPicture.asset(AppIcons.shareBig),
-            //     ),
-            //     const SizedBox(width: 12),
-            //     WButton(
-            //       onTap: () async {
-            //         final maps = await MapLauncher.installedMaps;
-            //         final destinationLat = fuelDetail.latitude;
-            //         final destinationLong = fuelDetail.longitude;
-            //         Navigator.pop(context);
-            //         showModalBottomSheet(
-            //           context: context,
-            //           backgroundColor: Colors.transparent,
-            //           isScrollControlled: true,
-            //           useRootNavigator: true,
-            //           builder: (ctx) {
-            //             return AvailableMapsSheet(
-            //               availableMaps: maps,
-            //               coordinates: Coords(
-            //                 double.tryParse(destinationLat) ?? 0,
-            //                 double.tryParse(destinationLong) ?? 0,
-            //               ),
-            //               title: fuelDetail.name,
-            //               description: fuelDetail.address,
-            //             );
-            //           },
-            //         );
-            //       },
-            //       child: Row(
-            //         mainAxisAlignment: MainAxisAlignment.center,
-            //         children: [
-            //           SvgPicture.asset(AppIcons.route),
-            //           const SizedBox(width: 12),
-            //           Text(
-            //             context.localize(NavigatorLocaleKeys.route),
-            //             style: context.textTheme.bodySmall?.copyWith(color: AppColors.white),
-            //           ),
-            //         ],
-            //       ),
-            //     ),
-            //     const SizedBox(width: 12),
-            //     WButton(
-            //       onTap: () {
-            //         if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
-            //           Navigator.pop(context);
-            //           showModalBottomSheet(
-            //             context: context,
-            //             isScrollControlled: true,
-            //             enableDrag: true,
-            //             backgroundColor: Colors.transparent,
-            //             builder: (ctx) => BlocProvider.value(
-            //               value: context.read<LanguageBloc>(),
-            //               child: FuelAppealsList(
-            //                 location: fuelDetail.commonStationId,
-            //               ),
-            //             ),
-            //           );
-            //         } else {
-            //           showLoginSheet(context, onConfirm: () {
-            //             context.read<AuthenticationBloc>().add(CallLoginEvent());
-            //             // Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignInPage()));
-            //           });
-            //         }
-            //       },
-            //       padding: const EdgeInsets.all(7),
-            //       rippleColor: AppColors.amaranth.withAlpha(30),
-            //       color: AppColors.amaranth.withOpacity(0.18),
-            //       child: SvgPicture.asset(AppIcons.compliance),
-            //     ),
-            //     const SizedBox(width: 16),
-            //   ],
-            // ),
             SizedBox(
               height: context.padding.bottom + 12,
             )

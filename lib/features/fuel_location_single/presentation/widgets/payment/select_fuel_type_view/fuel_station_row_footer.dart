@@ -19,7 +19,9 @@ class FuelStationRowFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.all(16.0).copyWith(
+        bottom: context.padding.bottom+16,
+      ),
       child: Row(
         children: [
           LocationSingleActionsWrapper(
@@ -29,6 +31,8 @@ class FuelStationRowFooter extends StatelessWidget {
             child: SvgPicture.asset(
               PackageIcons.chevronLeftBlack,
               package: AppConstants.packageImage,
+              height: 24,
+              width: 24,
               color: context.themedColors.cyprusToWhite,
             ),
           ),
@@ -71,6 +75,7 @@ class FuelStationRowFooter extends StatelessWidget {
                     const SizedBox(width: 8),
                     SvgPicture.asset(
                       PackageIcons.list,
+                      package: AppConstants.packageImage,
                       color: context.themedColors.cyprusToWhite,
                     ),
                   ],
@@ -84,6 +89,7 @@ class FuelStationRowFooter extends StatelessWidget {
             },
             child: SvgPicture.asset(
               PackageIcons.chevronRightGrey,
+              package: AppConstants.packageImage,
               height: 24,
               width: 24,
               color: context.themedColors.cyprusToWhite,

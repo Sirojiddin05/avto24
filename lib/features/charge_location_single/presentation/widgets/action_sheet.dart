@@ -1,3 +1,4 @@
+import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/app_constants.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
@@ -127,8 +128,15 @@ class ActionSheet extends StatelessWidget {
                         isScrollControlled: true,
                         enableDrag: true,
                         backgroundColor: Colors.transparent,
-                        builder: (ctx) => BlocProvider.value(
-                          value: context.read<LanguageBloc>(),
+                        builder: (ctx) => MultiBlocProvider(
+                          providers: [
+                            BlocProvider.value(
+                              value: context.read<LanguageBloc>(),
+                            ),
+                            BlocProvider.value(
+                              value: context.read<ThemeSwitcherBloc>(),
+                            ),
+                          ],
                           child: AppealsList(
                             location: location.id,
                             stationType: 'charger',

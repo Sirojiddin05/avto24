@@ -37,7 +37,7 @@ class AppealMakeItem<T> extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                appealEntity.name,
+                context.watchLocalize(appealEntity.name),
                 style: context.textTheme.bodyMedium?.copyWith(fontSize: 15),
               ),
             ),

@@ -95,6 +95,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
         context.read<FuelBloc>().add(GetFuelDetailsWithoutLoadingEvent(id: widget.id));
       },
       child: WhiteWrapperContainer(
+
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         child: AnimatedSize(

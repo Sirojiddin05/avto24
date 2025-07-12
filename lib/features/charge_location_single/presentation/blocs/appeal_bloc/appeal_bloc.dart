@@ -30,7 +30,7 @@ class AppealBloc extends Bloc<AppealEvent, AppealState> {
       if (result.isRight) {
         final newList = [
           ...result.right.results,
-          IdNameEntity(name: NavigatorLocaleKeys.other_neuter, id: 0),
+          IdNameEntity(name: NavigatorLocaleKeys.other_reason, id: 0),
         ];
 
         emit(state.copyWith(

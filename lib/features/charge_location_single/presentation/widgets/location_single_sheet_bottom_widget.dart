@@ -139,21 +139,23 @@ class _LocationSingleSheetBottomWidgetState extends State<LocationSingleSheetBot
                     ),
                     WScaleAnimation(
                       onTap: () {
+                        final sheet = MultiBlocProvider(
+                          providers: [
+                            BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                            BlocProvider.value(value: context.read<LanguageBloc>()),
+                            BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                          ],
+                          child: ActionSheet(
+                            location: state.location,
+                          ),
+                        );
                         showModalBottomSheet(
                           context: context,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
                           barrierColor: Colors.black.withOpacity(.52),
                           builder: (ctx) {
-                            return MultiBlocProvider(
-                              providers: [
-                                BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                BlocProvider.value(value: context.read<LanguageBloc>()),
-                              ],
-                              child: ActionSheet(
-                                location: state.location,
-                              ),
-                            );
+                            return sheet;
                           },
                         );
                       },

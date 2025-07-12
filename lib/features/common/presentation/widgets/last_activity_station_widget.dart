@@ -28,7 +28,7 @@ class LastActivityStation extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(12),
           boxShadow: AppColors.componentShadow,
         ),
         child: Column(

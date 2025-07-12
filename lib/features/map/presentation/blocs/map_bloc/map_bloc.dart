@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:developer' as dev;
 
 import 'package:avto_24_navigator_package/avto_24_navigator_package.dart';
 import 'package:avto_24_navigator_package/core/config/app_images.dart';
+import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/config/map_sources.dart';
 import 'package:avto_24_navigator_package/core/services/storage_repository.dart';
 import 'package:avto_24_navigator_package/core/util/db_helpers/pin_images_db_helper.dart';
@@ -58,10 +60,8 @@ class MapBloc extends Bloc<MapEvent, MapState> {
           MapState(
             selectedPetrolTypes: StorageRepository.getList(StorageKeys.filteredPetrolTypes),
             selectedOtherFuelTypes: StorageRepository.getList(StorageKeys.filteredOtherFuelTypes),
-            selectedConnectorTypes:
-                StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
-            selectedPowerTypes:
-                StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
+            selectedConnectorTypes: StorageRepository.getList(StorageKeys.filteredConnectors).map((e) => int.parse(e)).toList(),
+            selectedPowerTypes: StorageRepository.getList(StorageKeys.filteredPowerTypes).map((e) => int.parse(e)).toList(),
           ),
         ) {
     on<InitializeMapControllerEvent>(_initializeController);
@@ -152,8 +152,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   }
 
   void _onFeatureTapped(dynamic id, Point<double> point, LatLng coordinates, String layerId) async {
-    final res = await mapController.queryRenderedFeatures(
-        point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
+    final res = await mapController.queryRenderedFeatures(point, ['clusters', 'unclustered-point', 'user-location-layer'], null);
     if (res.isEmpty) return;
     if (res.first['properties'].containsKey('cluster')) {
       final lat = res.first['geometry']['coordinates'][1];
@@ -222,8 +221,16 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       mapController.removeLayer('user-location-layer'),
       mapController.removeSource('user-location'),
     ]);
-    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap();
-    final image = await rootBundle.load("packages/${AppConstants.packageName}/$imagePath");
+    String carOnMap = StorageRepository.getString(StorageKeys.carOnMap);
+    if (carOnMap.isEmpty) {
+      await StorageRepository.putString(StorageKeys.carOnMap, NavigatorLocaleKeys.sport_car);
+    }
+    dev.log("carOnMap $carOnMap");
+    final imagePath = CarOnMap.defineType(StorageRepository.getString(StorageKeys.carOnMap)).imageOnMap;
+    final image = await rootBundle.load(
+      "packages/${AppConstants.packageImage}/$imagePath",
+    );
+    dev.log("image $image");
     final uInt = image.buffer.asUint8List();
     await mapController.addImage('user-location', uInt);
     await mapController.addSource(
@@ -250,13 +257,6 @@ class MapBloc extends Bloc<MapEvent, MapState> {
     add(MapCameraMovedEvent(lat - 0.00045, lng, 18));
     add(const SetLocationSingleOpened(isOpened: true));
     if (type == LocationType.FUEL.name) {
-      // title: '${location.vendor.name} "${location.locationName}"',
-      // address: location.address,
-      // distance: location.distance,
-      // midSize: false,
-      // id: location.id,
-      // latitude: location.latitude,
-      // longitude: location.longitude,
       await showFuelLocationSingle(
         context,
         locationData['id'].toInt(),
@@ -546,8 +546,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
   bool gasPinBuiltOnce = false;
   bool dieselPinBuiltOnce = false;
 
-  Future<(String key, Uint8List appearance)> _getFuelAppearance(
-      List<Map<String, FuelEntity>> fuels, bool isOpen) async {
+  Future<(String key, Uint8List appearance)> _getFuelAppearance(List<Map<String, FuelEntity>> fuels, bool isOpen) async {
     final fuelPinKey = MyFunctions.getFuelPinKey(fuels, isOpen);
     final savedAppearance = await pinImagesDbHelper.getPinImageByKey(fuelPinKey);
     if (savedAppearance != null) {

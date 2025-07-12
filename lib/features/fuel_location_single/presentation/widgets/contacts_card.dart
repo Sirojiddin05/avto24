@@ -34,8 +34,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
   }
 
   void sendContact(String type) {
-    sendContactDetailBloc.add(
-        SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
+    sendContactDetailBloc.add(SendContactEvent(id: widget.fuelDetail.commonStationId, action: 'VISIT', onSuccess: () {}, contactType: type));
   }
 
   @override
@@ -43,6 +42,7 @@ class _FuelContactsCardState extends State<FuelContactsCard> {
     return BlocProvider.value(
       value: sendContactDetailBloc,
       child: LocationSingleCardWrapper(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

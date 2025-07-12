@@ -20,44 +20,41 @@ class LocationPricePin extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 4),
-        padding: const EdgeInsets.fromLTRB(0, 2, 6, 2),
-        decoration: BoxDecoration(
-          color: isOpen ? AppColors.cyprus : AppColors.jungleMist,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (isOpen) ...{
-              if (isDiscount) ...[
-                const SizedBox(width: 2),
-                SvgPicture.asset(
-                  PackageIcons.discount,
-                  package: AppConstants.packageImage,
-                ),
-                const SizedBox(width: 2),
-              ] else if (isCheapest) ...{
-                const SizedBox(width: 4),
-                SvgPicture.asset(
-                  PackageIcons.cheapest,
-                  package: AppConstants.packageImage,
-                )
-              } else ...{
-                const SizedBox(width: 6),
-              },
+    return Container(
+      margin: const EdgeInsets.only(bottom: 2),
+      padding: const EdgeInsets.fromLTRB(0, 2, 6, 2),
+      decoration: BoxDecoration(
+        color: isOpen ? AppColors.cyprus : AppColors.jungleMist,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isOpen) ...{
+            if (isDiscount) ...[
+              const SizedBox(width: 2),
+              SvgPicture.asset(
+                PackageIcons.discount,
+                package: AppConstants.packageImage,
+              ),
+              const SizedBox(width: 2),
+            ] else if (isCheapest) ...{
+              const SizedBox(width: 4),
+              SvgPicture.asset(
+                PackageIcons.cheapest,
+                package: AppConstants.packageImage,
+              )
             } else ...{
               const SizedBox(width: 6),
             },
-            Text(
-              price,
-              style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
-            ),
-          ],
-        ),
+          } else ...{
+            const SizedBox(width: 6),
+          },
+          Text(
+            price,
+            style: context.textTheme.titleMedium?.copyWith(color: AppColors.white),
+          ),
+        ],
       ),
     );
   }

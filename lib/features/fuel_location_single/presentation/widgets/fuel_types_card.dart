@@ -36,6 +36,9 @@ class FuelTypesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return LocationSingleCardWrapper(
       padding: EdgeInsets.zero,
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16).copyWith(
+        top: 16,
+      ),
       child: Column(
         children: [
           ListView.separated(

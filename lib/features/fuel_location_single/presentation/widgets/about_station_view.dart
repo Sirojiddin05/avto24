@@ -32,14 +32,6 @@ class _AboutStationViewState extends State<AboutStationView> {
         final facilities = fuelDetail.facilities;
         return Column(
           children: [
-            CommunityCommitment(
-              openVotes: fuelDetail.openStatusVotes,
-              closeVotes: fuelDetail.closedStatusVotes,
-              allowedToVoteTime: fuelDetail.nextOpenStatusVoteAt,
-              totalVotesCount: fuelDetail.totalOpenStatusVotesCount,
-              id: fuelDetail.id,
-              isOpenCloseLoading: state.sendOpenClosedStatus,
-            ),
             FuelTypesCard(
               fuelDetail: fuelDetail,
               stationId: state.fuelDetail.id,
@@ -78,20 +70,6 @@ class _AboutStationViewState extends State<AboutStationView> {
                   fuelDetail.youtube.isNotEmpty ||
                   fuelDetail.email.isNotEmpty) ...{
                 FuelContactsCard(fuelDetail: fuelDetail),
-              },
-              if (fuelDetail.lastOpenAt.isNotEmpty) ...{
-                LastActivityStation(
-                  lastOpenAt: fuelDetail.lastOpenAt,
-                  lastOpenInfoSource: fuelDetail.lastOpenInfoSource,
-                  warningAboutZapravkaInfo: fuelDetail.warningAboutZapravkaInfo,
-                ),
-              },
-              if (fuelDetail.sharhId.isNotEmpty) ...{
-                IsMyCompanyComponent(
-                  margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                  companyId: fuelDetail.sharhId,
-                  isMyCompany: ValueNotifier(StorageRepository.getBool(fuelDetail.sharhId)),
-                ),
               },
               SizedBox(height: context.padding.bottom + 56),
             } else if (state.fuelDetailStatus.isInProgress) ...{

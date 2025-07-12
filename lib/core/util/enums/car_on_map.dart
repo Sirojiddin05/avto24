@@ -4,45 +4,45 @@ import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 enum CarOnMap {
   whiteCar(
     package: "package_assets",
-    icon: _whiteCarIcon,
+    icon: PackageImages.whiteCarNavigator,
     title: NavigatorLocaleKeys.white_car,
-    imageOnMap: _whiteCarImage,
+    imageOnMap: PackageImages.whiteCar,
   ),
   taxi(
     package: "package_assets",
-    icon: _taxiIcon,
+    icon: PackageImages.taxi,
     title: NavigatorLocaleKeys.taxi,
-    imageOnMap: _taxiImage,
+    imageOnMap: PackageImages.taxiCar,
   ),
   blackCar(
     package: "package_assets",
-    icon: _blackCarIcon,
+    icon: PackageImages.blackCarNavigator,
     title: NavigatorLocaleKeys.black_car,
-    imageOnMap: _blackCarImage,
+    imageOnMap: PackageImages.blackCar,
   ),
   redCar(
     package: "package_assets",
-    icon: _redCarIcon,
+    icon: PackageImages.redCarNavigator,
     title: NavigatorLocaleKeys.red_car,
-    imageOnMap: _redCarImage,
+    imageOnMap: PackageImages.redCar,
   ),
   oper(
     package: "package_assets",
-    icon: _operIcon,
+    icon: PackageImages.operNavigator,
     title: NavigatorLocaleKeys.oper,
-    imageOnMap: _operImage,
+    imageOnMap: PackageImages.oper,
   ),
   sportCar(
     package: "package_assets",
-    icon: _sportCarIcon,
+    icon: PackageImages.sportCar,
     title: NavigatorLocaleKeys.sport_car,
-    imageOnMap: _sportCarImage,
+    imageOnMap: PackageImages.userIcon,
   ),
   whiteSuv(
     package: "package_assets",
-    icon: _whiteSuvIcon,
+    icon: PackageImages.whiteSuvNavigator,
     title: NavigatorLocaleKeys.white_suv,
-    imageOnMap: _whiteSuvImage,
+    imageOnMap: PackageImages.whiteSuv,
   );
 
   const CarOnMap({
@@ -52,9 +52,9 @@ enum CarOnMap {
     required this.package,
   });
 
-  final String Function() icon;
+  final String icon;
   final String title;
-  final String Function() imageOnMap;
+  final String imageOnMap;
   final String package;
 
   bool get isWhiteCar => this == CarOnMap.whiteCar;
@@ -79,32 +79,4 @@ enum CarOnMap {
       return CarOnMap.sportCar;
     }
   }
-
-  static String _whiteCarImage() => PackageImages.whiteCar;
-
-  static String _whiteCarIcon() => PackageImages.whiteCarNavigator;
-
-  static String _taxiImage() => PackageImages.taxiCar;
-
-  static String _taxiIcon() => PackageImages.taxi;
-
-  static String _blackCarIcon() => PackageImages.blackCarNavigator;
-
-  static String _blackCarImage() => PackageImages.blackCar;
-
-  static String _redCarImage() => PackageImages.redCar;
-
-  static String _redCarIcon() => PackageImages.redCarNavigator;
-
-  static String _whiteSuvIcon() => PackageImages.whiteSuvNavigator;
-
-  static String _whiteSuvImage() => PackageImages.whiteSuv;
-
-  static String _operImage() => PackageImages.oper;
-
-  static String _operIcon() => PackageImages.operNavigator;
-
-  static String _sportCarImage() => PackageImages.userIcon;
-
-  static String _sportCarIcon() => PackageImages.sportCar;
 }

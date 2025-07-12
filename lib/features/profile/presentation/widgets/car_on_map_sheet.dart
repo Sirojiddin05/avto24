@@ -55,7 +55,12 @@ class CarOnMapSheet extends StatelessWidget {
                       title: carOnMap.title.tr(),
                       value: carOnMap,
                       groupValue: state.carOnMap,
-                      icon: Image.asset(carOnMap.icon(), package: carOnMap.package, width: 54, height: 28),
+                      icon: Image.asset(
+                        carOnMap.icon,
+                        package: carOnMap.package,
+                        width: 54,
+                        height: 28,
+                      ),
                       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                       onChanged: (v) {
                         context.read<CarOnMapBloc>().add(CarOnMapChanged(v));

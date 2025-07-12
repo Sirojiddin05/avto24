@@ -23,10 +23,12 @@ import 'package:avto_24_navigator_package/features/fuel_location_single/presenta
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_address.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_tab_bar.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/header_top.dart';
+import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/locatinos_status_view.dart' show LocationStatusView;
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/location_body_wrapper.dart';
 import 'package:avto_24_navigator_package/features/fuel_location_single/presentation/widgets/location_single_sheet_bottom_widget.dart';
 import 'package:avto_24_navigator_package/features/list/data/repository_impl/charge_locations_repository_impl.dart';
 import 'package:avto_24_navigator_package/features/list/domain/usecases/save_unsave_stream_usecase.dart';
+import 'package:avto_24_navigator_package/features/profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
 import 'package:avto_24_navigator_package/service_locator.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -35,10 +37,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
 
-import '../../profile/presentation/blocs/change_language_bloc/change_language_bloc.dart';
-
-Future<void> showFuelLocationSingle(BuildContext context, int id,
-    {required String title, required String address}) async {
+Future<void> showFuelLocationSingle(
+  BuildContext context,
+  int id, {
+  required String title,
+  required String address,
+}) async {
   final _sheet = MultiBlocProvider(
     providers: [
       BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
@@ -51,10 +55,6 @@ Future<void> showFuelLocationSingle(BuildContext context, int id,
       id: id,
       title: title,
       address: address,
-      // distance: location.distance,
-      // midSize: false,
-      // latitude: location.latitude,
-      // longitude: location.longitude,
     ),
   );
   await showModalBottomSheet(
@@ -223,7 +223,11 @@ class _FuelLocationSingleSheetState extends State<FuelLocationSingleSheet> with 
                                                 ? const SliverToBoxAdapter(
                                                     child: AboutStationView(),
                                                   )
-                                                : const FuelReviewScreen();
+                                                : value == 1
+                                                    ? const FuelReviewScreen()
+                                                    : const SliverToBoxAdapter(
+                                                        child: LocationStatusView(),
+                                                      );
                                           },
                                         ),
                                       }

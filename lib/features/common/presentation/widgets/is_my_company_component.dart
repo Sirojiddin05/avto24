@@ -68,7 +68,7 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
                 margin: widget.margin,
                 decoration: BoxDecoration(
                   color: AppColors.white,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                   boxShadow: AppColors.componentShadow,
                 ),
                 child: Column(

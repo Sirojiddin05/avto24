@@ -51,7 +51,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 2, vsync: this)
+    tabController = TabController(length: 3, vsync: this)
       ..addListener(() {
         widget.onTab(tabController.index);
       });
@@ -80,17 +80,15 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
         indicatorColor: AppColors.dodgerBlue,
         splashBorderRadius: BorderRadius.circular(8),
         indicator: CustomTabIndicator(),
+        labelStyle: context.textTheme.bodyLarge,
+        unselectedLabelStyle: context.textTheme.bodyLarge,
+        labelColor: AppColors.cyprus,
+        unselectedLabelColor: AppColors.eastBay,
         tabs: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: ValueListenableBuilder(
-              valueListenable: widget.tabIndex,
-              builder: (context, index, child) {
-                return Text(
-                  context.localize(NavigatorLocaleKeys.about_station),
-                  style: context.textTheme.bodyLarge?.copyWith(color: index == 0 ? null : AppColors.eastBay),
-                );
-              },
+            child: Text(
+              context.localize(NavigatorLocaleKeys.about_station),
             ),
           ),
           Row(
@@ -105,7 +103,7 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                 },
               ),
               const SizedBox(width: 4),
-              if (widget.fuelDetail.reviewCount != 0) ...[
+              if (widget.fuelDetail.reviewCount > 0) ...[
                 SvgPicture.asset(
                   PackageIcons.reviewStar,
                   package: AppConstants.packageImage,
@@ -136,6 +134,12 @@ class _HeaderTabBarState extends State<_HeaderTabBar> with TickerProviderStateMi
                 ),
               ]
             ],
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              context.localize(NavigatorLocaleKeys.fuel_location_status),
+            ),
           ),
         ],
       ),

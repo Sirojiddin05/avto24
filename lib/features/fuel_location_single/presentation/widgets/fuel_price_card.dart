@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:avto_24_navigator_package/core/config/app_colors.dart';
 import 'package:avto_24_navigator_package/core/config/locale_keys.dart';
 import 'package:avto_24_navigator_package/core/util/extensions/build_context_extension.dart';
@@ -88,6 +90,7 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                 Expanded(
                   child: GestureDetector(
                     onTap: () {
+                      if (widget.isSelected == false) return;
                       showModalBottomSheet(
                         context: context,
                         isScrollControlled: true,
@@ -102,22 +105,30 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                         ),
                       );
                     },
-                    child: Container(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 150),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        color: shouldDisableFuelPrice ? AppColors.solitude : AppColors.white,
-                        border: shouldDisableFuelPrice
-                            ? const Border()
-                            : Border.all(
-                                color: AppColors.fieldBorderZircon,
-                              ),
+                        color: widget.isSelected == false || shouldDisableFuelPrice ? AppColors.solitude : AppColors.white,
+                        border: widget.isSelected==true
+                            ? Border.all(
+                                color: AppColors.limeGreen,
+                              )
+                            : widget.isSelected == false || shouldDisableFuelPrice
+                                ? Border.all(
+                                    color: AppColors.solitude,
+                                  )
+                                : Border.all(
+                                    color: AppColors.fieldBorderZircon,
+                                  ),
                       ),
                       child: Text(
-                        widget.fuelController.text.isEmpty
-                            ? context.localize(NavigatorLocaleKeys.no_price)
-                            : widget.fuelController.text,
-                        style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w400),
+                        widget.fuelController.text.isEmpty ? context.localize(NavigatorLocaleKeys.no_price) : widget.fuelController.text,
+                        style: context.textTheme.bodyMedium!.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: widget.isSelected == false || shouldDisableFuelPrice ? AppColors.grey : null,
+                        ),
                       ),
                     ),
                   ),
@@ -129,7 +140,8 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                       widget.onAvailabilityChanged(true);
                     });
                   },
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
@@ -137,8 +149,9 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                     child: Text(
                       context.localize(NavigatorLocaleKeys.available),
-                      style: context.textTheme.bodySmall!
-                          .copyWith(color: widget.isSelected == true ? AppColors.white : AppColors.black),
+                      style: context.textTheme.bodySmall!.copyWith(
+                        color: widget.isSelected == true ? AppColors.white : AppColors.black,
+                      ),
                     ),
                   ),
                 ),
@@ -147,11 +160,10 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                   onTap: () {
                     showCustomAdaptiveDialog(
                       context,
-                      title: context.read<LanguageBloc>().getHasDynamicValueText(
+                      title: context.readLocalize(
                         NavigatorLocaleKeys.you_sure_the_fuel_does_not_exist,
                         [MyFunctions.fuelType(widget.fuelsEntity.type)],
                       ),
-                      // title: LocaleKeys.you_sure_the_fuel_does_not_exist.tr(args: [MyFunctions.fuelType(widget.fuelsEntity.type)]),
                       confirmText: context.readLocalize(NavigatorLocaleKeys.confirm),
                       cancelText: context.readLocalize(NavigatorLocaleKeys.cancel),
                       onConfirm: () {
@@ -161,7 +173,8 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                       },
                     );
                   },
-                  child: Container(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 150),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
@@ -169,8 +182,7 @@ class _FuelPriceCardState extends State<FuelPriceCard> {
                     padding: const EdgeInsets.fromLTRB(28, 10, 28, 10),
                     child: Text(
                       context.localize(NavigatorLocaleKeys.not_available),
-                      style: context.textTheme.bodySmall!
-                          .copyWith(color: widget.isSelected == false ? AppColors.white : AppColors.black),
+                      style: context.textTheme.bodySmall!.copyWith(color: widget.isSelected == false ? AppColors.white : AppColors.black),
                     ),
                   ),
                 )

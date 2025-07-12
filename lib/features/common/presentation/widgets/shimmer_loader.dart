@@ -158,8 +158,12 @@ class _ShimmerLoadingState extends State<ShimmerLoading> {
     }
     final shimmerSize = shimmer.size;
     final gradient = shimmer.gradient;
+    final renderBox = context.findRenderObject();
+    if(renderBox==null){
+      return SizedBox();
+    }
     final offsetWithinShimmer = shimmer.getDescendantOffset(
-      descendant: context.findRenderObject() as RenderBox,
+      descendant: renderBox as RenderBox,
     );
 
     return ShaderMask(

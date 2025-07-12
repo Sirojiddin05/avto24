@@ -71,7 +71,6 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
       final originalFuel = _originalPrices[index];
       final newPrice = int.tryParse(_fuelControllers[index].text) ?? 0;
       final newAvailability = _availabilityStatuses[index];
-
       if (originalFuel != newPrice || newAvailability != _originalAvailabilityStatuses[index]) {
         hasChanges = true;
         break;
@@ -133,8 +132,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(
-                    package: AppConstants.packageImage, PackageIcons.closeBoldGrey, color: Colors.white),
+                SvgPicture.asset(package: AppConstants.packageImage, PackageIcons.closeBoldGrey, color: Colors.white),
                 Text(context.localize(NavigatorLocaleKeys.send_fuel_price), style: context.textTheme.displayMedium),
                 GestureDetector(
                   onTap: () => Navigator.pop(context),
@@ -162,9 +160,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
                   fuelsEntity: widget.fuelDetail.fuels[index],
                   fuelController: _fuelControllers[index],
                   isSelected: _availabilityStatuses[index],
-                  yourReportsEntity: widget.fuelDetail.yourReports
-                      .where((element) => element.fuel == widget.fuelDetail.fuels[index].id)
-                      .toList(),
+                  yourReportsEntity: widget.fuelDetail.yourReports.where((element) => element.fuel == widget.fuelDetail.fuels[index].id).toList(),
                   onAvailabilityChanged: (bool? isAvailable) {
                     setState(() {
                       _availabilityStatuses[index] = isAvailable;
@@ -182,7 +178,7 @@ class _SendFuelPriceBottomSheetState extends State<SendFuelPriceBottomSheet> {
             WButton(
               margin: EdgeInsets.fromLTRB(0, 8, 0, context.padding.bottom),
               onTap: _hasChanges ? sendFuelPrice : () {},
-              text: context.localize(NavigatorLocaleKeys.send),
+              text: context.watchLocalize(NavigatorLocaleKeys.send),
               isDisabled: !_hasChanges,
             ),
           ],
