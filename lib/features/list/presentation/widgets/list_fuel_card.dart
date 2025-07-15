@@ -142,6 +142,7 @@ class _FuelLocationCardState extends State<FuelLocationCard> with AutomaticKeepA
                   ),
                   if (widget.hasSavedIcon) ...{
                     SavedUnSaveButton(
+                      isDisabled: false,
                       location: widget.location.copyWith(isFavorite: true),
                     ),
                   },

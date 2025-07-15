@@ -70,6 +70,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                   children: [
                     SavedUnSaveButton(
                       size: 24,
+                      isDisabled: !fuelState.fuelDetailStatus.isSuccess,
                       location: LocationEntity(
                         type: LocationType.FUEL.name,
                         id: fuelDetail.id,
@@ -131,6 +132,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                                         fuelState.fuelDetailStatus.isInitial ||
                                         state.getStationColumnsStatus.isInProgress,
                                     onTap: () async {
+                                      if(!fuelState.fuelDetailStatus.isSuccess)return;
                                       try {
                                         final isUnAuthenticated = context.read<AuthenticationBloc>().state.authenticationStatus.isUnAuthenticated;
                                         if (isUnAuthenticated) {
@@ -267,6 +269,7 @@ class _FuelLocationSingleSheetBottomWidgetState extends State<FuelLocationSingle
                     ),
                     WScaleAnimation(
                       onTap: () async {
+                        if(!fuelState.fuelDetailStatus.isSuccess)return;
                         final authState = context.read<AuthenticationBloc>().state.authenticationStatus;
                         if (fuelDetail.buyAvailable && context.read<FuelPaymentBloc>().state.columns.isNotEmpty) {
                           showModalBottomSheet(

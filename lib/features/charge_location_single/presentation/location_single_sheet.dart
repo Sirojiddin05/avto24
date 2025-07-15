@@ -153,7 +153,6 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
         providers: [
           BlocProvider.value(value: chargeLocationSingleBloc),
           BlocProvider.value(value: reviewBloc),
-          BlocProvider.value(value: context.read<LanguageBloc>()),
         ],
         child: BlocListener<ChargeLocationSingleBloc, ChargeLocationSingleState>(
           listenWhen: (o, n) => o.selectedStationIndex != n.selectedStationIndex,
@@ -247,7 +246,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                     widget.address.isEmpty ? location.address : widget.address,
                                                 distance: location.distance == -1
                                                     ? ''
-                                                    : context.read<LanguageBloc>().getHasDynamicValueText(
+                                                    : context.watchLocalize(
                                                         MyFunctions.getDistanceValue(),
                                                         ["${location.distance}"],
                                                       )
@@ -297,15 +296,10 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                                 return MultiBlocProvider(
                                                                   providers: [
                                                                     BlocProvider.value(value: chargeLocationSingleBloc),
-                                                                    BlocProvider.value(
-                                                                        value: context.read<AuthenticationBloc>()),
-                                                                    BlocProvider.value(
-                                                                        value: context.read<ChargingProcessBloc>()),
-                                                                    BlocProvider.value(
-                                                                        value: context.read<LanguageBloc>()),
-                                                                    BlocProvider.value(
-                                                                        value:
-                                                                            context.read<ChargeLocationSingleBloc>()),
+                                                                    BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                                                                    BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                                                                    BlocProvider.value(value: context.read<LanguageBloc>()),
+                                                                    BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
                                                                   ],
                                                                   child: StationSingleSheet(
                                                                     carouselController: carouselController,
@@ -327,17 +321,13 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                                 builder: (ctx) {
                                                                   return MultiBlocProvider(
                                                                     providers: [
-                                                                      BlocProvider.value(
-                                                                          value: chargeLocationSingleBloc),
-                                                                      BlocProvider.value(
-                                                                          value: context.read<LanguageBloc>()),
+                                                                      BlocProvider.value(value: chargeLocationSingleBloc),
+                                                                      BlocProvider.value(value: context.read<LanguageBloc>()),
+                                                                      BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
                                                                     ],
                                                                     child: FacilitiesSheet(),
                                                                   );
-                                                                  // return BlocProvider.value(
-                                                                  //   value: chargeLocationSingleBloc,
-                                                                  //   child: const FacilitiesSheet(),
-                                                                  // );
+
                                                                 },
                                                               );
                                                             },
@@ -394,34 +384,27 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                       },
                     ),
                   ),
-                  BlocBuilder<ChargeLocationSingleBloc, ChargeLocationSingleState>(
-                    builder: (ctx, state) {
-                      return BlocProvider.value(
-                        value: context.read<LanguageBloc>(),
-                        child: LocationSingleSheetBottomWidget(
-                          onChargeTap: () {
-                            showMaterialModalBottomSheet(
-                              context: context,
-                              isDismissible: true,
-                              enableDrag: true,
-                              backgroundColor: Colors.transparent,
-                              builder: (ctx) {
-                                return MultiBlocProvider(
-                                  providers: [
-                                    BlocProvider<ChargeLocationSingleBloc>.value(value: chargeLocationSingleBloc),
-                                    BlocProvider.value(value: context.read<AuthenticationBloc>()),
-                                    BlocProvider.value(value: context.read<ChargingProcessBloc>()),
-                                    BlocProvider.value(value: context.read<LanguageBloc>()),
-                                    BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
-                                  ],
-                                  child: StationSingleSheet(
-                                    carouselController: carouselController,
-                                  ),
-                                );
-                              },
-                            );
-                          },
-                        ),
+                  LocationSingleSheetBottomWidget(
+                    onChargeTap: () {
+                      showMaterialModalBottomSheet(
+                        context: context,
+                        isDismissible: true,
+                        enableDrag: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (ctx) {
+                          return MultiBlocProvider(
+                            providers: [
+                              BlocProvider.value(value: chargeLocationSingleBloc),
+                              BlocProvider.value(value: context.read<AuthenticationBloc>()),
+                              BlocProvider.value(value: context.read<ChargingProcessBloc>()),
+                              BlocProvider.value(value: context.read<LanguageBloc>()),
+                              BlocProvider.value(value: context.read<ThemeSwitcherBloc>()),
+                            ],
+                            child: StationSingleSheet(
+                              carouselController: carouselController,
+                            ),
+                          );
+                        },
                       );
                     },
                   ),

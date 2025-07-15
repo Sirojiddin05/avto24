@@ -21,8 +21,14 @@ import 'package:vibration/vibration.dart';
 class SavedUnSaveButton extends StatelessWidget {
   final double size;
   final LocationEntity location;
+  final bool isDisabled;
 
-  const SavedUnSaveButton({super.key, required this.location, this.size = 20});
+  const SavedUnSaveButton({
+    super.key,
+    required this.location,
+    this.size = 20,
+    required this.isDisabled,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +53,7 @@ class SavedUnSaveButton extends StatelessWidget {
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () async {
+              if (isDisabled) return;
               if (Platform.isAndroid && (await Vibration.hasVibrator() ?? false)) {
                 Vibration.vibrate(amplitude: 32, duration: 40);
               } else if (Platform.isIOS) {

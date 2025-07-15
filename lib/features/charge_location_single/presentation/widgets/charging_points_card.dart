@@ -79,7 +79,7 @@ class _ConnectorsCardState extends State<ConnectorsCard> {
                     useRootNavigator: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    builder: (BuildContext context) => BlocProvider.value(
+                    builder: (BuildContext ctx) => BlocProvider.value(
                       value: context.read<LanguageBloc>(),
                       child: NotIntegratedBottomSheet(
                         locationName: widget.locationName,

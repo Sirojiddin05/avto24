@@ -61,9 +61,7 @@ class ActionSheet extends StatelessWidget {
                 const SizedBox(width: 16),
                 WButton(
                   onTap: () async {
-                    Navigator.pop(context);
-                    await Share.share(
-                        '${location.vendor.name} "${location.name}"\n${AppConstants.shareUrl}vendor/${location.vendor.id}/location/${location.id}');
+                    Navigator.pop(context, 'share');
                   },
                   color: AppColors.sun.withOpacity(0.18),
                   rippleColor: AppColors.sun.withAlpha(30),
@@ -76,31 +74,8 @@ class ActionSheet extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: WButton(
-                    onTap: () async {
-                      final maps = await MapLauncher.installedMaps;
-                      final destinationLat = location.latitude;
-                      final destinationLong = location.longitude;
-                      Navigator.pop(context);
-                      showModalBottomSheet(
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        isScrollControlled: true,
-                        useRootNavigator: true,
-                        builder: (ctx) {
-                          return BlocProvider.value(
-                            value: context.read<LanguageBloc>(),
-                            child: AvailableMapsSheet(
-                              availableMaps: maps,
-                              coordinates: Coords(
-                                double.tryParse(destinationLat) ?? 0,
-                                double.tryParse(destinationLong) ?? 0,
-                              ),
-                              title: location.vendor.name + location.name,
-                              description: location.address,
-                            ),
-                          );
-                        },
-                      );
+                    onTap: () {
+                      Navigator.pop(context, "route");
                     },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -122,31 +97,14 @@ class ActionSheet extends StatelessWidget {
                 WButton(
                   onTap: () {
                     if (context.read<AuthenticationBloc>().state.authenticationStatus.isAuthenticated) {
-                      Navigator.pop(context);
-                      showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        enableDrag: true,
-                        backgroundColor: Colors.transparent,
-                        builder: (ctx) => MultiBlocProvider(
-                          providers: [
-                            BlocProvider.value(
-                              value: context.read<LanguageBloc>(),
-                            ),
-                            BlocProvider.value(
-                              value: context.read<ThemeSwitcherBloc>(),
-                            ),
-                          ],
-                          child: AppealsList(
-                            location: location.id,
-                            stationType: 'charger',
-                          ),
-                        ),
-                      );
+                      Navigator.pop(context, 'appeal');
                     } else {
-                      showLoginSheet(context, onConfirm: () {
-                        context.read<AuthenticationBloc>().add(CallLoginEvent());
-                      });
+                      showLoginSheet(
+                        context,
+                        onConfirm: () {
+                          context.read<AuthenticationBloc>().add(CallLoginEvent());
+                        },
+                      );
                     }
                   },
                   padding: const EdgeInsets.all(7),

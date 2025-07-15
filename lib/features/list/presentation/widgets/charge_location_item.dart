@@ -121,6 +121,7 @@ class ChargeLocationCard extends StatelessWidget {
                   ),
                   if (hasSavedIcon) ...{
                     SavedUnSaveButton(
+                      isDisabled: false,
                       location: location.copyWith(isFavorite: true),
                     ),
                   },
