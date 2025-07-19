@@ -25,7 +25,7 @@ class LastActivityStation extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.maxFinite,
         padding: const EdgeInsets.all(12),
-        margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(12),

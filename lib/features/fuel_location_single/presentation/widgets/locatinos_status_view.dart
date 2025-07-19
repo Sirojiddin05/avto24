@@ -38,7 +38,7 @@ class LocationStatusView extends StatelessWidget {
               },
               if (fuelDetail.sharhId.isNotEmpty) ...{
                 IsMyCompanyComponent(
-                  margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                  margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                   companyId: fuelDetail.sharhId,
                   isMyCompany: ValueNotifier(StorageRepository.getBool(fuelDetail.sharhId)),
                 ),

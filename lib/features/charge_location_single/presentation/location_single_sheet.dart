@@ -353,7 +353,7 @@ class _ChargeLocationSingleSheetState extends State<ChargeLocationSingleSheet> w
                                                         },
                                                         if (location.sharhId.isNotEmpty) ...{
                                                           IsMyCompanyComponent(
-                                                            margin: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                                                            margin: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                                                             companyId: location.sharhId,
                                                             isMyCompany: ValueNotifier(
                                                                 StorageRepository.getBool(location.sharhId)),

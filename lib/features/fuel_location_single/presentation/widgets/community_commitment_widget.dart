@@ -95,8 +95,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
         context.read<FuelBloc>().add(GetFuelDetailsWithoutLoadingEvent(id: widget.id));
       },
       child: WhiteWrapperContainer(
-
-        margin: const EdgeInsets.all(12),
+        margin: const EdgeInsets.all(16).copyWith(bottom: 8),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
         child: AnimatedSize(
           duration: AppConstants.animationDuration,
@@ -139,15 +138,18 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
               const SizedBox(height: 4),
               Text(
                 isAllowedToVote
-                    ? context.localize(NavigatorLocaleKeys.participate_in_voting)
-                    : context.localize(NavigatorLocaleKeys.you_can_vote_after),
+                    ? context.watchLocalize(NavigatorLocaleKeys.participate_in_voting)
+                    : context.watchLocalize(
+                        NavigatorLocaleKeys.you_can_vote_after,
+                        [remainingTime(context)],
+                      ),
                 style: context.textTheme.labelMedium?.copyWith(
                   color: AppColors.eastBay,
                 ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
               if (totalVotes > 0) ...{
+                const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -204,7 +206,7 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
               },
               if (isAllowedToVote) ...{
                 Padding(
-                  padding: const EdgeInsets.only(top: 14),
+                  padding: const EdgeInsets.only(top: 12),
                   child: Row(
                     children: [
                       Expanded(
@@ -326,13 +328,13 @@ class _CommunityCommitmentState extends State<CommunityCommitment> {
 
   String remainingTime(BuildContext context) {
     final seconds = leftSeconds;
-    if (seconds <= 0) return "0 ${context.localize(MyFunctions.getMinutesDueToQuantity(0))}";
+    if (seconds <= 0) return "0 ${context.watchLocalize(MyFunctions.getMinutesDueToQuantity(0))}";
     int minutes = seconds ~/ 60;
     if (minutes < 60) {
-      return "$minutes ${context.localize(MyFunctions.getMinutesDueToQuantity(minutes))}";
+      return "$minutes ${context.watchLocalize(MyFunctions.getMinutesDueToQuantity(minutes))}";
     } else {
       int hours = minutes ~/ 60;
-      return "$hours ${context.localize(MyFunctions.getHoursDueToQuantity(hours))}";
+      return "$hours ${context.watchLocalize(MyFunctions.getHoursDueToQuantity(hours))}";
     }
   }
 

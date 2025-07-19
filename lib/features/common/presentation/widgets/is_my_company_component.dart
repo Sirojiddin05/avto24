@@ -54,14 +54,12 @@ class _IsMyCompanyComponentState extends State<IsMyCompanyComponent> {
     await StorageRepository.putBool(key: widget.companyId, value: false);
   }
 
-  /// --- Widgets ---
-
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
         valueListenable: widget.isMyCompany,
         builder: (context, isMy, child) {
           return AnimatedCrossFade(
-            secondChild: const SizedBox(),
+            secondChild:  SizedBox(width: context.sizeOf.width-32),
             firstChild: Container(
                 width: double.maxFinite,
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
